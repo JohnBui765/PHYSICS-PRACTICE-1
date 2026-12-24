@@ -7,7 +7,9 @@ export const DEMO_FILES = {
   d13: 'd13-particles', d14: 'd14-heating', d15: 'd15-mixing', d16: 'd16-firstlaw', d17: 'd17-cylinder', d18: 'd18-pressure',
   /* kelvin-v4: electric field (d19–d22) and current and circuits (d23–d27) */
   d19: 'd19-charges', d20: 'd20-fieldlines', d21: 'd21-plates', d22: 'd22-capacitor',
-  d23: 'd23-current', d24: 'd24-ohm', d25: 'd25-series', d26: 'd26-cell', d27: 'd27-power'
+  d23: 'd23-current', d24: 'd24-ohm', d25: 'd25-series', d26: 'd26-cell', d27: 'd27-power',
+  /* kelvin-v5: magnetism and induction (d28–d32) */
+  d28: 'd28-fields', d29: 'd29-wireforce', d30: 'd30-induction', d31: 'd31-generator', d32: 'd32-emwave'
 };
 const loaded = {};
 export function loadDemo(id) {

@@ -1,0 +1,1416 @@
+{
+ "id": "magnetism",
+ "name": "Magnetism and induction",
+ "vi": "Từ trường",
+ "tint": 8,
+ "idea": "Moving charges make magnetic fields, a magnetic field pushes on a current, and a changing magnetic field makes a current: the ideas behind motors, generators, transformers and radio.",
+ "lessons": [
+  {
+   "id": "magnetic-field",
+   "name": "The magnetic field",
+   "vi": "Từ trường",
+   "demo": "d28",
+   "setup": {
+    "mode": "bar"
+   },
+   "idea": "A magnetic field is the space round a magnet or a current where a magnetic force acts. Field lines show it: a compass needle lies along them, its N end pointing along B.",
+   "points": [
+    "Outside a magnet the lines go from N to S; inside, from S back to N. They are closed loops and never cross.",
+    "Round a straight wire the lines are circles. Right-hand grip rule: thumb along the current, the fingers curl the way B goes.",
+    "A solenoid acts like a bar magnet with a uniform field inside. Curl your fingers with the current: the thumb points to the N end."
+   ],
+   "try": "Choose Straight wire and press Reverse the current: every compass needle swings round, and the ⊙ becomes a ⊗.",
+   "terms": [
+    "magnetic-field-b",
+    "magnetic-field-line",
+    "bar-magnet",
+    "north-pole",
+    "south-pole",
+    "compass-needle",
+    "point-m",
+    "solenoid",
+    "right-hand-grip-rule",
+    "curl",
+    "uniform-magnetic-field",
+    "into-the-page",
+    "out-of-the-page"
+   ],
+   "formulas": [],
+   "rules": [
+    "magnetic-field-rule"
+   ]
+  },
+  {
+   "id": "magnetic-force",
+   "name": "Force on a wire; magnetic flux density",
+   "vi": "Lực từ tác dụng lên dây dẫn mang dòng điện. Cảm ứng từ",
+   "demo": "d29",
+   "setup": {
+    "theta": 90
+   },
+   "idea": "A wire carrying a current across a magnetic field feels a force at right angles to both the wire and the field: F = BIl sin θ. How strong the field is, is its magnetic flux density B, in teslas.",
+   "points": [
+    "θ is the angle between the wire and B: F is largest at 90° and zero when the wire lies along the field lines.",
+    "Left-hand rule: field lines into the palm, fingers along the current; the thumb, held out at 90°, gives F.",
+    "For a wire at right angles to the field, B = F ÷ (Il): 1 T = 1 N/(A·m)."
+   ],
+   "try": "Set θ to 0° and watch F vanish. Then press Reverse I and Reverse B together: the wire swings the same way as before.",
+   "terms": [
+    "magnetic-force-f",
+    "magnetic-flux-density",
+    "tesla",
+    "left-hand-rule",
+    "horseshoe-magnet",
+    "makes-an-angle-with-the-field",
+    "parallel-to-the-field-lines"
+   ],
+   "formulas": [
+    "magnetic-force-formula"
+   ],
+   "rules": [
+    "magnetic-force-rule"
+   ]
+  },
+  {
+   "id": "induction",
+   "name": "Magnetic flux and induction",
+   "vi": "Từ thông. Hiện tượng cảm ứng điện từ",
+   "demo": "d30",
+   "setup": {},
+   "idea": "The magnetic flux Φ = BS cos α measures how much field passes through a surface. Whenever it changes, an emf is induced (Faraday's law), and the induced current opposes the change (Lenz's law).",
+   "points": [
+    "α is the angle between B and the normal to the surface: Φ = BS when the coil faces the field, and 0 when the field lies along its plane.",
+    "|e_c| = N|ΔΦ| ÷ Δt: more turns or a faster change give a bigger emf; no change, no emf.",
+    "Lenz's law: an N pole coming in makes the near end of the coil an N pole (it repels); going out, an S pole (it attracts)."
+   ],
+   "try": "Press Play, then stop the magnet half-way into the coil: the needle goes back to zero although the field in the coil is strong.",
+   "terms": [
+    "magnetic-flux",
+    "weber",
+    "electromagnetic-induction",
+    "induce",
+    "induced-current",
+    "induced-emf",
+    "induced",
+    "galvanometer",
+    "coil",
+    "faradays-law",
+    "lenzs-law",
+    "plane-perpendicular-to-field",
+    "plane-parallel-to-field",
+    "a-coil-of-200-turns",
+    "the-flux-falls-to-zero"
+   ],
+   "formulas": [
+    "flux-formula",
+    "faraday-formula"
+   ],
+   "rules": [
+    "faraday-law",
+    "lenz-law"
+   ]
+  },
+  {
+   "id": "ac-generator",
+   "name": "The AC generator",
+   "vi": "Máy phát điện xoay chiều",
+   "demo": "d31",
+   "setup": {},
+   "idea": "A coil turning steadily in a magnetic field has a flux that rises and falls, so it gives an alternating, sinusoidal emf: e = E₀ sin(ωt), with peak value E₀ = NBSω.",
+   "points": [
+    "The emf is largest when the flux is zero (the coil's plane along B), and zero when the flux is largest.",
+    "f = ω ÷ 2π and T = 1 ÷ f: turning the coil faster raises both the peak emf and the frequency.",
+    "rms values: U = U₀ ÷ √2 and I = I₀ ÷ √2. The 220 V of the mains is an rms value; its peak is about 311 V."
+   ],
+   "try": "Watch the coil and the graph together: when the plane of the coil lies along the field lines, the emf is at a peak.",
+   "terms": [
+    "alternating-current",
+    "rotate",
+    "slip-ring",
+    "brush",
+    "peak-value",
+    "rms-value",
+    "period",
+    "frequency",
+    "angular-frequency",
+    "sinusoidal",
+    "rotates-at-revolutions-per-second",
+    "the-mains-supply"
+   ],
+   "formulas": [
+    "peak-emf-formula",
+    "angular-frequency-formula",
+    "period-formula",
+    "rms-voltage-formula",
+    "rms-current-formula"
+   ],
+   "rules": [
+    "ac-generator-rule"
+   ]
+  },
+  {
+   "id": "induction-uses",
+   "name": "Uses of induction: the transformer",
+   "vi": "Ứng dụng hiện tượng cảm ứng điện từ",
+   "demo": "d31",
+   "setup": {
+    "mode": "transformer"
+   },
+   "idea": "A transformer uses induction to change an alternating voltage: the changing flux of the primary coil runs round an iron core and induces an emf in the secondary coil.",
+   "points": [
+    "Ideal transformer: U₁ ÷ U₂ = N₁ ÷ N₂. More turns on the secondary step the voltage up; fewer step it down.",
+    "It works only with alternating current: a steady current gives no change of flux, so nothing is induced.",
+    "Induction cookers, wireless chargers and magnetic brakes also use induction: a changing field induces eddy currents in metal."
+   ],
+   "try": "Compare the turns on the two coils with the two voltages: the coil with more turns always has the larger voltage.",
+   "terms": [
+    "transformer",
+    "primary-coil",
+    "secondary-coil",
+    "iron-core",
+    "step-up",
+    "step-down",
+    "an-ideal-transformer",
+    "eddy-current"
+   ],
+   "formulas": [
+    "transformer-formula"
+   ],
+   "rules": [
+    "transformer-rule"
+   ]
+  },
+  {
+   "id": "em-waves",
+   "name": "Electromagnetic waves",
+   "vi": "Điện từ trường. Mô hình sóng điện từ",
+   "demo": "d32",
+   "setup": {},
+   "idea": "A changing magnetic field makes an electric field, and a changing electric field makes a magnetic field. Together they travel through space as an electromagnetic wave, at c = 3 × 10⁸ m/s in a vacuum.",
+   "points": [
+    "The electric field E and the magnetic field B oscillate in phase, at right angles to each other and to the direction of travel: a transverse wave.",
+    "λ = c ÷ f: the higher the frequency, the shorter the wavelength.",
+    "The spectrum, longest to shortest wavelength: radio waves, microwaves, infrared, visible light, ultraviolet, X-rays, gamma rays."
+   ],
+   "try": "Find the three directions in the picture: E, B and the direction of travel are all at right angles to one another.",
+   "terms": [
+    "electromagnetic-field",
+    "electromagnetic-wave",
+    "oscillate",
+    "propagate",
+    "transverse",
+    "wavelength",
+    "electromagnetic-spectrum",
+    "radio-wave",
+    "visible-light",
+    "x-ray"
+   ],
+   "formulas": [
+    "wavelength-formula"
+   ],
+   "rules": [
+    "em-wave-rule"
+   ]
+  }
+ ],
+ "formulas": [
+  {
+   "id": "magnetic-force-formula",
+   "name": "Force on a current-carrying wire",
+   "vi": "Lực từ tác dụng lên đoạn dây dẫn mang dòng điện",
+   "show": "F = BIl sin θ",
+   "say": "F equals B I l sine theta",
+   "lhs": "F",
+   "rhs": "B*I*l*sin(a)",
+   "vars": {
+    "F": {
+     "sym": "F",
+     "en": "magnetic force",
+     "vi": "lực từ",
+     "unit": "N",
+     "range": [
+      0.001,
+      50
+     ]
+    },
+    "B": {
+     "sym": "B",
+     "en": "magnetic flux density",
+     "vi": "cảm ứng từ",
+     "unit": "T",
+     "range": [
+      0.01,
+      2
+     ]
+    },
+    "I": {
+     "sym": "I",
+     "en": "current",
+     "vi": "cường độ dòng điện",
+     "unit": "A",
+     "range": [
+      0.1,
+      20
+     ]
+    },
+    "l": {
+     "sym": "l",
+     "en": "length of wire in the field",
+     "vi": "chiều dài đoạn dây dẫn",
+     "unit": "m",
+     "range": [
+      0.01,
+      1
+     ]
+    },
+    "a": {
+     "sym": "θ",
+     "en": "angle between the wire and B",
+     "vi": "góc hợp bởi dây dẫn và vectơ cảm ứng từ",
+     "unit": "°",
+     "range": [
+      10,
+      90
+     ]
+    }
+   },
+   "solve": {
+    "B": "F/(I*l*sin(a))",
+    "I": "F/(B*l*sin(a))",
+    "l": "F/(B*I*sin(a))",
+    "a": "asin(F/(B*I*l))"
+   },
+   "demo": "d29",
+   "parts": [
+    "force",
+    "b-field",
+    "current",
+    "length",
+    "angle"
+   ]
+  },
+  {
+   "id": "flux-formula",
+   "name": "Magnetic flux",
+   "vi": "Từ thông",
+   "show": "Φ = BS cos α",
+   "say": "phi equals B S cos alpha",
+   "lhs": "phi",
+   "rhs": "B*S*cos(a)",
+   "vars": {
+    "phi": {
+     "sym": "Φ",
+     "en": "magnetic flux",
+     "vi": "từ thông",
+     "unit": "Wb",
+     "range": [
+      1e-05,
+      1
+     ]
+    },
+    "B": {
+     "sym": "B",
+     "en": "magnetic flux density",
+     "vi": "cảm ứng từ",
+     "unit": "T",
+     "range": [
+      0.01,
+      2
+     ]
+    },
+    "S": {
+     "sym": "S",
+     "en": "area of the surface",
+     "vi": "diện tích mặt",
+     "unit": "m²",
+     "range": [
+      0.0001,
+      0.5
+     ]
+    },
+    "a": {
+     "sym": "α",
+     "en": "angle between B and the normal to the surface",
+     "vi": "góc hợp bởi vectơ cảm ứng từ và vectơ pháp tuyến",
+     "unit": "°",
+     "range": [
+      0,
+      80
+     ]
+    }
+   },
+   "solve": {
+    "B": "phi/(S*cos(a))",
+    "S": "phi/(B*cos(a))",
+    "a": "acos(phi/(B*S))"
+   },
+   "demo": "d30",
+   "parts": [
+    "flux-graph",
+    "coil",
+    "field-lines"
+   ]
+  },
+  {
+   "id": "faraday-formula",
+   "name": "Faraday's law: the size of the induced emf",
+   "vi": "Định luật Faraday: độ lớn suất điện động cảm ứng",
+   "show": "|e_c| = N |ΔΦ| ÷ Δt",
+   "say": "the size of the induced emf equals N times delta phi divided by delta t",
+   "lhs": "e",
+   "rhs": "N*dphi/dt",
+   "vars": {
+    "e": {
+     "sym": "|e_c|",
+     "en": "size of the induced emf",
+     "vi": "độ lớn suất điện động cảm ứng",
+     "unit": "V",
+     "range": [
+      0.001,
+      100
+     ]
+    },
+    "N": {
+     "sym": "N",
+     "en": "number of turns",
+     "vi": "số vòng dây",
+     "unit": "(no unit)",
+     "range": [
+      1,
+      1000
+     ]
+    },
+    "dphi": {
+     "sym": "|ΔΦ|",
+     "en": "change of flux through one turn",
+     "vi": "độ biến thiên từ thông qua một vòng dây",
+     "unit": "Wb",
+     "range": [
+      1e-05,
+      0.1
+     ]
+    },
+    "dt": {
+     "sym": "Δt",
+     "en": "time taken",
+     "vi": "thời gian biến thiên",
+     "unit": "s",
+     "range": [
+      0.001,
+      10
+     ]
+    }
+   },
+   "solve": {
+    "N": "e*dt/dphi",
+    "dphi": "e*dt/N",
+    "dt": "N*dphi/e"
+   },
+   "demo": "d30",
+   "parts": [
+    "emf-graph",
+    "flux-graph",
+    "coil"
+   ]
+  },
+  {
+   "id": "peak-emf-formula",
+   "name": "Peak emf of an AC generator",
+   "vi": "Suất điện động cực đại của máy phát điện xoay chiều",
+   "show": "E₀ = NBSω",
+   "say": "E nought equals N B S omega",
+   "lhs": "E0",
+   "rhs": "N*B*S*w",
+   "vars": {
+    "E0": {
+     "sym": "E₀",
+     "en": "peak emf",
+     "vi": "suất điện động cực đại",
+     "unit": "V",
+     "range": [
+      1,
+      1000
+     ]
+    },
+    "N": {
+     "sym": "N",
+     "en": "number of turns",
+     "vi": "số vòng dây",
+     "unit": "(no unit)",
+     "range": [
+      10,
+      1000
+     ]
+    },
+    "B": {
+     "sym": "B",
+     "en": "magnetic flux density",
+     "vi": "cảm ứng từ",
+     "unit": "T",
+     "range": [
+      0.01,
+      2
+     ]
+    },
+    "S": {
+     "sym": "S",
+     "en": "area of one turn",
+     "vi": "diện tích mỗi vòng dây",
+     "unit": "m²",
+     "range": [
+      0.001,
+      0.1
+     ]
+    },
+    "w": {
+     "sym": "ω",
+     "en": "angular frequency (angular speed of the coil)",
+     "vi": "tần số góc (tốc độ góc của khung dây)",
+     "unit": "rad/s",
+     "range": [
+      10,
+      400
+     ]
+    }
+   },
+   "solve": {
+    "N": "E0/(B*S*w)",
+    "B": "E0/(N*S*w)",
+    "S": "E0/(N*B*w)",
+    "w": "E0/(N*B*S)"
+   },
+   "demo": "d31",
+   "parts": [
+    "peak-emf",
+    "coil",
+    "magnets",
+    "rotation"
+   ]
+  },
+  {
+   "id": "angular-frequency-formula",
+   "name": "Frequency and angular frequency",
+   "vi": "Tần số và tần số góc",
+   "show": "f = ω ÷ 2π",
+   "say": "f equals omega divided by two pi",
+   "lhs": "f",
+   "rhs": "w/(2*pi)",
+   "vars": {
+    "f": {
+     "sym": "f",
+     "en": "frequency",
+     "vi": "tần số",
+     "unit": "Hz",
+     "range": [
+      1,
+      1000
+     ]
+    },
+    "w": {
+     "sym": "ω",
+     "en": "angular frequency",
+     "vi": "tần số góc",
+     "unit": "rad/s",
+     "range": [
+      6,
+      6000
+     ]
+    }
+   },
+   "solve": {
+    "w": "2*pi*f"
+   },
+   "demo": "d31",
+   "parts": [
+    "rotation",
+    "period"
+   ]
+  },
+  {
+   "id": "period-formula",
+   "name": "Period",
+   "vi": "Chu kì",
+   "show": "T = 1 ÷ f",
+   "say": "T equals one over f",
+   "lhs": "T",
+   "rhs": "1/f",
+   "vars": {
+    "T": {
+     "sym": "T",
+     "en": "period",
+     "vi": "chu kì",
+     "unit": "s",
+     "range": [
+      0.001,
+      1
+     ]
+    },
+    "f": {
+     "sym": "f",
+     "en": "frequency",
+     "vi": "tần số",
+     "unit": "Hz",
+     "range": [
+      1,
+      1000
+     ]
+    }
+   },
+   "solve": {
+    "f": "1/T"
+   },
+   "demo": "d31",
+   "parts": [
+    "period",
+    "emf-graph"
+   ]
+  },
+  {
+   "id": "rms-voltage-formula",
+   "name": "rms (effective) voltage",
+   "vi": "Điện áp hiệu dụng",
+   "show": "U = U₀ ÷ √2",
+   "say": "U equals U nought divided by root two",
+   "lhs": "U",
+   "rhs": "U0/sqrt(2)",
+   "vars": {
+    "U": {
+     "sym": "U",
+     "en": "rms voltage",
+     "vi": "điện áp hiệu dụng",
+     "unit": "V",
+     "range": [
+      1,
+      400
+     ]
+    },
+    "U0": {
+     "sym": "U₀",
+     "en": "peak voltage",
+     "vi": "điện áp cực đại",
+     "unit": "V",
+     "range": [
+      1,
+      600
+     ]
+    }
+   },
+   "solve": {
+    "U0": "U*sqrt(2)"
+   },
+   "demo": "d31",
+   "parts": [
+    "rms-line",
+    "peak-emf"
+   ]
+  },
+  {
+   "id": "rms-current-formula",
+   "name": "rms (effective) current",
+   "vi": "Cường độ dòng điện hiệu dụng",
+   "show": "I = I₀ ÷ √2",
+   "say": "I equals I nought divided by root two",
+   "lhs": "I",
+   "rhs": "I0/sqrt(2)",
+   "vars": {
+    "I": {
+     "sym": "I",
+     "en": "rms current",
+     "vi": "cường độ dòng điện hiệu dụng",
+     "unit": "A",
+     "range": [
+      0.01,
+      50
+     ]
+    },
+    "I0": {
+     "sym": "I₀",
+     "en": "peak current",
+     "vi": "cường độ dòng điện cực đại",
+     "unit": "A",
+     "range": [
+      0.01,
+      70
+     ]
+    }
+   },
+   "solve": {
+    "I0": "I*sqrt(2)"
+   },
+   "demo": "d31",
+   "parts": [
+    "rms-line",
+    "peak-emf"
+   ]
+  },
+  {
+   "id": "transformer-formula",
+   "name": "Transformer turns rule",
+   "vi": "Công thức máy biến áp",
+   "show": "U₁ ÷ U₂ = N₁ ÷ N₂",
+   "say": "U one over U two equals N one over N two",
+   "lhs": "U2",
+   "rhs": "U1*N2/N1",
+   "vars": {
+    "U1": {
+     "sym": "U₁",
+     "en": "voltage across the primary coil",
+     "vi": "điện áp hiệu dụng ở hai đầu cuộn sơ cấp",
+     "unit": "V",
+     "range": [
+      1,
+      1000
+     ]
+    },
+    "U2": {
+     "sym": "U₂",
+     "en": "voltage across the secondary coil",
+     "vi": "điện áp hiệu dụng ở hai đầu cuộn thứ cấp",
+     "unit": "V",
+     "range": [
+      1,
+      1000
+     ]
+    },
+    "N1": {
+     "sym": "N₁",
+     "en": "turns on the primary coil",
+     "vi": "số vòng dây cuộn sơ cấp",
+     "unit": "(no unit)",
+     "range": [
+      10,
+      5000
+     ]
+    },
+    "N2": {
+     "sym": "N₂",
+     "en": "turns on the secondary coil",
+     "vi": "số vòng dây cuộn thứ cấp",
+     "unit": "(no unit)",
+     "range": [
+      10,
+      5000
+     ]
+    }
+   },
+   "solve": {
+    "U1": "U2*N1/N2",
+    "N1": "N2*U1/U2",
+    "N2": "N1*U2/U1"
+   },
+   "demo": "d31",
+   "parts": [
+    "primary-coil",
+    "secondary-coil",
+    "iron-core"
+   ]
+  },
+  {
+   "id": "wavelength-formula",
+   "name": "Wavelength of an electromagnetic wave",
+   "vi": "Bước sóng của sóng điện từ",
+   "show": "λ = c ÷ f",
+   "say": "lambda equals c divided by f",
+   "lhs": "lam",
+   "rhs": "3e8/f",
+   "vars": {
+    "lam": {
+     "sym": "λ",
+     "en": "wavelength",
+     "vi": "bước sóng",
+     "unit": "m",
+     "range": [
+      0.001,
+      1000
+     ]
+    },
+    "f": {
+     "sym": "f",
+     "en": "frequency",
+     "vi": "tần số",
+     "unit": "Hz",
+     "range": [
+      300000.0,
+      300000000000.0
+     ]
+    }
+   },
+   "solve": {
+    "f": "3e8/lam"
+   },
+   "demo": "d32",
+   "parts": [
+    "wavelength",
+    "travel-direction"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "magnetic-field-rule",
+   "name": "Magnetic field lines and the right-hand grip rule",
+   "vi": "Đường sức từ và quy tắc nắm tay phải",
+   "statement": "A magnetic field exerts a magnetic force on magnets and on currents placed in it. Its field lines are closed loops that never cross; outside a magnet they leave the N pole and enter the S pole. Round a straight wire the lines are circles: grip the wire in your right hand with the thumb along the current, and the fingers curl the way the lines go. For a solenoid, curl the fingers with the current and the thumb points to the N end.",
+   "viStatement": "Từ trường tác dụng lực từ lên nam châm và dòng điện đặt trong nó. Các đường sức từ là những đường cong khép kín, không cắt nhau; bên ngoài nam châm chúng đi ra từ cực Bắc và đi vào cực Nam. Đường sức từ của dòng điện thẳng là những đường tròn đồng tâm quanh dây dẫn: nắm bàn tay phải sao cho ngón cái chỉ chiều dòng điện thì các ngón tay khum lại chỉ chiều đường sức từ. Với ống dây, khum các ngón tay theo chiều dòng điện thì ngón cái chỉ chiều đường sức từ trong lòng ống dây, tức là chỉ về cực Bắc.",
+   "when": "For the field of any magnet or current; the grip rule gives the direction of the lines, not the strength of the field.",
+   "traps": [
+    "Thinking field lines stop at the poles: inside the magnet they run from S back to N, so every line is a closed loop.",
+    "Using the left hand for the grip rule, or mixing it up with the left-hand rule for the force on a wire."
+   ],
+   "tf": [
+    {
+     "s": "Outside a bar magnet, the magnetic field lines go from the N pole to the S pole.",
+     "a": true,
+     "why": "Field lines leave the north pole and enter the south pole."
+    },
+    {
+     "s": "Two magnetic field lines can cross where two fields meet.",
+     "a": false,
+     "why": "At each point B has only one direction, so field lines never cross."
+    },
+    {
+     "s": "Inside a bar magnet the field lines run from S to N, so each line is a closed loop.",
+     "a": true,
+     "why": "Magnetic field lines have no ends."
+    },
+    {
+     "s": "A compass needle sets itself along the field line through it, its N end pointing along B.",
+     "a": true,
+     "why": "That is how the direction of B is defined."
+    },
+    {
+     "s": "The field lines round a long straight wire carrying a current are straight lines parallel to the wire.",
+     "a": false,
+     "why": "They are circles round the wire, in planes at right angles to it."
+    },
+    {
+     "s": "If the current in a straight wire is reversed, the field lines are still circles but go round the other way.",
+     "a": true,
+     "why": "By the grip rule, turning the thumb round turns the curl round."
+    },
+    {
+     "s": "Inside a long solenoid carrying a current, the field is nearly uniform and lies along the axis.",
+     "a": true,
+     "why": "The lines inside are parallel and equally spaced."
+    },
+    {
+     "s": "Seen from one end of a solenoid, if the current flows clockwise, that end is a north pole.",
+     "a": false,
+     "why": "Clockwise means a south pole; anticlockwise means a north pole."
+    },
+    {
+     "s": "Where the field lines are closer together, the magnetic field is weaker.",
+     "a": false,
+     "why": "Closer lines mean a stronger field."
+    }
+   ]
+  },
+  {
+   "id": "magnetic-force-rule",
+   "name": "Force on a current-carrying wire",
+   "vi": "Lực từ tác dụng lên dây dẫn mang dòng điện",
+   "statement": "A straight wire of length l carrying a current I in a uniform magnetic field B feels a force F = BIl sin θ, where θ is the angle between the wire and B. F is at right angles to both the wire and B. Its direction is given by the left-hand rule: hold the left hand so the field lines go into the palm and the fingers point along the current; the thumb, held out at 90°, shows the force. For a wire at right angles to the field, B = F ÷ (Il); the unit of B is the tesla (1 T = 1 N/(A·m)).",
+   "viStatement": "Đoạn dây dẫn thẳng chiều dài l mang dòng điện I đặt trong từ trường đều có cảm ứng từ B chịu tác dụng của lực từ có độ lớn F = BIl sin θ, với θ là góc hợp bởi đoạn dây và vectơ cảm ứng từ. Lực từ vuông góc với đoạn dây và với vectơ cảm ứng từ; chiều của nó xác định theo quy tắc bàn tay trái: đặt bàn tay trái sao cho các đường sức từ hướng vào lòng bàn tay, chiều từ cổ tay đến ngón giữa là chiều dòng điện thì ngón cái choãi ra 90° chỉ chiều của lực từ. Khi dây dẫn vuông góc với đường sức từ, B = F/(Il); đơn vị của cảm ứng từ là tesla (T).",
+   "when": "For a straight wire in a uniform field, or a short piece of wire where the field is nearly uniform.",
+   "traps": [
+    "Taking θ from the normal: here θ is the angle between the wire and B, so F = 0 when the wire lies along the field.",
+    "Using the right hand: the force on a current comes from the left-hand rule."
+   ],
+   "tf": [
+    {
+     "s": "The force on a wire is greatest when the wire is at right angles to the field.",
+     "a": true,
+     "why": "sin θ = 1 at θ = 90°."
+    },
+    {
+     "s": "A wire lying along the field lines feels no magnetic force.",
+     "a": true,
+     "why": "θ = 0, so sin θ = 0."
+    },
+    {
+     "s": "The magnetic force on a wire is in the same direction as the magnetic field.",
+     "a": false,
+     "why": "F is at right angles to both the wire and B."
+    },
+    {
+     "s": "Reversing the current reverses the direction of the force.",
+     "a": true,
+     "why": "The fingers of the left hand turn round, so the thumb does too."
+    },
+    {
+     "s": "Reversing both the current and the field reverses the force.",
+     "a": false,
+     "why": "Two reversals cancel: the force keeps its direction."
+    },
+    {
+     "s": "Doubling the current and halving the length of wire in the field leaves the force the same.",
+     "a": true,
+     "why": "F = BIl sin θ depends on the product Il."
+    },
+    {
+     "s": "1 T is the flux density that gives a force of 1 N on 1 m of wire carrying 1 A at right angles to the field.",
+     "a": true,
+     "why": "B = F ÷ (Il) = 1 N ÷ (1 A × 1 m)."
+    },
+    {
+     "s": "In the left-hand rule, the thumb points along the current.",
+     "a": false,
+     "why": "The fingers point along the current; the thumb gives the force."
+    }
+   ]
+  },
+  {
+   "id": "faraday-law",
+   "name": "Faraday's law of induction",
+   "vi": "Định luật Faraday về cảm ứng điện từ",
+   "statement": "Whenever the magnetic flux through a closed circuit changes, an emf is induced in it. Its size equals the rate of change of the flux: |e_c| = |ΔΦ ÷ Δt|, or N|ΔΦ ÷ Δt| for a coil of N turns. The flux through a surface of area S is Φ = BS cos α, with α the angle between B and the normal to the surface; it is measured in webers (1 Wb = 1 T·m²).",
+   "viStatement": "Khi từ thông qua một mạch kín biến thiên thì trong mạch xuất hiện suất điện động cảm ứng. Độ lớn của suất điện động cảm ứng bằng tốc độ biến thiên của từ thông qua mạch: |e_c| = |ΔΦ/Δt|; với cuộn dây N vòng, |e_c| = N|ΔΦ/Δt|. Từ thông qua diện tích S là Φ = BS cos α, với α là góc giữa vectơ cảm ứng từ và vectơ pháp tuyến của mặt; đơn vị là vêbe (1 Wb = 1 T.m²).",
+   "when": "For any change of flux: a moving magnet, a moving or turning coil, or a changing current in a coil nearby.",
+   "traps": [
+    "Thinking a strong but steady field induces an emf: only a change of flux does.",
+    "Forgetting the N turns, or using sin α in Φ = BS cos α (α is between B and the normal, not the surface)."
+   ],
+   "tf": [
+    {
+     "s": "A magnet held still inside a coil induces a steady current in it.",
+     "a": false,
+     "why": "The flux is not changing, so no emf is induced."
+    },
+    {
+     "s": "Moving a magnet into a coil faster induces a larger emf.",
+     "a": true,
+     "why": "The same ΔΦ happens in a shorter Δt."
+    },
+    {
+     "s": "The flux through a loop is greatest when its plane is at right angles to the field lines.",
+     "a": true,
+     "why": "Then the normal lies along B: α = 0 and Φ = BS."
+    },
+    {
+     "s": "The flux through a loop is zero when its plane is parallel to the field lines.",
+     "a": true,
+     "why": "α = 90° and cos 90° = 0."
+    },
+    {
+     "s": "Doubling the number of turns of a coil halves the induced emf.",
+     "a": false,
+     "why": "|e_c| = N|ΔΦ| ÷ Δt: doubling N doubles the emf."
+    },
+    {
+     "s": "An emf is induced only if a current is already flowing in the coil.",
+     "a": false,
+     "why": "A changing flux alone induces the emf."
+    },
+    {
+     "s": "1 Wb = 1 T·m².",
+     "a": true,
+     "why": "Φ = BS: tesla times square metre."
+    },
+    {
+     "s": "If the flux changes by the same amount in half the time, the induced emf doubles.",
+     "a": true,
+     "why": "The rate ΔΦ ÷ Δt doubles."
+    }
+   ]
+  },
+  {
+   "id": "lenz-law",
+   "name": "Lenz's law",
+   "vi": "Định luật Lenz",
+   "statement": "The induced current flows in the direction whose magnetic field opposes the change in flux that produces it. An N pole coming towards a coil makes the near end of the coil an N pole, which repels it; pulling it away makes that end an S pole, which attracts it. The minus sign in e_c = −N ΔΦ ÷ Δt expresses this.",
+   "viStatement": "Dòng điện cảm ứng xuất hiện trong mạch kín có chiều sao cho từ trường cảm ứng có tác dụng chống lại sự biến thiên của từ thông ban đầu qua mạch. Khi cực Bắc của nam châm tiến lại gần cuộn dây, đầu cuộn dây gần nó trở thành cực Bắc và đẩy nam châm; khi nam châm ra xa, đầu đó trở thành cực Nam và hút nam châm. Dấu trừ trong công thức e_c = −NΔΦ/Δt thể hiện định luật này.",
+   "when": "Whenever a current is induced; it follows from the conservation of energy.",
+   "traps": [
+    "Thinking the induced field always points against the magnet's field: it opposes the change, so when the flux falls it points the same way as the original field.",
+    "Expecting the induced current to help the motion: that would make energy from nothing."
+   ],
+   "tf": [
+    {
+     "s": "When the N pole of a magnet approaches a coil, the near end of the coil becomes an N pole.",
+     "a": true,
+     "why": "Like poles repel, opposing the approach."
+    },
+    {
+     "s": "When the N pole is pulled away from a coil, the near end of the coil becomes an N pole too.",
+     "a": false,
+     "why": "It becomes an S pole, which attracts the magnet and opposes its leaving."
+    },
+    {
+     "s": "The induced magnetic field always points opposite to the magnet's field.",
+     "a": false,
+     "why": "It opposes the change: when the flux falls, it points the same way as the original field."
+    },
+    {
+     "s": "Lenz's law follows from the conservation of energy.",
+     "a": true,
+     "why": "The work done against the opposing force becomes electrical energy."
+    },
+    {
+     "s": "Work must be done to push a magnet into a coil that is part of a closed circuit.",
+     "a": true,
+     "why": "The induced current pushes back on the magnet."
+    },
+    {
+     "s": "If the coil is not part of a closed circuit, an emf is induced but no current flows.",
+     "a": true,
+     "why": "A current needs a closed circuit."
+    },
+    {
+     "s": "The induced current makes it easier to push the magnet in.",
+     "a": false,
+     "why": "It opposes the motion that causes it."
+    }
+   ]
+  },
+  {
+   "id": "ac-generator-rule",
+   "name": "Alternating current from a turning coil",
+   "vi": "Nguyên tắc tạo ra dòng điện xoay chiều",
+   "statement": "A coil of N turns and area S turning at a steady angular speed ω in a uniform field B has a flux Φ = NBS cos(ωt) through it, so an emf e = E₀ sin(ωt) is induced, with E₀ = NBSω: a sinusoidal, alternating emf of frequency f = ω ÷ 2π and period T = 1 ÷ f. The rms (effective) values U = U₀ ÷ √2 and I = I₀ ÷ √2 are those of the steady current that gives the same heating in a resistor.",
+   "viStatement": "Khi khung dây N vòng, diện tích S quay đều với tốc độ góc ω trong từ trường đều B thì từ thông qua khung là Φ = NBS cos(ωt) và trong khung xuất hiện suất điện động cảm ứng xoay chiều e = E₀ sin(ωt), với E₀ = NBSω; tần số f = ω/2π và chu kì T = 1/f. Các giá trị hiệu dụng U = U₀/√2 và I = I₀/√2 bằng giá trị của dòng điện không đổi toả ra cùng một nhiệt lượng khi chạy qua cùng một điện trở.",
+   "when": "For a coil turning steadily in a uniform field. The mains in Vietnam is 220 V (rms), 50 Hz.",
+   "traps": [
+    "Reading 220 V as the peak: the peak of the mains is 220√2 ≈ 311 V.",
+    "Thinking the emf is largest when the flux is largest: e is largest when Φ passes through zero, with the plane of the coil along B."
+   ],
+   "tf": [
+    {
+     "s": "The emf of a generator is largest at the moment the flux through the coil is zero.",
+     "a": true,
+     "why": "The flux is then changing fastest."
+    },
+    {
+     "s": "The emf of a generator is largest when the plane of the coil is at right angles to the field.",
+     "a": false,
+     "why": "Then the flux is largest and momentarily not changing, so e = 0."
+    },
+    {
+     "s": "Doubling the speed of rotation doubles both the peak emf and the frequency.",
+     "a": true,
+     "why": "E₀ = NBSω and f = ω ÷ 2π are both proportional to ω."
+    },
+    {
+     "s": "The 220 V of the mains supply in Vietnam is the peak value of the voltage.",
+     "a": false,
+     "why": "It is the rms value; the peak is about 311 V."
+    },
+    {
+     "s": "An alternating current of peak value 2 A heats a resistor as much as a steady current of about 1.41 A.",
+     "a": true,
+     "why": "I = I₀ ÷ √2 = 2 ÷ 1.414 ≈ 1.41 A."
+    },
+    {
+     "s": "The rms value of a sinusoidal voltage is half its peak value.",
+     "a": false,
+     "why": "It is the peak divided by √2, about 0.71 of it."
+    },
+    {
+     "s": "Slip rings and brushes connect the turning coil to the outside circuit.",
+     "a": true,
+     "why": "The rings turn with the coil; the brushes press on them and stay still."
+    }
+   ]
+  },
+  {
+   "id": "transformer-rule",
+   "name": "The transformer turns rule",
+   "vi": "Công thức của máy biến áp",
+   "statement": "A transformer has a primary coil and a secondary coil wound on one iron core. An alternating current in the primary makes a changing flux in the core, which induces an alternating emf in the secondary. For an ideal transformer U₁ ÷ U₂ = N₁ ÷ N₂: more turns on the secondary step the voltage up, fewer step it down, and the frequency stays the same.",
+   "viStatement": "Máy biến áp gồm cuộn sơ cấp và cuộn thứ cấp quấn trên cùng một lõi sắt. Dòng điện xoay chiều trong cuộn sơ cấp tạo ra từ thông biến thiên trong lõi, làm xuất hiện suất điện động cảm ứng xoay chiều trong cuộn thứ cấp. Với máy biến áp lí tưởng: U₁/U₂ = N₁/N₂; N₂ > N₁ thì máy tăng áp, N₂ < N₁ thì máy hạ áp; tần số của dòng điện không đổi.",
+   "when": "Only for alternating current, and exactly only for an ideal transformer (no energy lost).",
+   "traps": [
+    "Connecting a transformer to a battery: a steady current gives no change of flux, so nothing is induced in the secondary.",
+    "Writing the ratio upside down: the coil with more turns has the larger voltage."
+   ],
+   "tf": [
+    {
+     "s": "A transformer works with the direct current from a battery.",
+     "a": false,
+     "why": "A steady current makes a steady flux, and a steady flux induces nothing."
+    },
+    {
+     "s": "A transformer with more turns on the secondary coil than on the primary is a step-up transformer.",
+     "a": true,
+     "why": "U₂ = U₁N₂ ÷ N₁ > U₁."
+    },
+    {
+     "s": "A transformer changes the frequency of the alternating current.",
+     "a": false,
+     "why": "The secondary emf changes at the same rate as the flux, so the frequency is the same."
+    },
+    {
+     "s": "In an ideal transformer, halving the number of turns on the secondary halves the secondary voltage.",
+     "a": true,
+     "why": "U₂ is proportional to N₂."
+    },
+    {
+     "s": "The primary and secondary coils are joined by a wire through the core.",
+     "a": false,
+     "why": "They are linked only by the changing magnetic flux in the core."
+    },
+    {
+     "s": "The iron core guides the changing flux of the primary coil through the secondary coil.",
+     "a": true,
+     "why": "Iron is easily magnetised, so almost all the flux stays in the core."
+    },
+    {
+     "s": "Power stations step the voltage up before sending energy along long-distance lines.",
+     "a": true,
+     "why": "A higher voltage needs a smaller current for the same power, so less energy is lost as heat in the lines."
+    }
+   ]
+  },
+  {
+   "id": "em-wave-rule",
+   "name": "Electromagnetic waves",
+   "vi": "Sóng điện từ",
+   "statement": "A changing magnetic field produces an electric field, and a changing electric field produces a magnetic field: together they form an electromagnetic field. An electromagnetic wave is this field travelling through space. The electric field E and the magnetic field B oscillate in phase, at right angles to each other and to the direction of travel, so the wave is transverse. In a vacuum every electromagnetic wave travels at c = 3 × 10⁸ m/s, and λ = c ÷ f. From the longest wavelengths to the shortest: radio waves, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays.",
+   "viStatement": "Từ trường biến thiên sinh ra điện trường xoáy, và điện trường biến thiên sinh ra từ trường: chúng là hai thành phần của điện từ trường. Sóng điện từ là điện từ trường lan truyền trong không gian. Tại mỗi điểm, vectơ cường độ điện trường E và vectơ cảm ứng từ B dao động cùng pha, vuông góc với nhau và vuông góc với phương truyền sóng, nên sóng điện từ là sóng ngang. Trong chân không, mọi sóng điện từ truyền với tốc độ c = 3.10⁸ m/s và λ = c/f. Theo bước sóng giảm dần: sóng vô tuyến, vi sóng, tia hồng ngoại, ánh sáng nhìn thấy, tia tử ngoại, tia X và tia gamma.",
+   "when": "For all electromagnetic waves; in a material they travel more slowly than c.",
+   "traps": [
+    "Thinking electromagnetic waves need a medium, like sound: they travel through a vacuum.",
+    "Thinking radio waves are sound waves: they are electromagnetic, like light; a radio turns them into sound."
+   ],
+   "tf": [
+    {
+     "s": "Electromagnetic waves can travel through a vacuum.",
+     "a": true,
+     "why": "Light reaches us from the Sun through empty space."
+    },
+    {
+     "s": "In an electromagnetic wave, E and B point in the same direction.",
+     "a": false,
+     "why": "They are at right angles to each other."
+    },
+    {
+     "s": "Electromagnetic waves are longitudinal waves.",
+     "a": false,
+     "why": "E and B oscillate at right angles to the direction of travel: the waves are transverse."
+    },
+    {
+     "s": "Radio waves and X-rays travel at the same speed in a vacuum.",
+     "a": true,
+     "why": "Every electromagnetic wave travels at c in a vacuum."
+    },
+    {
+     "s": "X-rays have a longer wavelength than visible light.",
+     "a": false,
+     "why": "X-rays have a much shorter wavelength."
+    },
+    {
+     "s": "Doubling the frequency of an electromagnetic wave in a vacuum halves its wavelength.",
+     "a": true,
+     "why": "λ = c ÷ f with c fixed."
+    },
+    {
+     "s": "Radio waves are a kind of sound wave.",
+     "a": false,
+     "why": "They are electromagnetic waves; sound is a vibration of a medium."
+    },
+    {
+     "s": "A changing electric field produces a magnetic field.",
+     "a": true,
+     "why": "This is Maxwell's idea that makes electromagnetic waves possible."
+    }
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "wire-force-angle",
+   "lesson": "magnetic-force",
+   "text": "A straight wire {l} cm long carries a current of {I} A in a uniform magnetic field of {B} T. The wire makes an angle of {a}° with the field lines. Find the magnetic force on the wire, to 2 significant figures.",
+   "vars": {
+    "l": [
+     5,
+     40,
+     5
+    ],
+    "I": [
+     1,
+     10,
+     0.5
+    ],
+    "B": [
+     0.05,
+     0.8,
+     0.05
+    ],
+    "a": {
+     "pick": [
+      30,
+      45,
+      60,
+      90
+     ]
+    }
+   },
+   "answer": "B*I*l/100*sin(a)",
+   "unit": "N",
+   "sf": 2,
+   "solution": "F = BIl sin θ = {B} × {I} × {l} × 10⁻² × sin {a}° = {ans} N"
+  },
+  {
+   "id": "flux-density-from-force",
+   "lesson": "magnetic-force",
+   "text": "A wire {l} cm long lies at right angles to a uniform magnetic field and carries a current of {I} A. The magnetic force on it is {F} N. Find the magnetic flux density B, to 2 significant figures.",
+   "vars": {
+    "l": [
+     10,
+     50,
+     5
+    ],
+    "I": [
+     2,
+     10,
+     1
+    ],
+    "F": [
+     0.02,
+     0.5,
+     0.02
+    ]
+   },
+   "answer": "F/(I*l/100)",
+   "unit": "T",
+   "sf": 2,
+   "solution": "B = F ÷ (Il) = {F} ÷ ({I} × {l} × 10⁻²) = {ans} T"
+  },
+  {
+   "id": "flux-through-loop",
+   "lesson": "induction",
+   "text": "A square loop of side {s} cm is in a uniform magnetic field of {B} T. The normal to the loop makes an angle of {a}° with the field. Find the magnetic flux through the loop in mWb, to 2 significant figures.",
+   "vars": {
+    "s": [
+     5,
+     20,
+     1
+    ],
+    "B": [
+     0.1,
+     1,
+     0.1
+    ],
+    "a": {
+     "pick": [
+      0,
+      30,
+      45,
+      60
+     ]
+    }
+   },
+   "answer": "B*(s/100)^2*cos(a)*1000",
+   "unit": "mWb",
+   "sf": 2,
+   "solution": "Φ = BS cos α = {B} × ({s} × 10⁻²)² × cos {a}° = {ans} mWb"
+  },
+  {
+   "id": "emf-from-flux-change",
+   "lesson": "induction",
+   "text": "The magnetic flux through each turn of a coil of {N} turns changes by {dphi} mWb in {dt} s. Find the size of the induced emf.",
+   "vars": {
+    "N": [
+     50,
+     500,
+     50
+    ],
+    "dphi": [
+     1,
+     20,
+     1
+    ],
+    "dt": {
+     "pick": [
+      0.05,
+      0.1,
+      0.2,
+      0.5
+     ]
+    }
+   },
+   "answer": "N*dphi/1000/dt",
+   "unit": "V",
+   "solution": "|e_c| = N|ΔΦ| ÷ Δt = {N} × {dphi} × 10⁻³ ÷ {dt} = {ans} V"
+  },
+  {
+   "id": "emf-field-falls",
+   "lesson": "induction",
+   "text": "A coil of {N} turns, each of area {S} cm², has its plane perpendicular to a magnetic field of {B} T. The field falls to zero in {dt} s. Find the size of the average induced emf, to 2 significant figures.",
+   "vars": {
+    "N": [
+     100,
+     1000,
+     100
+    ],
+    "S": [
+     10,
+     100,
+     10
+    ],
+    "B": [
+     0.1,
+     0.8,
+     0.1
+    ],
+    "dt": {
+     "pick": [
+      0.02,
+      0.05,
+      0.1,
+      0.2
+     ]
+    }
+   },
+   "answer": "N*B*S*1e-4/dt",
+   "unit": "V",
+   "sf": 2,
+   "solution": "|e_c| = N BS ÷ Δt = {N} × {B} × {S} × 10⁻⁴ ÷ {dt} = {ans} V"
+  },
+  {
+   "id": "generator-peak-emf",
+   "lesson": "ac-generator",
+   "text": "The coil of a generator has {N} turns, each of area {S} cm², and rotates at {n} revolutions per second in a uniform field of {B} T. Find the peak emf, to 3 significant figures.",
+   "vars": {
+    "N": [
+     50,
+     500,
+     50
+    ],
+    "S": [
+     50,
+     400,
+     50
+    ],
+    "B": [
+     0.1,
+     0.5,
+     0.05
+    ],
+    "n": {
+     "pick": [
+      25,
+      50
+     ]
+    }
+   },
+   "answer": "N*B*S*1e-4*2*pi*n",
+   "unit": "V",
+   "sf": 3,
+   "solution": "E₀ = NBSω = {N} × {B} × {S} × 10⁻⁴ × 2π × {n} = {ans} V"
+  },
+  {
+   "id": "rms-from-peak",
+   "lesson": "ac-generator",
+   "text": "An alternating voltage has a peak value of {U0} V. Find its rms value, to 3 significant figures.",
+   "vars": {
+    "U0": [
+     10,
+     400,
+     10
+    ]
+   },
+   "answer": "U0/sqrt(2)",
+   "unit": "V",
+   "sf": 3,
+   "solution": "U = U₀ ÷ √2 = {U0} ÷ √2 = {ans} V"
+  },
+  {
+   "id": "ac-frequency-from-omega",
+   "lesson": "ac-generator",
+   "text": "An emf is given by e = E₀ cos({k}πt), with t in seconds. Find its frequency.",
+   "vars": {
+    "k": {
+     "pick": [
+      40,
+      50,
+      100,
+      120,
+      200
+     ]
+    }
+   },
+   "answer": "k/2",
+   "unit": "Hz",
+   "solution": "ω = {k}π rad/s, so f = ω ÷ 2π = {k}π ÷ 2π = {ans} Hz"
+  },
+  {
+   "id": "transformer-secondary-voltage",
+   "lesson": "induction-uses",
+   "text": "An ideal transformer has {N1} turns on its primary coil and {N2} turns on its secondary coil. The primary is connected to the 220 V mains. Find the voltage across the secondary, to 3 significant figures.",
+   "vars": {
+    "N1": [
+     500,
+     2000,
+     100
+    ],
+    "N2": [
+     50,
+     400,
+     10
+    ]
+   },
+   "answer": "220*N2/N1",
+   "unit": "V",
+   "sf": 3,
+   "solution": "U₂ = U₁N₂ ÷ N₁ = 220 × {N2} ÷ {N1} = {ans} V"
+  },
+  {
+   "id": "transformer-secondary-turns",
+   "lesson": "induction-uses",
+   "text": "The ideal transformer in a charger steps the 220 V mains down to {U2} V. Its primary coil has {N1} turns. How many turns does the secondary coil need?",
+   "vars": {
+    "U2": {
+     "pick": [
+      5,
+      10,
+      12,
+      20
+     ]
+    },
+    "N1": {
+     "pick": [
+      1100,
+      2200,
+      4400
+     ]
+    }
+   },
+   "answer": "N1*U2/220",
+   "unit": "turns",
+   "solution": "N₂ = N₁U₂ ÷ U₁ = {N1} × {U2} ÷ 220 = {ans} turns"
+  },
+  {
+   "id": "radio-wavelength",
+   "lesson": "em-waves",
+   "text": "An FM radio station broadcasts at {f} MHz. Find the wavelength of its waves (c = 3 × 10⁸ m/s), to 3 significant figures.",
+   "vars": {
+    "f": [
+     88,
+     108,
+     0.5
+    ]
+   },
+   "answer": "300/f",
+   "unit": "m",
+   "sf": 3,
+   "solution": "λ = c ÷ f = 3 × 10⁸ ÷ ({f} × 10⁶) = {ans} m"
+  },
+  {
+   "id": "microwave-frequency",
+   "lesson": "em-waves",
+   "text": "Microwaves of wavelength {lam} cm travel in air at 3 × 10⁸ m/s. Find their frequency in GHz, to 2 significant figures.",
+   "vars": {
+    "lam": [
+     10,
+     15,
+     0.5
+    ]
+   },
+   "answer": "30/lam",
+   "unit": "GHz",
+   "sf": 2,
+   "solution": "f = c ÷ λ = 3 × 10⁸ ÷ ({lam} × 10⁻²) Hz = {ans} GHz"
+  }
+ ]
+}

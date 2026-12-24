@@ -25,11 +25,12 @@ export const MODES = [
   { id: 'where', name: 'Where does the law apply?', desc: 'Tap the stage where the law does its work.', ico: '✦' },
   { id: 'fill', name: 'Fill the paragraph', desc: 'A model IELTS Task 1 paragraph: choose the missing passive verb.', ico: '¶' },
   { id: 'meter', name: 'Read the meter', desc: 'An ammeter, voltmeter or galvanometer dial: read it, or find its smallest division.', ico: '◔' },
+  { id: 'way', name: 'Which way?', desc: 'Directions in magnetism: the right-hand grip rule, the left-hand rule and Lenz\u2019s law.', ico: '↻' },
   { id: 'tf', name: 'True or false', desc: 'Four statements about one rule, as in the exam.', ico: 'Đ/S' },
   { id: 'compute', name: 'Compute', desc: 'Number problems on the keypad, with units.', ico: '7' },
   { id: 'sprint', name: 'Sprint', desc: '60 seconds. As many as you can.', ico: '60' }
 ];
-const LEN = { review: 12, find: 10, name: 10, tiles: 8, tf: 5, compute: 8, lesson: 10, meaning: 10, spell: 8, listen: 10, decode: 8, order: 6, where: 8, fill: 8, meter: 8 };
+const LEN = { review: 12, find: 10, name: 10, tiles: 8, tf: 5, compute: 8, lesson: 10, meaning: 10, spell: 8, listen: 10, decode: 8, order: 6, where: 8, fill: 8, meter: 8, way: 8 };
 
 /* ---------- what is in scope ---------- */
 const inScope = z => !S.cfg.scope || S.cfg.scope === 'all' || z === S.cfg.scope;
@@ -83,6 +84,67 @@ const qMeter = (m, kind) => {
   return { kind: 'meter', key: 'meter:' + m.id + (kind === 'div' ? ':div' : ''), m, ask: kind, value: Math.round((m.min + k * m.div) * 1e6) / 1e6 };
 };
 const meters = () => (inScope('circuits') ? METERS : []);
+/* Which way? Directions as vectors: x right, y up the screen, z out of the page. All answers come from cross products:
+   the field of a straight wire at P is along I × r (right-hand grip rule), the force on a wire is along I × B (left-hand rule). */
+const DIRS = { right: [1, 0, 0], left: [-1, 0, 0], up: [0, 1, 0], down: [0, -1, 0], out: [0, 0, 1], into: [0, 0, -1] };
+const DIR_NAME = { right: '→ to the right', left: '← to the left', up: '↑ up', down: '↓ down', out: '⊙ out of the page', into: '⊗ into the page' };
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const dirOf = v => Object.keys(DIRS).find(k => DIRS[k].every((x, i) => Math.sign(x) === Math.sign(v[i]) && (x !== 0) === (v[i] !== 0)));
+export const WAYS = ['wire', 'wire-end', 'solenoid', 'force', 'force-end', 'lenz'];
+function qWay(type) {
+  const q = { kind: 'way', key: 'way:' + type, type };
+  if (type === 'wire') { q.I = pick(['up', 'down']); q.side = pick(['left', 'right']); q.ans = dirOf(cross(DIRS[q.I], DIRS[q.side])); q.opts = ['into', 'out', 'up', 'down']; }
+  if (type === 'wire-end') { q.I = pick(['out', 'into']); q.side = pick(['left', 'right', 'up', 'down']); q.ans = dirOf(cross(DIRS[q.I], DIRS[q.side])); q.opts = ['up', 'down', 'left', 'right']; }
+  if (type === 'solenoid') { q.front = pick(['up', 'down']); q.ans = q.front === 'down' ? 'right' : 'left'; q.opts = ['left', 'right']; }
+  if (type === 'force') { q.B = pick(['into', 'out']); q.I = pick(['right', 'left', 'up', 'down']); q.ans = dirOf(cross(DIRS[q.I], DIRS[q.B])); q.opts = ['up', 'down', 'left', 'right']; }
+  if (type === 'force-end') { q.B = pick(['right', 'left']); q.I = pick(['out', 'into']); q.ans = dirOf(cross(DIRS[q.I], DIRS[q.B])); q.opts = ['up', 'down', 'left', 'right']; }
+  if (type === 'lenz') { q.pole = pick(['N', 'S']); q.move = pick(['in', 'out']); q.ans = q.move === 'in' ? q.pole : (q.pole === 'N' ? 'S' : 'N'); q.opts = ['N', 'S']; }
+  return q;
+}
+const ways = () => (inScope('magnetism') ? WAYS : []);
+/* the pictures for Which way? (plain SVG; current in amber-brown, field in indigo, as in the demonstrations) */
+const WI = '#c0631b', WB = '#4c5fd5', WK = '#3f4b57';
+const dot = (x, y, r, col) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${r * 0.28}" fill="${col}"/>`;
+const crossMark = (x, y, r, col) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${col}" stroke-width="2"/><path d="M${x - r * 0.6} ${y - r * 0.6}L${x + r * 0.6} ${y + r * 0.6}M${x + r * 0.6} ${y - r * 0.6}L${x - r * 0.6} ${y + r * 0.6}" stroke="${col}" stroke-width="2"/>`;
+const arr = (x1, y1, x2, y2, col, w = 3) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 10; return `<line x1="${x1}" y1="${y1}" x2="${x2 - Math.cos(a) * h * 0.8}" y2="${y2 - Math.sin(a) * h * 0.8}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x2} ${y2}L${x2 - h * Math.cos(a - 0.45)} ${y2 - h * Math.sin(a - 0.45)}L${x2 - h * Math.cos(a + 0.45)} ${y2 - h * Math.sin(a + 0.45)}Z" fill="${col}"/>`; };
+const txt = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.size || 14}" font-weight="${o.w || 700}" fill="${o.col || '#1f2b33'}" text-anchor="${o.a || 'middle'}" dominant-baseline="middle"${o.i ? ' font-style="italic"' : ''}>${t}</text>`;
+const V = { right: [1, 0], left: [-1, 0], up: [0, -1], down: [0, 1] };
+function waySvg(q) {
+  let b = '';
+  if (q.type === 'wire') {
+    b += `<line x1="160" y1="20" x2="160" y2="200" stroke="${WK}" stroke-width="6" stroke-linecap="round"/>` + (q.I === 'up' ? arr(160, 140, 160, 70, WI, 4) : arr(160, 70, 160, 140, WI, 4)) + txt(176, 105, 'I', { col: WI, i: 1, a: 'start' });
+    const px = q.side === 'right' ? 250 : 70;
+    b += `<circle cx="${px}" cy="110" r="5" fill="#1f2b33"/>` + txt(px, 132, 'P') + txt(160, 222, 'a long straight wire in the plane of the page', { size: 11, w: 400, col: '#5b6870' });
+  }
+  if (q.type === 'wire-end') {
+    b += (q.I === 'out' ? dot(160, 110, 20, WI) : crossMark(160, 110, 20, WI)) + txt(160, 146, 'I', { col: WI, i: 1 });
+    const [dx, dy] = V[q.side], px = 160 + dx * 95, py = 110 + dy * 70;
+    b += `<circle cx="${px}" cy="${py}" r="5" fill="#1f2b33"/>` + txt(px + (dx ? 0 : 18), py + (dx ? 20 : 0), 'P', { a: dx ? 'middle' : 'start' }) + txt(160, 222, 'the wire seen end on: the current ' + (q.I === 'out' ? 'comes out of' : 'goes into') + ' the page', { size: 11, w: 400, col: '#5b6870' });
+  }
+  if (q.type === 'solenoid') {
+    for (let k = 0; k < 6; k++) { const x = 90 + k * 28; b += `<ellipse cx="${x}" cy="110" rx="10" ry="46" fill="none" stroke="#8a5a2b" stroke-width="2" opacity=".35"/><path d="M${x} 64A10 46 0 0 1 ${x} 156" fill="none" stroke="#8a5a2b" stroke-width="3"/>`; }
+    for (let k = 0; k < 6; k += 2) { const x = 100 + k * 28; b += q.front === 'down' ? arr(x, 92, x, 128, WI, 3) : arr(x, 128, x, 92, WI, 3); }
+    b += txt(60, 110, 'left end', { size: 12, w: 600, col: '#5b6870', a: 'end' }) + txt(258, 110, 'right end', { size: 12, w: 600, col: '#5b6870', a: 'start' }) + txt(160, 188, 'the arrows show the current on the front of each turn', { size: 11, w: 400, col: '#5b6870' }) + txt(176, 46, 'I', { col: WI, i: 1 });
+  }
+  if (q.type === 'force') {
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) { const x = 70 + i * 60, y = 50 + j * 60; b += q.B === 'out' ? dot(x, y, 9, WB) : crossMark(x, y, 9, WB); }
+    const [dx, dy] = V[q.I];
+    b += `<line x1="${160 - dx * 130 - (dy ? 0 : 0)}" y1="${110 - dy * 90}" x2="${160 + dx * 130}" y2="${110 + dy * 90}" stroke="${WK}" stroke-width="6" stroke-linecap="round"/>` + arr(160 - dx * 40, 110 - dy * 40, 160 + dx * 40, 110 + dy * 40, WI, 4) + txt(160 + dy * 18 + dx * 4, 110 - dx * 18, 'I', { col: WI, i: 1 }) + txt(292, 22, 'B', { col: WB, i: 1 }) + txt(160, 222, 'magnetic field ' + (q.B === 'out' ? 'out of' : 'into') + ' the page', { size: 11, w: 400, col: '#5b6870' });
+  }
+  if (q.type === 'force-end') {
+    const s = q.B === 'right' ? 1 : -1;
+    for (let j = 0; j < 4; j++) { const y = 40 + j * 46; b += arr(160 - s * 140, y, 160 + s * 140, y, WB, 2); }
+    b += (q.I === 'out' ? dot(160, 110, 18, WI) : crossMark(160, 110, 18, WI)) + txt(160, 145, 'I', { col: WI, i: 1 }) + txt(s > 0 ? 300 : 20, 22, 'B', { col: WB, i: 1 }) + txt(160, 222, 'the wire seen end on, in a magnetic field', { size: 11, w: 400, col: '#5b6870' });
+  }
+  if (q.type === 'lenz') {
+    const near = q.pole, far = q.pole === 'N' ? 'S' : 'N', fill = c => (c === 'N' ? '#f3b9d6' : '#cfe6f0');
+    b += `<rect x="20" y="92" width="50" height="36" rx="4" fill="${fill(far)}" stroke="${WK}"/><rect x="70" y="92" width="50" height="36" rx="4" fill="${fill(near)}" stroke="${WK}"/>` + txt(45, 110, far) + txt(95, 110, near);
+    b += (q.move === 'in' ? arr(50, 150, 110, 150, '#2e8b57', 3) : arr(110, 150, 50, 150, '#2e8b57', 3)) + txt(80, 170, q.move === 'in' ? 'moving in' : 'moving out', { size: 11, w: 600, col: '#2e8b57' });
+    for (let k = 0; k < 6; k++) { const x = 180 + k * 22; b += `<ellipse cx="${x}" cy="110" rx="8" ry="40" fill="none" stroke="#8a5a2b" stroke-width="2.5"/>`; }
+    b += txt(180, 56, '?', { size: 18 }) + txt(220, 186, 'coil (a closed circuit)', { size: 11, w: 400, col: '#5b6870' });
+  }
+  return `<svg class="waysvg" viewBox="0 0 320 236" width="100%" role="img" aria-label="Which way? picture"><rect x="2" y="2" width="316" height="232" rx="16" fill="#fff" stroke="rgba(31,43,51,.14)"/>${b}</svg>`;
+}
 const gapsOf = p => [...p.para.matchAll(/\{\{(.+?)\}\}/g)].map(m => m[1]);
 
 /* ---------- making questions ---------- */
@@ -109,6 +171,7 @@ function fromKey(key) {
   if (kind === 'formula' && C.formula[id] && (C.formula[id].solve || {})[v]) return qTiles(C.formula[id], v);
   if (kind === 'rule' && C.rule[id]) return qTf(C.rule[id]);
   if (kind === 'problem' && C.problem[id]) return qCompute(C.problem[id]);
+  if (kind === 'way' && WAYS.includes(id)) return qWay(id);
   if (kind === 'meter') { const m = METERS.find(x => x.id === id); if (m) return qMeter(m, v === 'div' ? 'div' : 'read'); }
   if (kind === 'real' && R.by[id]) {
     const p = R.by[id];
@@ -131,6 +194,7 @@ function build(mode, opt) {
   if (mode === 'spell') return byNeed(wordsIn().filter(t => t.en.length <= 32).map(qSpell)).slice(0, LEN.spell);
   if (mode === 'listen') return byNeed(wordsIn().filter(t => t.group !== 'Problem phrases').map(qListen)).slice(0, LEN.listen);
   if (mode === 'decode') return byNeed(phrases().map(qDecode)).slice(0, LEN.decode);
+  if (mode === 'way') return byNeed(ways().flatMap(t => [qWay(t), qWay(t)])).slice(0, LEN.way);
   if (mode === 'meter') return byNeed(meters().flatMap(m => [qMeter(m, 'read'), qMeter(m, 'read'), qMeter(m, 'div')])).slice(0, LEN.meter);
   if (mode === 'order') return byNeed(procs(opt).map(qOrder)).slice(0, LEN.order);
   if (mode === 'where') return byNeed(procs(opt).map(qWhere)).slice(0, LEN.where);
@@ -157,8 +221,9 @@ function build(mode, opt) {
   }
   /* review: what's due, then new items (pictured terms first) */
   const real = procs().flatMap(p => ['real:' + p.id + ':order', 'real:' + p.id + ':where'].concat(gapsOf(p).map((g, k) => 'real:' + p.id + ':fill' + k))).filter(tried);
+  const wayKeys = ways().map(t => 'way:' + t).filter(tried);
   const meterKeys = meters().flatMap(m => ['meter:' + m.id, 'meter:' + m.id + ':div']).filter(tried);
-  const all = wordsIn().map(t => 'term:' + t.id).concat(formulaItems().map(x => 'formula:' + x.f.id + ':' + x.v), rules().map(r => 'rule:' + r.id), problems().map(p => 'problem:' + p.id), real, meterKeys);
+  const all = wordsIn().map(t => 'term:' + t.id).concat(formulaItems().map(x => 'formula:' + x.f.id + ':' + x.v), rules().map(r => 'rule:' + r.id), problems().map(p => 'problem:' + p.id), real, meterKeys, wayKeys);
   const due = shuffle(all.filter(isDue));
   const fresh = all.filter(k => !tried(k)).slice(0, 6);
   return due.concat(fresh).slice(0, LEN.review).map(fromKey).filter(Boolean);
@@ -202,7 +267,7 @@ function next() {
   if (ses.i >= ses.qs.length) return finish();
   meta();
   const q = ses.qs[ses.i];
-  ({ find: askFind, name: askName, tiles: askTiles, tf: askTf, tf1: askTf1, compute: askCompute, meaning: askMeaning, spell: askSpell, listen: askListen, decode: askDecode, order: askOrder, where: askWhere, fill: askFill, meter: askMeter })[q.kind](q);
+  ({ find: askFind, name: askName, tiles: askTiles, tf: askTf, tf1: askTf1, compute: askCompute, meaning: askMeaning, spell: askSpell, listen: askListen, decode: askDecode, order: askOrder, where: askWhere, fill: askFill, meter: askMeter, way: askWay })[q.kind](q);
 }
 function answered(q, ok, o = {}) {
   ses.done++;
@@ -515,6 +580,7 @@ function finish() {
   ses = null;
 }
 function missLine(q) {
+  if (q.kind === 'way') return 'Which way? ' + ({ wire: 'field of a straight wire', 'wire-end': 'field round a wire seen end on', solenoid: 'the N pole of a solenoid', force: 'force on a wire', 'force-end': 'force on a wire seen end on', lenz: 'Lenz\u2019s law' })[q.type];
   if (q.m) return q.m.name + ' 0 to ' + fmt(q.m.max, 3) + ' ' + q.m.unit + (q.ask === 'div' ? ': smallest division ' + fmt(q.m.div, 3) + ' ' + q.m.unit : ': read ' + fmt(q.value, 3) + ' ' + q.m.unit);
   if (q.pr) return q.pr.title + (q.kind === 'where' ? ' · the law works at: ' + q.pr.stages.find(x => x.law).name : q.kind === 'fill' ? ' · ' + gapsOf(q.pr)[q.k] : ' · ' + q.pr.stages.map(x => x.name).join(' → '));
   if (q.t) return q.t.en + ' · ' + q.t.vi + (q.t.means ? ' → ' + q.t.means : '');
@@ -607,6 +673,27 @@ function askMeter(q) {
     : `The needle is ${Math.round((q.value - lastLab) / m.div)} divisions past ${f(lastLab)}, and each division is ${f(m.div)}${u}: ${f(lastLab)} + ${Math.round((q.value - lastLab) / m.div)} × ${f(m.div)} = ${f(q.value)}${u}.`;
   choose(q, { kicker: 'Read the meter', html: prompt + `<div class="meterbox">${meterSvg(m, q.value)}</div>` }, list.map(x => ({ html: esc(f(x) + u) })), list.indexOf(right), `${q.ask === 'div' ? 'Smallest division' : 'It reads'}: <b>${esc(f(right) + u)}</b><div class="why">${esc(why)}</div>`);
   void k;
+}
+
+/* ----- Which way? ----- */
+const WAY_ASK = {
+  wire: 'Which way is the magnetic field at P?', 'wire-end': 'Which way is the magnetic field at P?',
+  solenoid: 'Which end of the solenoid is its N pole?', force: 'Which way is the force on the wire?',
+  'force-end': 'Which way is the force on the wire?', lenz: 'As the magnet moves, which pole appears at the near end of the coil?'
+};
+const WAY_WHY = {
+  wire: 'Right-hand grip rule (quy tắc nắm tay phải): thumb along the current, and the curled fingers show the field.',
+  'wire-end': 'Right-hand grip rule: the field lines are circles round the wire, anticlockwise when the current comes out of the page.',
+  solenoid: 'Seen from its N end, the current in a solenoid flows anticlockwise (right-hand grip rule).',
+  force: 'Left-hand rule (quy tắc bàn tay trái): field into the palm, fingers along the current, the thumb gives the force.',
+  'force-end': 'Left-hand rule: field into the palm, fingers along the current, the thumb gives the force (F along I × B).',
+  lenz: 'Lenz\u2019s law: the induced current opposes the change, so an approaching pole is repelled (same pole) and a leaving pole is held back (opposite pole).'
+};
+function askWay(q) {
+  const name = x => (q.type === 'lenz' ? x + ' pole' : q.type === 'solenoid' ? 'the ' + x + ' end' : DIR_NAME[x]);
+  const list = shuffle(q.opts.slice());
+  choose(q, { kicker: 'Which way?', html: `${esc(WAY_ASK[q.type])}<div class="meterbox">${waySvg(q)}</div>` },
+    list.map(x => ({ html: esc(name(x)) })), list.indexOf(q.ans), `It is <b>${esc(name(q.ans))}</b>.<div class="why">${esc(WAY_WHY[q.type])}</div>`);
 }
 
 /* ---------- the Practice screen ---------- */

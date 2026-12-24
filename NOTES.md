@@ -1,6 +1,25 @@
 # Kelvin — notes
 
-Current release: **kelvin-v4** (`VERSION` in `sw.js` and `js/engine/core.js`; the cache is `physics-practice-1-kelvin-v4`).
+Current release: **kelvin-v5** (`VERSION` in `sw.js` and `js/engine/core.js`; the cache is `physics-practice-1-kelvin-v5`).
+
+## What's in kelvin-v5: electricity, part 2 (Vật lí 12)
+Why: part 2 of the approved electricity plan (`physics-app-assessment/electricity-assessment.md`); the owner said "Start part 2".
+
+**Acceptance list**
+- [x] Zone 9. Magnetism and induction · Từ trường (`magnetism`, tint 8, aqua-mint), Kết nối tri thức Vật lí 12 Bài 14–19: 6 lessons.
+- [x] Five demonstrations: d28 magnetic fields (bar magnet, straight wire, solenoid, compasses), d29 force on a wire (F = BIl sin θ,
+  left-hand rule, the wire swings), d30 magnet and coil (the plan's sample, polished: the winding's sense is drawn and the current
+  follows Lenz's law), d31 AC generator with a transformer mode, d32 electromagnetic waves with the spectrum.
+- [x] 10 formulas (22 rearrangements), 7 rules, 12 problems; 81 words numbered 570 to 650.
+- [x] In real life r26–r29: electromagnetic door lock, fan motor, induction hob, wind turbine; sources checked.
+- [x] New practice mode Which way? (field of a wire, seen side on and end on; the N end of a solenoid; force on a wire, two views;
+  Lenz's law), all answers from cross products; Daily review brings it back.
+- [x] Tests: validate covers the new zone and demos; e2e checks 29 processes and the new mode.
+
+## Test results (kelvin-v5)
+- `node tests/validate.mjs`: no errors (9 zones, 53 lessons, 650 words, 76 formulas, 37 rules, 106 problems, 32 demos, 29 processes).
+- `node tests/e2e.mjs`: 75 of 75 in headless Chrome. Not tested on a real phone.
+
 
 ## What's in kelvin-v4: electricity, part 1 (Vật lí 11)
 Why: the owner chose electricity and magnetism as the next topic. Plan: `physics-app-assessment/electricity-assessment.md`, approved with

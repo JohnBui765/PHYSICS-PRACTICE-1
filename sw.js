@@ -5,7 +5,7 @@
    A new version installs quietly, then waits: the page shows "A new version of Kelvin is ready" and the new
    worker takes over only when the owner taps Update (the page posts 'skipWaiting'). */
 const PREFIX = 'physics-practice-1-';
-const VERSION = 'kelvin-v4';
+const VERSION = 'kelvin-v5';
 const CACHE = PREFIX + VERSION;
 const SHELL = [
   './',
@@ -21,6 +21,7 @@ const SHELL = [
   './data/words-foundations.txt',
   './data/words-gas.txt',
   './data/words-kinematics.txt',
+  './data/words-magnetism.txt',
   './data/words-thermal.txt',
   './data/zone-circuits.json',
   './data/zone-electric.json',
@@ -29,6 +30,7 @@ const SHELL = [
   './data/zone-foundations.json',
   './data/zone-gas.json',
   './data/zone-kinematics.json',
+  './data/zone-magnetism.json',
   './data/zone-thermal.json',
   './fonts/be-vietnam-pro-latin-400-normal.woff2',
   './fonts/be-vietnam-pro-latin-600-normal.woff2',
@@ -67,6 +69,11 @@ const SHELL = [
   './js/demos/d25-series.js',
   './js/demos/d26-cell.js',
   './js/demos/d27-power.js',
+  './js/demos/d28-fields.js',
+  './js/demos/d29-wireforce.js',
+  './js/demos/d30-induction.js',
+  './js/demos/d31-generator.js',
+  './js/demos/d32-emwave.js',
   './js/demos/kit.js',
   './js/engine/check.js',
   './js/engine/content.js',
@@ -102,6 +109,10 @@ const SHELL = [
   './js/real/r23.js',
   './js/real/r24.js',
   './js/real/r25.js',
+  './js/real/r26.js',
+  './js/real/r27.js',
+  './js/real/r28.js',
+  './js/real/r29.js',
   './js/real/rkit.js',
   './js/ui/learn.js',
   './js/ui/practice.js',

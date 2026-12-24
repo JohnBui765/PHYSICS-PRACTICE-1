@@ -1,7 +1,7 @@
 # Kelvin's content files (data/zone-*.json)
 
 One file per zone of the skills map: `zone-foundations.json`, `zone-kinematics.json`, `zone-forces.json`,
-`zone-energy.json`, `zone-thermal.json`, `zone-gas.json`, `zone-electric.json`, `zone-circuits.json`. Ids are saved with the person's progress:
+`zone-energy.json`, `zone-thermal.json`, `zone-gas.json`, `zone-electric.json`, `zone-circuits.json`, `zone-magnetism.json`. Ids are saved with the person's progress:
 **never rename an id once released**. Ids are lower case with hyphens and unique across ALL files.
 
 Level: the Vietnamese general-education programme (GDPT 2018), Vật lí 10–12, taught in English with the
@@ -18,7 +18,7 @@ g = 9.8 m/s² unless a problem says otherwise. First law of thermodynamics in th
 }
 ```
 `tint` is the zone's pastel: foundations 0, kinematics 1, forces 2, energy 3, thermal 4, gas 5 (sky), electric 6 (periwinkle), circuits 7 (peach),
-magnetism 8 (aqua-mint, next release). Electricity uses the script ℰ for emf (so it is never confused with the field E).
+magnetism 8 (aqua-mint). Electricity uses the script ℰ for emf (so it is never confused with the field E).
 
 ## lessons (about 5 per zone)
 ```json

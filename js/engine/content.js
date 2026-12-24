@@ -2,9 +2,9 @@
    then kept offline by the service worker. No DOM. */
 
 /* The zones, in the order of the Vietnamese programme (GDPT 2018): six from release 1 (Vật lí 10 and the
-   thermal and gas topics of Vật lí 12), then electric field and current and circuits (Vật lí 11, kelvin-v4).
+   thermal and gas topics of Vật lí 12), then electric field and current and circuits (Vật lí 11, kelvin-v4), then magnetism and induction (Vật lí 12, kelvin-v5).
    Zone ids are saved with progress: never rename them. tint is an index into the Atlat pastels (kit.js). */
-export const ZONE_IDS = ['foundations', 'kinematics', 'forces', 'energy', 'thermal', 'gas', 'electric', 'circuits'];
+export const ZONE_IDS = ['foundations', 'kinematics', 'forces', 'energy', 'thermal', 'gas', 'electric', 'circuits', 'magnetism'];
 
 import { parseWords, parseSay, short, number } from './words.js';
 

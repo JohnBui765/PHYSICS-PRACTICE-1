@@ -1,0 +1,518 @@
+# 9. Magnetism and induction · Từ trường
+## Key terms
+magnetic field|n phr|từ trường|The space round a magnet or a current where a magnetic force acts on other magnets and currents.|mæɡˌnetɪk ˈfiːld
+  id: magnetic-field-b
+  vi: Môi trường bao quanh nam châm hoặc dòng điện, tác dụng lực từ lên nam châm hay dòng điện khác đặt trong nó.
+  ex: Every compass needle in the picture lines up with the magnetic field of the bar magnet.
+  note: Its strength is the magnetic flux density B (cảm ứng từ), measured in teslas.
+  pic: d28.field-lines
+magnetic field line|n phr|đường sức từ|A line drawn so that at every point the magnetic field lies along it; outside a magnet it runs from N to S.|mæɡˌnetɪk ˈfiːld laɪn
+  id: magnetic-field-line
+  vi: Đường vẽ sao cho tiếp tuyến tại mỗi điểm có phương của từ trường tại điểm đó; bên ngoài nam châm, đường sức từ đi ra từ cực Bắc và đi vào cực Nam.
+  ex: The magnetic field lines round a straight wire are circles centred on the wire.
+  note: Magnetic field lines are closed loops and never cross. Compare: field line (đường sức điện), which starts on + and ends on −.
+  pic: d28.circular-lines
+bar magnet|n phr|nam châm thẳng|A straight bar of magnetised material with a north pole at one end and a south pole at the other.|ˈbɑː ˌmæɡnət
+  id: bar-magnet
+  vi: Thanh vật liệu đã được từ hoá có dạng thẳng, một đầu là cực Bắc, đầu kia là cực Nam.
+  ex: The field lines leave the N end of the bar magnet and curve round to its S end.
+  us: ˈbɑːr ˌmæɡnət
+  pic: d28.bar-magnet
+north pole|n phr|cực Bắc (N)|The end of a magnet that points north when it can turn freely; field lines come out of it.|ˌnɔːθ ˈpəʊl
+  id: north-pole
+  vi: Đầu của nam châm chỉ về hướng bắc địa lí khi nam châm quay tự do; các đường sức từ đi ra từ cực này.
+  ex: Like poles repel: the north pole of one magnet pushes the north pole of another away.
+  us: ˌnɔːrθ ˈpoʊl
+  note: Written N, and always labelled with the letter, not only a colour.
+  pic: d28.n-pole
+south pole|n phr|cực Nam (S)|The end of a magnet that points south when it can turn freely; field lines go into it.|ˌsaʊθ ˈpəʊl
+  id: south-pole
+  vi: Đầu của nam châm chỉ về hướng nam địa lí khi nam châm quay tự do; các đường sức từ đi vào cực này.
+  ex: Unlike poles attract: a north pole and a south pole pull towards each other.
+  us: ˌsaʊθ ˈpoʊl
+  pic: d28.s-pole
+compass needle|n phr|kim la bàn (kim nam châm)|A small magnet that turns freely on a pivot and lines up with the magnetic field, its N end pointing along B.|ˈkʌmpəs ˌniːdl
+  id: compass-needle
+  vi: Nam châm nhỏ quay tự do quanh một trục, nằm dọc theo từ trường, đầu N chỉ chiều của từ trường.
+  ex: Drag the compass round the magnet and watch the compass needle follow the field lines.
+  note: Earth's field makes a free compass needle point north; near a strong magnet or a current, that field wins.
+  pic: d28.compass
+solenoid|n|ống dây (dẫn điện)|A long coil of wire; with a current in it, it has a uniform field inside and acts like a bar magnet.|ˈsəʊlənɔɪd
+  id: solenoid
+  vi: Cuộn dây dài gồm nhiều vòng; khi có dòng điện chạy qua, từ trường trong lòng ống dây là từ trường đều, và ống dây giống như một nam châm thẳng.
+  ex: Reverse the current and the north end of the solenoid moves to the other end.
+  us: ˈsoʊlənɔɪd
+  note: Put an iron core inside a solenoid and the field becomes much stronger.
+  pic: d28.solenoid
+right-hand grip rule|n phr|quy tắc nắm tay phải|Grip the wire with your right hand, thumb along the current: your fingers curl the way the field lines go.|ˌraɪt hænd ˈɡrɪp ruːl
+  id: right-hand-grip-rule
+  vi: Nắm bàn tay phải sao cho ngón cái nằm dọc theo dây dẫn và chỉ chiều dòng điện, khi đó các ngón tay khum lại chỉ chiều của đường sức từ.
+  ex: By the right-hand grip rule, a current coming out of the page has anticlockwise field lines.
+  note: For a solenoid: curl the fingers with the current, and the thumb points to the N end.
+  pic: d28.grip-rule
+uniform magnetic field|n phr|từ trường đều|A field with the same strength and direction everywhere: its field lines are parallel and equally spaced.|ˌjuːnɪfɔːm mæɡˌnetɪk ˈfiːld
+  id: uniform-magnetic-field
+  vi: Từ trường có độ lớn và hướng như nhau tại mọi điểm; các đường sức từ là những đường thẳng song song, cách đều nhau.
+  ex: Inside a long solenoid there is a uniform magnetic field along the axis.
+  us: ˌjuːnɪfɔːrm mæɡˌnetɪk ˈfiːld
+  note: The gap between the flat poles of a horseshoe magnet also has a nearly uniform field.
+  pic: d28.sol-field
+horseshoe magnet|n phr|nam châm chữ U|A magnet bent into a U shape, so its two poles face each other across a gap.|ˈhɔːsʃuː ˌmæɡnət
+  id: horseshoe-magnet
+  vi: Nam châm được uốn thành hình chữ U, hai cực đối diện nhau qua một khe hẹp.
+  ex: The wire hangs in the gap of a horseshoe magnet, where the field is nearly uniform.
+  us: ˈhɔːrsʃuː ˌmæɡnət
+  pic: d29.magnet
+magnetic force|n phr|lực từ|The force a magnetic field exerts on a magnet, a moving charge or a current-carrying wire.|mæɡˌnetɪk ˈfɔːs
+  id: magnetic-force-f
+  vi: Lực mà từ trường tác dụng lên nam châm, lên điện tích chuyển động hoặc lên dây dẫn mang dòng điện.
+  ex: The magnetic force on the wire is F = BIl sin θ, at right angles to the wire and to B.
+  us: mæɡˌnetɪk ˈfɔːrs
+  sym: F
+  unit: N
+  pic: d29.force
+magnetic flux density|n phr|cảm ứng từ|The strength of a magnetic field, B: the force on each metre of wire carrying 1 A at right angles to the field.|mæɡˌnetɪk ˌflʌks ˈdensəti
+  id: magnetic-flux-density
+  vi: Đại lượng đặc trưng cho độ mạnh yếu của từ trường, kí hiệu B: B = F/(Il) khi dây dẫn vuông góc với đường sức từ.
+  ex: The magnetic flux density between the poles is 0.4 T.
+  note: Also called the magnetic field strength or simply "the magnetic field B". B is a vector along the field lines.
+  sym: B
+  unit: T
+  pic: d29.b-field
+tesla|n|tesla|The SI unit of magnetic flux density, symbol T: 1 T = 1 N/(A·m).|ˈteslə
+  id: tesla
+  vi: Đơn vị của cảm ứng từ trong hệ SI, kí hiệu T: 1 T = 1 N/(A.m).
+  ex: A fridge magnet makes a few millitesla; the magnet in an MRI scanner makes about 1.5 tesla.
+  family: tesla (T) · millitesla (mT) · microtesla (μT)
+  unit: T
+  pic: d29.b-field
+left-hand rule|n phr|quy tắc bàn tay trái|Hold the left hand so the field lines go into the palm and the fingers point along the current: the thumb gives the force.|ˌleft hænd ˈruːl
+  id: left-hand-rule
+  vi: Đặt bàn tay trái sao cho các đường sức từ hướng vào lòng bàn tay, chiều từ cổ tay đến ngón giữa là chiều dòng điện thì ngón cái choãi ra 90° chỉ chiều của lực từ.
+  ex: Use the left-hand rule to find which way the wire swings.
+  note: In British books: Fleming's left-hand rule (First finger Field, seCond finger Current, thuMb Motion). It gives the same direction as I × B.
+  pic: d29.left-hand-rule
+magnetic flux|n phr|từ thông|A measure of the field passing through a surface: Φ = BS cos α, α being the angle between B and the normal to the surface.|mæɡˌnetɪk ˈflʌks
+  id: magnetic-flux
+  vi: Đại lượng đặc trưng cho số đường sức từ xuyên qua một diện tích: Φ = BS cos α, với α là góc giữa vectơ cảm ứng từ và vectơ pháp tuyến của mặt.
+  ex: As the magnet comes nearer, the magnetic flux through each turn of the coil grows.
+  note: The flux through a coil of N turns is NΦ (the flux linkage).
+  sym: Φ
+  unit: Wb
+  pic: d30.flux-graph
+weber|n|vêbe|The SI unit of magnetic flux, symbol Wb: 1 Wb = 1 T·m².|ˈveɪbə
+  id: weber
+  vi: Đơn vị của từ thông trong hệ SI, kí hiệu Wb: 1 Wb = 1 T.m².
+  ex: A field of 0.5 T through a loop of 0.02 m² gives a flux of 0.01 weber.
+  us: ˈveɪbər
+  note: Also said /ˈwiːbə/ or /ˈwebə/. Written Wb, never "W" (that is the watt).
+  unit: Wb
+  pic: d30.flux-graph
+electromagnetic induction|n phr|hiện tượng cảm ứng điện từ|The making of an emf, and so a current in a closed circuit, by a changing magnetic flux.|ɪˌlektrəʊmæɡˌnetɪk ɪnˈdʌkʃn
+  id: electromagnetic-induction
+  vi: Hiện tượng xuất hiện suất điện động cảm ứng (và dòng điện cảm ứng trong mạch kín) khi từ thông qua mạch biến thiên.
+  ex: Electromagnetic induction makes the needle swing only while the magnet is moving.
+  us: ɪˌlektroʊmæɡˌnetɪk ɪnˈdʌkʃn
+  note: Discovered by Michael Faraday in 1831.
+  pic: d30.galvanometer
+induced current|n phr|dòng điện cảm ứng|The current that flows in a closed circuit while the flux through it is changing.|ɪnˌdjuːst ˈkʌrənt
+  id: induced-current
+  vi: Dòng điện xuất hiện trong mạch kín khi từ thông qua mạch biến thiên.
+  ex: The induced current reverses when the magnet is pulled out instead of pushed in.
+  us: ɪnˌduːst ˈkɜːrənt
+  sym: i
+  unit: A
+  pic: d30.induced-current
+induced emf|n phr|suất điện động cảm ứng|The emf made in a circuit by a changing flux; its size is N ΔΦ ÷ Δt.|ɪnˌdjuːst ˌiː em ˈef
+  id: induced-emf
+  vi: Suất điện động sinh ra dòng điện cảm ứng trong mạch kín khi từ thông qua mạch biến thiên: |e_c| = N|ΔΦ|/Δt.
+  ex: The induced emf is largest when the magnet moves fastest.
+  us: ɪnˌduːst ˌiː em ˈef
+  note: An emf is induced even in an open circuit; a current needs a closed one.
+  sym: e
+  unit: V
+  pic: d30.emf-graph
+galvanometer|n|điện kế|A very sensitive meter for small currents; a centre-zero one shows which way the current flows.|ˌɡælvəˈnɒmɪtə
+  id: galvanometer
+  vi: Dụng cụ rất nhạy dùng để phát hiện dòng điện nhỏ; loại có số 0 ở giữa cho biết cả chiều của dòng điện.
+  ex: The galvanometer needle swings left as the magnet goes in and right as it comes out.
+  us: ˌɡælvəˈnɑːmɪtər
+  pic: d30.galvanometer
+coil|n|cuộn dây|A wire wound round and round in many turns.|kɔɪl
+  id: coil
+  vi: Dây dẫn được quấn thành nhiều vòng.
+  ex: A coil of 200 turns gives 200 times the emf of a single loop.
+  family: coil (noun, verb) · coiled (adjective)
+  note: One loop of the coil is a turn (vòng dây); N is the number of turns.
+  pic: d30.coil
+Faraday's law|n phr|định luật Faraday (về cảm ứng điện từ)|The size of the induced emf equals the rate of change of the magnetic flux, N ΔΦ ÷ Δt for N turns.|ˈfærədeɪz ˌlɔː
+  id: faradays-law
+  vi: Độ lớn của suất điện động cảm ứng bằng tốc độ biến thiên của từ thông qua mạch: |e_c| = N|ΔΦ|/Δt.
+  ex: By Faraday's law, moving the magnet twice as fast doubles the emf.
+  us: ˈfærədeɪz ˌlɑː
+  also: Faradays law
+  pic: d30.emf-graph
+Lenz's law|n phr|định luật Lenz|The induced current flows so as to oppose the change in flux that causes it.|ˈlentsɪz ˌlɔː
+  id: lenzs-law
+  vi: Dòng điện cảm ứng có chiều sao cho từ trường do nó sinh ra chống lại sự biến thiên của từ thông đã sinh ra nó.
+  ex: By Lenz's law, the end of the coil facing an incoming N pole becomes an N pole and repels it.
+  us: ˈlentsɪz ˌlɑː
+  note: It is why the emf has a minus sign: e = −N ΔΦ ÷ Δt. It follows from the conservation of energy.
+  also: Lenzs law, Lenz law
+  pic: d30.induced-pole
+alternating current|n phr|dòng điện xoay chiều|A current that keeps reversing its direction; from a generator it varies as a sine wave.|ˌɔːltəneɪtɪŋ ˈkʌrənt
+  id: alternating-current
+  vi: Dòng điện có chiều thay đổi liên tục theo thời gian; dòng điện do máy phát điện tạo ra biến thiên điều hoà (dạng hình sin).
+  ex: The mains supply in Vietnam is alternating current at 50 Hz.
+  us: ˌɔːltərneɪtɪŋ ˈkɜːrənt
+  note: Short form AC (/ˌeɪ ˈsiː/); a steady current in one direction is direct current, DC (dòng điện một chiều).
+  pic: d31.emf-graph
+slip ring|n phr|vành khuyên|One of two metal rings on the shaft of an AC generator that turn with the coil and carry its current out.|ˈslɪp rɪŋ
+  id: slip-ring
+  vi: Một trong hai vành kim loại gắn trên trục máy phát điện xoay chiều, quay cùng khung dây và đưa dòng điện ra mạch ngoài.
+  ex: Each end of the coil is joined to its own slip ring.
+  pic: d31.slip-rings
+brush|n|chổi quét (chổi than)|A block of carbon that presses on a turning ring and makes contact with the outside circuit.|brʌʃ
+  id: brush
+  vi: Thanh than (graphit) tì lên vành khuyên đang quay, nối khung dây với mạch ngoài.
+  ex: The brushes stay still while the slip rings turn against them.
+  pic: d31.brushes
+peak value|n phr|giá trị cực đại|The largest value an alternating voltage, current or emf reaches: U₀, I₀, E₀.|ˈpiːk ˌvæljuː
+  id: peak-value
+  vi: Giá trị lớn nhất mà điện áp, cường độ dòng điện hay suất điện động xoay chiều đạt được: U₀, I₀, E₀.
+  ex: The peak value of the mains voltage is about 311 V.
+  note: Also: maximum value, amplitude.
+  pic: d31.peak-emf
+root-mean-square value|n phr|giá trị hiệu dụng|The steady value that would give the same heating in a resistor: U = U₀ ÷ √2 for a sine wave.|ˌruːt miːn ˈskweə ˌvæljuː
+  id: rms-value
+  vi: Giá trị của dòng điện không đổi gây ra cùng nhiệt lượng trên cùng một điện trở; với dòng điện hình sin U = U₀/√2, I = I₀/√2.
+  ex: Meters and labels show the root-mean-square value, so 220 V means U = 220 V, not U₀.
+  us: ˌruːt miːn ˈskwer ˌvæljuː
+  note: Usually written and said rms (/ˌɑːr em ˈes/). Vietnamese also says giá trị hiệu dụng.
+  also: rms value, r.m.s. value
+  pic: d31.rms-line
+period|n|chu kì|The time for one complete cycle of an alternating quantity: T = 1 ÷ f.|ˈpɪəriəd
+  id: period
+  vi: Khoảng thời gian để đại lượng xoay chiều thực hiện một dao động toàn phần: T = 1/f.
+  ex: The 50 Hz mains has a period of 0.02 s.
+  us: ˈpɪriəd
+  sym: T
+  unit: s
+  pic: d31.period
+frequency|n|tần số|The number of complete cycles each second: f = 1 ÷ T, in hertz (Hz).|ˈfriːkwənsi
+  id: frequency
+  vi: Số dao động toàn phần thực hiện trong một giây: f = 1/T, đơn vị héc (Hz).
+  ex: A coil turning 50 times a second gives an emf of frequency 50 Hz.
+  family: frequency (noun) · frequent (adjective) · hertz (Hz, the unit)
+  sym: f
+  unit: Hz
+angular frequency|n phr|tần số góc|How fast the coil turns, in radians per second: ω = 2πf.|ˌæŋɡjələ ˈfriːkwənsi
+  id: angular-frequency
+  vi: Tốc độ quay của khung dây tính bằng radian trên giây: ω = 2πf.
+  ex: The mains has an angular frequency of 100π rad/s.
+  us: ˌæŋɡjələr ˈfriːkwənsi
+  note: For a turning coil it is the same as its angular speed (tốc độ góc).
+  sym: ω
+  unit: rad/s
+  pic: d31.rotation
+transformer|n|máy biến áp|A device that changes an alternating voltage, using two coils on one iron core.|trænsˈfɔːmə
+  id: transformer
+  vi: Thiết bị biến đổi điện áp xoay chiều, gồm hai cuộn dây quấn trên cùng một lõi sắt.
+  ex: The transformer in a phone charger steps 220 V down to a few volts.
+  us: trænsˈfɔːrmər
+  family: transform (verb) · transformer (noun)
+primary coil|n phr|cuộn sơ cấp|The coil of a transformer that is connected to the AC supply.|ˈpraɪməri kɔɪl
+  id: primary-coil
+  vi: Cuộn dây của máy biến áp được nối với nguồn điện xoay chiều.
+  ex: The primary coil has N₁ turns and the supply voltage U₁ across it.
+  us: ˈpraɪmeri kɔɪl
+  pic: d31.primary-coil
+secondary coil|n phr|cuộn thứ cấp|The coil of a transformer that is connected to the load; the new voltage is induced in it.|ˈsekəndri kɔɪl
+  id: secondary-coil
+  vi: Cuộn dây của máy biến áp được nối với tải tiêu thụ; điện áp mới được cảm ứng trong cuộn này.
+  ex: With fewer turns on the secondary coil, the output voltage is lower.
+  us: ˈsekənderi kɔɪl
+  pic: d31.secondary-coil
+iron core|n phr|lõi sắt|The soft iron that both coils of a transformer are wound on; it carries the changing flux from one coil to the other.|ˌaɪən ˈkɔː
+  id: iron-core
+  vi: Khối sắt non mà cả hai cuộn dây của máy biến áp quấn quanh; nó dẫn từ thông biến thiên từ cuộn này sang cuộn kia.
+  ex: The iron core is made of thin insulated sheets so that eddy currents stay small.
+  us: ˌaɪərn ˈkɔːr
+  pic: d31.iron-core
+electromagnetic field|n phr|điện từ trường|An electric field and a magnetic field that change together, each one producing the other.|ɪˌlektrəʊmæɡˌnetɪk ˈfiːld
+  id: electromagnetic-field
+  vi: Trường thống nhất gồm điện trường biến thiên và từ trường biến thiên, cái này sinh ra cái kia.
+  ex: A changing current in an aerial makes an electromagnetic field that spreads out as waves.
+  us: ɪˌlektroʊmæɡˌnetɪk ˈfiːld
+  note: Maxwell showed that a changing magnetic field makes an electric field and a changing electric field makes a magnetic field.
+electromagnetic wave|n phr|sóng điện từ|An electromagnetic field travelling through space: E and B oscillate at right angles to each other and to the direction of travel.|ɪˌlektrəʊmæɡˌnetɪk ˈweɪv
+  id: electromagnetic-wave
+  vi: Điện từ trường lan truyền trong không gian; vectơ E và vectơ B dao động vuông góc với nhau và vuông góc với phương truyền sóng.
+  ex: Light, radio and X-rays are all electromagnetic waves, travelling at 3 × 10⁸ m/s in a vacuum.
+  us: ɪˌlektroʊmæɡˌnetɪk ˈweɪv
+  pic: d32.travel-direction
+wavelength|n|bước sóng|The distance between two neighbouring crests of a wave: λ = c ÷ f.|ˈweɪvleŋθ
+  id: wavelength
+  vi: Khoảng cách giữa hai đỉnh sóng liền kề (quãng đường sóng truyền được trong một chu kì): λ = c/f.
+  ex: FM radio waves have a wavelength of about 3 m.
+  sym: λ
+  unit: m
+  pic: d32.wavelength
+electromagnetic spectrum|n phr|thang sóng điện từ|The whole range of electromagnetic waves, in order of wavelength, from radio waves to gamma rays.|ɪˌlektrəʊmæɡˌnetɪk ˈspektrəm
+  id: electromagnetic-spectrum
+  vi: Toàn bộ các loại sóng điện từ sắp xếp theo bước sóng, từ sóng vô tuyến đến tia gamma.
+  ex: Visible light is only a narrow band of the electromagnetic spectrum.
+  us: ɪˌlektroʊmæɡˌnetɪk ˈspektrəm
+  note: Longest to shortest: radio waves, microwaves, infrared, visible light, ultraviolet, X-rays, gamma rays.
+  pic: d32.spectrum
+radio wave|n phr|sóng vô tuyến|An electromagnetic wave with a long wavelength (from about 1 mm to many kilometres), used for radio, TV and phones.|ˈreɪdiəʊ weɪv
+  id: radio-wave
+  vi: Sóng điện từ có bước sóng dài (từ khoảng 1 mm đến nhiều kilômét), dùng trong phát thanh, truyền hình và thông tin di động.
+  ex: A radio wave from a station at 100 MHz has a wavelength of 3 m.
+  us: ˈreɪdioʊ weɪv
+  note: Radio waves are not sound: they are electromagnetic, like light.
+  pic: d32.radio-waves
+visible light|n phr|ánh sáng nhìn thấy|The electromagnetic waves our eyes can see, with wavelengths from about 380 nm (violet) to 760 nm (red).|ˌvɪzəbl ˈlaɪt
+  id: visible-light
+  vi: Các sóng điện từ mà mắt người nhìn thấy được, bước sóng từ khoảng 380 nm (tím) đến 760 nm (đỏ).
+  ex: Visible light sits between infrared and ultraviolet in the spectrum.
+  pic: d32.visible-light
+X-ray|n|tia X (tia Rơn-ghen)|An electromagnetic wave of very short wavelength that passes through soft tissue, used to image bones.|ˈeks reɪ
+  id: x-ray
+  vi: Sóng điện từ có bước sóng rất ngắn, đâm xuyên qua các mô mềm, dùng để chụp ảnh xương.
+  ex: An X-ray has a far shorter wavelength than visible light.
+  family: X-ray (noun, verb: to X-ray a hand) · X-rays
+  also: x-ray, X ray
+  pic: d32.x-rays
+## Verbs
+induce|v|cảm ứng, gây ra (dòng điện, suất điện động)|To make an emf or a current appear by changing the magnetic flux.|ɪnˈdjuːs
+  id: induce
+  vi: Làm xuất hiện suất điện động hoặc dòng điện bằng cách làm biến thiên từ thông.
+  ex: Moving the magnet induces a current in the coil.
+  us: ɪnˈduːs
+  family: induce (verb) · induced (adjective) · induction (noun)
+  pic: d30.induced-current
+rotate|v|quay|To turn round a fixed axis.|rəʊˈteɪt
+  id: rotate
+  vi: Chuyển động quay quanh một trục cố định.
+  ex: The coil rotates at 50 turns a second between the poles.
+  us: ˈroʊteɪt
+  family: rotate (verb) · rotation (noun) · rotating (adjective)
+  pic: d31.rotation
+curl|v|khum (các ngón tay), cuộn tròn|To bend round in a curve, as the fingers do round a wire.|kɜːl
+  id: curl
+  vi: Uốn cong thành vòng, như các ngón tay khum quanh dây dẫn.
+  ex: Your fingers curl the way the field lines go round the wire.
+  us: kɜːrl
+  pic: d28.grip-rule
+point|v|chỉ (hướng)|To be turned towards a direction.|pɔɪnt
+  id: point-m
+  vi: Hướng về một phía nhất định.
+  ex: The N end of a compass needle points along the magnetic field.
+  note: We say a needle points north, and a vector points along a direction.
+  pic: d28.compass
+oscillate|v|dao động|To move or change regularly to and fro about a middle value.|ˈɒsɪleɪt
+  id: oscillate
+  vi: Chuyển động hoặc biến đổi qua lại một cách đều đặn quanh một giá trị trung bình.
+  ex: In an electromagnetic wave, E and B oscillate in phase.
+  us: ˈɑːsɪleɪt
+  family: oscillate (verb) · oscillation (noun)
+  pic: d32.e-field-wave
+propagate|v|lan truyền|To travel outwards through space or a material, as a wave does.|ˈprɒpəɡeɪt
+  id: propagate
+  vi: Truyền đi trong không gian hoặc trong môi trường, như sóng.
+  ex: Electromagnetic waves propagate through a vacuum at 3 × 10⁸ m/s.
+  us: ˈprɑːpəɡeɪt
+  family: propagate (verb) · propagation (noun)
+  pic: d32.travel-direction
+## Describing words
+induced|adj|cảm ứng|Made by a changing magnetic flux, not by a source of its own.|ɪnˈdjuːst
+  id: induced
+  vi: Được sinh ra do từ thông biến thiên, không phải do một nguồn điện riêng.
+  ex: The induced pole at the end of the coil repels the magnet coming in.
+  us: ɪnˈduːst
+  pic: d30.induced-pole
+sinusoidal|adj|(dạng) hình sin, biến thiên điều hoà|Varying in the shape of a sine graph.|ˌsaɪnəˈsɔɪdl
+  id: sinusoidal
+  vi: Biến thiên theo dạng đồ thị hình sin (biến thiên điều hoà).
+  ex: The emf of a generator is sinusoidal: e = E₀ sin(ωt).
+  pic: d31.emf-graph
+transverse|adj|ngang (sóng ngang)|Oscillating at right angles to the direction the wave travels.|ˈtrænzvɜːs
+  id: transverse
+  vi: Dao động theo phương vuông góc với phương truyền sóng.
+  ex: Electromagnetic waves are transverse: E and B are both at right angles to the direction of travel.
+  us: trænzˈvɜːrs
+  note: Opposite: longitudinal (sóng dọc), like sound in air.
+step-up|adj|tăng áp|Giving out a higher voltage than it takes in (more turns on the secondary coil).|ˈstep ʌp
+  id: step-up
+  vi: Cho điện áp ra lớn hơn điện áp vào (số vòng cuộn thứ cấp lớn hơn số vòng cuộn sơ cấp).
+  ex: A step-up transformer at the power station raises the voltage for the long-distance lines.
+  note: As a verb, without the hyphen: to step the voltage up.
+step-down|adj|hạ áp|Giving out a lower voltage than it takes in (fewer turns on the secondary coil).|ˈstep daʊn
+  id: step-down
+  vi: Cho điện áp ra nhỏ hơn điện áp vào (số vòng cuộn thứ cấp nhỏ hơn số vòng cuộn sơ cấp).
+  ex: A step-down transformer in a charger turns 220 V into 5 V.
+  note: As a verb, without the hyphen: to step the voltage down.
+## Problem phrases
+into the page|prep phr|hướng vào trong (mặt phẳng hình vẽ)|Pointing away from you, through the paper; drawn ⊗ (the tail of an arrow).|ˌɪntə ðə ˈpeɪdʒ
+  id: into-the-page
+  vi: Có hướng đi ra xa người nhìn, xuyên vào mặt phẳng hình vẽ; kí hiệu ⊗ (đuôi mũi tên).
+  ex: A magnetic field of 0.2 T points into the page.
+  means: ⊗ : the vector goes away from you, at right angles to the page
+  pic: d28.field-into
+out of the page|prep phr|hướng ra ngoài (mặt phẳng hình vẽ)|Pointing towards you, out of the paper; drawn ⊙ (the tip of an arrow).|ˌaʊt əv ðə ˈpeɪdʒ
+  id: out-of-the-page
+  vi: Có hướng đi về phía người nhìn, ra khỏi mặt phẳng hình vẽ; kí hiệu ⊙ (mũi tên).
+  ex: The current in the wire flows out of the page.
+  means: ⊙ : the vector comes towards you, at right angles to the page
+  pic: d28.field-out
+makes an angle of 30° with the field lines|v phr|hợp với đường sức từ một góc 30°|The wire and B are 30° apart.|ˌmeɪks ən ˈæŋɡl əv ˈθɜːti dɪˌɡriːz wɪð ðə ˈfiːld laɪnz
+  id: makes-an-angle-with-the-field
+  vi: Đoạn dây dẫn và vectơ cảm ứng từ hợp với nhau một góc 30°.
+  ex: A wire 20 cm long makes an angle of 30° with the field lines.
+  us: ˌmeɪks ən ˈæŋɡl əv ˈθɜːrti dɪˌɡriːz wɪð ðə ˈfiːld laɪnz
+  means: θ = 30° in F = BIl sin θ
+  pic: d29.angle
+parallel to the field lines|adj phr|song song với đường sức từ|Lying along B.|ˈpærəlel tə ðə ˈfiːld laɪnz
+  id: parallel-to-the-field-lines
+  vi: Nằm dọc theo phương của vectơ cảm ứng từ.
+  ex: A wire parallel to the field lines feels no force.
+  means: θ = 0, so F = BIl sin 0 = 0
+the plane of the coil is perpendicular to the field|phr|mặt phẳng khung dây vuông góc với đường sức từ|The coil faces the field, so its normal lies along B.|ðə ˌpleɪn əv ðə ˈkɔɪl ɪz ˌpɜːpənˈdɪkjələ tə ðə ˈfiːld
+  id: plane-perpendicular-to-field
+  vi: Khung dây đặt đối diện với từ trường, vectơ pháp tuyến của khung cùng phương với vectơ cảm ứng từ.
+  ex: The plane of the coil is perpendicular to the field, and B then falls to zero in 0.1 s.
+  us: ðə ˌpleɪn əv ðə ˈkɔɪl ɪz ˌpɜːrpənˈdɪkjələr tə ðə ˈfiːld
+  means: α = 0 (n along B), so Φ = BS, the largest flux
+the plane of the coil is parallel to the field|phr|mặt phẳng khung dây song song với đường sức từ|The field lines run along the coil's face, so none pass through it.|ðə ˌpleɪn əv ðə ˈkɔɪl ɪz ˈpærəlel tə ðə ˈfiːld
+  id: plane-parallel-to-field
+  vi: Các đường sức từ nằm song song với mặt khung dây, không có đường sức nào xuyên qua khung.
+  ex: At the moment the plane of the coil is parallel to the field, the flux is zero but the emf is largest.
+  means: α = 90°, so Φ = BS cos 90° = 0
+a coil of 200 turns|n phr|cuộn dây gồm 200 vòng|The coil is wound 200 times round.|ə ˌkɔɪl əv tuː ˌhʌndrəd ˈtɜːnz
+  id: a-coil-of-200-turns
+  vi: Cuộn dây được quấn 200 vòng.
+  ex: A coil of 200 turns, each of area 50 cm², turns in a field of 0.2 T.
+  us: ə ˌkɔɪl əv tuː ˌhʌndrəd ˈtɜːrnz
+  means: N = 200 (multiply the emf of one turn by N)
+rotates at 50 revolutions per second|v phr|quay với tốc độ 50 vòng/giây|It turns round 50 times every second.|rəʊˌteɪts ət ˈfɪfti ˌrevəˈluːʃnz pə ˈsekənd
+  id: rotates-at-revolutions-per-second
+  vi: Quay được 50 vòng trong mỗi giây.
+  ex: The coil of the generator rotates at 50 revolutions per second.
+  us: roʊˌteɪts ət ˈfɪfti ˌrevəˈluːʃnz pər ˈsekənd
+  means: f = 50 Hz, T = 0.02 s, ω = 2πf = 100π rad/s
+  note: Also written 50 rev/s or 3000 rev/min (vòng/phút): divide by 60 first.
+the flux falls to zero in 0.1 s|phr|từ thông giảm về 0 trong 0,1 s|The flux goes from its first value down to nothing in that time.|ðə ˈflʌks fɔːlz tə ˈzɪərəʊ ɪn ˌnɔːt pɔɪnt ˈwʌn ˈsekəndz
+  id: the-flux-falls-to-zero
+  vi: Từ thông giảm từ giá trị ban đầu xuống 0 trong khoảng thời gian 0,1 s.
+  ex: The magnet is pulled away and the flux falls to zero in 0.1 s.
+  us: ðə ˈflʌks fɑːlz tə ˈzɪroʊ ɪn ˈziːroʊ pɔɪnt ˈwʌn ˈsekəndz
+  means: |ΔΦ| = Φ (the first value), Δt = 0.1 s
+an ideal transformer|n phr|máy biến áp lí tưởng|A transformer that loses no energy.|ən aɪˌdɪəl trænsˈfɔːmə
+  id: an-ideal-transformer
+  vi: Máy biến áp không làm hao phí năng lượng.
+  ex: An ideal transformer has 1100 turns on its primary coil.
+  us: ən aɪˌdiːəl trænsˈfɔːrmər
+  means: U₁ ÷ U₂ = N₁ ÷ N₂ (and the power in equals the power out)
+the mains supply|n phr|điện lưới (mạng điện sinh hoạt)|The electricity from the wall socket: in Vietnam 220 V (rms), 50 Hz.|ðə ˈmeɪnz səˌplaɪ
+  id: the-mains-supply
+  vi: Điện từ ổ cắm trong nhà; ở Việt Nam là điện áp hiệu dụng 220 V, tần số 50 Hz.
+  ex: The primary coil is connected to the mains supply.
+  means: U = 220 V (rms), U₀ = 220√2 ≈ 311 V, f = 50 Hz
+  note: Also just "the mains"; US English: line voltage, household current.
+
+## In real life
+electromagnet|n|nam châm điện|A piece of iron with a coil of wire round it that becomes a magnet only while a current flows in the coil.|ɪˈlektrəʊˌmæɡnət
+  real: r26
+  vi: Lõi sắt có cuộn dây quấn quanh, chỉ trở thành nam châm khi có dòng điện chạy trong cuộn dây.
+  ex: When the current is switched off, the electromagnet stops holding the door.
+  us: ɪˈlektroʊˌmæɡnət
+  family: electromagnet (noun) · electromagnetic (adjective) · electromagnetism (noun)
+armature|n|tấm thép hút (của khoá từ); phần ứng|The steel plate that an electromagnet pulls and holds; in a motor, the part with the turning coil.|ˈɑːmətʃə
+  real: r26
+  vi: Tấm thép được nam châm điện hút và giữ chặt; trong động cơ điện, đó là phần có cuộn dây quay (phần ứng).
+  ex: The armature on the door is pulled hard against the lock on the frame.
+  us: ˈɑːrmətʃər
+fail-safe|adj|mở khi mất điện (kiểu fail-safe)|Designed to unlock, or to go to a safe state, if the power fails.|ˌfeɪl ˈseɪf
+  real: r26
+  vi: Được thiết kế để tự mở khoá, hoặc trở về trạng thái an toàn, khi bị mất điện.
+  ex: A mag lock is fail-safe: in a power cut, people can still open the door.
+  note: Often written fail safe as two words when it is not before a noun.
+  also: fail safe
+fail-secure|adj|khoá khi mất điện (kiểu fail-secure)|Designed to stay locked if the power fails; power is needed only to unlock it.|ˌfeɪl sɪˈkjʊə
+  real: r26
+  vi: Được thiết kế để vẫn khoá khi mất điện; chỉ cần cấp điện khi muốn mở khoá.
+  ex: A fail-secure lock keeps a store room locked even during a power cut.
+  us: ˌfeɪl sɪˈkjʊr
+  also: fail secure
+commutator|n|cổ góp (vành góp điện)|A split ring on a motor's shaft that reverses the current in the coil every half turn.|ˈkɒmjuteɪtə
+  real: r27
+  vi: Vành kim loại xẻ đôi gắn trên trục động cơ, đổi chiều dòng điện trong cuộn dây sau mỗi nửa vòng quay.
+  ex: The commutator keeps the coil turning in the same direction.
+  us: ˈkɑːmjəteɪtər
+induction motor|n phr|động cơ không đồng bộ (động cơ cảm ứng)|An AC motor in which a turning magnetic field induces currents in the rotor, and the force on these currents turns it.|ɪnˈdʌkʃn ˌməʊtə
+  real: r27
+  vi: Động cơ điện xoay chiều, trong đó từ trường quay cảm ứng ra dòng điện trong rôto, và lực từ tác dụng lên các dòng điện này làm rôto quay.
+  ex: Most household fans are driven by a small single-phase induction motor.
+  us: ɪnˈdʌkʃn ˌmoʊtər
+brushless motor|n phr|động cơ không chổi than (BLDC)|A DC motor that uses electronics instead of brushes and a commutator to switch the current in its coils.|ˈbrʌʃləs ˌməʊtə
+  real: r27
+  vi: Động cơ một chiều dùng mạch điện tử thay cho chổi than và cổ góp để đổi chiều dòng điện trong các cuộn dây.
+  ex: A fan with a brushless motor can move the same air with about half the power.
+  us: ˈbrʌʃləs ˌmoʊtər
+  also: BLDC motor
+stall|v|bị kẹt (động cơ đứng yên)|To stop turning, for a motor, while the current is still on.|stɔːl
+  real: r27
+  vi: (Động cơ) ngừng quay trong khi vẫn đang có dòng điện chạy qua.
+  ex: If a motor stalls, its current becomes very large and it can overheat.
+  family: stall (verb, noun) · stalled (adjective)
+induction hob|n phr|bếp từ|A cooking surface that heats a pan with a changing magnetic field from a coil under the glass.|ɪnˈdʌkʃn hɒb
+  real: r28
+  vi: Mặt bếp đun nóng nồi bằng từ trường biến thiên do cuộn dây đặt dưới mặt kính tạo ra.
+  ex: An induction hob heats the pan, not the glass.
+  us: ɪnˈdʌkʃn hɑːb
+  note: In American English: an induction cooktop or an induction stove.
+  also: induction cooktop
+cookware|n|dụng cụ nấu (nồi, chảo)|Pots and pans used for cooking.|ˈkʊkweə
+  real: r28
+  vi: Các loại nồi, chảo dùng để nấu ăn.
+  ex: Only magnetic cookware, such as cast iron or some kinds of steel, works on an induction hob.
+  us: ˈkʊkwer
+  note: Uncountable: some cookware, not a cookware.
+residual heat|n phr|nhiệt dư|The heat that is left in something after it has been switched off.|rɪˌzɪdjuəl ˈhiːt
+  real: r28
+  vi: Lượng nhiệt còn lại trong một vật sau khi đã tắt nguồn.
+  ex: The residual heat indicator shows that the glass is still hot.
+  us: rɪˌzɪdʒuəl ˈhiːt
+  family: reside (verb) · residue (noun) · residual (adjective)
+pacemaker|n|máy tạo nhịp tim|A small electronic device put in the chest to keep the heart beating regularly.|ˈpeɪsmeɪkə
+  real: r28
+  vi: Thiết bị điện tử nhỏ đặt trong lồng ngực để giữ cho tim đập đều.
+  ex: A person with a pacemaker should stay at least 60 cm from an induction hob.
+  us: ˈpeɪsmeɪkər
+wind turbine|n phr|tua-bin gió|A tall machine whose blades are turned by the wind to drive a generator.|ˈwɪnd ˌtɜːbaɪn
+  real: r29
+  vi: Máy cao có các cánh được gió làm quay để chạy máy phát điện.
+  ex: A wind turbine turns the energy of moving air into electrical energy.
+  us: ˈwɪnd ˌtɜːrbaɪn
+rotor blade|n phr|cánh tua-bin (cánh rôto)|One of the long blades that the wind turns on a wind turbine or a helicopter.|ˈrəʊtə bleɪd
+  real: r29
+  vi: Một trong những cánh dài được gió làm quay trên tua-bin gió hoặc máy bay trực thăng.
+  ex: Each rotor blade of a large turbine is longer than 50 metres.
+  us: ˈroʊtər bleɪd
+nacelle|n|vỏ buồng máy (nacelle)|The housing on top of a wind turbine's tower that holds the gearbox and the generator.|næˈsel
+  real: r29
+  vi: Khoang vỏ trên đỉnh trụ tua-bin gió, chứa hộp số và máy phát điện.
+  ex: Engineers climb up the tower to repair the generator inside the nacelle.
+  note: Stress on the second syllable: na-CELLE.
+gearbox|n|hộp số|A set of gears that changes the speed of a turning shaft.|ˈɡɪəbɒks
+  real: r29
+  vi: Bộ bánh răng dùng để thay đổi tốc độ quay của trục.
+  ex: The gearbox makes the slow rotor shaft turn the generator much faster.
+  us: ˈɡɪrbɑːks
+feather|v|xoay cánh về vị trí thả gió|To turn a blade edge-on to the wind so that it takes less energy and the rotor slows down.|ˈfeðə
+  real: r29
+  vi: Xoay cánh quạt sao cho mép cánh hướng vào gió, để cánh nhận ít năng lượng hơn và rôto quay chậm lại.
+  ex: In a storm, the blades are feathered and the turbine is stopped.
+  us: ˈfeðər
+  note: Also a noun (a bird's feather); this is a special technical meaning.
