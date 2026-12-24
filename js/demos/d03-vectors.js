@@ -1,0 +1,83 @@
+/* Demonstration 3: Adding vectors. Two displacement vectors a and b, joined head to tail; the resultant
+   R = a + b from the tail of a to the head of b, with its components on the axes and its angle. */
+import { C, el, layer, part, label, sym, line, path, circle, rect, arrow, handle, readout, note, fmt } from './kit.js';
+
+const OX = 70, OY = 206, K = 22, BOX = { x0: 16, x1: 344, y0: 14, y1: 246 };
+const px = (x, y) => [OX + x * K, OY - y * K];
+const snap = v => Math.round(v * 2) / 2;
+const clampU = (x, y) => [Math.max((BOX.x0 - OX) / K, Math.min((BOX.x1 - OX) / K, x)), Math.max((OY - BOX.y1) / K, Math.min((OY - BOX.y0) / K, y))];
+
+export const demo = {
+  id: 'd03', name: 'Adding vectors', vi: 'Tổng hợp vectơ', zone: 'foundations', h: 260,
+  parts: [
+    { id: 'vector-a', en: 'vector a' },
+    { id: 'vector-b', en: 'vector b' },
+    { id: 'resultant', en: 'resultant R = a + b' },
+    { id: 'head-to-tail', en: 'head-to-tail joint' },
+    { id: 'x-component', en: 'x-component of R' },
+    { id: 'y-component', en: 'y-component of R' },
+    { id: 'angle', en: 'angle of R with the x-axis' }
+  ],
+  mount(st) {
+    const s = Object.assign({ ax: 5, ay: 2, bx: 2, by: 4 }, st.setup);
+    const bg = layer(st.svg), fg = layer(st.svg), grips = layer(st.svg);
+    /* grid and axes */
+    for (let x = Math.ceil((BOX.x0 - OX) / K); OX + x * K <= BOX.x1; x++) line(bg, OX + x * K, BOX.y0, OX + x * K, BOX.y1, C.hair, { w: 1 });
+    for (let y = Math.ceil((OY - BOX.y1) / K); OY - y * K >= BOX.y0; y++) line(bg, BOX.x0, OY - y * K, BOX.x1, OY - y * K, C.hair, { w: 1 });
+    arrow(bg, BOX.x0, OY, BOX.x1 + 6, OY, C.ax, { w: 1.3 });
+    arrow(bg, OX, BOX.y1, OX, BOX.y0 - 4, C.ax, { w: 1.3 });
+    label(bg, BOX.x1 - 2, OY + 12, 'x (m)', { size: 10, anchor: 'end', colour: C.ax, italic: true, cls: 'axis' });
+    label(bg, OX + 6, BOX.y0 + 4, 'y (m)', { size: 10, anchor: 'start', colour: C.ax, italic: true, cls: 'axis' });
+    label(bg, OX - 8, OY + 11, 'O', { size: 10, colour: C.ax, cls: 'axis' });
+    for (let x = 2; OX + x * K <= BOX.x1 - 20; x += 2) label(bg, OX + x * K, OY + 10, String(x), { size: 9, weight: 400, colour: C.muted, cls: 'tick' });
+    for (let y = 2; OY - y * K >= BOX.y0 + 10; y += 2) label(bg, OX - 5, OY - y * K, String(y), { size: 9, weight: 400, colour: C.muted, anchor: 'end', cls: 'tick' });
+
+    function draw() {
+      fg.replaceChildren();
+      const rx = s.ax + s.bx, ry = s.ay + s.by;
+      const [Ax, Ay] = px(s.ax, s.ay), [Rx, Ry] = px(rx, ry);
+      /* components of R on the axes, with projection lines */
+      line(fg, Rx, Ry, Rx, OY, C.s, { w: 1, dash: '2 3', opacity: 0.7 });
+      line(fg, Rx, Ry, OX, Ry, C.s, { w: 1, dash: '2 3', opacity: 0.7 });
+      const xg = arrow(fg, OX, OY, Rx, OY, C.s, { w: 1.6, part: 'x-component' });
+      sym(xg, (OX + Rx) / 2, OY + 22, 'Rx', C.s);
+      arrow(fg, OX, OY, OX, Ry, C.s, { w: 1.6, part: 'y-component', label: 'Ry', labelAt: 0.5, side: rx >= 0 ? -1 : 1 });
+      /* angle of R */
+      const th = Math.atan2(ry, rx), r = 30, ag = part(el(fg, 'g'), 'angle');
+      if (Math.hypot(rx, ry) > 0.1) {
+        const steps = 16, pts = [];
+        for (let i = 0; i <= steps; i++) { const t = th * i / steps; pts.push([OX + r * Math.cos(t), OY - r * Math.sin(t)]); }
+        path(ag, pts, C.ax, { w: 1.4 });
+        sym(ag, OX + (r + 8) * Math.cos(th * 0.3), OY - (r + 8) * Math.sin(th * 0.3), 'θ', C.ax, { size: 12 });
+      } else circle(ag, OX, OY, 3, { fill: C.ax });
+      /* a, b and the resultant */
+      arrow(fg, OX, OY, Ax, Ay, C.s, { w: 3, part: 'vector-a', label: 'a', side: -1 });
+      arrow(fg, Ax, Ay, Rx, Ry, C.s, { w: 3, part: 'vector-b', label: 'b', side: 1 });
+      arrow(fg, OX, OY, Rx, Ry, C.s, { w: 2.4, dash: '6 4', part: 'resultant', label: 'R', labelAt: 0.6, side: -1 });
+      const hg = part(el(fg, 'g'), 'head-to-tail');
+      circle(hg, Ax, Ay, 12, { fill: 'transparent' });
+      el(hg, 'circle', { cx: Ax, cy: Ay, r: 12, fill: 'none', stroke: C.ax, 'stroke-width': 1.2, 'stroke-dasharray': '3 3' });
+      gA && gA.move(Ax, Ay); gB && gB.move(Rx, Ry);
+      const deg = th * 180 / Math.PI;
+      ro.set('a', fmt(Math.hypot(s.ax, s.ay), 3) + ' m'); ro.set('b', fmt(Math.hypot(s.bx, s.by), 3) + ' m');
+      ro.set('R', fmt(Math.hypot(rx, ry), 3) + ' m'); ro.set('c', fmt(rx, 3) + ' m, ' + fmt(ry, 3) + ' m'); ro.set('t', fmt(deg, 3) + '°');
+    }
+    let gA = null, gB = null;
+    const ro = readout(st.panel, [{ key: 'a', label: '|a|', colour: C.s }, { key: 'b', label: '|b|', colour: C.s }, { key: 'R', label: '|R|', colour: C.s },
+      { key: 'c', label: 'Rx, Ry', colour: C.s }, { key: 't', label: 'Angle θ', colour: C.ax }]);
+    note(st.panel, 'Drag the heads of a and b. Put the tail of b on the head of a; R goes from the start to the end. Rx = ax + bx and Ry = ay + by.');
+    if (st.mode === 'learn') {
+      gA = handle(st, grips, 0, 0, (x, y) => {
+        const [ux, uy] = clampU(snap((x - OX) / K), snap((OY - y) / K));
+        const [rx, ry] = clampU(ux + s.bx, uy + s.by);
+        s.ax = ux; s.ay = uy; s.bx = rx - ux; s.by = ry - uy; draw();
+      }, { colour: C.s });
+      gB = handle(st, grips, 0, 0, (x, y) => {
+        const [ux, uy] = clampU(snap((x - OX) / K), snap((OY - y) / K));
+        s.bx = ux - s.ax; s.by = uy - s.ay; draw();
+      }, { colour: C.s });
+    }
+    draw();
+    return { destroy() {} };
+  }
+};

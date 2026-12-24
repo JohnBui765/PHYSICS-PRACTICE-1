@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- © 2026 JohnBui765. All rights reserved. Not open-source: see LICENSE. -->
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="copyright" content="© 2026 JohnBui765. All rights reserved.">
+<title>Kelvin — physics practice</title>
+<meta name="description" content="Core physics of the Vietnamese programme, in English with Vietnamese terms: live pictures, terms, formulas, rules and practice.">
+<meta name="theme-color" content="#fffdf8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Kelvin">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+<input type="checkbox" switch id="hapt" aria-hidden="true" tabindex="-1">
+
+<!-- ===================== Learn: zones and their lessons ===================== -->
+<section class="screen" id="learn" aria-label="Learn">
+  <div class="top material"><div class="wrap">
+    <div class="row"><h1 class="grow">Learn</h1></div>
+    <div class="chips" id="zoneChips" role="toolbar" aria-label="Topics"></div>
+  </div></div>
+  <div class="body"><div class="wrap" id="learnBody"></div></div>
+</section>
+
+<!-- ===================== One lesson ===================== -->
+<section class="screen" id="lesson" aria-label="Lesson">
+  <div class="top material"><div class="wrap">
+    <div class="row">
+      <button class="x" type="button" id="lessonBack" aria-label="Back to the lessons">‹</button>
+      <div class="grow"><div class="kicker" id="lessonKicker"></div><div class="big" id="lessonTitle"></div><div class="small" id="lessonVi"></div></div>
+      <button class="btn small" type="button" id="labelsBtn" aria-pressed="true">Labels</button>
+    </div>
+  </div></div>
+  <div class="body"><div class="wrap">
+    <div id="lessonStage"></div>
+    <div class="lesson-body" id="lessonText"></div>
+  </div></div>
+</section>
+
+<!-- ===================== Practice: choose a mode ===================== -->
+<section class="screen" id="practice" aria-label="Practice">
+  <div class="top material"><div class="wrap">
+    <div class="row"><h1 class="grow">Practice</h1><span class="meta" id="streak"></span></div>
+    <div class="chips" id="scopeChips" role="toolbar" aria-label="What to practise"></div>
+  </div></div>
+  <div class="body"><div class="wrap" id="modeList"></div></div>
+</section>
+
+<!-- ===================== A practice session ===================== -->
+<section class="screen" id="session" aria-label="Practice session">
+  <div class="top material"><div class="wrap">
+    <div class="row">
+      <button class="x" type="button" id="sesStop" aria-label="Stop">×</button>
+      <div class="grow"><div class="kicker" id="sesMode"></div><div class="progressbar"><i id="sesBar"></i></div></div>
+      <span class="meta" id="sesMeta"></span>
+    </div>
+  </div></div>
+  <div class="body"><div class="wrap" id="sesBody"></div></div>
+</section>
+
+<!-- ===================== Formulas, terms and rules ===================== -->
+<section class="screen" id="ref" aria-label="Formulas, terms and rules">
+  <div class="top material"><div class="wrap">
+    <div class="row"><h1 class="grow">Formulas</h1><button class="btn small" type="button" id="printBtn">Print</button></div>
+    <div class="seg" id="refSeg" role="group" aria-label="Show">
+      <button type="button" data-k="formulas" aria-pressed="true">Formulas</button>
+      <button type="button" data-k="terms" aria-pressed="false">Terms</button>
+      <button type="button" data-k="rules" aria-pressed="false">Rules</button>
+    </div>
+    <div class="chips" id="refChips" role="toolbar" aria-label="Topics" style="margin-top:8px"></div>
+  </div></div>
+  <div class="body"><div class="wrap" id="refBody"></div></div>
+</section>
+
+<!-- ===================== Progress, settings, backup ===================== -->
+<section class="screen" id="progress" aria-label="Progress">
+  <div class="top material"><div class="wrap"><div class="row"><h1 class="grow">Progress</h1></div></div></div>
+  <div class="body"><div class="wrap" id="progressBody"></div></div>
+</section>
+
+<nav class="tabs material" role="tablist" aria-label="Sections">
+  <button class="tab" type="button" role="tab" data-tab="learn" aria-selected="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/></svg>Learn</button>
+  <button class="tab" type="button" role="tab" data-tab="practice" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Practice</button>
+  <button class="tab" type="button" role="tab" data-tab="ref" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M8 8h8M8 12h3.5M13 12h3M8 16h8"/></svg>Formulas</button>
+  <button class="tab" type="button" role="tab" data-tab="progress" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="2.5"/><circle cx="12" cy="7" r="2.5"/><circle cx="18" cy="15" r="2.5"/><path d="M7.3 14.9 10.7 9.2M13.9 8.6l2.7 4.5M8.4 17.3l7.2-1.6"/></svg>Progress</button>
+</nav>
+
+<div id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details"><div class="grab"></div><div class="sheet-body" id="sheetBody"></div></div>
+<div id="update" class="material" hidden><span class="grow" id="updateMsg">A new version of Kelvin is ready</span><button class="btn small" type="button" id="updateLater">Later</button><button class="btn small primary" type="button" id="updateBtn">Update</button></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="print"></div>
+<noscript><p style="padding:16px">Kelvin needs JavaScript.</p></noscript>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

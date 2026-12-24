@@ -1,0 +1,406 @@
+/* Practice: Map Learning's modes on pictures (Find it, Name it, Rebuild, Sprint, Daily review), plus
+   true/false sets as in the national exam and Compute problems on Drill's keypad. */
+import { S, save, rng, shuffle, pick } from '../engine/core.js';
+import { C } from '../engine/content.js';
+import { sameValue, tiles as toTiles } from '../engine/expr.js';
+import { deal, judge, readTyped, fmt } from '../engine/check.js';
+import { record, isDue, tried, bumpStreak, boxOf } from '../engine/mastery.js';
+import { $, esc, mx, show, onShow, onLeave, feedback, tintOf, openSheet, termHtml } from './ui.js';
+import { mountDemo } from './stage.js';
+
+/* ---------- modes ---------- */
+export const MODES = [
+  { id: 'review', name: 'Daily review', desc: 'What’s due today, plus up to 6 new items.', ico: '↻' },
+  { id: 'find', name: 'Find it', desc: 'A term appears. Tap that part of the picture.', ico: '◎' },
+  { id: 'name', name: 'Name it', desc: 'A part lights up. Name it.', ico: 'Aa' },
+  { id: 'label', name: 'Rebuild a picture', desc: 'Find every labelled part of one picture, against the clock.', ico: '⌖' },
+  { id: 'tiles', name: 'Rebuild a formula', desc: 'Make a quantity the subject, with tiles.', ico: '=' },
+  { id: 'tf', name: 'True or false', desc: 'Four statements about one rule, as in the exam.', ico: 'Đ/S' },
+  { id: 'compute', name: 'Compute', desc: 'Number problems on the keypad, with units.', ico: '7' },
+  { id: 'sprint', name: 'Sprint', desc: '60 seconds. As many as you can.', ico: '60' }
+];
+const LEN = { review: 12, find: 10, name: 10, tiles: 8, tf: 5, compute: 8, lesson: 10 };
+
+/* ---------- what is in scope ---------- */
+const inScope = z => !S.cfg.scope || S.cfg.scope === 'all' || z === S.cfg.scope;
+const pictured = () => C.terms.filter(t => t.demo && t.part && inScope(t.zone));
+const formulaItems = () => C.formulas.filter(f => inScope(f.zone)).flatMap(f => Object.keys(f.solve || {}).map(v => ({ f, v })));
+const rules = () => C.rules.filter(r => inScope(r.zone) && (r.tf || []).length >= 4);
+const problems = () => C.problems.filter(p => inScope(p.zone));
+
+/* ---------- making questions ---------- */
+const qFind = t => ({ kind: 'find', key: 'term:' + t.id, t });
+const qName = t => ({ kind: 'name', key: 'term:' + t.id, t });
+const qTiles = (f, v) => ({ kind: 'tiles', key: 'formula:' + f.id + ':' + v, f, v });
+const qTf = r => ({ kind: 'tf', key: 'rule:' + r.id, r, set: shuffle(r.tf).slice(0, 4) });
+const qCompute = p => ({ kind: 'compute', key: 'problem:' + p.id, p });
+function fromKey(key) {
+  const [kind, id, v] = key.split(':');
+  if (kind === 'term' && C.term[id] && C.term[id].demo) return rng() < 0.5 ? qFind(C.term[id]) : qName(C.term[id]);
+  if (kind === 'formula' && C.formula[id] && (C.formula[id].solve || {})[v]) return qTiles(C.formula[id], v);
+  if (kind === 'rule' && C.rule[id]) return qTf(C.rule[id]);
+  if (kind === 'problem' && C.problem[id]) return qCompute(C.problem[id]);
+  return null;
+}
+/* weaker and newer first, then a shuffle so the order still varies */
+const byNeed = list => shuffle(list).sort((a, b) => boxOf(a.key) - boxOf(b.key));
+
+function build(mode, opt) {
+  if (mode === 'find') return byNeed(pictured().map(qFind)).slice(0, LEN.find);
+  if (mode === 'name') return byNeed(pictured().map(qName)).slice(0, LEN.name);
+  if (mode === 'tiles') return byNeed(formulaItems().map(x => qTiles(x.f, x.v))).slice(0, LEN.tiles);
+  if (mode === 'tf') return byNeed(rules().map(qTf)).slice(0, LEN.tf);
+  if (mode === 'compute') return byNeed(problems().map(qCompute)).slice(0, LEN.compute);
+  if (mode === 'label') {
+    const demos = [...new Set(pictured().map(t => t.demo))];
+    const d = opt.demo || pick(demos);
+    const ts = pictured().filter(t => t.demo === d);
+    const seen = new Set();
+    return shuffle(ts).filter(t => (seen.has(t.part) ? false : seen.add(t.part))).map(t => Object.assign(qFind(t), { label: true }));
+  }
+  if (mode === 'sprint') {
+    const pool = pictured().flatMap(t => [qFind(t), qName(t)]).concat(rules().flatMap(r => r.tf.map(s => ({ kind: 'tf1', key: 'rule:' + r.id, r, s }))));
+    return shuffle(pool).slice(0, 80);
+  }
+  if (mode === 'lesson') {
+    const l = C.lesson[opt.lesson];
+    const out = [];
+    (l.terms || []).map(id => C.term[id]).filter(t => t && t.demo).forEach(t => out.push(rng() < 0.5 ? qFind(t) : qName(t)));
+    (l.formulas || []).map(id => C.formula[id]).filter(Boolean).forEach(f => Object.keys(f.solve || {}).slice(0, 2).forEach(v => out.push(qTiles(f, v))));
+    (l.rules || []).map(id => C.rule[id]).filter(r => r && r.tf.length >= 4).forEach(r => out.push(qTf(r)));
+    C.problems.filter(p => p.lesson === l.id).forEach(p => out.push(qCompute(p)));
+    return shuffle(out).slice(0, LEN.lesson);
+  }
+  /* review: what's due, then new items (pictured terms first) */
+  const all = pictured().map(t => 'term:' + t.id).concat(formulaItems().map(x => 'formula:' + x.f.id + ':' + x.v), rules().map(r => 'rule:' + r.id), problems().map(p => 'problem:' + p.id));
+  const due = shuffle(all.filter(isDue));
+  const fresh = all.filter(k => !tried(k)).slice(0, 6);
+  return due.concat(fresh).slice(0, LEN.review).map(fromKey).filter(Boolean);
+}
+
+/* ---------- the session ---------- */
+let ses = null, stage = null, stageKey = '', timer = 0;
+export function startSession(mode, opt = {}) {
+  const qs = build(mode, opt);
+  ses = { mode, opt, qs, i: 0, right: 0, done: 0, misses: [], t0: performance.now(), errors: 0, ends: mode === 'sprint' ? performance.now() + 60000 : 0 };
+  show('session');
+  const m = MODES.find(x => x.id === mode);
+  $('#sesMode').textContent = mode === 'lesson' ? 'Lesson: ' + C.lesson[opt.lesson].name : m.name;
+  if (!qs.length) {
+    $('#sesBody').innerHTML = `<div class="card"><p>${mode === 'review' ? 'Nothing is due today, and you have tried everything new in this scope. Come back tomorrow, or pick another mode.' : 'There is nothing to practise here yet.'}</p><div class="btnrow"><button class="btn" type="button" id="sesDone">Back</button></div></div>`;
+    $('#sesDone').onclick = () => show('practice');
+    return;
+  }
+  bumpStreak();
+  if (mode === 'sprint') tickSprint();
+  next();
+}
+function tickSprint() {
+  clearInterval(timer);
+  timer = setInterval(() => {
+    if (!ses || ses.mode !== 'sprint') return clearInterval(timer);
+    const left = Math.max(0, ses.ends - performance.now());
+    $('#sesMeta').textContent = Math.ceil(left / 1000) + ' s · ' + ses.right;
+    $('#sesBar').style.width = (100 - left / 600) + '%';
+    if (left <= 0) { clearInterval(timer); finish(); }
+  }, 200);
+}
+function meta() {
+  if (ses.mode === 'sprint') return;
+  if (ses.mode === 'label') $('#sesMeta').textContent = (ses.i) + ' / ' + ses.qs.length + ' · ' + ses.errors + ' wrong';
+  else $('#sesMeta').textContent = Math.min(ses.i + 1, ses.qs.length) + ' / ' + ses.qs.length;
+  $('#sesBar').style.width = (ses.i / ses.qs.length * 100) + '%';
+}
+function next() {
+  if (!ses) return;
+  if (ses.i >= ses.qs.length) return finish();
+  meta();
+  const q = ses.qs[ses.i];
+  ({ find: askFind, name: askName, tiles: askTiles, tf: askTf, tf1: askTf1, compute: askCompute })[q.kind](q);
+}
+function answered(q, ok, o = {}) {
+  ses.done++;
+  if (ok) ses.right++; else ses.misses.push(q);
+  if (!o.noRecord) record(q.key, ok);
+  feedback(ok);
+}
+const advance = (ms = 0) => { if (!ses) return; const s = ses; setTimeout(() => { if (ses === s) { ses.i++; next(); } }, ms); };
+function nextBtn(label = 'Next') {
+  const b = document.createElement('div'); b.className = 'btnrow';
+  b.innerHTML = `<button class="btn primary" type="button" id="qNext">${label}</button>`;
+  $('#sesBody').appendChild(b);
+  $('#qNext').onclick = () => advance(0);
+  $('#qNext').focus({ preventScroll: true });
+}
+function slip(kicker, html) {
+  return `<div class="slip material qcard"><div class="kicker">${kicker}</div><div class="prompt">${html}</div><div class="fb" id="fb" aria-live="polite"></div></div>`;
+}
+async function withStage(demoId, onPart) {
+  const host = document.getElementById('qStage');
+  if (stage) { try { stage.destroy(); } catch (e) { /* gone */ } stage = null; }
+  const s = await mountDemo(host, demoId, { mode: 'practice', setup: {}, labels: true, onPart });
+  /* hide the names of this picture's parts and terms, so the words don't give the answer away */
+  s.hideNames(s.demo.parts.map(p => p.en).concat(C.terms.filter(t => t.demo === demoId).map(t => t.en)));
+  stage = s; stageKey = demoId;
+  return s;
+}
+function dropStage() { if (stage) { try { stage.destroy(); } catch (e) { /* gone */ } stage = null; stageKey = ''; } }
+
+/* ----- Find it ----- */
+function askFind(q) {
+  const t = q.t;
+  $('#sesBody').innerHTML = slip(q.label ? 'Rebuild: tap each part' : 'Find it', `Tap: <span class="hlw">${esc(t.en)}</span><div class="small">${esc(t.vi)}</div>`) + '<div id="qStage"></div>';
+  let done = false;
+  withStage(t.demo, pid => {
+    if (done || !ses || ses.qs[ses.i] !== q) return;
+    const ok = pid === t.part;
+    if (!ok && q.label) {   /* Rebuild: a wrong tap counts, and you keep looking */
+      ses.errors++; feedback(false); stage.flash(pid, false); meta();
+      $('#fb').className = 'fb bad'; $('#fb').textContent = 'Not that one. Look again.';
+      return;
+    }
+    done = true;
+    stage.flash(ok ? pid : pid, ok);
+    answered(q, ok, { noRecord: false });
+    if (ok) { $('#fb').className = 'fb ok'; $('#fb').textContent = 'Right.'; advance(q.label ? 450 : 750); }
+    else {
+      $('#fb').className = 'fb bad'; $('#fb').textContent = 'It’s here.';
+      setTimeout(() => stage && stage.highlight(t.part, 'ping'), 500);
+      nextBtn();
+    }
+  });
+}
+
+/* ----- Name it ----- */
+function choicesFor(t) {
+  const same = C.terms.filter(x => x.id !== t.id && x.en !== t.en && x.demo === t.demo && x.part !== t.part);
+  const zone = C.terms.filter(x => x.id !== t.id && x.en !== t.en && x.zone === t.zone && x.demo !== t.demo);
+  const others = shuffle(same).concat(shuffle(zone)).filter((x, i, a) => a.findIndex(y => y.en === x.en) === i).slice(0, 3);
+  return shuffle([t].concat(others));
+}
+function askName(q) {
+  const t = q.t;
+  const typing = S.cfg.typeNames;
+  $('#sesBody').innerHTML = slip('Name it', 'What is the highlighted part called?') + '<div id="qStage"></div>' +
+    (typing ? `<input class="typed" id="nameIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the English term"><div class="btnrow"><button class="btn primary" type="button" id="nameGo">Check</button></div>`
+      : `<div class="choices" id="choices">${choicesFor(t).map(x => `<button class="btn" type="button" data-id="${esc(x.id)}">${esc(x.en)}</button>`).join('')}</div>`);
+  withStage(t.demo, () => {}).then(s => s.highlight(t.part, 'ping'));
+  const finishName = (ok, picked) => {
+    answered(q, ok);
+    $('#fb').className = 'fb ' + (ok ? 'ok' : 'bad');
+    $('#fb').innerHTML = ok ? `Right: ${esc(t.en)} · <span class="vi">${esc(t.vi)}</span>` : `It is <b>${esc(t.en)}</b> · <span class="vi">${esc(t.vi)}</span>`;
+    if (ok) advance(900); else nextBtn();
+  };
+  if (typing) {
+    const go = () => {
+      const v = $('#nameIn').value.trim().toLowerCase().replace(/\s+/g, ' ');
+      if (!v) return;
+      $('#nameIn').disabled = true; $('#nameGo').disabled = true;
+      const accept = [t.en].concat(t.also || []).map(x => x.toLowerCase());
+      finishName(accept.indexOf(v) > -1 || accept.indexOf(v.replace(/^the /, '')) > -1);
+    };
+    $('#nameGo').onclick = go;
+    $('#nameIn').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  } else {
+    $('#choices').querySelectorAll('button').forEach(b => b.onclick = () => {
+      const ok = b.dataset.id === t.id;
+      $('#choices').querySelectorAll('button').forEach(x => { x.disabled = true; if (x.dataset.id === t.id) x.classList.add('right'); });
+      if (!ok) b.classList.add('wrong');
+      finishName(ok);
+    });
+  }
+}
+
+/* ----- Rebuild a formula (tiles) ----- */
+function askTiles(q) {
+  dropStage();
+  const f = q.f, v = q.v, sym = n => (f.vars[n] ? f.vars[n].sym : n);
+  const want = toTiles(f.solve[v], sym);
+  /* two extra tiles that don't belong: another quantity and an operator */
+  const extra = [];
+  const otherVar = Object.keys(f.vars).find(k => k !== v && !want.some(w => w.code === k));
+  if (otherVar) extra.push({ show: sym(otherVar), code: otherVar, kind: 'var' });
+  else extra.push({ show: sym(v), code: v, kind: 'var' });
+  extra.push(want.some(w => w.code === '*') ? { show: '÷', code: '/', kind: 'op' } : { show: '×', code: '*', kind: 'op' });
+  const pool = shuffle(want.concat(extra)).map((t, i) => Object.assign({ i }, t));
+  const built = [];
+  $('#sesBody').innerHTML = slip('Rebuild a formula', `<span class="fbox">${mx(f.show)}</span><div>Make <b><i>${mx(sym(v))}</i></b> (${esc(f.vars[v].en)}) the subject.</div>`) +
+    `<div class="built" id="built"></div><div class="tiles" id="pool"></div><div class="btnrow"><button class="btn" type="button" id="tClear">Clear</button><button class="btn primary" type="button" id="tGo">Check</button></div>`;
+  const paint = () => {
+    $('#built').innerHTML = `<span class="lhs"><i>${mx(sym(v))}</i> =</span>` + built.map((t, k) => `<button class="tile ${t.kind === 'op' ? 'op' : ''}" type="button" data-k="${k}">${mx(t.show)}</button>`).join('');
+    $('#pool').innerHTML = pool.map(t => built.indexOf(t) > -1 ? '' : `<button class="tile ${t.kind === 'op' ? 'op' : ''}" type="button" data-i="${t.i}">${mx(t.show)}</button>`).join('');
+    $('#built').querySelectorAll('[data-k]').forEach(b => b.onclick = () => { built.splice(+b.dataset.k, 1); paint(); });
+    $('#pool').querySelectorAll('[data-i]').forEach(b => b.onclick = () => { built.push(pool.find(t => t.i === +b.dataset.i)); paint(); });
+  };
+  paint();
+  $('#tClear').onclick = () => { built.length = 0; paint(); };
+  $('#tGo').onclick = () => {
+    if (!built.length) return;
+    const ranges = {}; Object.keys(f.vars).forEach(k => { ranges[k] = f.vars[k].range; });
+    const ok = sameValue(built.map(t => t.code).join(' '), f.solve[v], ranges, rng);
+    $('#tGo').disabled = true; $('#tClear').disabled = true;
+    $('#pool').querySelectorAll('button').forEach(b => { b.disabled = true; });
+    answered(q, ok);
+    $('#fb').className = 'fb ' + (ok ? 'ok' : 'bad');
+    $('#fb').innerHTML = (ok ? 'Right: ' : 'One answer: ') + `<i>${mx(sym(v))}</i> = ${mx(want.map(t => t.show).join(' '))}`;
+    if (ok) advance(1100); else nextBtn();
+  };
+}
+
+/* ----- True or false (4 statements) ----- */
+function askTf(q) {
+  dropStage();
+  const r = q.r, picks = q.set.map(() => null);
+  $('#sesBody').innerHTML = slip('True or false · ' + esc(r.name), `${esc(r.statement)}<div class="small">${esc(r.vi)}</div>`) +
+    `<div class="card" id="tfList">${q.set.map((s, k) => `<div class="tf"><div class="s">${'abcd'[k]}) ${esc(s.s)}</div>
+      <div class="seg" data-k="${k}"><button type="button" data-a="1" aria-pressed="false">True</button><button type="button" data-a="0" aria-pressed="false">False</button></div>
+      <div class="why" hidden></div></div>`).join('')}</div><div class="btnrow"><button class="btn primary" type="button" id="tfGo" disabled>Check</button></div>`;
+  $('#tfList').querySelectorAll('.seg').forEach(seg => seg.querySelectorAll('button').forEach(b => b.onclick = () => {
+    picks[+seg.dataset.k] = b.dataset.a === '1';
+    seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    $('#tfGo').disabled = picks.some(p => p === null);
+  }));
+  $('#tfGo').onclick = () => {
+    let n = 0;
+    $('#tfList').querySelectorAll('.tf').forEach((row, k) => {
+      const s = q.set[k], ok = picks[k] === s.a;
+      if (ok) n++;
+      row.querySelectorAll('.seg button').forEach(b => { b.disabled = true; const val = b.dataset.a === '1'; if (val === s.a) b.classList.add('right'); else if (val === picks[k]) b.classList.add('wrong'); });
+      const w = row.querySelector('.why'); w.hidden = false; w.textContent = (s.a ? 'True. ' : 'False. ') + s.why;
+    });
+    $('#tfGo').disabled = true;
+    answered(q, n === 4);
+    /* the exam's scale: 1 right 0.1, 2 right 0.25, 3 right 0.5, all 4 right 1 point */
+    $('#fb').className = 'fb ' + (n === 4 ? 'ok' : n >= 2 ? 'close' : 'bad');
+    $('#fb').textContent = n + ' of 4 right · ' + [0, 0.1, 0.25, 0.5, 1][n] + ' of 1 point on the exam’s scale';
+    nextBtn();
+  };
+}
+/* ----- one statement (Sprint) ----- */
+function askTf1(q) {
+  dropStage();
+  $('#sesBody').innerHTML = slip('True or false', esc(q.s.s)) + `<div class="choices"><button class="btn" type="button" data-a="1">True</button><button class="btn" type="button" data-a="0">False</button></div>`;
+  $('#sesBody').querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
+    const ok = (b.dataset.a === '1') === q.s.a;
+    $('#sesBody').querySelectorAll('[data-a]').forEach(x => { x.disabled = true; if ((x.dataset.a === '1') === q.s.a) x.classList.add('right'); });
+    if (!ok) b.classList.add('wrong');
+    answered(q, ok, { noRecord: true });
+    $('#fb').className = 'fb ' + (ok ? 'ok' : 'bad'); $('#fb').textContent = q.s.why;
+    advance(ok ? 600 : 1500);
+  });
+}
+
+/* ----- Compute: the keypad ----- */
+let pad = null;
+function askCompute(q) {
+  dropStage();
+  const dec = S.cfg.decimal === 'comma' ? ',' : '.';
+  const d = deal(q.p, rng, dec);
+  pad = { m: '', e: null, q, d, locked: false };
+  $('#sesBody').innerHTML = slip('Compute', esc(d.text)) +
+    `<div class="answer-line" id="ansLine" aria-live="polite"></div>
+    <div class="keypad" id="keypad">
+      <button class="key" data-k="7">7</button><button class="key" data-k="8">8</button><button class="key" data-k="9">9</button><button class="key fn" data-k="del" aria-label="Delete">⌫</button>
+      <button class="key" data-k="4">4</button><button class="key" data-k="5">5</button><button class="key" data-k="6">6</button><button class="key fn" data-k="exp" aria-label="Times ten to the power">×10ⁿ</button>
+      <button class="key" data-k="1">1</button><button class="key" data-k="2">2</button><button class="key" data-k="3">3</button><button class="key go" data-k="go" aria-label="Check">↵</button>
+      <button class="key fn" data-k="neg" aria-label="Plus or minus">±</button><button class="key" data-k="0">0</button><button class="key fn" data-k="dot" aria-label="Decimal mark">${dec}</button>
+    </div>`;
+  $('#keypad').querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => press(b.dataset.k)));
+  paintAns();
+}
+function paintAns() {
+  if (!pad) return;
+  const dec = S.cfg.decimal === 'comma' ? ',' : '.';
+  const m = pad.m.replace('.', dec).replace(/^-/, '−');
+  const e = pad.e == null ? '' : ' × 10<sup>' + esc(pad.e.replace(/^-/, '−') || '▢') + '</sup>';
+  $('#ansLine').innerHTML = `<span>${esc(m) || '<span class="small">your answer</span>'}${e}</span>${pad.locked ? '' : '<span class="caret"></span>'}<span class="unit">${esc(pad.d.unit)}</span>`;
+}
+function press(k) {
+  if (!pad || pad.locked) return;
+  const inExp = pad.e != null;
+  if (/^\d$/.test(k)) { if (inExp) { if (pad.e.replace('-', '').length < 3) pad.e += k; } else if (pad.m.replace(/[-.]/g, '').length < 12) pad.m += k; }
+  else if (k === 'dot') { if (!inExp && pad.m.indexOf('.') < 0) pad.m = (pad.m === '' || pad.m === '-' ? pad.m + '0' : pad.m) + '.'; }
+  else if (k === 'neg') { if (inExp) pad.e = pad.e[0] === '-' ? pad.e.slice(1) : '-' + pad.e; else pad.m = pad.m[0] === '-' ? pad.m.slice(1) : '-' + pad.m; }
+  else if (k === 'exp') { if (!inExp && pad.m && pad.m !== '-') pad.e = ''; }
+  else if (k === 'del') { if (inExp) { if (pad.e === '') pad.e = null; else pad.e = pad.e.slice(0, -1); } else pad.m = pad.m.slice(0, -1); }
+  else if (k === 'go') return checkCompute();
+  paintAns();
+}
+function checkCompute() {
+  const v = readTyped(pad);
+  if (!isFinite(v) || (pad.e === '')) return;
+  pad.locked = true;
+  const q = pad.q, d = pad.d;
+  const r = judge(v, d.answer, { sf: d.sf, tol: d.tol, mantissa: pad.m });
+  paintAns();
+  answered(q, r.ok);
+  $('#keypad').querySelectorAll('button').forEach(b => { b.disabled = true; });
+  $('#fb').className = 'fb ' + (r.ok ? (r.nearly ? 'close' : 'ok') : 'bad');
+  $('#fb').innerHTML = (r.ok ? (r.nearly ? `Right value, but give it to ${d.sf} significant figures: ` : 'Right: ') : 'The answer is ') + `<b>${esc(d.ansText)} ${esc(d.unit)}</b>` +
+    (d.solution ? `<div class="why">${esc(d.solution)}</div>` : '');
+  nextBtn();
+}
+
+/* ----- the end ----- */
+function finish() {
+  if (!ses) return;
+  clearInterval(timer);
+  dropStage();
+  const s = ses, secs = Math.round((performance.now() - s.t0) / 1000);
+  let line = `${s.right} of ${s.done} right`;
+  const scope = s.mode === 'lesson' ? s.opt.lesson : (S.cfg.scope || 'all');
+  if (s.mode === 'sprint') line = `${s.right} right in 60 seconds`;
+  if (s.mode === 'label') line = `All ${s.qs.length} parts in ${secs} s, ${s.errors} wrong`;
+  /* personal bests (Map Learning's): Sprint by score, Rebuild a picture by time */
+  let best = '';
+  if (s.mode === 'sprint') { const k = 'sprint:' + scope, b = S.best[k]; if (!b || s.right > b.score) { S.best[k] = { score: s.right, at: Date.now() }; best = 'A new best.'; save('best'); } else best = 'Best: ' + b.score + '.'; }
+  if (s.mode === 'label' && s.qs[0]) { const k = 'label:' + s.qs[0].t.demo, b = S.best[k]; if (!b || secs < b.secs || (secs === b.secs && s.errors < b.err)) { S.best[k] = { secs, err: s.errors, at: Date.now() }; best = 'A new best for this picture.'; save('best'); } else best = 'Best: ' + b.secs + ' s, ' + b.err + ' wrong.'; }
+  const misses = s.misses.filter((q, i, a) => q.key && a.findIndex(x => x.key === q.key) === i).slice(0, 8);
+  $('#sesMeta').textContent = '';
+  $('#sesBar').style.width = '100%';
+  $('#sesBody').innerHTML = `<div class="slip material"><div class="kicker">Done</div><div class="big">${esc(line)}</div><p class="small">${esc(best)}</p></div>
+    ${misses.length ? `<h3>To look at again</h3>${misses.map(q => `<div class="card small">${esc(missLine(q))}</div>`).join('')}` : ''}
+    <div class="btnrow"><button class="btn" type="button" id="sesAgain">Again</button><button class="btn primary" type="button" id="sesDone">Done</button></div>`;
+  $('#sesAgain').onclick = () => startSession(s.mode, s.opt);
+  $('#sesDone').onclick = () => show('practice');
+  ses = null;
+}
+function missLine(q) {
+  if (q.t) return q.t.en + ' · ' + q.t.vi;
+  if (q.f) return q.f.name + ': ' + q.f.show;
+  if (q.r) return q.r.name + ' · ' + q.r.vi;
+  if (q.p) return (C.lesson[q.p.lesson] || {}).name + ': ' + q.p.text.replace(/\{\w+\}/g, '…');
+  return '';
+}
+
+/* ---------- the Practice screen ---------- */
+export function paintPractice() {
+  const cur = S.cfg.scope || 'all';
+  $('#scopeChips').innerHTML = `<button class="chip rc all" type="button" data-s="all" aria-pressed="${cur === 'all'}">All topics</button>` +
+    C.zones.map((z, i) => `<button class="chip rc" type="button" data-s="${esc(z.id)}" aria-pressed="${cur === z.id}"><span class="num" style="background:${tintOf(z.id)}">${i + 1}</span><span>${esc(z.name)}</span></button>`).join('');
+  $('#scopeChips').querySelectorAll('[data-s]').forEach(b => b.onclick = () => { S.cfg.scope = b.dataset.s; save('cfg'); paintPractice(); });
+  $('#streak').textContent = S.streak.n ? S.streak.n + '-day streak' : '';
+  const due = build('review', {}).length;
+  $('#modeList').innerHTML = MODES.map(m => `<button class="mode" type="button" data-m="${m.id}"><span class="ico" style="background:var(--fill)">${esc(m.ico)}</span>
+    <span class="grow"><span class="t">${esc(m.name)}${m.id === 'review' && due ? ` · ${due}` : ''}</span><span class="s">${esc(m.desc)}</span></span></button>`).join('');
+  $('#modeList').querySelectorAll('[data-m]').forEach(b => b.onclick = () => startSession(b.dataset.m));
+}
+
+export function init() {
+  onShow('practice', paintPractice);
+  onLeave('session', () => { clearInterval(timer); dropStage(); ses = null; pad = null; });
+  $('#sesStop').onclick = () => { if (ses && ses.done) finish(); else show('practice'); };
+  document.addEventListener('keydown', e => {
+    if (!pad || pad.locked || !document.getElementById('keypad')) return;
+    if (/^\d$/.test(e.key)) press(e.key);
+    else if (e.key === '.' || e.key === ',') press('dot');
+    else if (e.key === 'Backspace') press('del');
+    else if (e.key === 'Enter') press('go');
+    else if (e.key === '-') press('neg');
+    else if (e.key === 'e' || e.key === 'E') press('exp');
+    else return;
+    e.preventDefault();
+  });
+}
+/* test hooks */
+export const _test = { build, current: () => (ses ? ses.qs[ses.i] : null), ses: () => ses, press: k => press(k), pad: () => pad };

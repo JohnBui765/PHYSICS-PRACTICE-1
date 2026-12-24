@@ -1,0 +1,275 @@
+/* Kelvin in a real browser (headless Chrome through puppeteer: `npm i puppeteer` once, anywhere above this folder).
+   Start a server in the app folder (python3 -m http.server 8000), then: node tests/e2e.mjs http://localhost:8000/
+   Checks: every lesson and demonstration in both modes, every term's part in Practice, every practice mode
+   answered right and wrong, the reference tab and printed sheets, saved data, the backup, and the offline cache:
+   own prefix only, another app's cache kept, works offline, an update waits for Update. */
+import puppeteer from 'puppeteer';
+import { mkdtempSync, cpSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawn } from 'node:child_process';
+
+const BASE = (process.argv[2] || 'http://localhost:8000/').replace(/\/?$/, '/');
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const results = [];
+const check = (name, ok, info = '') => { results.push({ name, ok, info }); console.log((ok ? 'ok   ' : 'FAIL ') + name + (info ? ' — ' + info : '')); };
+const browser = await puppeteer.launch({ args: ['--no-sandbox'] });
+async function page(url = BASE, vp = { width: 390, height: 844 }, lab = false) {
+  const p = await browser.newPage();
+  await p.setViewport(Object.assign({ deviceScaleFactor: 1 }, vp));
+  p.errs = [];
+  p.on('pageerror', e => p.errs.push(String(e)));
+  p.on('console', m => { if (m.type() === 'error' && !/favicon/.test(m.text())) p.errs.push(m.text()); });
+  await p.goto(url, { waitUntil: 'networkidle0' });
+  await p.waitForFunction(lab ? 'window.__lab || (window.__errors && window.__errors.length)' : 'window.__kelvin && window.__kelvin.C.ready', { timeout: 15000 });
+  return p;
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- 1. lessons and demonstrations ---------- */
+{
+  const p = await page();
+  const ids = await p.evaluate(() => __kelvin.C.lessons.map(l => l.id));
+  const bad = [];
+  for (const id of ids) {
+    await p.evaluate(id => __kelvin.openLesson(id), id);
+    await wait(250);
+    const n = await p.evaluate(() => document.querySelectorAll('#lessonStage svg [data-part]').length);
+    if (!n) bad.push(id);
+  }
+  check('every lesson opens with its picture (' + ids.length + ')', !bad.length && !p.errs.length, bad.join(', ') + p.errs.slice(0, 3).join(' | '));
+  /* a part tap in Learn opens the term card */
+  await p.evaluate(() => __kelvin.openLesson(__kelvin.C.lessons.find(l => l.demo === 'd14').id));
+  await wait(300);
+  await p.evaluate(() => { const t = __kelvin.C.terms.filter(x => x.demo === 'd14').find(x => document.querySelector('#lessonStage [data-part="' + x.part + '"]')); const el = document.querySelector('#lessonStage [data-part="' + t.part + '"]'); el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); });
+  await wait(200);
+  const card = await p.evaluate(() => document.getElementById('sheet').classList.contains('open') && document.getElementById('sheetBody').textContent);
+  check('tapping a part in Learn opens its term card', !!card && /\//.test(card), String(card).slice(0, 60));
+  /* play every demonstration for a moment in Learn */
+  const demos = Object.keys(await p.evaluate(() => Object.fromEntries(__kelvin.C.lessons.map(l => [l.demo, 1]))));
+  const derr = [];
+  for (const d of demos) {
+    const q = await page(BASE + 'tests/demo-lab.html?id=' + d + '&mode=learn', undefined, true);
+    await q.evaluate(() => { const b = [...document.querySelectorAll('.stage-panel button')].find(x => /Play/.test(x.textContent)); if (b) b.click(); });
+    await wait(900);
+    if (q.errs.length) derr.push(d + ': ' + q.errs[0]);
+    await q.close();
+  }
+  check('every demonstration plays in Learn without errors (' + demos.length + ')', !derr.length, derr.join(' | '));
+  await p.close();
+}
+
+/* ---------- 2. every pictured term can be found in Practice ---------- */
+{
+  const p = await page();
+  const report = await p.evaluate(async () => {
+    const out = { missing: [], textOnly: [] };
+    const host = document.createElement('div'); document.body.appendChild(host); host.style.width = '360px';
+    const terms = __kelvin.C.terms.filter(t => t.demo);
+    for (const d of [...new Set(terms.map(t => t.demo))]) {
+      const st = await __kelvin.mountDemo(host, d, { mode: 'practice', setup: {}, labels: true });
+      st.hideNames(st.demo.parts.map(p => p.en).concat(terms.filter(t => t.demo === d).map(t => t.en)));
+      for (const t of terms.filter(x => x.demo === d)) {
+        const els = [...host.querySelectorAll('[data-part="' + t.part + '"]')];
+        if (!els.length) { out.missing.push(t.id); continue; }
+        /* something visible that is not a hidden word: a shape with a size, or a word still shown */
+        const vis = els.some(e => [e, ...e.querySelectorAll('*')].some(x => {
+          if (x.classList.contains('hit') || x.classList.contains('gone') || x.closest('.gone')) return false;
+          if (x.tagName === 'g') return false;
+          let bb; try { bb = x.getBBox(); } catch (er) { return false; }
+          if (bb.width * bb.height < 4 && !(bb.width > 6 || bb.height > 6)) return false;
+          const cs = getComputedStyle(x);
+          return cs.display !== 'none' && ((cs.fill && cs.fill !== 'none' && cs.fill !== 'transparent' && cs.fill !== 'rgba(0, 0, 0, 0)') || (cs.stroke && cs.stroke !== 'none' && cs.stroke !== 'transparent'));
+        }));
+        if (!vis) out.textOnly.push(t.id + '@' + d + '.' + t.part);
+      }
+      st.destroy();
+    }
+    return out;
+  });
+  check('every pictured term is drawn in Practice', !report.missing.length, report.missing.join(', '));
+  check('no pictured term is an empty shape once names are hidden', !report.textOnly.length, report.textOnly.join(', '));
+  await p.close();
+}
+
+/* ---------- 3. practice modes ---------- */
+async function answerAll(p, mode, right) {
+  await p.evaluate(m => { __kelvin.show('practice'); __kelvin.startSession(m); }, mode);
+  for (let n = 0; n < 40; n++) {
+    await wait(350);
+    const q = await p.evaluate(() => { const c = __kelvin.practice.current(); return c ? { kind: c.kind, part: c.t && c.t.part, id: c.t && c.t.id } : null; });
+    if (!q) break;
+    await p.evaluate(async (q, right) => {
+      const $ = s => document.querySelector(s);
+      const click = el => el && el.click();
+      if (q.kind === 'find') {
+        const sel = right ? '[data-part="' + q.part + '"]' : '[data-part]:not([data-part="' + q.part + '"])';
+        const el = document.querySelector('#qStage ' + sel) || document.querySelector('#qStage [data-part]');
+        el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+        if (!right && __kelvin.practice.current() && __kelvin.practice.current().label) { /* Rebuild: then find it */
+          document.querySelector('#qStage [data-part="' + q.part + '"]').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+        }
+      } else if (q.kind === 'name') {
+        if ($('#nameIn')) { $('#nameIn').value = right ? __kelvin.C.term[q.id].en : 'nonsense'; click($('#nameGo')); }
+        else click([...document.querySelectorAll('#choices button')].find(b => (b.dataset.id === q.id) === right));
+      } else if (q.kind === 'tiles') {
+        const c = __kelvin.practice.current(), want = c.f.solve[c.v];
+        if (right) {
+          /* tap tiles in the order of the stored answer */
+          const { tiles } = await import('./js/engine/expr.js');
+          const sym = n => (c.f.vars[n] ? c.f.vars[n].sym : n);
+          for (const t of tiles(want, sym)) { const b = [...document.querySelectorAll('#pool .tile')].find(x => x.textContent === t.show); click(b); }
+        } else click(document.querySelector('#pool .tile'));
+        click($('#tGo'));
+      } else if (q.kind === 'tf') {
+        const c = __kelvin.practice.current();
+        document.querySelectorAll('#tfList .seg').forEach((seg, k) => click(seg.querySelector('[data-a="' + ((c.set[k].a === right) ? '1' : '0') + '"]')));
+        click($('#tfGo'));
+      } else if (q.kind === 'tf1') {
+        const c = __kelvin.practice.current();
+        click(document.querySelector('[data-a="' + ((c.s.a === right) ? '1' : '0') + '"]'));
+      } else if (q.kind === 'compute') {
+        const pad = __kelvin.practice.pad();
+        const txt = right ? pad.d.ansText.replace(/[\u2009 ]/g, '') : '123456';
+        const m = txt.match(/^(−?)([\d.,]+)(?:×10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+))?$/);
+        const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+        for (const ch of m[2]) __kelvin.practice.press(/\d/.test(ch) ? ch : 'dot');
+        if (m[1]) __kelvin.practice.press('neg');
+        if (m[3]) { __kelvin.practice.press('exp'); for (const ch of m[3]) { if (ch === '⁻') __kelvin.practice.press('neg'); else __kelvin.practice.press(String(SUP.indexOf(ch))); } }
+        __kelvin.practice.press('go');
+      }
+    }, q, right);
+    await wait(150);
+    await p.evaluate(() => { const b = document.getElementById('qNext'); if (b) b.click(); });
+    if (mode === 'sprint' && n > 6) break;
+  }
+  await wait(400);
+  return p.evaluate(() => ({ done: !!document.querySelector('#sesAgain'), text: document.getElementById('sesBody').textContent.slice(0, 80), ses: __kelvin.practice.ses() }));
+}
+{
+  const p = await page();
+  for (const mode of ['find', 'name', 'label', 'tiles', 'tf', 'compute', 'review']) {
+    const r = await answerAll(p, mode, true);
+    const right = /(\d+) of (\d+) right|All (\d+) parts in \d+ s, 0 wrong/.exec(r.text);
+    const perfect = right && (right[3] || right[1] === right[2]);
+    check(`${mode}: answered right, every answer is judged right`, r.done && !!perfect, r.text);
+  }
+  for (const mode of ['find', 'name', 'tiles', 'tf', 'compute']) {
+    const r = await answerAll(p, mode, false);
+    check(`${mode}: answered wrong, judged wrong`, r.done && /^Done0 of/.test(r.text), r.text);
+  }
+  await p.evaluate(() => { __kelvin.S().cfg.typeNames = true; });
+  const t = await answerAll(p, 'name', true);
+  check('name: typing the term (setting on)', t.done && /(\d+) of \1 right/.test(t.text), t.text);
+  await p.evaluate(() => { __kelvin.S().cfg.typeNames = false; __kelvin.S().cfg.decimal = 'comma'; });
+  const c = await answerAll(p, 'compute', true);
+  check('compute with the decimal comma', c.done && /(\d+) of \1 right/.test(c.text), c.text);
+  await p.evaluate(() => { __kelvin.S().cfg.decimal = 'point'; });
+  /* lesson practice for every lesson builds questions */
+  const empty = await p.evaluate(() => __kelvin.C.lessons.filter(l => !__kelvin.practice.build('lesson', { lesson: l.id }).length).map(l => l.id));
+  check('every lesson has questions to practise', !empty.length, empty.join(', '));
+  /* the sprint runs and stops */
+  await p.evaluate(() => { __kelvin.show('practice'); __kelvin.startSession('sprint'); });
+  await wait(1500);
+  check('sprint starts with a clock', await p.evaluate(() => /\d+ s/.test(document.getElementById('sesMeta').textContent)));
+  check('no page errors in practice', !p.errs.length, p.errs.slice(0, 3).join(' | '));
+  /* saved in IndexedDB */
+  await wait(500);
+  const saved = await p.evaluate(() => __kelvin.saved('phys.stats'));
+  check('progress is saved in IndexedDB (physics-practice-1)', !!saved && saved.length > 10 && (await p.evaluate(() => __kelvin.storeMode())) === 'idb');
+  await p.close();
+}
+
+/* ---------- 4. reference, printing, progress, backup, small screen ---------- */
+{
+  const p = await page(BASE, { width: 320, height: 640 });
+  await p.evaluate(() => __kelvin.show('ref'));
+  const rows = await p.evaluate(() => document.querySelectorAll('#refBody tr.rowlink').length);
+  check('Formulas tab lists every formula', rows === (await p.evaluate(() => __kelvin.C.formulas.length)), String(rows));
+  await p.evaluate(() => document.querySelector('#refSeg [data-k="terms"]').click());
+  await p.evaluate(() => { const i = document.getElementById('termSearch'); i.value = 'nội năng'; i.dispatchEvent(new Event('input')); });
+  const found = await p.evaluate(() => document.querySelectorAll('#refBody .term-row').length);
+  check('Terms search finds Vietnamese terms', found >= 1, String(found));
+  await p.evaluate(() => document.querySelector('#refSeg [data-k="rules"]').click());
+  check('Rules tab lists rules', (await p.evaluate(() => document.querySelectorAll('#refBody .card').length)) === (await p.evaluate(() => __kelvin.C.rules.length)));
+  const sheets = await p.evaluate(() => ['formulas', 'terms', 'rules', 'problems'].map(k => __kelvin.sheetHtml(k, 42).length));
+  check('the four printed sheets are built', sheets.every(n => n > 500), sheets.join(','));
+  const same = await p.evaluate(() => __kelvin.sheetHtml('problems', 42) === __kelvin.sheetHtml('problems', 42));
+  check('a problem sheet is the same for the same sheet number', same);
+  await p.evaluate(() => __kelvin.show('progress'));
+  check('concept map draws every lesson', (await p.evaluate(() => document.querySelectorAll('.cmap .node').length)) === (await p.evaluate(() => __kelvin.C.lessons.length)));
+  const wide = await p.evaluate(() => [...document.querySelectorAll('.screen.on *')].filter(e => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest('.chips')).map(e => e.tagName + '.' + e.className).slice(0, 5));
+  check('nothing sticks out at 320 px (Progress)', !wide.length, wide.join(', '));
+  await p.evaluate(() => __kelvin.openLesson(__kelvin.C.lessons[0].id));
+  await wait(300);
+  const wide2 = await p.evaluate(() => [...document.querySelectorAll('.screen.on *')].filter(e => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest('.chips')).map(e => e.tagName + '.' + e.className).slice(0, 5));
+  check('nothing sticks out at 320 px (a lesson)', !wide2.length, wide2.join(', '));
+  /* backup round trip */
+  const ok = await p.evaluate(async () => {
+    const b = __kelvin.backupData(); b.data['phys.best'] = { 'sprint:all': { score: 99 } };
+    __kelvin.importBackup(JSON.stringify(b));
+    document.getElementById('bkYes').click();
+    return __kelvin.S().best['sprint:all'].score === 99;
+  });
+  check('a backup imports', ok);
+  check('no page errors in reference and progress', !p.errs.length, p.errs.slice(0, 3).join(' | '));
+  await p.close();
+}
+
+/* ---------- 5. offline cache and updates, on a copy of the app with its own server ---------- */
+{
+  const dir = mkdtempSync(join(tmpdir(), 'kelvin-'));
+  cpSync(ROOT, join(dir, 'PHYSICS-PRACTICE-1'), { recursive: true, filter: s => !/node_modules|\.git/.test(s) });
+  const port = 8800 + Math.floor(Math.random() * 100);
+  const srv = spawn('python3', ['-m', 'http.server', String(port)], { cwd: dir, stdio: 'ignore' });
+  await wait(800);
+  const url = `http://localhost:${port}/PHYSICS-PRACTICE-1/`;
+  const ctx = await browser.createBrowserContext();
+  const p = await ctx.newPage();
+  p.errs = []; p.on('pageerror', e => p.errs.push(String(e)));
+  await p.goto(url, { waitUntil: 'networkidle0' });
+  /* another app on the same site keeps its cache */
+  await p.evaluate(() => caches.open('arithmetic-training-1-drill-v25').then(c => c.put('/Arithmetic-Training-1/x', new Response('x'))));
+  await p.waitForFunction('navigator.serviceWorker.controller || navigator.serviceWorker.ready.then(() => true)', { timeout: 15000 });
+  await p.reload({ waitUntil: 'networkidle0' });
+  const keys = await p.evaluate(() => caches.keys());
+  check('the cache is physics-practice-1-kelvin-v1', keys.includes('physics-practice-1-kelvin-v1'), keys.join(','));
+  const sw = readFileSync(join(ROOT, 'sw.js'), 'utf8');
+  const shellOk = await p.evaluate(async () => { const c = await caches.open('physics-practice-1-kelvin-v1'); return (await c.keys()).length; });
+  check('every SHELL file is cached', shellOk >= (sw.match(/^  '\.\//gm) || []).length, String(shellOk));
+  /* offline */
+  await p.setOfflineMode(true);
+  await p.reload({ waitUntil: 'domcontentloaded' });
+  await p.waitForFunction('window.__kelvin && window.__kelvin.C.ready', { timeout: 15000 }).catch(() => {});
+  const off = await p.evaluate(() => !!(window.__kelvin && __kelvin.C.ready && __kelvin.C.lessons.length));
+  check('works offline', off);
+  if (off) { await p.evaluate(() => __kelvin.openLesson(__kelvin.C.lessons.find(l => l.demo === 'd17').id)); await wait(400); }
+  check('a demonstration loads offline', off && await p.evaluate(() => document.querySelectorAll('#lessonStage [data-part]').length > 0));
+  await p.setOfflineMode(false);
+  /* a new version waits for Update, then the old cache goes and the other app's stays */
+  const f = join(dir, 'PHYSICS-PRACTICE-1');
+  writeFileSync(join(f, 'sw.js'), readFileSync(join(f, 'sw.js'), 'utf8').replace("'kelvin-v1'", "'kelvin-v1-test'"));
+  writeFileSync(join(f, 'js/engine/core.js'), readFileSync(join(f, 'js/engine/core.js'), 'utf8').replace("'kelvin-v1'", "'kelvin-v1-test'"));
+  await p.reload({ waitUntil: 'networkidle0' });
+  await p.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update()));
+  await p.waitForFunction('!document.getElementById("update").hidden', { timeout: 20000 }).catch(() => {});
+  const bar = await p.evaluate(() => !document.getElementById('update').hidden);
+  check('a new version shows "A new version of Kelvin is ready"', bar);
+  if (bar) {
+    await Promise.all([p.waitForNavigation({ waitUntil: 'networkidle0', timeout: 20000 }).catch(() => {}), p.click('#updateBtn')]);
+    await p.waitForFunction('window.__kelvin', { timeout: 15000 }).catch(() => {});
+    const v = await p.evaluate(() => window.__kelvin && __kelvin.version);
+    const k2 = await p.evaluate(() => caches.keys());
+    check('Update switches to the new version', v === 'kelvin-v1-test', String(v));
+    check('the old Kelvin cache is gone, the other app\'s cache is kept', !k2.includes('physics-practice-1-kelvin-v1') && k2.includes('arithmetic-training-1-drill-v25') && k2.includes('physics-practice-1-kelvin-v1-test'), k2.join(','));
+  }
+  check('manifest id is /PHYSICS-PRACTICE-1/', JSON.parse(readFileSync(join(ROOT, 'manifest.json'), 'utf8')).id === '/PHYSICS-PRACTICE-1/');
+  check('VERSION matches in sw.js and core.js', /const VERSION = 'kelvin-v1'/.test(sw) && /VERSION = 'kelvin-v1'/.test(readFileSync(join(ROOT, 'js/engine/core.js'), 'utf8')));
+  await ctx.close();
+  srv.kill();
+}
+await browser.close();
+const fails = results.filter(r => !r.ok);
+console.log(`\n${results.length - fails.length} of ${results.length} checks passed`);
+process.exit(fails.length ? 1 : 0);

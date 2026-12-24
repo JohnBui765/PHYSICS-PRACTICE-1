@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelvin demo lab (tests only)</title>
+<link rel="icon" href="../icon-192.png">
+<link rel="stylesheet" href="../css/app.css">
+<style>body{position:static;overflow:auto;touch-action:auto}html{overflow:auto} .lab{max-width:520px;margin:0 auto;padding:12px} #log{font:12px monospace;white-space:pre-wrap}</style>
+</head><body>
+<div class="lab"><h3 id="title"></h3><div id="host"></div><p id="log"></p></div>
+<script type="module">
+/* Opens one demonstration on its own: demo-lab.html?id=d08&mode=learn|practice&setup={json}&hl=partId
+   Used by the tests and while writing a demonstration. window.__lab gives the stage. */
+import { mountDemo } from '../js/ui/stage.js';
+const q = new URLSearchParams(location.search);
+const id = q.get('id') || 'd08', mode = q.get('mode') || 'learn';
+const setup = q.get('setup') ? JSON.parse(q.get('setup')) : {};
+const log = m => { document.getElementById('log').textContent += m + '\n'; };
+window.__errors = [];
+window.addEventListener('error', e => window.__errors.push(String(e.message)));
+mountDemo(document.getElementById('host'), id, { mode, setup, labels: q.get('labels') !== '0', onPart: p => log('tap: ' + p) }).then(stage => {
+  document.getElementById('title').textContent = stage.demo.id + ' · ' + stage.demo.name + ' (' + mode + ')';
+  if (q.get('hl')) stage.highlight(q.get('hl'), q.get('style') || 'ping');
+  window.__lab = { stage, parts: stage.demo.parts.map(p => p.id), shown: () => stage.shown() };
+}).catch(e => { window.__errors.push(String(e && e.stack || e)); log('ERROR ' + e); });
+</script></body></html>
