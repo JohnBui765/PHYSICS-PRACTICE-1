@@ -5,15 +5,11 @@
    A new version installs quietly, then waits: the page shows "A new version of Kelvin is ready" and the new
    worker takes over only when the owner taps Update (the page posts 'skipWaiting'). */
 const PREFIX = 'physics-practice-1-';
-const VERSION = 'kelvin-v2';
+const VERSION = 'kelvin-v3';
 const CACHE = PREFIX + VERSION;
 const SHELL = [
   './',
   './index.html',
-  './manifest.json',
-  './icon-192.png',
-  './icon-512.png',
-  './icon-512-maskable.png',
   './apple-touch-icon.png',
   './css/app.css',
   './data/say-mistakes.txt',
@@ -36,6 +32,9 @@ const SHELL = [
   './fonts/be-vietnam-pro-vietnamese-400-normal.woff2',
   './fonts/be-vietnam-pro-vietnamese-600-normal.woff2',
   './fonts/be-vietnam-pro-vietnamese-700-normal.woff2',
+  './icon-192.png',
+  './icon-512-maskable.png',
+  './icon-512.png',
   './js/demos/d01-zoom.js',
   './js/demos/d02-ruler.js',
   './js/demos/d03-vectors.js',
@@ -63,14 +62,37 @@ const SHELL = [
   './js/engine/srs.js',
   './js/engine/words.js',
   './js/main.js',
+  './js/real/index.js',
+  './js/real/r01.js',
+  './js/real/r02.js',
+  './js/real/r03.js',
+  './js/real/r04.js',
+  './js/real/r05.js',
+  './js/real/r06.js',
+  './js/real/r07.js',
+  './js/real/r08.js',
+  './js/real/r09.js',
+  './js/real/r10.js',
+  './js/real/r11.js',
+  './js/real/r12.js',
+  './js/real/r13.js',
+  './js/real/r14.js',
+  './js/real/r15.js',
+  './js/real/r16.js',
+  './js/real/r17.js',
+  './js/real/r18.js',
+  './js/real/r19.js',
+  './js/real/rkit.js',
   './js/ui/learn.js',
   './js/ui/practice.js',
   './js/ui/progress.js',
+  './js/ui/reallife.js',
   './js/ui/reference.js',
   './js/ui/speech.js',
   './js/ui/stage.js',
   './js/ui/ui.js',
-  './js/ui/wordlist.js'
+  './js/ui/wordlist.js',
+  './manifest.json'
 ];
 
 self.addEventListener('install', e => {

@@ -368,3 +368,61 @@ in the third second|prep phr|trong giây thứ ba|Only the one second from t = 2
   ex: How far does the ball fall in the third second?
   means: s(3 s) − s(2 s)
   note: Compare "in the first 3 seconds": that is s(3 s) − s(0).
+
+## In real life
+reaction time|n phr|thời gian phản xạ|The time between seeing a danger and starting to act, for example pressing the brake.|riˈækʃn taɪm
+  real: r02
+  vi: Khoảng thời gian từ lúc nhìn thấy nguy hiểm đến lúc bắt đầu phản ứng, ví dụ đạp phanh.
+  ex: During the reaction time the motorbike keeps moving at full speed.
+thinking distance|n phr|quãng đường phản xạ|The distance a vehicle travels during the driver's reaction time, before the brakes work.|ˈθɪŋkɪŋ ˌdɪstəns
+  real: r02
+  vi: Quãng đường xe đi được trong thời gian phản xạ của người lái, trước khi phanh có tác dụng.
+  ex: At 10 m/s, a reaction time of 1 s gives a thinking distance of 10 m.
+braking distance|n phr|quãng đường hãm phanh|The distance a vehicle travels from the moment the brakes work until it stops.|ˈbreɪkɪŋ ˌdɪstəns
+  id: braking-distance-real
+  real: r02
+  vi: Quãng đường xe đi được từ lúc phanh bắt đầu có tác dụng cho đến khi xe dừng hẳn.
+  ex: Twice the speed needs four times the braking distance.
+stop line|n phr|vạch dừng|The white line across a road where vehicles must stop at a red light.|ˈstɒp laɪn
+  real: r02
+  vi: Vạch sơn trắng kẻ ngang đường, nơi xe phải dừng lại khi đèn đỏ.
+  ex: The motorbike comes to rest just before the stop line.
+  us: ˈstɑːp laɪn
+drop tower|n phr|tháp rơi tự do|A theme-park ride in which riders are lifted up a tall tower and then dropped.|ˈdrɒp ˌtaʊə
+  real: r03
+  vi: Trò chơi ở công viên giải trí: người chơi được kéo lên một tháp cao rồi thả rơi xuống.
+  ex: On the drop tower the gondola falls freely for about 3 s.
+  us: ˈdrɑːp ˌtaʊər
+gondola|n|cabin (ghế) chở người chơi|The part of a ride, or of a cable car, that people sit or stand in.|ˈɡɒndələ
+  real: r03
+  vi: Bộ phận của trò chơi hoặc cáp treo, nơi người ngồi hoặc đứng.
+  ex: The gondola is held at the top for a few seconds and then released.
+  us: ˈɡɑːndələ
+eddy current|n phr|dòng điện xoáy (dòng điện Foucault)|An electric current made inside a piece of metal when it moves near a magnet.|ˈedi ˌkʌrənt
+  real: r03
+  vi: Dòng điện cảm ứng xuất hiện bên trong khối kim loại khi nó chuyển động gần nam châm; dòng này tạo lực cản chuyển động.
+  ex: Eddy currents in the metal fins slow the gondola without touching it.
+  us: ˈedi ˌkɜːrənt
+fin|n|cánh tản (lá kim loại)|A thin flat piece of metal that sticks out from a machine or a vehicle.|fɪn
+  real: r03
+  vi: Lá kim loại mỏng, phẳng gắn nhô ra từ máy móc hoặc xe; ở tháp rơi, lá này chạy giữa các nam châm để hãm.
+  ex: Copper fins on the gondola pass between the magnets on the tower.
+sprinkler|n|vòi phun tưới (béc tưới)|A device that sprays water over grass or plants.|ˈsprɪŋklə
+  real: r04
+  vi: Thiết bị phun nước để tưới cỏ hoặc cây trồng.
+  ex: Each sprinkler throws its water as far as the next one.
+  us: ˈsprɪŋklər
+nozzle|n|đầu phun, vòi phun|The narrow end of a pipe or hose, where a liquid or gas comes out.|ˈnɒzl
+  real: r04
+  vi: Đầu hẹp ở cuối ống hoặc vòi, nơi chất lỏng hoặc chất khí phun ra.
+  ex: The water leaves the nozzle at an angle α above the ground.
+  us: ˈnɑːzl
+jet|n|tia (nước, khí)|A fast, narrow stream of liquid or gas forced out of a small opening.|dʒet
+  real: r04
+  vi: Dòng chất lỏng hoặc chất khí nhỏ, mạnh, phun ra từ một lỗ hẹp.
+  ex: The jet rises, slows and falls in a curve.
+droplet|n|giọt nhỏ|A very small drop of liquid.|ˈdrɒplət
+  real: r04
+  vi: Giọt chất lỏng rất nhỏ.
+  ex: Fine droplets are easily blown away by the wind.
+  us: ˈdrɑːplət

@@ -368,3 +368,105 @@ a rise in temperature|n phr|độ tăng nhiệt độ|How much hotter something 
   ex: A rise in temperature of 15 °C takes 63 000 J for 1 kg of water.
   us: ə ˈraɪz ɪn ˈtemprətʃər
   means: ΔT = t₂ − t₁, a change (the same number in K and in °C), not the final temperature
+
+## In real life
+refrigerant|n|chất làm lạnh, môi chất lạnh|A substance that carries heat round a cooling machine.|rɪˈfrɪdʒərənt
+  real: r13
+  vi: Chất lưu chuyển trong máy lạnh, mang nhiệt từ trong phòng ra ngoài.
+  ex: The refrigerant takes in heat inside the room and gives it out outside.
+compressor|n|máy nén|A machine that squeezes a gas into a smaller volume.|kəmˈpresə
+  real: r13
+  vi: Bộ phận nén khí lại, làm áp suất và nhiệt độ của khí tăng.
+  ex: The compressor does work on the gas, so its temperature rises.
+  us: kəmˈpresər
+condenser|n|dàn nóng, dàn ngưng|The part where a gas gives out heat and turns into a liquid.|kənˈdensə
+  real: r13
+  vi: Bộ phận ở đó khí toả nhiệt và ngưng tụ thành chất lỏng.
+  ex: A fan blows outside air over the condenser to carry the heat away.
+  us: kənˈdensər
+evaporator|n|dàn lạnh, dàn bay hơi|The part where a liquid takes in heat and turns into a gas.|ɪˈvæpəreɪtə
+  real: r13
+  vi: Bộ phận ở đó chất lỏng thu nhiệt và bay hơi thành khí.
+  ex: Room air is cooled as it passes over the evaporator.
+  us: ɪˈvæpəreɪtər
+heat load|n phr|tải nhiệt|All the heat that comes into a room and must be removed.|ˈhiːt ləʊd
+  real: r13
+  vi: Tổng nhiệt lượng đi vào phòng mà máy lạnh phải lấy ra.
+  ex: Sunny windows and people add to the heat load of a room.
+humidity|n|độ ẩm|The amount of water vapour in the air.|hjuːˈmɪdəti
+  real: r12
+  vi: Lượng hơi nước có trong không khí.
+  ex: On days of high humidity, washing takes much longer to dry.
+  family: humidity (noun) · humid (adjective)
+water vapour|n phr|hơi nước|Water in the form of a gas.|ˈwɔːtə ˌveɪpə
+  real: r12
+  vi: Nước ở thể khí, thường không nhìn thấy được.
+  ex: The escaped molecules form water vapour, which the breeze carries away.
+  us: ˈwɑːtər ˌveɪpər
+  note: US spelling: water vapor.
+  also: water vapor
+breeze|n|gió nhẹ|A light, gentle wind.|briːz
+  real: r12
+  vi: Làn gió nhẹ và dễ chịu.
+  ex: A breeze brings drier air past the wet shirt.
+clothes peg|n phr|kẹp phơi quần áo|A small clip that holds wet clothes on a washing line.|ˈkləʊðz peɡ
+  real: r12
+  vi: Chiếc kẹp nhỏ giữ quần áo ướt trên dây phơi.
+  ex: Each shirt is held on the line by two clothes pegs.
+  us: ˈkloʊðz peɡ
+  note: US: clothespin.
+damp|adj|ẩm, ẩm ướt|Slightly wet, often in an unpleasant way.|dæmp
+  real: r12
+  vi: Hơi ướt, thường gây cảm giác khó chịu.
+  ex: Clothes dried in a closed room can leave the walls damp.
+  family: damp (adjective, noun) · dampness (noun)
+thermostat|n|bộ điều nhiệt, rơ-le nhiệt|A device that switches a heater on or off when it senses a set temperature.|ˈθɜːməstæt
+  real: r14
+  vi: Bộ phận cảm nhận nhiệt độ và tự động bật hoặc tắt bộ phận đun khi đạt đến nhiệt độ đã đặt.
+  ex: When the pan gets hotter than 100 °C, the thermostat switches the cooker to Keep warm.
+  us: ˈθɜːrməstæt
+heating plate|n phr|mâm nhiệt|The flat electric heater under the pan of a rice cooker.|ˈhiːtɪŋ pleɪt
+  real: r14
+  vi: Bộ phận đun bằng điện dạng tấm phẳng nằm dưới đáy nồi cơm điện.
+  ex: The heating plate passes heat to the bottom of the inner pan.
+inner pan|n phr|lòng nồi|The removable metal pot inside a rice cooker that holds the rice and water.|ˌɪnə ˈpæn
+  real: r14
+  vi: Chiếc nồi kim loại có thể lấy ra, đặt bên trong nồi cơm điện để đựng gạo và nước.
+  ex: The thermostat presses against the bottom of the inner pan.
+  us: ˌɪnər ˈpæn
+steam vent|n phr|van thoát hơi|A small opening in a lid that lets steam escape.|ˈstiːm vent
+  real: r14
+  vi: Lỗ nhỏ trên nắp nồi cho hơi nước thoát ra ngoài.
+  ex: Keep your hand away from the steam vent while the rice is boiling.
+keep-warm mode|n phr|chế độ giữ ấm|A setting that keeps cooked food warm with very little power.|ˌkiːp ˈwɔːm məʊd
+  real: r14
+  vi: Chế độ dùng rất ít điện để giữ cho thức ăn đã chín luôn ấm.
+  ex: The light changes from Cook to Warm when the cooker goes into keep-warm mode.
+  us: ˌkiːp ˈwɔːrm moʊd
+water heater|n phr|bình nóng lạnh|A tank or device that heats water for a house.|ˈwɔːtə ˌhiːtə
+  real: r15
+  vi: Thiết bị hoặc bình chứa đun nóng nước dùng trong nhà.
+  ex: The water heater keeps its water at about 60 °C.
+  us: ˈwɑːtər ˌhiːtər
+mains water|n phr|nước máy|Water that comes to a building through pipes from the public supply.|ˈmeɪnz ˌwɔːtə
+  real: r15
+  vi: Nước được dẫn đến nhà qua đường ống của hệ thống cấp nước công cộng.
+  ex: Cold mains water is mixed with hot water from the heater.
+  us: ˈmeɪnz ˌwɑːtər
+  note: British. US: city water or tap water.
+thermostatic mixing valve|n phr|van trộn ổn nhiệt|A valve that mixes hot and cold water and keeps the warm water at a set temperature.|ˌθɜːməˌstætɪk ˈmɪksɪŋ vælv
+  real: r15
+  vi: Van trộn nước nóng với nước lạnh và tự giữ nước ra ở nhiệt độ đã đặt.
+  ex: A thermostatic mixing valve keeps the shower at a safe temperature.
+  us: ˌθɜːrməˌstætɪk ˈmɪksɪŋ vælv
+shower head|n phr|vòi sen, bát sen|The part of a shower that the water sprays out of.|ˈʃaʊə hed
+  real: r15
+  vi: Bộ phận của vòi tắm có nhiều lỗ nhỏ để nước phun ra.
+  ex: Warm water at about 40 °C comes out of the shower head.
+  us: ˈʃaʊər hed
+scald|v|làm bỏng (bởi nước nóng, hơi nóng)|To burn the skin with very hot liquid or steam.|skɔːld
+  real: r15
+  vi: Làm cháy da bởi chất lỏng hoặc hơi nước rất nóng.
+  ex: Water at 55 °C can scald a child's skin in a few seconds.
+  us: skɑːld
+  family: scald (verb, noun) · scalding (adjective)

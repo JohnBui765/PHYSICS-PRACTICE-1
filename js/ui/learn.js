@@ -1,5 +1,6 @@
 /* Learn: the six zones as chips (Map Learning's region chips), each zone's lessons, and a lesson built
    around its live picture. Tapping a part of the picture opens its term card. */
+import { NO_REAL } from '../real/index.js';
 import { S, save, today } from '../engine/core.js';
 import { C } from '../engine/content.js';
 import { lessonMastery } from '../engine/mastery.js';
@@ -58,7 +59,7 @@ export async function openLesson(id, focus) {
     <ul class="points">${(l.points || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
     ${terms.length ? `<h3>Terms</h3><div>${terms.map(t => `<button class="tag" type="button" data-t="${esc(t.id)}">${esc(t.en)}</button>`).join('')}</div>` : ''}
     ${formulas.length ? `<h3>Formulas</h3><div>${formulas.map(f => `<button class="fbox" type="button" data-f="${esc(f.id)}" style="border:.5px solid var(--hair)">${mx(f.show)}</button>`).join('')}</div>` : ''}
-    ${rules.map(r => `<h3>Rule</h3><div class="card"><b>${esc(r.name)}</b> <span class="vi">· ${esc(r.vi)}</span><p>${esc(r.statement)}</p><p class="vi">${esc(r.viStatement)}</p><p class="small">${esc(r.when)}</p></div>`).join('')}
+    ${rules.map(r => `<h3>Rule</h3><div class="card"><b>${esc(r.name)}</b> <span class="vi">· ${esc(r.vi)}</span><p>${esc(r.statement)}</p><p class="vi">${esc(r.viStatement)}</p><p class="small">${esc(r.when)}</p>${NO_REAL.includes(r.id) ? '' : `<div class="btnrow"><button class="btn small" type="button" data-real-rule="${esc(r.id)}">In real life ›</button></div>`}</div>`).join('')}
     <div class="btnrow"><button class="btn primary" type="button" id="lessonPractise">Practise this lesson</button></div>`;
   $('#lessonText').querySelectorAll('[data-t]').forEach(b => b.onclick = () => {
     const t = C.term[b.dataset.t];

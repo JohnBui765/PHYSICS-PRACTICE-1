@@ -374,3 +374,65 @@ has an efficiency of|v phr|có hiệu suất là|Gives the useful share of the e
   vi: Cho biết phần năng lượng có ích tính theo phần trăm.
   ex: The motor has an efficiency of 80%, so 20% of the energy is wasted.
   means: write H as a decimal (80% → H = 0.8), then A_useful = H × A_total
+
+## In real life
+regenerative braking|n phr|phanh tái sinh|Braking in which the motor works as a generator and sends energy back to the battery.|rɪˌdʒenərətɪv ˈbreɪkɪŋ
+  real: r09
+  vi: Cách phanh trong đó động cơ chạy như một máy phát điện và nạp năng lượng trở lại ắc quy.
+  ex: Regenerative braking turns some of the scooter's kinetic energy back into electrical energy.
+hub motor|n phr|động cơ gắn trong bánh xe|An electric motor built into the centre of a wheel.|ˈhʌb ˌməʊtə
+  real: r09
+  vi: Động cơ điện đặt ngay trong trục bánh xe, làm bánh quay trực tiếp mà không cần xích.
+  ex: The hub motor in the back wheel pushes the scooter forward.
+  us: ˈhʌb ˌmoʊtər
+cruise|v|chạy đều|To travel at a steady speed.|kruːz
+  real: r09
+  vi: Chuyển động với tốc độ ổn định, không tăng tốc cũng không giảm tốc.
+  ex: The scooter cruises at 20 km/h, so its kinetic energy stays the same.
+  family: cruise (verb, noun) · cruising (adjective)
+brake pad|n phr|má phanh|A block that presses on a wheel or disc and slows it down by friction.|ˈbreɪk pæd
+  real: r09
+  vi: Miếng vật liệu ép vào đĩa phanh hoặc vành bánh, làm bánh quay chậm lại nhờ lực ma sát.
+  ex: At low speed the brake pads finish the stop and get hot.
+roller coaster|n phr|tàu lượn siêu tốc|A fairground ride with small cars that run fast up and down a steep track.|ˈrəʊlə ˌkəʊstə
+  real: r10
+  vi: Trò chơi ở công viên giải trí, gồm các toa nhỏ chạy rất nhanh lên xuống trên một đường ray dốc.
+  ex: A roller coaster has no engine on the train; gravity does the work after the first hill.
+  us: ˈroʊlər ˌkoʊstər
+chain lift|n phr|xích kéo|A moving chain that pulls a roller coaster train up the first hill.|ˈtʃeɪn lɪft
+  real: r10
+  vi: Dây xích chuyển động do động cơ kéo, đưa đoàn tàu lượn lên con dốc đầu tiên.
+  ex: The chain lift does work on the train, so its potential energy grows.
+crest|n|đỉnh dốc|The top of a hill or slope.|krest
+  real: r10
+  vi: Điểm cao nhất của một con dốc hay quả đồi.
+  ex: At the crest of the first hill the train moves slowly and its potential energy is greatest.
+magnetic brake|n phr|phanh từ|A brake that uses magnets to slow a moving train without touching it.|mæɡˌnetɪk ˈbreɪk
+  real: r10
+  vi: Loại phanh dùng nam châm để làm đoàn tàu chậm lại mà không cần chạm vào nó.
+  ex: Magnetic brakes at the end of the ride turn the train's kinetic energy into heat.
+reservoir|n|hồ chứa|A large lake, often made by building a dam, where water is stored.|ˈrezəvwɑː
+  real: r11
+  vi: Hồ lớn, thường được tạo ra khi đắp đập, dùng để tích trữ nước.
+  ex: The water in the reservoir stores gravitational potential energy.
+  us: ˈrezərvwɑːr
+penstock|n|đường ống áp lực|A large pipe that carries water from a reservoir down to the turbines.|ˈpenstɒk
+  real: r11
+  vi: Ống lớn dẫn nước từ hồ chứa xuống tua-bin trong nhà máy thuỷ điện.
+  ex: As the water rushes down the penstock, its potential energy becomes kinetic energy.
+  us: ˈpenstɑːk
+turbine|n|tua-bin|A machine with blades that are turned round by moving water, steam or air.|ˈtɜːbaɪn
+  real: r11
+  vi: Máy có các cánh quạt, được dòng nước, hơi nước hoặc không khí làm quay.
+  ex: The fast water hits the blades of the turbine and makes it spin.
+  us: ˈtɜːrbaɪn
+generator|n|máy phát điện|A machine that changes the energy of a turning shaft into electrical energy.|ˈdʒenəreɪtə
+  real: r11
+  vi: Máy biến năng lượng của trục quay thành điện năng.
+  ex: The turbine turns the generator, which produces electricity.
+  us: ˈdʒenəreɪtər
+power grid|n phr|lưới điện|The network of power lines that carries electricity from power stations to homes and factories.|ˈpaʊə ɡrɪd
+  real: r11
+  vi: Mạng lưới đường dây truyền tải điện từ các nhà máy điện đến nhà ở và nhà máy.
+  ex: Transformers raise the voltage before the electricity is sent into the power grid.
+  us: ˈpaʊər ɡrɪd

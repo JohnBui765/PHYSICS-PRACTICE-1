@@ -16,6 +16,7 @@ Map Learning's look (MAP-LEARNING: warm paper, Atlat pastels, frosted cards, chi
 - `js/ui/` — `ui.js` (screens, sheet, toast, haptics, term card, `esc`, `mx`), `stage.js` (mounts a demonstration,
   parts, highlights), `learn.js`, `practice.js`, `reference.js` (Formulas tab and printed sheets), `progress.js`,
   `wordlist.js` (Words tab, search, word tours, How to say it), `speech.js` (Drill's voice ranking, the speakers)
+- `js/real/` — In real life: `rkit.js` (its header is the contract), `index.js` (the list), `r01`–`r19` (one everyday process per law)
 - `js/demos/` — `kit.js` (colours, SVG helpers, controls, loop: its header is the contract for a demonstration) and
   `d01-zoom.js` … `d18-pressure.js`, loaded when first needed (`DEMO_FILES` in `stage.js`)
 - `data/zone-*.json` — the six zones' lessons, formulas, rules and problems. Schema: `CONTENT.md`

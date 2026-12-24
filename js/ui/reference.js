@@ -5,10 +5,15 @@ import { deal } from '../engine/check.js';
 import { GROUPS, listDef } from '../engine/words.js';
 import { $, esc, mx, onShow, openSheet, closeSheet, tintOf, show } from './ui.js';
 import { openLesson, openFormula, prettyExpr } from './learn.js';
+import { R, loadReal, listHtml } from './reallife.js';
+import { NO_REAL } from '../real/index.js';
+/* the button under a rule card that opens its everyday process */
+export const realBtn = r => NO_REAL.includes(r.id) ? '' : `<div class="btnrow"><button class="btn small" type="button" data-real-rule="${esc(r.id)}">In real life${R.byRule[r.id] ? ': ' + esc(R.byRule[r.id].title.replace(/^How /, 'how ')) : ''} ›</button></div>`;
 
 let seg = 'formulas', zone = 'all', query = '';
 const zonesIn = () => C.zones.filter(z => zone === 'all' || z.id === zone);
 
+export function setRefSeg(k) { seg = k; }
 function paintRef() {
   document.querySelectorAll('#refSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === seg)));
   $('#refChips').innerHTML = `<button class="chip" type="button" data-z="all" aria-pressed="${zone === 'all'}">All</button>` +
@@ -19,10 +24,14 @@ function paintRef() {
     body.innerHTML = zonesIn().map(z => `<h3>${esc(z.name)} · ${esc(z.vi)}</h3><table class="ftab">${C.formulas.filter(f => f.zone === z.id).map(f =>
       `<tr class="rowlink" data-f="${esc(f.id)}"><td class="fshow">${mx(f.show)}</td><td>${esc(f.name)}<div class="small">${esc(f.vi)}</div></td></tr>`).join('')}</table>`).join('');
     body.querySelectorAll('[data-f]').forEach(r => r.onclick = () => formulaCard(C.formula[r.dataset.f]));
+  } else if (seg === 'real') {
+    body.innerHTML = '<p class="small">One everyday process for each law, drawn like an IELTS Writing Task 1 process map. The stage where the law does its work glows yellow.</p>' + listHtml(zone);
+    if (!R.list.length) loadReal().then(() => { if (seg === 'real') paintRef(); });
   } else {
     body.innerHTML = zonesIn().map(z => `<h3>${esc(z.name)} · ${esc(z.vi)}</h3>` + C.rules.filter(r => r.zone === z.id).map(r => `<div class="card">
       <b>${esc(r.name)}</b> <span class="vi">· ${esc(r.vi)}</span><p>${esc(r.statement)}</p><p class="vi">${esc(r.viStatement)}</p>
-      <p class="small"><b>When:</b> ${esc(r.when)}</p>${(r.traps || []).length ? `<p class="small"><b>Watch out:</b> ${r.traps.map(esc).join(' ')}</p>` : ''}</div>`).join('')).join('');
+      <p class="small"><b>When:</b> ${esc(r.when)}</p>${(r.traps || []).length ? `<p class="small"><b>Watch out:</b> ${r.traps.map(esc).join(' ')}</p>` : ''}${realBtn(r)}</div>`).join('')).join('');
+    if (!R.list.length) loadReal().then(() => { if (seg === 'rules') paintRef(); });
   }
 }
 function formulaCard(f) {

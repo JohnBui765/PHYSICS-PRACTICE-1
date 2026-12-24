@@ -15,7 +15,7 @@ export const tintOf = zoneId => TINTS[(C.zone[zoneId] && C.zone[zoneId].tint) ||
 const painters = {};
 export const onShow = (id, fn) => { painters[id] = fn; };
 export let screen = '';
-const TAB_OF = { learn: 'learn', lesson: 'learn', words: 'words', tour: 'words', practice: 'practice', session: 'practice', ref: 'ref', progress: 'progress' };
+const TAB_OF = { learn: 'learn', lesson: 'learn', words: 'words', tour: 'words', practice: 'practice', session: 'practice', ref: 'ref', real: 'ref', progress: 'progress' };
 const leaving = {};
 export const onLeave = (id, fn) => { leaving[id] = fn; };
 export function show(id, arg) {

@@ -351,3 +351,96 @@ the absolute temperature is doubled|phr|nhiệt độ tuyệt đối tăng gấp
   ex: If the absolute temperature is doubled at constant volume, the pressure doubles.
   us: ðiː ˌæbsəluːt ˈtemprətʃər ɪz ˈdʌbld
   means: T₂ = 2T₁ in kelvin: 27 °C (300 K) becomes 600 K = 327 °C, not 54 °C
+
+## In real life
+tyre|n|lốp xe|The thick rubber ring filled with air round the edge of a wheel.|ˈtaɪə
+  real: r16
+  vi: Vòng cao su dày bơm đầy không khí, bọc quanh vành bánh xe.
+  ex: The more air is pumped in, the firmer the tyre becomes.
+  us: ˈtaɪər
+  note: British tyre, American tire.
+  also: tire
+inner tube|n phr|săm xe, ruột xe|The rubber tube inside a tyre that holds the air.|ˌɪnə ˈtjuːb
+  real: r16
+  vi: Ống cao su nằm bên trong lốp, chứa không khí.
+  ex: Even a good inner tube slowly lets air escape.
+  us: ˌɪnər ˈtuːb
+valve|n|van|A small part that lets air or liquid flow one way and stops it flowing back.|vælv
+  real: r16
+  vi: Bộ phận nhỏ chỉ cho khí hoặc chất lỏng đi qua theo một chiều và ngăn nó chảy ngược lại.
+  ex: The valve lets air into the tyre but stops it coming out again.
+inflate|v|bơm căng|To fill something with air or gas so that it becomes bigger and firmer.|ɪnˈfleɪt
+  real: r16
+  vi: Bơm khí vào một vật làm cho nó phồng lên và căng hơn.
+  ex: Inflate the tyre to the pressure printed on its side.
+  family: inflate (verb) · inflation (noun) · inflated (adjective)
+pinch flat|n phr|thủng săm do bị kẹp (lốp non hơi)|A puncture made when a soft tyre is squashed against the rim and the tube is pinched.|ˈpɪntʃ flæt
+  real: r16
+  vi: Lỗ thủng xảy ra khi lốp quá non bị ép mạnh vào vành xe, làm săm bị kẹp và rách.
+  ex: Riding a soft tyre over a kerb can cause a pinch flat.
+syringe|n|ống tiêm, xi-lanh|A plastic tube with a plunger and a needle, used to draw up and give liquid medicine.|səˈrɪndʒ
+  real: r17
+  vi: Ống nhựa có pít-tông và kim, dùng để hút và tiêm thuốc dạng lỏng.
+  ex: The nurse fills the syringe with 2 mL of medicine.
+plunger|n|pít-tông (của ống tiêm)|The part of a syringe that you push in or pull back.|ˈplʌndʒə
+  real: r17
+  vi: Bộ phận của ống tiêm mà ta đẩy vào hoặc kéo ra.
+  ex: When the plunger is pulled back, the trapped air expands and its pressure falls.
+  us: ˈplʌndʒər
+barrel|n|thân ống tiêm|The tube of a syringe that holds the liquid, marked with a scale.|ˈbærəl
+  real: r17
+  vi: Phần ống của ống tiêm chứa chất lỏng, có vạch chia thể tích.
+  ex: The liquid is pushed up into the barrel by the air pressure outside.
+vial|n|lọ thuốc nhỏ|A small glass bottle for liquid medicine, closed with a rubber stopper.|ˈvaɪəl
+  real: r17
+  vi: Lọ thuỷ tinh nhỏ đựng thuốc dạng lỏng, được đậy bằng nút cao su.
+  ex: Nurses push a little air into a vial before they draw up the medicine.
+air bubble|n phr|bọt khí|A small amount of air trapped in a liquid.|ˈeə ˌbʌbl
+  real: r17
+  vi: Một lượng nhỏ không khí bị giữ lại trong chất lỏng.
+  ex: Tap the syringe so that the air bubbles rise to the top.
+  us: ˈer ˌbʌbl
+sky lantern|n phr|đèn trời|A paper lantern with a small flame under it that rises into the sky.|ˈskaɪ ˌlæntən
+  real: r18
+  vi: Chiếc đèn bằng giấy có ngọn lửa nhỏ bên dưới, bay lên trời khi không khí bên trong được đốt nóng.
+  ex: The sky lantern rises because the warm air inside is less dense than the air outside.
+  us: ˈskaɪ ˌlæntərn
+envelope|n|vỏ (khinh khí cầu, đèn trời)|The bag of a balloon or sky lantern that holds the hot air.|ˈenvələʊp
+  real: r18
+  vi: Lớp vỏ bằng giấy hoặc vải của khinh khí cầu hay đèn trời, chứa không khí nóng.
+  ex: The paper envelope cannot stretch, so some warm air is pushed out of the bottom.
+  us: ˈenvəloʊp
+  note: In everyday English an envelope is what you put a letter in.
+buoyancy|n|lực đẩy Ác-si-mét, sức nổi|The upward push of a liquid or gas on an object in it.|ˈbɔɪənsi
+  real: r18
+  vi: Lực đẩy hướng lên của chất lỏng hoặc chất khí lên vật nằm trong nó.
+  ex: When the buoyancy is greater than the lantern's weight, it rises.
+  family: buoyancy (noun) · buoyant (adjective)
+density|n|khối lượng riêng|The mass of one unit of volume of a substance.|ˈdensəti
+  real: r18
+  vi: Khối lượng của một đơn vị thể tích của một chất.
+  ex: Heating the air lowers its density.
+  family: density (noun) · dense (adjective)
+naked flame|n phr|ngọn lửa trần|A flame that is not covered or protected.|ˌneɪkɪd ˈfleɪm
+  real: r18
+  vi: Ngọn lửa không được che chắn hay bảo vệ.
+  ex: A sky lantern carries a naked flame, so it can start a fire where it lands.
+  note: US: open flame.
+pressure cooker|n phr|nồi áp suất|A strong pot with a tightly closed lid that cooks food quickly in steam at high pressure.|ˈpreʃə ˌkʊkə
+  real: r19
+  vi: Nồi chắc chắn có nắp đậy kín, nấu chín thức ăn nhanh nhờ hơi nước ở áp suất cao.
+  ex: In a pressure cooker, water boils at about 120 °C.
+  us: ˈpreʃər ˌkʊkər
+gasket|n|gioăng, vòng đệm cao su|A rubber ring that seals the gap between two parts, such as a lid and a pot.|ˈɡæskɪt
+  real: r19
+  vi: Vòng cao su bịt kín khe hở giữa hai bộ phận, ví dụ giữa nắp và thân nồi.
+  ex: A cracked gasket lets steam escape, so the pressure cannot build up.
+safety valve|n phr|van an toàn|A valve that opens by itself to let out steam or gas when the pressure gets too high.|ˈseɪfti vælv
+  real: r19
+  vi: Van tự mở để xả hơi hoặc khí ra ngoài khi áp suất tăng quá cao.
+  ex: If the main valve is blocked, the safety valve opens.
+airtight|adj|kín hơi, kín khí|Closed so tightly that no air can get in or out.|ˈeətaɪt
+  real: r19
+  vi: Được đóng kín đến mức không khí không thể vào hoặc ra.
+  ex: Once the lid is locked, the pot is airtight, so the gas inside keeps the same volume.
+  us: ˈertaɪt

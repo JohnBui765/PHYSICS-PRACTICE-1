@@ -1,6 +1,30 @@
 # Kelvin — notes
 
-Current release: **kelvin-v2** (`VERSION` in `sw.js` and `js/engine/core.js`; the cache is `physics-practice-1-kelvin-v2`).
+Current release: **kelvin-v3** (`VERSION` in `sw.js` and `js/engine/core.js`; the cache is `physics-practice-1-kelvin-v3`).
+
+## What's in kelvin-v3: In real life
+Why: the owner asked for an everyday application of each law, drawn like an IELTS Writing Task 1 process map, with the law's stage
+highlighted and the risks and benefits when engineers use it well. Plan: `physics-app-assessment/everyday-laws-proposal.md`, approved
+with all picks on 24 December 2026 (19 processes as listed, a section in the Formulas tab, one model paragraph each, all at once).
+
+**Acceptance list**
+- [x] 19 processes, one per law (all rules but "Units and the SI" and "Writing a measured result"), each a module `js/real/rNN.js`
+  following the contract at the top of `js/real/rkit.js`; `js/real/index.js` lists them.
+- [x] Each page: law chip (opens the rule), intro, process map (numbered stages; the law's stage glows yellow with its formula),
+  Play the stages, tap a stage in the picture or the list, the stages in the passive voice, three benefits and three risks with
+  sources, a model IELTS Task 1 paragraph (sequencers and passive verbs marked), the process's words in the list format, practice.
+- [x] Every risk and benefit has a source that was opened and read; notes per process (kept with the build, not in the app).
+- [x] The Formulas tab has a third segment, In real life; every rule card and lesson rule card has an "In real life" button.
+- [x] Three practice modes: Put the stages in order (a cycle may start at any stage), Where does the law apply?, Fill the paragraph
+  (passive verbs). Daily review brings them back once tried.
+- [x] 88 new words in a fifth group per topic, In real life (`real: rNN`), numbered after the first 337 so old numbers stay.
+- [x] Tests: `tests/validate-real.mjs` (the contract, sources, marks, words, SVG: stages, badges, glow, no text under 9.5 px),
+  called by `validate.mjs`; `e2e.mjs` opens all 19 pages at 320 px, Play and tap, the Formulas list, a rule link, the three modes.
+
+## Test results (kelvin-v3)
+- `node tests/validate.mjs`: no errors (425 words; 19 processes).
+- `node tests/e2e.mjs`: 71 of 71 in headless Chrome. Not tested on a real phone.
+
 
 ## What's in kelvin-v2: the Words section
 Why: the owner asked to focus on vocabulary, learning from Drill's SAT vocabulary. Plan: `physics-app-assessment/vocabulary-assessment.md`,

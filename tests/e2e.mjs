@@ -136,6 +136,18 @@ async function answerAll(p, mode, right) {
         const norm = x => x.replace(/\s+/g, ' ').trim();
         const hit = btns.find(b => norm(b.textContent) === norm(want.replace(/_([A-Za-z0-9]+)/g, '$1')));
         click(right ? hit : btns.find(b => b !== hit));
+      } else if (q.kind === 'order') {
+        const c = __kelvin.practice.current(), n = c.pr.stages.length;
+        const seq = right ? [...Array(n).keys()] : [...Array(n).keys()].reverse();
+        for (const i of seq) click(document.querySelector('#oPool [data-i="' + i + '"]'));
+        click($('#oGo'));
+      } else if (q.kind === 'where') {
+        const c = __kelvin.practice.current(), law = c.pr.stages.findIndex(x => x.law);
+        click(document.querySelector('#choices [data-i="' + (right ? law : (law + 1) % c.pr.stages.length) + '"]'));
+      } else if (q.kind === 'fill') {
+        const c = __kelvin.practice.current(), want = [...c.pr.para.matchAll(/\{\{(.+?)\}\}/g)].map(m => m[1])[c.k];
+        const btns = [...document.querySelectorAll('#choices button')], hit = btns.find(b => b.textContent === want);
+        click(right ? hit : btns.find(b => b !== hit));
       } else if (q.kind === 'spell') {
         const c = __kelvin.practice.current();
         $('#spellIn').value = right ? c.t.en.toUpperCase() : 'zzz'; click($('#spellGo'));
@@ -159,13 +171,13 @@ async function answerAll(p, mode, right) {
 }
 {
   const p = await page();
-  for (const mode of ['find', 'name', 'label', 'tiles', 'tf', 'compute', 'meaning', 'spell', 'decode', 'listen', 'review']) {
+  for (const mode of ['find', 'name', 'label', 'tiles', 'tf', 'compute', 'meaning', 'spell', 'decode', 'listen', 'order', 'where', 'fill', 'review']) {
     const r = await answerAll(p, mode, true);
     const right = /(\d+) of (\d+) right|All (\d+) parts in \d+ s, 0 wrong/.exec(r.text);
     const perfect = right && (right[3] || right[1] === right[2]);
     check(`${mode}: answered right, every answer is judged right`, r.done && !!perfect, r.text);
   }
-  for (const mode of ['find', 'name', 'tiles', 'tf', 'compute', 'meaning', 'spell', 'decode']) {
+  for (const mode of ['find', 'name', 'tiles', 'tf', 'compute', 'meaning', 'spell', 'decode', 'order', 'where', 'fill']) {
     const r = await answerAll(p, mode, false);
     check(`${mode}: answered wrong, judged wrong`, r.done && /^Done0 of/.test(r.text), r.text);
   }
@@ -188,6 +200,52 @@ async function answerAll(p, mode, right) {
   await wait(500);
   const saved = await p.evaluate(() => __kelvin.saved('phys.stats'));
   check('progress is saved in IndexedDB (physics-practice-1)', !!saved && saved.length > 10 && (await p.evaluate(() => __kelvin.storeMode())) === 'idb');
+  await p.close();
+}
+
+/* ---------- 3a. In real life: every process opens, draws its stages, plays, and links back ---------- */
+{
+  const p = await page(BASE, { width: 320, height: 640 });
+  await p.evaluate(() => __kelvin.loadReal());
+  const ids = await p.evaluate(() => __kelvin.REAL.list.map(x => x.id));
+  check('In real life has 19 processes', ids.length === 19, ids.join(','));
+  const bad = [];
+  for (const id of ids) {
+    await p.evaluate(id => __kelvin.openReal(id), id);
+    await wait(250);
+    const r = await p.evaluate(() => {
+      const b = document.getElementById('realBody'), svg = b.querySelector('.rfig svg');
+      const st = b.querySelectorAll('.rstages .st').length, g = svg ? svg.querySelectorAll('.rstage').length : 0;
+      const wide = svg ? svg.getBoundingClientRect().width : 0;
+      const over = document.documentElement.scrollWidth > window.innerWidth + 1 || b.scrollWidth > b.clientWidth + 1;
+      return { st, g, wide, over, words: b.querySelectorAll('.wentry').length, law: b.querySelectorAll('.st.law').length, src: b.querySelectorAll('.rsrc a').length };
+    });
+    if (!r.st || r.st !== r.g || r.law !== 1 || r.wide < 260 || r.over || r.words < 3 || r.src < 1) bad.push(id + ' ' + JSON.stringify(r));
+  }
+  check('every process page draws its stages and fits 320 px', !bad.length, bad.join(' | '));
+  /* Play lights the stages one by one; tapping a stage lights it */
+  await p.evaluate(() => __kelvin.openReal('r13'));
+  await wait(250);
+  await p.evaluate(() => document.getElementById('rPlay').click());
+  await wait(300);
+  const on1 = await p.evaluate(() => document.querySelector('#realBody .rstage.on') && document.querySelector('#realBody .rstage.on').dataset.stage);
+  await p.evaluate(() => document.querySelector('#realBody .rstage[data-stage="3"]').dispatchEvent(new MouseEvent('click', { bubbles: true })));
+  const on3 = await p.evaluate(() => document.querySelector('#realBody .rstages .st.on') && document.querySelector('#realBody .rstages .st.on').dataset.s);
+  check('Play lights stage 1, tapping stage 3 lights it in the list', on1 === '1' && on3 === '3', on1 + ' ' + on3);
+  /* the rule card links to its process; the Formulas tab lists them */
+  await p.evaluate(() => { __kelvin.show('ref'); document.querySelector('#refSeg [data-k="real"]').click(); });
+  await wait(200);
+  const listed = await p.evaluate(() => document.querySelectorAll('#refBody [data-real]').length);
+  check('the Formulas tab lists every process under In real life', listed === 19, String(listed));
+  await p.evaluate(() => { document.querySelector('#refSeg [data-k="rules"]').click(); });
+  await wait(200);
+  await p.evaluate(() => document.querySelector('#refBody [data-real-rule="newton-1-law"]').click());
+  await wait(400);
+  const opened = await p.evaluate(() => document.getElementById('real').classList.contains('on') && document.querySelector('#realBody .rtitle').textContent);
+  check('a rule card opens its process', /seat belt/i.test(opened || ''), String(opened));
+  const words = await p.evaluate(() => __kelvin.C.terms.filter(t => t.group === 'In real life'));
+  check('the process words are in Words, numbered after the first 337', words.length >= 57 && words.every(t => t.n > 337), words.length + '');
+  check('no page errors on the In real life pages', !p.errs.length, p.errs.slice(0, 3).join(' | '));
   await p.close();
 }
 
@@ -284,9 +342,9 @@ async function answerAll(p, mode, right) {
   await p.waitForFunction('navigator.serviceWorker.controller || navigator.serviceWorker.ready.then(() => true)', { timeout: 15000 });
   await p.reload({ waitUntil: 'networkidle0' });
   const keys = await p.evaluate(() => caches.keys());
-  check('the cache is physics-practice-1-kelvin-v2', keys.includes('physics-practice-1-kelvin-v2'), keys.join(','));
+  check('the cache is physics-practice-1-kelvin-v3', keys.includes('physics-practice-1-kelvin-v3'), keys.join(','));
   const sw = readFileSync(join(ROOT, 'sw.js'), 'utf8');
-  const shellOk = await p.evaluate(async () => { const c = await caches.open('physics-practice-1-kelvin-v2'); return (await c.keys()).length; });
+  const shellOk = await p.evaluate(async () => { const c = await caches.open('physics-practice-1-kelvin-v3'); return (await c.keys()).length; });
   check('every SHELL file is cached', shellOk >= (sw.match(/^  '\.\//gm) || []).length, String(shellOk));
   /* offline */
   await p.setOfflineMode(true);
@@ -299,8 +357,8 @@ async function answerAll(p, mode, right) {
   await p.setOfflineMode(false);
   /* a new version waits for Update, then the old cache goes and the other app's stays */
   const f = join(dir, 'PHYSICS-PRACTICE-1');
-  writeFileSync(join(f, 'sw.js'), readFileSync(join(f, 'sw.js'), 'utf8').replace("'kelvin-v2'", "'kelvin-v2-test'"));
-  writeFileSync(join(f, 'js/engine/core.js'), readFileSync(join(f, 'js/engine/core.js'), 'utf8').replace("'kelvin-v2'", "'kelvin-v2-test'"));
+  writeFileSync(join(f, 'sw.js'), readFileSync(join(f, 'sw.js'), 'utf8').replace("'kelvin-v3'", "'kelvin-v3-test'"));
+  writeFileSync(join(f, 'js/engine/core.js'), readFileSync(join(f, 'js/engine/core.js'), 'utf8').replace("'kelvin-v3'", "'kelvin-v3-test'"));
   await p.reload({ waitUntil: 'networkidle0' });
   await p.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update()));
   await p.waitForFunction('!document.getElementById("update").hidden', { timeout: 20000 }).catch(() => {});
@@ -311,11 +369,11 @@ async function answerAll(p, mode, right) {
     await p.waitForFunction('window.__kelvin', { timeout: 15000 }).catch(() => {});
     const v = await p.evaluate(() => window.__kelvin && __kelvin.version);
     const k2 = await p.evaluate(() => caches.keys());
-    check('Update switches to the new version', v === 'kelvin-v2-test', String(v));
-    check('the old Kelvin cache is gone, the other app\'s cache is kept', !k2.includes('physics-practice-1-kelvin-v2') && k2.includes('arithmetic-training-1-drill-v25') && k2.includes('physics-practice-1-kelvin-v2-test'), k2.join(','));
+    check('Update switches to the new version', v === 'kelvin-v3-test', String(v));
+    check('the old Kelvin cache is gone, the other app\'s cache is kept', !k2.includes('physics-practice-1-kelvin-v3') && k2.includes('arithmetic-training-1-drill-v25') && k2.includes('physics-practice-1-kelvin-v3-test'), k2.join(','));
   }
   check('manifest id is /PHYSICS-PRACTICE-1/', JSON.parse(readFileSync(join(ROOT, 'manifest.json'), 'utf8')).id === '/PHYSICS-PRACTICE-1/');
-  check('VERSION matches in sw.js and core.js', /const VERSION = 'kelvin-v2'/.test(sw) && /VERSION = 'kelvin-v2'/.test(readFileSync(join(ROOT, 'js/engine/core.js'), 'utf8')));
+  check('VERSION matches in sw.js and core.js', /const VERSION = 'kelvin-v3'/.test(sw) && /VERSION = 'kelvin-v3'/.test(readFileSync(join(ROOT, 'js/engine/core.js'), 'utf8')));
   await ctx.close();
   srv.kill();
 }

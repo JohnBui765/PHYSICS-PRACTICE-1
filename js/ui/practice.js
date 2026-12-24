@@ -8,6 +8,7 @@ import { record, isDue, tried, bumpStreak, boxOf } from '../engine/mastery.js';
 import { $, esc, mx, show, onShow, onLeave, feedback, tintOf, speakBtn } from './ui.js';
 import { say, SPEECH } from './speech.js';
 import { mountDemo } from './stage.js';
+import { R, paraHtml } from './reallife.js';
 
 /* ---------- modes ---------- */
 export const MODES = [
@@ -20,11 +21,14 @@ export const MODES = [
   { id: 'spell', name: 'Spell it', desc: 'The Vietnamese and the meaning: type the English word.', ico: 'abc' },
   { id: 'listen', name: 'Listen', desc: 'Hear a word, then choose it.', ico: '♪', speech: true },
   { id: 'decode', name: 'Decode the problem', desc: 'A phrase from a problem: what does it tell you?', ico: '→' },
+  { id: 'order', name: 'Put the stages in order', desc: 'An everyday process from In real life: tap its stages in order.', ico: '1·2·3' },
+  { id: 'where', name: 'Where does the law apply?', desc: 'Tap the stage where the law does its work.', ico: '✦' },
+  { id: 'fill', name: 'Fill the paragraph', desc: 'A model IELTS Task 1 paragraph: choose the missing passive verb.', ico: '¶' },
   { id: 'tf', name: 'True or false', desc: 'Four statements about one rule, as in the exam.', ico: 'Đ/S' },
   { id: 'compute', name: 'Compute', desc: 'Number problems on the keypad, with units.', ico: '7' },
   { id: 'sprint', name: 'Sprint', desc: '60 seconds. As many as you can.', ico: '60' }
 ];
-const LEN = { review: 12, find: 10, name: 10, tiles: 8, tf: 5, compute: 8, lesson: 10, meaning: 10, spell: 8, listen: 10, decode: 8 };
+const LEN = { review: 12, find: 10, name: 10, tiles: 8, tf: 5, compute: 8, lesson: 10, meaning: 10, spell: 8, listen: 10, decode: 8, order: 6, where: 8, fill: 8 };
 
 /* ---------- what is in scope ---------- */
 const inScope = z => !S.cfg.scope || S.cfg.scope === 'all' || z === S.cfg.scope;
@@ -35,6 +39,9 @@ const phrases = () => C.terms.filter(t => t.group === 'Problem phrases' && t.mea
 const formulaItems = () => C.formulas.filter(f => inScope(f.zone)).flatMap(f => Object.keys(f.solve || {}).map(v => ({ f, v })));
 const rules = () => C.rules.filter(r => inScope(r.zone) && (r.tf || []).length >= 4);
 const problems = () => C.problems.filter(p => inScope(p.zone));
+/* In real life: the processes in scope (or just one, from its page) */
+const procs = opt => R.list.filter(p => (opt && opt.real ? p.id === opt.real : inScope(p.zone)));
+const gapsOf = p => [...p.para.matchAll(/\{\{(.+?)\}\}/g)].map(m => m[1]);
 
 /* ---------- making questions ---------- */
 const qFind = t => ({ kind: 'find', key: 'term:' + t.id, t });
@@ -46,6 +53,9 @@ const qMeaning = t => ({ kind: 'meaning', key: 'term:' + t.id, t, toVi: rng() < 
 const qSpell = t => ({ kind: 'spell', key: 'term:' + t.id, t });
 const qListen = t => ({ kind: 'listen', key: 'term:' + t.id, t });
 const qDecode = t => ({ kind: 'decode', key: 'term:' + t.id, t });
+const qOrder = p => ({ kind: 'order', key: 'real:' + p.id + ':order', pr: p });
+const qWhere = p => ({ kind: 'where', key: 'real:' + p.id + ':where', pr: p });
+const qFill = (p, k) => ({ kind: 'fill', key: 'real:' + p.id + ':fill' + k, pr: p, k });
 function fromKey(key) {
   const [kind, id, v] = key.split(':');
   if (kind === 'term' && C.term[id]) {
@@ -57,6 +67,12 @@ function fromKey(key) {
   if (kind === 'formula' && C.formula[id] && (C.formula[id].solve || {})[v]) return qTiles(C.formula[id], v);
   if (kind === 'rule' && C.rule[id]) return qTf(C.rule[id]);
   if (kind === 'problem' && C.problem[id]) return qCompute(C.problem[id]);
+  if (kind === 'real' && R.by[id]) {
+    const p = R.by[id];
+    if (v === 'order') return qOrder(p);
+    if (v === 'where') return qWhere(p);
+    const k = +String(v).replace('fill', ''); if (/^fill\d+$/.test(v) && k < gapsOf(p).length) return qFill(p, k);
+  }
   return null;
 }
 /* weaker and newer first, then a shuffle so the order still varies */
@@ -72,6 +88,9 @@ function build(mode, opt) {
   if (mode === 'spell') return byNeed(wordsIn().filter(t => t.en.length <= 32).map(qSpell)).slice(0, LEN.spell);
   if (mode === 'listen') return byNeed(wordsIn().filter(t => t.group !== 'Problem phrases').map(qListen)).slice(0, LEN.listen);
   if (mode === 'decode') return byNeed(phrases().map(qDecode)).slice(0, LEN.decode);
+  if (mode === 'order') return byNeed(procs(opt).map(qOrder)).slice(0, LEN.order);
+  if (mode === 'where') return byNeed(procs(opt).map(qWhere)).slice(0, LEN.where);
+  if (mode === 'fill') return byNeed(procs(opt).flatMap(p => gapsOf(p).map((g, k) => qFill(p, k)))).slice(0, LEN.fill);
   if (mode === 'label') {
     const demos = [...new Set(pictured().map(t => t.demo))];
     const d = opt.demo || pick(demos);
@@ -93,7 +112,8 @@ function build(mode, opt) {
     return shuffle(out).slice(0, LEN.lesson);
   }
   /* review: what's due, then new items (pictured terms first) */
-  const all = wordsIn().map(t => 'term:' + t.id).concat(formulaItems().map(x => 'formula:' + x.f.id + ':' + x.v), rules().map(r => 'rule:' + r.id), problems().map(p => 'problem:' + p.id));
+  const real = procs().flatMap(p => ['real:' + p.id + ':order', 'real:' + p.id + ':where'].concat(gapsOf(p).map((g, k) => 'real:' + p.id + ':fill' + k))).filter(tried);
+  const all = wordsIn().map(t => 'term:' + t.id).concat(formulaItems().map(x => 'formula:' + x.f.id + ':' + x.v), rules().map(r => 'rule:' + r.id), problems().map(p => 'problem:' + p.id), real);
   const due = shuffle(all.filter(isDue));
   const fresh = all.filter(k => !tried(k)).slice(0, 6);
   return due.concat(fresh).slice(0, LEN.review).map(fromKey).filter(Boolean);
@@ -137,7 +157,7 @@ function next() {
   if (ses.i >= ses.qs.length) return finish();
   meta();
   const q = ses.qs[ses.i];
-  ({ find: askFind, name: askName, tiles: askTiles, tf: askTf, tf1: askTf1, compute: askCompute, meaning: askMeaning, spell: askSpell, listen: askListen, decode: askDecode })[q.kind](q);
+  ({ find: askFind, name: askName, tiles: askTiles, tf: askTf, tf1: askTf1, compute: askCompute, meaning: askMeaning, spell: askSpell, listen: askListen, decode: askDecode, order: askOrder, where: askWhere, fill: askFill })[q.kind](q);
 }
 function answered(q, ok, o = {}) {
   ses.done++;
@@ -450,11 +470,72 @@ function finish() {
   ses = null;
 }
 function missLine(q) {
+  if (q.pr) return q.pr.title + (q.kind === 'where' ? ' · the law works at: ' + q.pr.stages.find(x => x.law).name : q.kind === 'fill' ? ' · ' + gapsOf(q.pr)[q.k] : ' · ' + q.pr.stages.map(x => x.name).join(' → '));
   if (q.t) return q.t.en + ' · ' + q.t.vi + (q.t.means ? ' → ' + q.t.means : '');
   if (q.f) return q.f.name + ': ' + q.f.show;
   if (q.r) return q.r.name + ' · ' + q.r.vi;
   if (q.p) return (C.lesson[q.p.lesson] || {}).name + ': ' + q.p.text.replace(/\{\w+\}/g, '…');
   return '';
+}
+
+/* ----- In real life: Put the stages in order (a cycle may start at any stage, as long as the order goes round) ----- */
+function rfig(p, cls) { return `<div class="rfig ${cls}" id="qFig">${p.svg()}</div>`; }
+function askOrder(q) {
+  dropStage();
+  const p = q.pr, n = p.stages.length, pool = shuffle(p.stages.map((x, i) => i)), built = [];
+  $('#sesBody').innerHTML = slip('Put the stages in order', `${esc(p.title)}<div class="small">Tap the stages from first to last.</div>`) + rfig(p, 'nonum') +
+    `<div class="ordered" id="oBuilt"></div><div class="choices" id="oPool"></div><div class="btnrow"><button class="btn" type="button" id="oClear">Clear</button><button class="btn primary" type="button" id="oGo" disabled>Check</button></div>`;
+  const paint = () => {
+    $('#oBuilt').innerHTML = built.map((i, k) => `<button class="btn" type="button" data-k="${k}"><b>${k + 1}.</b>&nbsp;${esc(p.stages[i].name)}</button>`).join('');
+    $('#oPool').innerHTML = pool.filter(i => built.indexOf(i) < 0).map(i => `<button class="btn" type="button" data-i="${i}">${esc(p.stages[i].name)} <span class="vi">· ${esc(p.stages[i].vi)}</span></button>`).join('');
+    $('#oBuilt').querySelectorAll('[data-k]').forEach(b => b.onclick = () => { built.splice(+b.dataset.k, 1); paint(); });
+    $('#oPool').querySelectorAll('[data-i]').forEach(b => b.onclick = () => { built.push(+b.dataset.i); paint(); });
+    $('#oGo').disabled = built.length !== n;
+  };
+  paint();
+  $('#oClear').onclick = () => { built.length = 0; paint(); };
+  $('#oGo').onclick = () => {
+    const at = built.indexOf(0);
+    const ok = built.every((x, k) => x === k) || (p.cycle && at > -1 && built.every((x, k) => x === (k - at + n) % n));
+    $('#oGo').disabled = true; $('#oClear').disabled = true;
+    $('#sesBody').querySelectorAll('#oPool button, #oBuilt button').forEach(b => { b.disabled = true; });
+    $('#qFig').classList.remove('nonum');
+    answered(q, ok);
+    $('#fb').className = 'fb ' + (ok ? 'ok' : 'bad');
+    $('#fb').innerHTML = (ok ? 'Right: ' : 'The order: ') + p.stages.map((x, i) => `${i + 1}. ${esc(x.name)}`).join(' → ') + (p.cycle ? ' → back to 1' : '');
+    if (ok) advance(1600); else nextBtn();
+  };
+}
+/* ----- Where does the law apply? Tap a stage in the picture or in the list ----- */
+function askWhere(q) {
+  dropStage();
+  const p = q.pr, r = C.rule[p.rule] || { name: p.rule }, right = p.stages.findIndex(x => x.law);
+  $('#sesBody').innerHTML = slip('Where does the law apply?', `${esc(p.title)}<div>At which stage does this law do its work?</div><div class="small">${esc(r.name)} · ${mx(p.formula)}</div>`) + rfig(p, 'nolaw') +
+    `<div class="choices" id="choices">${p.stages.map((x, i) => `<button class="btn" type="button" data-i="${i}">${i + 1}. ${esc(x.name)}</button>`).join('')}</div>`;
+  let done = false;
+  const pickStage = i => {
+    if (done) return; done = true;
+    const ok = i === right;
+    $('#choices').querySelectorAll('button').forEach(x => { x.disabled = true; if (+x.dataset.i === right) x.classList.add('right'); if (+x.dataset.i === i && !ok) x.classList.add('wrong'); });
+    $('#qFig').classList.remove('nolaw');
+    $('#qFig').querySelectorAll('.rstage').forEach(g => g.classList.toggle('dim', +g.dataset.stage !== right + 1));
+    answered(q, ok);
+    $('#fb').className = 'fb ' + (ok ? 'ok' : 'bad');
+    $('#fb').innerHTML = `${ok ? 'Right: ' : 'It is '}stage ${right + 1}, ${esc(p.stages[right].name)}. <span class="why">${mx(p.stages[right].text)}</span>`;
+    if (ok) advance(2200); else nextBtn();
+  };
+  $('#choices').querySelectorAll('button').forEach(b => b.onclick = () => pickStage(+b.dataset.i));
+  $('#qFig').querySelectorAll('.rstage').forEach(g => g.addEventListener('click', () => pickStage(+g.dataset.stage - 1)));
+}
+/* ----- Fill the paragraph: one passive verb is missing; the other choices are passive verbs from the same paragraph ----- */
+function askFill(q) {
+  const p = q.pr, gaps = gapsOf(p), want = gaps[q.k];
+  const rest = [...new Set(gaps.filter(g => g !== want))];
+  const list = shuffle([want].concat(shuffle(rest).slice(0, 2)));
+  let k = -1;
+  const html = paraHtml(p.para.replace(/\{\{(.+?)\}\}/g, (m, g) => (++k === q.k ? '\u0000' : m))).replace('\u0000', '<span class="gap">?</span>');
+  choose(q, { kicker: 'Fill the paragraph · ' + esc(p.title), html: `<div class="gapq rpara" lang="en-GB">${html}</div>` },
+    list.map(x => ({ html: esc(x), lang: 'en-GB' })), list.indexOf(want), `The missing words: <i>${esc(want)}</i>`);
 }
 
 /* ---------- the Practice screen ---------- */

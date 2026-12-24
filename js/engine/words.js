@@ -19,7 +19,9 @@
 
 export const CLASS = { n: 'noun', v: 'verb', adj: 'adjective', adv: 'adverb', prep: 'preposition', abbr: 'abbreviation', prefix: 'prefix',
   phr: 'phrase', 'n phr': 'noun phrase', 'v phr': 'verb phrase', 'adj phr': 'adjective phrase', 'adv phr': 'adverb phrase', 'prep phr': 'prepositional phrase' };
-export const GROUPS = ['Key terms', 'Verbs', 'Describing words', 'Problem phrases'];
+export const GROUPS = ['Key terms', 'Verbs', 'Describing words', 'Problem phrases', 'In real life'];
+/* the groups of release 2 come first in the numbering, so their numbers (1 to 337) never move */
+const FIRST = GROUPS.slice(0, 4);
 /* the short class the person's own vocabulary lists use: n, v, adj, adv, phr, phr v
    (a compound noun such as "kinetic energy" is a noun; "a smooth surface" is a phrase; verb + particle is a phrasal verb) */
 const PARTICLE = /^\S+ (on|in|out|up|down|off|away|back|over|through|forward)$/;
@@ -36,9 +38,10 @@ export const listDef = d => String(d).replace(/\.\s*$/, '').replace(/^(\(?)([A-Z
    so a word keeps its number in a topic, in search results and on the printed list */
 export function number(terms, zones) {
   let n = 0;
-  zones.forEach(z => GROUPS.forEach(g => terms.forEach(t => { if (t.zone === z.id && t.group === g) t.n = ++n; })));
+  zones.forEach(z => FIRST.forEach(g => terms.forEach(t => { if (t.zone === z.id && t.group === g) t.n = ++n; })));
+  zones.forEach(z => terms.forEach(t => { if (t.zone === z.id && t.group === 'In real life') t.n = ++n; }));
 }
-const KEYS = ['id', 'vi', 'ex', 'family', 'us', 'sym', 'unit', 'pic', 'means', 'note', 'also'];
+const KEYS = ['id', 'vi', 'ex', 'family', 'us', 'sym', 'unit', 'pic', 'means', 'note', 'also', 'real'];
 
 export const slug = w => String(w).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd')
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -72,7 +75,7 @@ export function parseWords(text, zoneId) {
     return {
       id: e.id || slug(e.w), en: e.w, pos: e.c, posName: CLASS[e.c] || e.c, cls: '', ipa: '/' + e.ipa + '/', ipaUS: e.us ? '/' + e.us + '/' : '',
       def: e.def, vi: e.viTerm, viDef: e.vi || '', ex: e.ex || '', family: e.family || '', symbol: e.sym || '', unit: e.unit || '',
-      demo: demo || null, part: part || null, means: e.means || '', note: e.note || '', also: e.also ? e.also.split(',').map(s => s.trim()).filter(Boolean) : [],
+      demo: demo || null, part: part || null, real: e.real || '', means: e.means || '', note: e.note || '', also: e.also ? e.also.split(',').map(s => s.trim()).filter(Boolean) : [],
       group: e.group, zone: zoneId, line: e.line
     };
   });

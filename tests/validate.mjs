@@ -166,7 +166,9 @@ for (const [file, need] of [['say-units.txt', { Units: 4, Symbols: 3, Numbers: 3
   const width = { Units: 4, Symbols: 4, Numbers: 4, Mistakes: 4, 'Ways to say it': 3 };
   Object.keys(g).forEach(k => g[k].forEach((row, i) => { if (width[k] && row.length !== width[k]) err(`${file} ## ${k} row ${i + 1}: needs ${width[k]} fields (has ${row.length}): ${row.join('|').slice(0, 60)}`); if (row.some((x, j) => !x && j < 3)) err(`${file} ## ${k} row ${i + 1}: an empty field`); }));
 }
-console.log(`zones ${zones.length} · lessons ${Object.keys(all.lesson).length} · words ${Object.keys(all.term).length} (${nPictured} with a picture) · formulas ${Object.keys(all.formula).length} (${nRearr} rearrangements) · rules ${Object.keys(all.rule).length} · problems ${nProblems} · demos ${Object.keys(parts).length}`);
+const real = await (await import('./validate-real.mjs')).checkReal();
+real.errs.forEach(err); real.warns.forEach(warn);
+console.log(`zones ${zones.length} · lessons ${Object.keys(all.lesson).length} · words ${Object.keys(all.term).length} (${nPictured} with a picture) · formulas ${Object.keys(all.formula).length} (${nRearr} rearrangements) · rules ${Object.keys(all.rule).length} · problems ${nProblems} · demos ${Object.keys(parts).length} · in real life ${real.n}`);
 warns.forEach(w => console.log('warning: ' + w));
 errors.forEach(e => console.log('ERROR: ' + e));
 console.log(errors.length ? `${errors.length} errors` : 'no errors');

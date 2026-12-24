@@ -5,6 +5,7 @@ import { init as initUi, $, show, hapticN } from './ui/ui.js';
 import { init as initLearn, openLesson } from './ui/learn.js';
 import { init as initPractice, startSession, _test } from './ui/practice.js';
 import { init as initRef, sheetHtml } from './ui/reference.js';
+import { init as initReal, openReal, loadReal, R as REAL } from './ui/reallife.js';
 import { init as initProgress, backupData, importBackup } from './ui/progress.js';
 import { mountDemo } from './ui/stage.js';
 import { init as initWords, openTour, _wtest } from './ui/wordlist.js';
@@ -27,7 +28,7 @@ function offerUpdate(reg) {
 initCore();
 await Store.open();
 loadState();
-initUi(); initSpeech(); initLearn(); initWords(); initPractice(); initRef(); initProgress();
+initUi(); initSpeech(); initLearn(); initWords(); initPractice(); initRef(); initReal(); initProgress();
 try {
   await loadContent();
   show('learn');
@@ -44,7 +45,7 @@ if (!Store.live) {
 /* test hooks (tests/e2e.mjs) */
 window.__kelvin = {
   version: VERSION, C, S: () => S, saved: k => Store.saved(k), storeMode: () => Store.mode,
-  show, openLesson, startSession, practice: _test, mountDemo, evaluate, sameValue, deal, judge, sheetHtml, backupData, importBackup,
+  show, openLesson, startSession, openReal, loadReal, REAL, practice: _test, mountDemo, evaluate, sameValue, deal, judge, sheetHtml, backupData, importBackup,
   hapticCount: () => hapticN, openTour, words: _wtest, spoken: () => spoken
 };
 

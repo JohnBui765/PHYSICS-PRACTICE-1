@@ -353,3 +353,28 @@ in opposite directions|prep phr|ngược chiều|The vectors point opposite ways
   vi: Các vectơ cùng phương, ngược chiều.
   ex: Two forces of 3 N and 4 N in opposite directions give 1 N.
   means: subtract the sizes: R = |a − b|, in the direction of the larger
+
+## In real life
+ferry|n|phà|A boat that carries people and vehicles across a river or a short stretch of sea.|ˈferi
+  real: r01
+  vi: Phương tiện chở người và xe qua sông hoặc qua một đoạn biển ngắn.
+  ex: The ferry carries passengers and motorbikes across the Saigon River.
+pier|n|bến phà, cầu tàu|A platform built out into the water, where boats stop.|pɪə
+  real: r01
+  vi: Công trình nhô ra mặt nước, nơi tàu thuyền cập vào để đón trả khách.
+  ex: The ferry is tied up at the pier directly opposite.
+  us: pɪr
+heading|n|hướng mũi (tàu, phà, máy bay)|The direction in which the front of a boat or an aircraft points.|ˈhedɪŋ
+  real: r01
+  vi: Hướng mà mũi tàu, mũi phà hoặc mũi máy bay đang chỉ tới; có thể khác với hướng đi thực tế.
+  ex: The pilot sets a heading a little upstream of the far pier.
+current|n|dòng chảy|Water or air that moves steadily in one direction.|ˈkʌrənt
+  real: r01
+  vi: Nước hoặc không khí chuyển động đều theo một hướng.
+  ex: The current carries the ferry downstream unless its bow points upstream.
+  us: ˈkɜːrənt
+  note: In electricity, current means "dòng điện".
+upstream|adv|ngược dòng|Towards the place a river comes from, against the current.|ˌʌpˈstriːm
+  real: r01
+  vi: Về phía nước chảy tới, ngược chiều dòng chảy.
+  ex: The bow is turned upstream, so the ferry crosses in a straight line.

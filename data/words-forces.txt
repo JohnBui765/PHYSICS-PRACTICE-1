@@ -358,3 +358,95 @@ inclined at 30° to the horizontal|adj phr|nghiêng 30° so với phương ngang
   ex: A block rests on a plane inclined at 30° to the horizontal.
   means: θ = 30°: Px = P sin 30°, N = P cos 30°
   pic: d07.angle
+
+## In real life
+seat belt|n phr|dây an toàn|A strap in a vehicle that holds a person in their seat in a crash.|ˈsiːt belt
+  real: r05
+  vi: Dây đai trên xe giữ người ngồi trên ghế khi xảy ra va chạm.
+  ex: The seat belt pulls back on the chest and hips and stops the passenger.
+dashboard|n|bảng táp-lô|The panel in front of the driver and front passenger, with the dials and controls.|ˈdæʃbɔːd
+  real: r05
+  vi: Bảng phía trước người lái và hành khách ghế trước, nơi đặt đồng hồ và các nút điều khiển.
+  ex: Without a belt the passenger would hit the dashboard.
+  us: ˈdæʃbɔːrd
+windscreen|n|kính chắn gió|The large window at the front of a car.|ˈwɪndskriːn
+  real: r05
+  vi: Tấm kính lớn ở phía trước xe ô tô.
+  ex: The belt stops the passenger before they reach the windscreen.
+  note: American English says "windshield".
+bonnet|n|nắp ca-pô|The metal cover over the engine at the front of a car.|ˈbɒnɪt
+  real: r05
+  vi: Tấm kim loại che khoang động cơ ở phía trước xe ô tô.
+  ex: In the crash the bonnet is crushed against the obstacle.
+  us: ˈbɑːnət
+  note: American English says "hood".
+counterweight|n|đối trọng|A heavy weight that balances another weight, for example on the other end of a lift's ropes.|ˈkaʊntəweɪt
+  real: r06
+  vi: Vật nặng dùng để cân bằng một vật khác, ví dụ khối nặng treo ở đầu kia của cáp thang máy.
+  ex: The counterweight goes down as the lift car goes up.
+  us: ˈkaʊntərweɪt
+hoist rope|n phr|cáp tải (cáp kéo)|A strong steel rope that lifts and lowers a load, such as a lift car.|ˈhɔɪst rəʊp
+  real: r06
+  vi: Sợi cáp thép chắc dùng để nâng và hạ vật nặng, ví dụ cabin thang máy.
+  ex: The hoist rope pulls with a force T on the top of the car.
+  us: ˈhɔɪst roʊp
+sheave|n|puli (bánh dẫn cáp)|A wheel with a groove round its edge, for a rope or cable to run in.|ʃiːv
+  real: r06
+  vi: Bánh xe có rãnh ở vành để cáp chạy trong đó; ở thang máy, động cơ quay puli để kéo cáp.
+  ex: The motor turns the sheave, and the sheave moves the ropes.
+speed up|v phr|tăng tốc|To start moving faster.|ˌspiːd ˈʌp
+  real: r06
+  vi: Bắt đầu chuyển động nhanh hơn.
+  ex: While the lift speeds up, the tension is bigger than the weight.
+slow down|v phr|chậm lại, giảm tốc|To start moving more slowly.|ˌsləʊ ˈdaʊn
+  real: r06
+  vi: Bắt đầu chuyển động chậm hơn.
+  ex: Near the top floor the lift slows down, so T is less than P.
+  us: ˌsloʊ ˈdaʊn
+drone|n|máy bay không người lái (drone, flycam)|A small aircraft with no pilot on board, flown by remote control or by a computer.|drəʊn
+  real: r07
+  vi: Máy bay nhỏ không có người lái trên khoang, được điều khiển từ xa hoặc bằng máy tính.
+  ex: The drone lifts off when the thrust is bigger than its weight.
+  us: droʊn
+propeller|n|cánh quạt|A set of spinning blades that pushes air or water to move a machine.|prəˈpelə
+  real: r07
+  vi: Bộ cánh quay đẩy không khí hoặc nước để làm máy chuyển động.
+  ex: The propellers push a large mass of air downwards.
+  us: prəˈpelər
+thrust|n|lực đẩy|The force that pushes an aircraft, a boat or a rocket forwards or upwards.|θrʌst
+  real: r07
+  vi: Lực đẩy máy bay, tàu thuyền hoặc tên lửa tiến về phía trước hoặc bay lên.
+  ex: The thrust F is the air's push on the propellers.
+downwash|n|luồng khí bị đẩy xuống|The air that a wing or a rotor pushes downwards.|ˈdaʊnwɒʃ
+  real: r07
+  vi: Luồng không khí bị cánh hoặc cánh quạt nâng đẩy xuống phía dưới.
+  ex: You can feel the downwash under a hovering drone.
+  us: ˈdaʊnwɑːʃ
+hover|v|bay lơ lửng (đứng yên trên không)|To stay in one place in the air.|ˈhɒvə
+  real: r07
+  vi: Giữ nguyên một vị trí trên không trung.
+  ex: The drone hovers when the thrust equals its weight.
+  us: ˈhʌvər
+anti-lock braking system|n phr|hệ thống chống bó cứng phanh (ABS)|A system in a vehicle that stops the wheels locking when the driver brakes hard.|ˌænti lɒk ˈbreɪkɪŋ ˌsɪstəm
+  real: r08
+  vi: Hệ thống trên xe giúp bánh xe không bị bó cứng khi người lái phanh gấp.
+  ex: The anti-lock braking system eases the brake up to 40 times a second.
+  us: ˌænti lɑːk ˈbreɪkɪŋ ˌsɪstəm
+  note: Usually shortened to ABS /ˌeɪ biː ˈes/.
+wheel-speed sensor|n phr|cảm biến tốc độ bánh xe|A small device that measures how fast a wheel is turning.|ˈwiːl spiːd ˌsensə
+  real: r08
+  vi: Thiết bị nhỏ đo tốc độ quay của bánh xe.
+  ex: The wheel-speed sensor notices that the wheel is slowing too fast.
+  us: ˈwiːl spiːd ˌsensər
+brake fluid|n phr|dầu phanh|The liquid that carries the push on the brake pedal to the brakes on the wheels.|ˈbreɪk ˌfluːɪd
+  real: r08
+  vi: Chất lỏng truyền lực đạp từ bàn đạp phanh đến cơ cấu phanh ở các bánh xe.
+  ex: The brake fluid carries the pressure from the pedal to each wheel.
+skid|v|trượt bánh (lết bánh)|To slide along the ground without the wheels turning, usually out of control.|skɪd
+  real: r08
+  vi: Trượt trên mặt đường trong khi bánh xe không quay, thường mất kiểm soát.
+  ex: A locked wheel skids, so the car cannot be steered.
+grip|n|độ bám (đường)|How well a tyre holds the road without sliding.|ɡrɪp
+  real: r08
+  vi: Khả năng lốp xe bám chặt mặt đường mà không bị trượt.
+  ex: On a wet road the tyres have less grip, so the car needs longer to stop.
