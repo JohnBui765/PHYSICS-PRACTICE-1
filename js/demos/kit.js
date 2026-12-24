@@ -24,7 +24,8 @@
    - Every id in `parts` must be drawn in the demo's default state (Find it and Name it rely on it).
    - Words on the picture go through label() (class "lbl"): the stage hides them all in Find it and Name it.
    - Colours: C.* only, one meaning each (C.s position/displacement/volume, C.v velocity, C.a acceleration,
-     C.F force, C.Q heat and rising temperature, C.E work and energy, C.m matter, C.ax axes). C.hl yellow
+     C.F force, C.Q heat and rising temperature, C.E work and energy, C.m matter, C.ax axes; for electricity
+     C.field field lines, C.I current, C.pos and C.neg charges, always with a + or − sign). C.hl yellow
      is reserved for highlights. Fills: ATLAS pastels, SKY, JADE.
    - Physics in SI units inside the demo; what is shown is rounded with fmt().
    - No timers of your own: use loop(). destroy() must stop the loop and remove listeners you added to
@@ -48,8 +49,15 @@ export const C = {
   ax: '#3f4b57',   /* axes, scales, labels */
   hl: '#ffd43b',   /* highlight (reserved) */
   ink: '#1f2b33', muted: '#5b6870', paper: '#fffdf8', hair: 'rgba(31,43,51,.14)',
-  ok: '#23824d', bad: '#c43b3b', cold: '#2d6a93'
+  ok: '#23824d', bad: '#c43b3b', cold: '#2d6a93',
+  /* electricity and magnetism (kelvin-v4): one meaning each */
+  field: '#4c5fd5',   /* field lines: electric field E and magnetic field B */
+  I: '#c0631b',       /* electric current (conventional, + to −) and the current arrow */
+  pos: '#d4533f',     /* positive charge: always drawn with a + sign as well */
+  neg: '#2d6a93'      /* negative charge (electrons): always drawn with a − sign as well */
 };
+/* pastels for magnet poles (next release) and for charged plates */
+export const NPOLE = '#f3b9d6', SPOLE = '#cfe6f0';
 /* the Atlat pastels (fills), Map Learning's sea, and its jade family for background shapes */
 export const ATLAS = ['#f6e98f', '#f3b9d6', '#bfe3b4', '#f7c98b', '#d8c4ee'];
 export const SKY = '#cfe6f0';

@@ -8,7 +8,8 @@ export const $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
 export const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 /* a formula or symbol for HTML: escaped, with A_ci written as A<sub>ci</sub> */
 export const mx = s => esc(s).replace(/_([A-Za-z0-9]+)/g, '<sub>$1</sub>');
-export const TINTS = ['#f6e98f', '#f3b9d6', '#bfe3b4', '#f7c98b', '#d8c4ee', '#cfe6f0'];
+/* zone tints: Atlat pastels, sky, then periwinkle (electric field), peach (circuits) and aqua-mint (magnetism, next release) */
+export const TINTS = ['#f6e98f', '#f3b9d6', '#bfe3b4', '#f7c98b', '#d8c4ee', '#cfe6f0', '#cdd5f6', '#f8cdb6', '#c4e8df'];
 export const tintOf = zoneId => TINTS[(C.zone[zoneId] && C.zone[zoneId].tint) || 0];
 
 /* ---------- screens and tabs ---------- */

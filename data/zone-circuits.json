@@ -1,0 +1,1333 @@
+{
+ "id": "circuits",
+ "name": "Current and circuits",
+ "vi": "Dòng điện, mạch điện",
+ "tint": 7,
+ "idea": "A source pushes charge round a circuit; resistance decides how much current flows and where the energy goes.",
+ "lessons": [
+  {
+   "id": "electric-current",
+   "name": "Electric current",
+   "vi": "Cường độ dòng điện",
+   "demo": "d23",
+   "setup": {
+    "v": 0.1,
+    "n": 8.5,
+    "S": 1
+   },
+   "idea": "An electric current is a flow of charge. Its size I is the charge that passes a cross-section each second: I = Δq ÷ Δt, measured in amperes (A) with an ammeter in series.",
+   "points": [
+    "1 A = 1 C/s: one coulomb passes the cross-section every second.",
+    "In a metal the charge carriers are free electrons; they drift from − to +, against the conventional current.",
+    "I = Snve: more carriers (n), a faster drift (v) or a thicker wire (S) give a larger current."
+   ],
+   "try": "Double the drift speed and watch the counter: in the same Δt, Δq doubles, and so does I.",
+   "terms": [
+    "current-i",
+    "conventional-current",
+    "ampere",
+    "ammeter",
+    "charge-carrier",
+    "free-electron",
+    "positive-ion",
+    "drift-speed",
+    "cross-section"
+   ],
+   "formulas": [
+    "current-formula",
+    "current-snve-formula"
+   ],
+   "rules": []
+  },
+  {
+   "id": "ohms-law",
+   "name": "Resistance and Ohm's law",
+   "vi": "Điện trở. Định luật Ôm",
+   "demo": "d24",
+   "setup": {
+    "comp": "resistor",
+    "rb": 40
+   },
+   "idea": "For a metal at a steady temperature, the current is proportional to the voltage: I = U ÷ R. The resistance R = U ÷ I, in ohms (Ω), tells how strongly a conductor opposes the current.",
+   "points": [
+    "The I–U characteristic of a fixed resistor is a straight line through the origin.",
+    "R = ρl ÷ S: a longer or thinner wire, or a material with a larger resistivity ρ, has a larger resistance.",
+    "A filament lamp gets hotter as I rises, so its resistance grows (R = R₀[1 + α(t − t₀)]) and its graph curves."
+   ],
+   "try": "Move the rheostat to take five readings, then switch to the filament lamp and compare the two graphs.",
+   "terms": [
+    "resistance",
+    "ohm-unit",
+    "resistor",
+    "rheostat",
+    "voltmeter",
+    "iu-characteristic",
+    "filament-lamp",
+    "resistivity",
+    "temperature-coefficient",
+    "junction",
+    "battery",
+    "switch"
+   ],
+   "formulas": [
+    "ohm-formula",
+    "resistivity-formula"
+   ],
+   "rules": [
+    "ohm-law"
+   ]
+  },
+  {
+   "id": "series-parallel",
+   "name": "Resistors in series and in parallel",
+   "vi": "Ghép điện trở nối tiếp và song song",
+   "demo": "d25",
+   "setup": {
+    "R1": 6,
+    "R2": 12,
+    "parallel": false
+   },
+   "idea": "In series the same current flows through each resistor and the voltages add up. In parallel every branch has the same voltage and the currents add up.",
+   "points": [
+    "Series: R = R₁ + R₂, so the total is larger than either resistor.",
+    "Parallel: 1/R = 1/R₁ + 1/R₂, so the total is smaller than either resistor; for two, R = R₁R₂ ÷ (R₁ + R₂).",
+    "In series the larger resistor takes the larger share of the voltage; in parallel the smaller one takes the larger current."
+   ],
+   "try": "Switch from series to parallel: both lamps glow more, because each now has the whole 6 V of the battery.",
+   "terms": [
+    "series-circuit",
+    "parallel-circuit",
+    "equivalent-resistance",
+    "filament-lamp"
+   ],
+   "formulas": [
+    "series-resistance-formula",
+    "parallel-resistance-formula"
+   ],
+   "rules": [
+    "series-parallel-rule"
+   ]
+  },
+  {
+   "id": "emf-internal-resistance",
+   "name": "Sources: emf and internal resistance",
+   "vi": "Nguồn điện",
+   "demo": "d26",
+   "setup": {
+    "emf": 6,
+    "r": 1,
+    "R": 5
+   },
+   "idea": "A source does work A on each charge it moves through itself: its emf is ℰ = A ÷ q, in volts. Part of ℰ is used up inside the source, on its internal resistance r, so the terminal voltage is U = ℰ − Ir.",
+   "points": [
+    "Ohm's law for the whole circuit: I = ℰ ÷ (R + r).",
+    "U = ℰ only when no current flows (an open circuit).",
+    "A short circuit (R ≈ 0) gives I = ℰ ÷ r: a very large, dangerous current."
+   ],
+   "try": "Slide R down towards zero: I rises, U falls, and the reading runs down the U–I line.",
+   "terms": [
+    "power-source",
+    "emf",
+    "internal-resistance",
+    "terminal",
+    "terminal-voltage",
+    "short-circuit",
+    "electrochemical-cell"
+   ],
+   "formulas": [
+    "terminal-voltage-formula",
+    "full-circuit-formula"
+   ],
+   "rules": [
+    "ohm-full-circuit-law"
+   ]
+  },
+  {
+   "id": "electrical-power",
+   "name": "Electrical energy and power",
+   "vi": "Năng lượng và công suất điện",
+   "demo": "d27",
+   "setup": {
+    "P": 1800
+   },
+   "idea": "The energy a circuit uses is A = UIt and its power is P = UI. In a resistor all of it becomes heat: Q = I²Rt (Joule's law).",
+   "points": [
+    "For a resistor: P = UI = I²R = U² ÷ R.",
+    "1 kWh = 3.6 × 10⁶ J: the energy a 1 kW appliance uses in one hour.",
+    "A 220 V – 1800 W kettle draws I = P ÷ U ≈ 8.2 A."
+   ],
+   "try": "Press Play and watch the meter: how many minutes does the kettle take to use 0.05 kWh?",
+   "terms": [
+    "electrical-energy",
+    "electrical-power-p",
+    "joule-heating",
+    "heating-element",
+    "electricity-meter"
+   ],
+   "formulas": [
+    "electrical-energy-formula",
+    "electrical-power-formula",
+    "joule-heat-formula"
+   ],
+   "rules": [
+    "joule-law"
+   ]
+  },
+  {
+   "id": "measuring-emf",
+   "name": "Measuring emf and internal resistance",
+   "vi": "Thực hành: Đo suất điện động và điện trở trong của pin điện hoá",
+   "demo": "d26",
+   "setup": {
+    "practical": true
+   },
+   "idea": "To measure ℰ and r of a cell, change the external resistance, read U and I each time and plot U against I. The best-fit line meets the U axis at ℰ, and its slope is −r.",
+   "points": [
+    "A protective resistor R₀ in series stops a short circuit when the rheostat is near zero.",
+    "Take at least five readings spread over the whole range.",
+    "ℰ is the U-intercept; r = ΔU ÷ ΔI along the line (ignore the minus sign)."
+   ],
+   "try": "Set the rheostat, press Take a reading, and repeat five times; then compare your ℰ and r with the true values.",
+   "terms": [
+    "electrochemical-cell",
+    "emf",
+    "internal-resistance",
+    "terminal-voltage",
+    "ammeter",
+    "voltmeter"
+   ],
+   "formulas": [
+    "terminal-voltage-formula"
+   ],
+   "rules": [
+    "ohm-full-circuit-law"
+   ]
+  }
+ ],
+ "formulas": [
+  {
+   "id": "current-formula",
+   "name": "Current",
+   "vi": "Cường độ dòng điện",
+   "show": "I = Δq ÷ Δt",
+   "say": "I equals delta q divided by delta t",
+   "lhs": "I",
+   "rhs": "dq/dt",
+   "vars": {
+    "I": {
+     "sym": "I",
+     "en": "current",
+     "vi": "cường độ dòng điện",
+     "unit": "A",
+     "range": [
+      0.01,
+      20
+     ]
+    },
+    "dq": {
+     "sym": "Δq",
+     "en": "charge passing",
+     "vi": "điện lượng chuyển qua",
+     "unit": "C",
+     "range": [
+      0.01,
+      1000
+     ]
+    },
+    "dt": {
+     "sym": "Δt",
+     "en": "time taken",
+     "vi": "thời gian",
+     "unit": "s",
+     "range": [
+      0.1,
+      600
+     ]
+    }
+   },
+   "solve": {
+    "dq": "I*dt",
+    "dt": "dq/I"
+   },
+   "demo": "d23",
+   "parts": [
+    "charge-counter",
+    "cross-section"
+   ]
+  },
+  {
+   "id": "current-snve-formula",
+   "name": "Current and drift speed",
+   "vi": "Cường độ dòng điện và tốc độ dịch chuyển có hướng",
+   "show": "I = S n v e",
+   "say": "I equals S n v e",
+   "lhs": "I",
+   "rhs": "S*n*v*1.6e-19",
+   "vars": {
+    "I": {
+     "sym": "I",
+     "en": "current",
+     "vi": "cường độ dòng điện",
+     "unit": "A",
+     "range": [
+      0.01,
+      20
+     ]
+    },
+    "S": {
+     "sym": "S",
+     "en": "cross-sectional area",
+     "vi": "tiết diện thẳng",
+     "unit": "m²",
+     "range": [
+      1e-07,
+      1e-05
+     ]
+    },
+    "n": {
+     "sym": "n",
+     "en": "number of charge carriers per cubic metre",
+     "vi": "mật độ hạt tải điện",
+     "unit": "m⁻³",
+     "range": [
+      1e+27,
+      1e+29
+     ]
+    },
+    "v": {
+     "sym": "v",
+     "en": "drift speed",
+     "vi": "tốc độ dịch chuyển có hướng",
+     "unit": "m/s",
+     "range": [
+      1e-06,
+      0.001
+     ]
+    }
+   },
+   "solve": {
+    "v": "I/(S*n*1.6e-19)",
+    "n": "I/(S*v*1.6e-19)",
+    "S": "I/(n*v*1.6e-19)"
+   },
+   "demo": "d23",
+   "parts": [
+    "free-electron",
+    "drift-velocity",
+    "cross-section"
+   ]
+  },
+  {
+   "id": "ohm-formula",
+   "name": "Ohm's law",
+   "vi": "Định luật Ôm",
+   "show": "I = U ÷ R",
+   "say": "I equals U divided by R",
+   "lhs": "I",
+   "rhs": "U/R",
+   "vars": {
+    "I": {
+     "sym": "I",
+     "en": "current",
+     "vi": "cường độ dòng điện",
+     "unit": "A",
+     "range": [
+      0.01,
+      20
+     ]
+    },
+    "U": {
+     "sym": "U",
+     "en": "voltage",
+     "vi": "hiệu điện thế",
+     "unit": "V",
+     "range": [
+      0.1,
+      240
+     ]
+    },
+    "R": {
+     "sym": "R",
+     "en": "resistance",
+     "vi": "điện trở",
+     "unit": "Ω",
+     "range": [
+      0.5,
+      2000
+     ]
+    }
+   },
+   "solve": {
+    "U": "I*R",
+    "R": "U/I"
+   },
+   "demo": "d24",
+   "parts": [
+    "ammeter",
+    "voltmeter",
+    "component"
+   ]
+  },
+  {
+   "id": "resistivity-formula",
+   "name": "Resistance of a wire",
+   "vi": "Điện trở của dây dẫn",
+   "show": "R = ρ l ÷ S",
+   "say": "R equals rho l divided by S",
+   "lhs": "R",
+   "rhs": "rho*l/S",
+   "vars": {
+    "R": {
+     "sym": "R",
+     "en": "resistance",
+     "vi": "điện trở",
+     "unit": "Ω",
+     "range": [
+      0.01,
+      1000
+     ]
+    },
+    "rho": {
+     "sym": "ρ",
+     "en": "resistivity",
+     "vi": "điện trở suất",
+     "unit": "Ω·m",
+     "range": [
+      1e-08,
+      1e-06
+     ]
+    },
+    "l": {
+     "sym": "l",
+     "en": "length",
+     "vi": "chiều dài",
+     "unit": "m",
+     "range": [
+      0.1,
+      100
+     ]
+    },
+    "S": {
+     "sym": "S",
+     "en": "cross-sectional area",
+     "vi": "tiết diện thẳng",
+     "unit": "m²",
+     "range": [
+      1e-07,
+      1e-05
+     ]
+    }
+   },
+   "solve": {
+    "rho": "R*S/l",
+    "l": "R*S/rho",
+    "S": "rho*l/R"
+   },
+   "demo": "d24",
+   "parts": [
+    "component"
+   ]
+  },
+  {
+   "id": "series-resistance-formula",
+   "name": "Resistors in series",
+   "vi": "Điện trở tương đương của đoạn mạch nối tiếp",
+   "show": "R = R₁ + R₂",
+   "say": "R equals R one plus R two",
+   "lhs": "R",
+   "rhs": "R1+R2",
+   "vars": {
+    "R": {
+     "sym": "R",
+     "en": "equivalent resistance",
+     "vi": "điện trở tương đương",
+     "unit": "Ω",
+     "range": [
+      1,
+      200
+     ]
+    },
+    "R1": {
+     "sym": "R₁",
+     "en": "first resistance",
+     "vi": "điện trở thứ nhất",
+     "unit": "Ω",
+     "range": [
+      1,
+      100
+     ]
+    },
+    "R2": {
+     "sym": "R₂",
+     "en": "second resistance",
+     "vi": "điện trở thứ hai",
+     "unit": "Ω",
+     "range": [
+      1,
+      100
+     ]
+    }
+   },
+   "solve": {
+    "R1": "R-R2",
+    "R2": "R-R1"
+   },
+   "demo": "d25",
+   "parts": [
+    "lamp-1",
+    "lamp-2",
+    "total-resistance"
+   ]
+  },
+  {
+   "id": "parallel-resistance-formula",
+   "name": "Resistors in parallel",
+   "vi": "Điện trở tương đương của đoạn mạch song song",
+   "show": "1/R = 1/R₁ + 1/R₂",
+   "say": "one over R equals one over R one plus one over R two",
+   "lhs": "R",
+   "rhs": "R1*R2/(R1+R2)",
+   "vars": {
+    "R": {
+     "sym": "R",
+     "en": "equivalent resistance",
+     "vi": "điện trở tương đương",
+     "unit": "Ω",
+     "range": [
+      0.5,
+      50
+     ]
+    },
+    "R1": {
+     "sym": "R₁",
+     "en": "first resistance",
+     "vi": "điện trở thứ nhất",
+     "unit": "Ω",
+     "range": [
+      1,
+      100
+     ]
+    },
+    "R2": {
+     "sym": "R₂",
+     "en": "second resistance",
+     "vi": "điện trở thứ hai",
+     "unit": "Ω",
+     "range": [
+      1,
+      100
+     ]
+    }
+   },
+   "solve": {
+    "R1": "R*R2/(R2-R)",
+    "R2": "R*R1/(R1-R)"
+   },
+   "demo": "d25",
+   "parts": [
+    "lamp-1",
+    "lamp-2",
+    "total-resistance"
+   ]
+  },
+  {
+   "id": "terminal-voltage-formula",
+   "name": "Terminal voltage of a source",
+   "vi": "Hiệu điện thế giữa hai cực nguồn",
+   "show": "U = ℰ − I r",
+   "say": "U equals the emf minus I r",
+   "lhs": "U",
+   "rhs": "emf-I*r",
+   "vars": {
+    "U": {
+     "sym": "U",
+     "en": "terminal voltage",
+     "vi": "hiệu điện thế giữa hai cực nguồn",
+     "unit": "V",
+     "range": [
+      0.1,
+      24
+     ]
+    },
+    "emf": {
+     "sym": "ℰ",
+     "en": "emf",
+     "vi": "suất điện động",
+     "unit": "V",
+     "range": [
+      1.5,
+      24
+     ]
+    },
+    "I": {
+     "sym": "I",
+     "en": "current",
+     "vi": "cường độ dòng điện",
+     "unit": "A",
+     "range": [
+      0.01,
+      2
+     ]
+    },
+    "r": {
+     "sym": "r",
+     "en": "internal resistance",
+     "vi": "điện trở trong",
+     "unit": "Ω",
+     "range": [
+      0.05,
+      2
+     ]
+    }
+   },
+   "solve": {
+    "emf": "U+I*r",
+    "r": "(emf-U)/I",
+    "I": "(emf-U)/r"
+   },
+   "demo": "d26",
+   "parts": [
+    "voltmeter",
+    "emf",
+    "internal-resistance",
+    "ui-line"
+   ]
+  },
+  {
+   "id": "full-circuit-formula",
+   "name": "Ohm's law for the whole circuit",
+   "vi": "Định luật Ôm đối với toàn mạch",
+   "show": "I = ℰ ÷ (R + r)",
+   "say": "I equals the emf divided by R plus r",
+   "lhs": "I",
+   "rhs": "emf/(R+r)",
+   "vars": {
+    "I": {
+     "sym": "I",
+     "en": "current",
+     "vi": "cường độ dòng điện",
+     "unit": "A",
+     "range": [
+      0.01,
+      20
+     ]
+    },
+    "emf": {
+     "sym": "ℰ",
+     "en": "emf",
+     "vi": "suất điện động",
+     "unit": "V",
+     "range": [
+      1.5,
+      24
+     ]
+    },
+    "R": {
+     "sym": "R",
+     "en": "external resistance",
+     "vi": "điện trở mạch ngoài",
+     "unit": "Ω",
+     "range": [
+      0.5,
+      100
+     ]
+    },
+    "r": {
+     "sym": "r",
+     "en": "internal resistance",
+     "vi": "điện trở trong",
+     "unit": "Ω",
+     "range": [
+      0.05,
+      4
+     ]
+    }
+   },
+   "solve": {
+    "emf": "I*(R+r)",
+    "R": "emf/I-r",
+    "r": "emf/I-R"
+   },
+   "demo": "d26",
+   "parts": [
+    "ammeter",
+    "emf",
+    "external-resistor",
+    "internal-resistance"
+   ]
+  },
+  {
+   "id": "electrical-energy-formula",
+   "name": "Electrical energy",
+   "vi": "Điện năng tiêu thụ",
+   "show": "A = U I t",
+   "say": "A equals U I t",
+   "lhs": "A",
+   "rhs": "U*I*t",
+   "vars": {
+    "A": {
+     "sym": "A",
+     "en": "electrical energy",
+     "vi": "điện năng tiêu thụ",
+     "unit": "J",
+     "range": [
+      1,
+      100000000.0
+     ]
+    },
+    "U": {
+     "sym": "U",
+     "en": "voltage",
+     "vi": "hiệu điện thế",
+     "unit": "V",
+     "range": [
+      1,
+      240
+     ]
+    },
+    "I": {
+     "sym": "I",
+     "en": "current",
+     "vi": "cường độ dòng điện",
+     "unit": "A",
+     "range": [
+      0.01,
+      20
+     ]
+    },
+    "t": {
+     "sym": "t",
+     "en": "time",
+     "vi": "thời gian",
+     "unit": "s",
+     "range": [
+      1,
+      36000
+     ]
+    }
+   },
+   "solve": {
+    "U": "A/(I*t)",
+    "I": "A/(U*t)",
+    "t": "A/(U*I)"
+   },
+   "demo": "d27",
+   "parts": [
+    "meter",
+    "socket",
+    "current"
+   ]
+  },
+  {
+   "id": "electrical-power-formula",
+   "name": "Electrical power",
+   "vi": "Công suất điện",
+   "show": "P = U I",
+   "say": "P equals U I",
+   "lhs": "P",
+   "rhs": "U*I",
+   "vars": {
+    "P": {
+     "sym": "P",
+     "en": "electrical power",
+     "vi": "công suất điện",
+     "unit": "W",
+     "range": [
+      0.1,
+      5000
+     ]
+    },
+    "U": {
+     "sym": "U",
+     "en": "voltage",
+     "vi": "hiệu điện thế",
+     "unit": "V",
+     "range": [
+      1,
+      240
+     ]
+    },
+    "I": {
+     "sym": "I",
+     "en": "current",
+     "vi": "cường độ dòng điện",
+     "unit": "A",
+     "range": [
+      0.01,
+      20
+     ]
+    }
+   },
+   "solve": {
+    "U": "P/I",
+    "I": "P/U"
+   },
+   "demo": "d27",
+   "parts": [
+    "kettle",
+    "current",
+    "socket"
+   ]
+  },
+  {
+   "id": "joule-heat-formula",
+   "name": "Joule's law",
+   "vi": "Định luật Jun – Len-xơ",
+   "show": "Q = I² R t",
+   "say": "Q equals I squared R t",
+   "lhs": "Q",
+   "rhs": "I^2*R*t",
+   "vars": {
+    "Q": {
+     "sym": "Q",
+     "en": "heat given out",
+     "vi": "nhiệt lượng toả ra",
+     "unit": "J",
+     "range": [
+      1,
+      100000000.0
+     ]
+    },
+    "I": {
+     "sym": "I",
+     "en": "current",
+     "vi": "cường độ dòng điện",
+     "unit": "A",
+     "range": [
+      0.01,
+      20
+     ]
+    },
+    "R": {
+     "sym": "R",
+     "en": "resistance",
+     "vi": "điện trở",
+     "unit": "Ω",
+     "range": [
+      0.5,
+      1000
+     ]
+    },
+    "t": {
+     "sym": "t",
+     "en": "time",
+     "vi": "thời gian",
+     "unit": "s",
+     "range": [
+      1,
+      3600
+     ]
+    }
+   },
+   "solve": {
+    "R": "Q/(I^2*t)",
+    "t": "Q/(I^2*R)",
+    "I": "sqrt(Q/(R*t))"
+   },
+   "demo": "d27",
+   "parts": [
+    "element",
+    "heat"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "ohm-law",
+   "name": "Ohm's law",
+   "vi": "Định luật Ôm",
+   "statement": "The current through a metal conductor at a steady temperature is directly proportional to the voltage across it: I = U ÷ R, where R stays the same.",
+   "viStatement": "Cường độ dòng điện chạy qua vật dẫn kim loại (ở nhiệt độ không đổi) tỉ lệ thuận với hiệu điện thế đặt vào hai đầu vật dẫn và tỉ lệ nghịch với điện trở của nó: I = U/R.",
+   "when": "For metal conductors and resistors at a steady temperature; not for a filament lamp as it heats up, nor for diodes.",
+   "traps": [
+    "Thinking R = U ÷ I means R depends on U: for a fixed resistor R stays the same while U and I change together.",
+    "Using one value of R for a filament lamp at every current."
+   ],
+   "tf": [
+    {
+     "s": "If the voltage across a fixed resistor is doubled, the current through it doubles.",
+     "a": true,
+     "why": "I = U ÷ R with R constant, so I is proportional to U."
+    },
+    {
+     "s": "Doubling the voltage across a resistor doubles its resistance.",
+     "a": false,
+     "why": "R is a property of the conductor; U and I change together, and R = U ÷ I stays the same."
+    },
+    {
+     "s": "The I–U characteristic of a fixed resistor is a straight line through the origin.",
+     "a": true,
+     "why": "I is directly proportional to U."
+    },
+    {
+     "s": "A filament lamp obeys Ohm's law at all currents.",
+     "a": false,
+     "why": "The filament gets hotter as the current rises, so its resistance grows and the graph curves."
+    },
+    {
+     "s": "On an I–U graph (I up, U along), a steeper straight line means a larger resistance.",
+     "a": false,
+     "why": "The slope is I ÷ U = 1/R: steeper means a smaller resistance."
+    },
+    {
+     "s": "A resistance of 1 Ω carries 1 A when there is 1 V across it.",
+     "a": true,
+     "why": "1 Ω = 1 V/A."
+    },
+    {
+     "s": "A longer wire of the same material and thickness has a smaller resistance.",
+     "a": false,
+     "why": "R = ρl ÷ S: R is proportional to the length."
+    },
+    {
+     "s": "The resistance of a metal wire increases as its temperature rises.",
+     "a": true,
+     "why": "R = R₀[1 + α(t − t₀)] with α > 0 for metals."
+    }
+   ]
+  },
+  {
+   "id": "ohm-full-circuit-law",
+   "name": "Ohm's law for the whole circuit",
+   "vi": "Định luật Ôm đối với toàn mạch",
+   "statement": "The current in a closed circuit is directly proportional to the emf of the source and inversely proportional to the total resistance of the circuit: I = ℰ ÷ (R + r).",
+   "viStatement": "Cường độ dòng điện chạy trong mạch điện kín tỉ lệ thuận với suất điện động của nguồn điện và tỉ lệ nghịch với điện trở toàn phần của mạch đó: I = ℰ/(R + r).",
+   "when": "For a closed circuit with one source and an external circuit of resistors (no motors or batteries being charged in it).",
+   "traps": [
+    "Forgetting the internal resistance and writing I = ℰ ÷ R.",
+    "Thinking the terminal voltage always equals the emf: U = ℰ only when I = 0."
+   ],
+   "tf": [
+    {
+     "s": "The voltage between the terminals of a source is always equal to its emf.",
+     "a": false,
+     "why": "U = ℰ − Ir: it equals ℰ only when no current flows."
+    },
+    {
+     "s": "When the external resistance R falls, the current rises and the terminal voltage falls.",
+     "a": true,
+     "why": "I = ℰ ÷ (R + r) grows, so Ir grows and U = ℰ − Ir falls."
+    },
+    {
+     "s": "In a short circuit the current is ℰ ÷ r, which is very large when r is small.",
+     "a": true,
+     "why": "With R ≈ 0 only the internal resistance limits the current."
+    },
+    {
+     "s": "The emf of a source is the work done by the external circuit on each coulomb of charge.",
+     "a": false,
+     "why": "It is the work done inside the source (by non-electric forces) on each coulomb it moves through itself."
+    },
+    {
+     "s": "With the circuit open, an ideal voltmeter across the terminals reads the emf.",
+     "a": true,
+     "why": "I = 0, so U = ℰ − 0 = ℰ."
+    },
+    {
+     "s": "The internal resistance of a source has no effect on the current.",
+     "a": false,
+     "why": "r is part of the total resistance R + r."
+    },
+    {
+     "s": "The larger the current, the more voltage is used up inside the source.",
+     "a": true,
+     "why": "The voltage across the internal resistance is Ir."
+    }
+   ]
+  },
+  {
+   "id": "joule-law",
+   "name": "Joule's law",
+   "vi": "Định luật Jun – Len-xơ",
+   "statement": "The heat given out in a conductor is directly proportional to its resistance, to the square of the current and to the time for which the current flows: Q = I²Rt.",
+   "viStatement": "Nhiệt lượng toả ra ở một vật dẫn tỉ lệ thuận với điện trở của vật dẫn, với bình phương cường độ dòng điện và với thời gian dòng điện chạy qua vật dẫn đó: Q = RI²t.",
+   "when": "For any conductor with resistance. When all the electrical energy becomes heat (a heater, a kettle), Q = A = UIt.",
+   "traps": [
+    "Thinking that doubling the current doubles the heat: it multiplies it by four.",
+    "Using Q = I²Rt with the time in minutes or hours instead of seconds."
+   ],
+   "tf": [
+    {
+     "s": "If the current through a heater doubles, the heat it gives out each second doubles.",
+     "a": false,
+     "why": "Q is proportional to I², so it becomes four times as large."
+    },
+    {
+     "s": "In the heating element of a kettle almost all the electrical energy becomes heat.",
+     "a": true,
+     "why": "A resistor turns the electrical energy into internal energy: Q = A."
+    },
+    {
+     "s": "A fuse melts because the heat Q = I²Rt in its thin wire becomes too great.",
+     "a": true,
+     "why": "A current above its rating heats the fuse wire to its melting point."
+    },
+    {
+     "s": "Q = I²Rt gives the heat in kilowatt-hours when I is in amperes, R in ohms and t in seconds.",
+     "a": false,
+     "why": "With SI units the heat is in joules; 1 kWh = 3.6 × 10⁶ J."
+    },
+    {
+     "s": "Of two resistors in series, the larger one gives out more heat.",
+     "a": true,
+     "why": "The current is the same, so Q = I²Rt is larger for the larger R."
+    },
+    {
+     "s": "Of two resistors in parallel, the larger one gives out more heat.",
+     "a": false,
+     "why": "The voltage is the same, so P = U² ÷ R is smaller for the larger R."
+    },
+    {
+     "s": "Connecting wires stay cool because their resistance is very small.",
+     "a": true,
+     "why": "With R tiny, I²R is tiny even for a large current."
+    }
+   ]
+  },
+  {
+   "id": "series-parallel-rule",
+   "name": "Resistors in series and in parallel",
+   "vi": "Đoạn mạch nối tiếp và đoạn mạch song song",
+   "statement": "In series, the same current flows through each resistor, the voltages add up and R = R₁ + R₂. In parallel, every branch has the same voltage, the currents add up and 1/R = 1/R₁ + 1/R₂.",
+   "viStatement": "Đoạn mạch nối tiếp: cường độ dòng điện như nhau qua mọi điện trở, U = U₁ + U₂ và R = R₁ + R₂. Đoạn mạch song song: hiệu điện thế giữa hai đầu mỗi nhánh như nhau, I = I₁ + I₂ và 1/R = 1/R₁ + 1/R₂.",
+   "when": "For resistors (and lamps treated as fixed resistors) joined by wires of negligible resistance.",
+   "traps": [
+    "Adding resistances in parallel as if they were in series.",
+    "Thinking the current is used up as it passes through the first lamp in series."
+   ],
+   "tf": [
+    {
+     "s": "In a series circuit the current is the same in every resistor.",
+     "a": true,
+     "why": "There is only one path, so the same charge passes each part every second."
+    },
+    {
+     "s": "Two resistors in parallel have a total resistance larger than the larger of them.",
+     "a": false,
+     "why": "In parallel the total is smaller than the smallest branch."
+    },
+    {
+     "s": "Two equal resistors R in parallel have a total resistance of R ÷ 2.",
+     "a": true,
+     "why": "1/R_t = 1/R + 1/R = 2/R."
+    },
+    {
+     "s": "In series, the larger resistor has the smaller voltage across it.",
+     "a": false,
+     "why": "U = IR with the same I, so the larger R takes the larger voltage."
+    },
+    {
+     "s": "In parallel, the branch with the smaller resistance carries the larger current.",
+     "a": true,
+     "why": "Same U, so I = U ÷ R is larger for the smaller R."
+    },
+    {
+     "s": "Adding another resistor in parallel increases the total resistance.",
+     "a": false,
+     "why": "Another path lets more current flow, so the total resistance falls."
+    },
+    {
+     "s": "The lamps in a house are connected in parallel, so each gets the full mains voltage.",
+     "a": true,
+     "why": "That is why each can be switched on and off on its own."
+    }
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "charge-in-wire",
+   "lesson": "electric-current",
+   "text": "A current of {I} A flows in a wire for {t} s. How much charge passes a cross-section of the wire?",
+   "vars": {
+    "I": [
+     0.2,
+     5,
+     0.1
+    ],
+    "t": [
+     10,
+     120,
+     5
+    ]
+   },
+   "answer": "I*t",
+   "unit": "C",
+   "solution": "Δq = IΔt = {I} × {t} = {ans} C"
+  },
+  {
+   "id": "drift-speed-copper",
+   "lesson": "electric-current",
+   "text": "A copper wire of cross-section {S} mm² carries a current of {I} A. Copper has 8.5 × 10²⁸ free electrons per m³ and e = 1.6 × 10⁻¹⁹ C. Find the drift speed of the electrons in mm/s, to 2 significant figures.",
+   "vars": {
+    "S": [
+     0.5,
+     2.5,
+     0.5
+    ],
+    "I": [
+     0.5,
+     5,
+     0.5
+    ]
+   },
+   "answer": "I/(S*1e-6*8.5e28*1.6e-19)*1000",
+   "unit": "mm/s",
+   "sf": 2,
+   "solution": "v = I ÷ (Sne) = {I} ÷ ({S} × 10⁻⁶ × 8.5 × 10²⁸ × 1.6 × 10⁻¹⁹) m/s = {ans} mm/s"
+  },
+  {
+   "id": "resistor-current",
+   "lesson": "ohms-law",
+   "text": "A voltage of {U} V is put across a {R} Ω resistor. Find the current through it.",
+   "vars": {
+    "U": [
+     1.5,
+     12,
+     1.5
+    ],
+    "R": [
+     2,
+     50,
+     2
+    ]
+   },
+   "answer": "U/R",
+   "unit": "A",
+   "solution": "I = U ÷ R = {U} ÷ {R} = {ans} A"
+  },
+  {
+   "id": "copper-wire-resistance",
+   "lesson": "ohms-law",
+   "text": "A copper wire is {l} m long and has a cross-section of {S} mm². The resistivity of copper is 1.7 × 10⁻⁸ Ω·m. Find its resistance, to 2 significant figures.",
+   "vars": {
+    "l": [
+     5,
+     100,
+     5
+    ],
+    "S": [
+     0.5,
+     2.5,
+     0.5
+    ]
+   },
+   "answer": "1.7e-8*l/(S*1e-6)",
+   "unit": "Ω",
+   "sf": 2,
+   "solution": "R = ρl ÷ S = 1.7 × 10⁻⁸ × {l} ÷ ({S} × 10⁻⁶) = {ans} Ω"
+  },
+  {
+   "id": "series-share-voltage",
+   "lesson": "series-parallel",
+   "text": "Resistors of {R1} Ω and {R2} Ω are connected in series to a {U} V battery with negligible internal resistance. Find the voltage across the {R1} Ω resistor.",
+   "vars": {
+    "R1": [
+     2,
+     20,
+     2
+    ],
+    "R2": [
+     3,
+     30,
+     3
+    ],
+    "U": {
+     "pick": [
+      6,
+      9,
+      12
+     ]
+    }
+   },
+   "answer": "U*R1/(R1+R2)",
+   "unit": "V",
+   "solution": "I = U ÷ (R₁ + R₂) = {U} ÷ ({R1} + {R2}); U₁ = IR₁ = {ans} V"
+  },
+  {
+   "id": "parallel-equivalent",
+   "lesson": "series-parallel",
+   "text": "Resistors of {R1} Ω and {R2} Ω are connected in parallel. Find their equivalent resistance.",
+   "vars": {
+    "R1": [
+     2,
+     30,
+     2
+    ],
+    "R2": [
+     3,
+     60,
+     3
+    ]
+   },
+   "answer": "R1*R2/(R1+R2)",
+   "unit": "Ω",
+   "solution": "R = R₁R₂ ÷ (R₁ + R₂) = {R1} × {R2} ÷ ({R1} + {R2}) = {ans} Ω"
+  },
+  {
+   "id": "parallel-main-current",
+   "lesson": "series-parallel",
+   "text": "Two lamps of resistance {R1} Ω and {R2} Ω are connected in parallel to a {U} V battery with negligible internal resistance. Find the current from the battery.",
+   "vars": {
+    "R1": [
+     4,
+     24,
+     2
+    ],
+    "R2": [
+     6,
+     36,
+     3
+    ],
+    "U": {
+     "pick": [
+      3,
+      6,
+      12
+     ]
+    }
+   },
+   "answer": "U/R1+U/R2",
+   "unit": "A",
+   "solution": "I = U ÷ R₁ + U ÷ R₂ = {U} ÷ {R1} + {U} ÷ {R2} = {ans} A"
+  },
+  {
+   "id": "whole-circuit-current",
+   "lesson": "emf-internal-resistance",
+   "text": "A battery of emf {emf} V and internal resistance {r} Ω is connected to a {R} Ω resistor. Find the current in the circuit.",
+   "vars": {
+    "emf": {
+     "pick": [
+      1.5,
+      3,
+      4.5,
+      6,
+      9,
+      12
+     ]
+    },
+    "r": [
+     0.2,
+     2,
+     0.2
+    ],
+    "R": [
+     2,
+     30,
+     1
+    ]
+   },
+   "answer": "emf/(R+r)",
+   "unit": "A",
+   "solution": "I = ℰ ÷ (R + r) = {emf} ÷ ({R} + {r}) = {ans} A"
+  },
+  {
+   "id": "cell-terminal-voltage",
+   "lesson": "emf-internal-resistance",
+   "text": "A battery of emf {emf} V and internal resistance {r} Ω delivers a current of {I} A. Find the voltage between its terminals.",
+   "vars": {
+    "emf": {
+     "pick": [
+      3,
+      4.5,
+      6,
+      9,
+      12
+     ]
+    },
+    "r": [
+     0.1,
+     1,
+     0.1
+    ],
+    "I": [
+     0.1,
+     2,
+     0.1
+    ]
+   },
+   "answer": "emf-I*r",
+   "unit": "V",
+   "solution": "U = ℰ − Ir = {emf} − {I} × {r} = {ans} V"
+  },
+  {
+   "id": "kettle-energy-kwh",
+   "lesson": "electrical-power",
+   "text": "A {P} W kettle is used for {t} minutes. How much electrical energy does it use, in kWh? Give 2 significant figures.",
+   "vars": {
+    "P": [
+     1200,
+     2200,
+     200
+    ],
+    "t": [
+     2,
+     10,
+     1
+    ]
+   },
+   "answer": "P*t/60/1000",
+   "unit": "kWh",
+   "sf": 2,
+   "solution": "A = Pt = {P} W × {t} ÷ 60 h = {ans} kWh"
+  },
+  {
+   "id": "element-heat",
+   "lesson": "electrical-power",
+   "text": "A current of {I} A flows through a heating element of resistance {R} Ω for {t} s. Find the heat given out, in kJ, to 3 significant figures.",
+   "vars": {
+    "I": [
+     1,
+     10,
+     0.5
+    ],
+    "R": [
+     10,
+     60,
+     5
+    ],
+    "t": [
+     30,
+     300,
+     30
+    ]
+   },
+   "answer": "I^2*R*t/1000",
+   "unit": "kJ",
+   "sf": 3,
+   "solution": "Q = I²Rt = {I}² × {R} × {t} J = {ans} kJ"
+  },
+  {
+   "id": "two-readings-r",
+   "lesson": "measuring-emf",
+   "text": "In the practical, a cell gives a terminal voltage of {U1} V when the current is {I1} A, and {U2} V when the current is {I2} A. Find its internal resistance.",
+   "vars": {
+    "r": [
+     0.5,
+     2,
+     0.5
+    ],
+    "I1": {
+     "pick": [
+      0.1,
+      0.2
+     ]
+    },
+    "I2": {
+     "pick": [
+      0.4,
+      0.5,
+      0.6
+     ]
+    }
+   },
+   "given": {
+    "U1": "1.5-I1*r",
+    "U2": "1.5-I2*r"
+   },
+   "answer": "(U1-U2)/(I2-I1)",
+   "unit": "Ω",
+   "solution": "r = (U₁ − U₂) ÷ (I₂ − I₁) = ({U1} − {U2}) ÷ ({I2} − {I1}) = {ans} Ω"
+  }
+ ]
+}

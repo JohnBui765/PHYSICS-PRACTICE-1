@@ -7,10 +7,10 @@ Every lesson is built around a live picture you can touch.
 
 ## What it does
 
-- **Learn:** six topics (Foundations, Kinematics, Forces, Energy, Thermal physics, Ideal gas), 35 lessons and 18 live
+- **Learn:** eight topics (Foundations, Kinematics, Forces, Energy, Thermal physics, Ideal gas, Electric field, Current and circuits), 47 lessons and 27 live
   pictures. Drag, slide and play them; tap any part for its term in English and Vietnamese, with IPA, its unit and formula.
 - **In real life:** one everyday process for each law (a rice cooker, a pressure cooker, ABS brakes, an air conditioner…), drawn like an IELTS Writing Task 1 process map, with the law's stage highlighted, what engineers gain and risk, a model Task 1 paragraph and practice.
-- **Words:** 425 words in four groups plus In real life per topic (key terms, verbs, describing words and problem phrases), each with its class,
+- **Words:** 569 words in four groups plus In real life per topic (key terms, verbs, describing words and problem phrases), each with its class,
   British IPA, English and Vietnamese, an example and a speaker; word tours on the pictures; How to say it for formulas, units
   and numbers, and mistakes that come from Vietnamese. Search works with or without Vietnamese accents.
 - **Practice:** Daily review, Find it, Name it, Rebuild a picture, Rebuild a formula, Meaning, Spell it, Listen, Decode the problem, True or false (four statements, as in

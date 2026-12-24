@@ -1,0 +1,473 @@
+# 8. Current and circuits · Dòng điện, mạch điện
+## Key terms
+electric current|n phr|dòng điện; cường độ dòng điện|A flow of charge; its size I is the charge that passes a cross-section of the conductor each second.|ɪˌlektrɪk ˈkʌrənt
+  id: current-i
+  vi: Dòng chuyển dời có hướng của các hạt mang điện; cường độ dòng điện I là điện lượng chuyển qua tiết diện thẳng của vật dẫn trong mỗi giây.
+  ex: The amber arrow shows the electric current, I = Δq ÷ Δt, flowing along the wire.
+  us: ɪˌlektrɪk ˈkɜːrənt
+  note: Dòng điện is the flow; cường độ dòng điện is its size. In English both are often just "the current".
+  sym: I
+  unit: A
+  pic: d23.conventional-current
+conventional current|n phr|chiều quy ước của dòng điện|The direction of current taken from + to − outside the source: the way positive charge would move.|kənˌvenʃənl ˈkʌrənt
+  id: conventional-current
+  vi: Chiều dòng điện được quy ước là chiều chuyển động của các điện tích dương, đi từ cực dương sang cực âm ở mạch ngoài.
+  ex: The conventional current goes one way along the wire while the electrons drift the other way.
+  us: kənˌvenʃənl ˈkɜːrənt
+  note: In a metal the electrons move against the conventional current.
+  pic: d23.conventional-current
+ampere|n|ampe|The SI unit of current, symbol A: 1 A means 1 coulomb passing each second.|ˈæmpeə
+  id: ampere
+  vi: Đơn vị của cường độ dòng điện trong hệ SI, kí hiệu A: 1 A là khi có 1 culông điện lượng chuyển qua trong mỗi giây.
+  ex: The counter shows the current in amperes: Δq in coulombs divided by Δt in seconds.
+  us: ˈæmpɪr
+  family: ampere (A) · milliampere (mA) · amp (informal)
+  note: Everyday English often says "amps": a 13-amp fuse.
+  unit: A
+  pic: d23.charge-counter
+ammeter|n|ampe kế|An instrument that measures current; it is connected in series.|ˈæmiːtə
+  id: ammeter
+  vi: Dụng cụ đo cường độ dòng điện; được mắc nối tiếp với đoạn mạch cần đo.
+  ex: The ammeter is in series with the lamp, so all the current passes through it.
+  us: ˈæmiːtər
+  pic: d24.ammeter
+charge carrier|n phr|hạt tải điện|A charged particle that is free to move and so carries the current, such as a free electron in a metal.|ˈtʃɑːdʒ ˌkæriə
+  id: charge-carrier
+  vi: Hạt mang điện có thể chuyển động tự do và tạo thành dòng điện, ví dụ electron tự do trong kim loại.
+  ex: In a copper wire the charge carriers are free electrons.
+  us: ˈtʃɑːrdʒ ˌkæriər
+  sym: n
+  unit: m⁻³
+  note: n in I = Snve is the number of charge carriers in each cubic metre (mật độ hạt tải điện).
+  pic: d23.free-electron
+free electron|n phr|electron tự do|An electron in a metal that is not tied to one atom and can move through the metal.|ˌfriː ɪˈlektrɒn
+  id: free-electron
+  vi: Electron trong kim loại không gắn với một nguyên tử nào và có thể chuyển động khắp mạng kim loại.
+  ex: Each blue dot with a − sign is a free electron drifting along the wire.
+  us: ˌfriː ɪˈlektrɑːn
+  pic: d23.free-electron
+positive ion|n phr|ion dương|An atom that has lost electrons; in a metal the positive ions stay in fixed places and vibrate.|ˌpɒzətɪv ˈaɪən
+  id: positive-ion
+  vi: Nguyên tử đã mất bớt electron; trong kim loại, các ion dương nằm ở các nút mạng và chỉ dao động.
+  ex: The pale circles with + signs are positive ions: they do not move along the wire.
+  us: ˌpɑːzətɪv ˈaɪɑːn
+  pic: d23.positive-ion
+drift speed|n phr|tốc độ dịch chuyển có hướng (tốc độ trôi)|The slow average speed at which the charge carriers move along a conductor.|ˈdrɪft spiːd
+  id: drift-speed
+  vi: Tốc độ trung bình (rất nhỏ) của chuyển động có hướng của các hạt tải điện dọc theo vật dẫn.
+  ex: The drift speed of electrons in a copper wire is only about a tenth of a millimetre per second.
+  note: Also: drift velocity. The lamp lights at once because the electrons all along the wire start moving together.
+  sym: v
+  unit: m/s
+  pic: d23.drift-velocity
+cross-section|n|tiết diện thẳng|The flat face you would see if you cut straight across a wire; its area is S.|ˈkrɒs ˌsekʃn
+  id: cross-section
+  vi: Mặt cắt vuông góc với chiều dài dây dẫn; diện tích của nó kí hiệu là S.
+  ex: The counter adds up the charge that passes through this cross-section.
+  us: ˈkrɔːs ˌsekʃn
+  family: cross-section (noun) · cross-sectional (adjective): the cross-sectional area
+  sym: S
+  unit: m²
+  pic: d23.cross-section
+resistance|n|điện trở|How strongly a conductor opposes the current: R = U ÷ I.|rɪˈzɪstəns
+  id: resistance
+  vi: Đại lượng đặc trưng cho mức độ cản trở dòng điện của vật dẫn: R = U/I.
+  ex: The resistance of the resistor stays the same, so the I–U graph is a straight line.
+  family: resist (verb) · resistance (noun) · resistor (noun) · resistive (adjective)
+  note: Điện trở is both the quantity (resistance) and the part (resistor).
+  sym: R
+  unit: Ω
+  pic: d24.component
+ohm|n|ôm|The SI unit of resistance, symbol Ω: 1 Ω = 1 V/A.|əʊm
+  id: ohm-unit
+  vi: Đơn vị của điện trở trong hệ SI, kí hiệu Ω: 1 Ω = 1 V/A.
+  ex: The box shows the total resistance in ohms.
+  us: oʊm
+  family: ohm (Ω) · kilohm (kΩ) · megohm (MΩ)
+  unit: Ω
+  pic: d25.total-resistance
+resistor|n|điện trở (linh kiện)|A component made to have a fixed resistance.|rɪˈzɪstə
+  id: resistor
+  vi: Linh kiện được chế tạo để có một giá trị điện trở xác định.
+  ex: The resistor is drawn as a small box; the voltmeter is joined across it.
+  us: rɪˈzɪstər
+  pic: d24.component
+rheostat|n|biến trở|A resistor whose resistance can be changed, used to control the current in a circuit.|ˈriːəstæt
+  id: rheostat
+  vi: Điện trở có thể thay đổi giá trị, dùng để điều chỉnh cường độ dòng điện trong mạch.
+  ex: Slide the rheostat to a larger resistance and the current falls.
+  note: Also: variable resistor. Its symbol is a resistor with an arrow across it.
+  also: variable resistor
+  pic: d24.rheostat
+voltmeter|n|vôn kế|An instrument that measures the voltage between two points; it is connected in parallel.|ˈvəʊltˌmiːtə
+  id: voltmeter
+  vi: Dụng cụ đo hiệu điện thế giữa hai điểm; được mắc song song với đoạn mạch cần đo.
+  ex: The voltmeter is joined across the resistor, not in series with it.
+  us: ˈvoʊltˌmiːtər
+  pic: d24.voltmeter
+I–U characteristic|n phr|đường đặc trưng vôn – ampe|A graph of the current through a component against the voltage across it.|ˌaɪ ˈjuː ˌkærəktəˈrɪstɪk
+  id: iu-characteristic
+  vi: Đồ thị biểu diễn sự phụ thuộc của cường độ dòng điện qua vật dẫn vào hiệu điện thế giữa hai đầu vật dẫn.
+  ex: The I–U characteristic of a fixed resistor is a straight line through the origin.
+  note: Say "the I U characteristic" or "the current–voltage graph".
+  pic: d24.characteristic
+filament lamp|n phr|bóng đèn sợi đốt|A lamp with a thin metal wire that glows white when a current makes it very hot.|ˈfɪləmənt læmp
+  id: filament-lamp
+  vi: Bóng đèn có dây tóc kim loại mảnh, phát sáng khi bị dòng điện đốt nóng đến nhiệt độ rất cao.
+  ex: Each filament lamp is drawn as a circle with a cross inside.
+  note: The filament's resistance rises as it heats up, so it does not obey Ohm's law.
+  pic: d25.lamp-1
+resistivity|n|điện trở suất|How strongly a material opposes current: a wire has R = ρl ÷ S.|ˌriːzɪˈstɪvəti
+  id: resistivity
+  vi: Đại lượng đặc trưng cho khả năng cản trở dòng điện của vật liệu: R = ρl/S.
+  ex: Copper has a very low resistivity, so it is used for connecting wires.
+  sym: ρ
+  unit: Ω·m
+temperature coefficient of resistance|n phr|hệ số nhiệt điện trở|How much the resistance of a material changes for each kelvin of temperature rise, α.|ˌtemprətʃə ˌkəʊɪˌfɪʃnt əv rɪˈzɪstəns
+  id: temperature-coefficient
+  vi: Đại lượng cho biết điện trở của vật liệu thay đổi bao nhiêu khi nhiệt độ tăng thêm 1 K: R = R₀[1 + α(t − t₀)].
+  ex: Metals have a positive temperature coefficient of resistance: they resist more when hot.
+  us: ˌtemprətʃər ˌkoʊɪˌfɪʃnt əv rɪˈzɪstəns
+  sym: α
+  unit: K⁻¹
+series circuit|n phr|mạch nối tiếp|A circuit in which the components are joined one after another, so the same current flows through each.|ˈsɪəriːz ˌsɜːkɪt
+  id: series-circuit
+  vi: Mạch điện trong đó các linh kiện được mắc liên tiếp nhau, nên cùng một dòng điện chạy qua mỗi linh kiện.
+  ex: In this series circuit, the two lamps share the voltage of the battery.
+  us: ˈsɪriːz ˌsɜːrkɪt
+  note: Series is the same in the singular and plural: one series, two series.
+  pic: d25.lamp-2
+parallel circuit|n phr|mạch song song|A circuit with branches joined across the same two points, so each branch has the same voltage.|ˈpærəlel ˌsɜːkɪt
+  id: parallel-circuit
+  vi: Mạch điện có các nhánh cùng mắc vào hai điểm, nên hiệu điện thế giữa hai đầu mỗi nhánh như nhau.
+  ex: The lamps in a house are wired as a parallel circuit, so each can be switched on its own.
+  us: ˈpærəlel ˌsɜːrkɪt
+equivalent resistance|n phr|điện trở tương đương|The single resistance that could replace a group of resistors and carry the same current.|ɪˌkwɪvələnt rɪˈzɪstəns
+  id: equivalent-resistance
+  vi: Điện trở duy nhất có thể thay thế cả đoạn mạch mà cường độ dòng điện không thay đổi.
+  ex: The equivalent resistance of two resistors in series is R₁ + R₂.
+  sym: R
+  unit: Ω
+  pic: d25.total-resistance
+junction|n|nút mạch (điểm nút)|A point in a circuit where three or more wires meet.|ˈdʒʌŋkʃn
+  id: junction
+  vi: Điểm trong mạch điện nơi có từ ba dây dẫn trở lên gặp nhau.
+  ex: The voltmeter's wires meet the circuit at a junction on each side of the resistor.
+  note: Drawn as a black dot. At a junction, the current in = the current out.
+  pic: d24.junction
+power source|n phr|nguồn điện|A device that keeps a voltage between its terminals and pushes charge round a circuit, such as a cell or a battery.|ˈpaʊə sɔːs
+  id: power-source
+  vi: Thiết bị duy trì hiệu điện thế giữa hai cực và đẩy các điện tích chuyển động trong mạch, ví dụ pin, ắc quy.
+  ex: The power source is drawn inside the dashed box, with its emf and its internal resistance.
+  us: ˈpaʊər sɔːrs
+  pic: d26.cell
+electromotive force (emf)|n phr|suất điện động|The work a source does on each coulomb of charge that it moves through itself: ℰ = A ÷ q.|ɪˌlektrəʊməʊtɪv ˈfɔːs (ˌiː em ˈef)
+  id: emf
+  vi: Đại lượng đặc trưng cho khả năng thực hiện công của nguồn điện, bằng công của lực lạ làm dịch chuyển một đơn vị điện tích dương bên trong nguồn: ℰ = A/q.
+  ex: The electromotive force of this cell, its emf, is where the line meets the U axis.
+  us: ɪˌlektroʊmoʊtɪv ˈfɔːrs (ˌiː em ˈef)
+  note: Despite its name, emf is not a force: it is measured in volts. Write the script ℰ, not E (E is the field).
+  also: emf, e.m.f., electromotive force
+  sym: ℰ
+  unit: V
+  pic: d26.emf
+internal resistance|n phr|điện trở trong|The resistance of the source itself.|ɪnˌtɜːnl rɪˈzɪstəns
+  id: internal-resistance
+  vi: Điện trở của chính nguồn điện.
+  ex: Part of the emf is used up on the internal resistance r inside the cell.
+  us: ɪnˌtɜːrnl rɪˈzɪstəns
+  sym: r
+  unit: Ω
+  pic: d26.internal-resistance
+terminal|n|cực (của nguồn điện)|One of the two points of a source where the wires are joined: the positive (+) and the negative (−).|ˈtɜːmɪnl
+  id: terminal
+  vi: Một trong hai điểm của nguồn điện để nối dây ra mạch ngoài: cực dương (+) và cực âm (−).
+  ex: The voltmeter is joined to the two terminals of the cell.
+  us: ˈtɜːrmɪnl
+  family: terminal (noun, adjective) · terminal voltage (noun phrase)
+  pic: d26.terminals
+terminal voltage|n phr|hiệu điện thế giữa hai cực nguồn|The voltage between the terminals of a source while a current flows: U = ℰ − Ir.|ˌtɜːmɪnl ˈvəʊltɪdʒ
+  id: terminal-voltage
+  vi: Hiệu điện thế giữa hai cực của nguồn khi có dòng điện chạy qua: U = ℰ − Ir.
+  ex: As the current rises, the terminal voltage falls below the emf.
+  us: ˌtɜːrmɪnl ˈvoʊltɪdʒ
+  sym: U
+  unit: V
+  pic: d26.voltmeter
+short circuit|n phr|đoản mạch|A path of almost no resistance between the terminals of a source, so a very large current flows.|ˌʃɔːt ˈsɜːkɪt
+  id: short-circuit
+  vi: Hiện tượng hai cực của nguồn được nối với nhau bằng dây dẫn có điện trở rất nhỏ, làm dòng điện rất lớn chạy qua.
+  ex: A short circuit makes the current I = ℰ ÷ r, which can heat a battery dangerously.
+  us: ˌʃɔːrt ˈsɜːrkɪt
+  family: short circuit (noun) · short-circuit (verb) · a short (informal noun)
+electrochemical cell|n phr|pin điện hoá|A source that turns chemical energy into electrical energy.|ɪˌlektrəʊˈkemɪkl sel
+  id: electrochemical-cell
+  vi: Nguồn điện biến đổi hoá năng thành điện năng.
+  ex: An ordinary AA battery is an electrochemical cell with an emf of about 1.5 V.
+  us: ɪˌlektroʊˈkemɪkl sel
+  note: In everyday English one cell is often called a battery.
+  pic: d26.cell
+battery|n|bộ pin; ắc quy|Two or more cells joined together; in everyday English also one cell.|ˈbætri
+  id: battery
+  vi: Nhiều pin ghép với nhau; trong tiếng Anh thông thường cũng chỉ một viên pin. Ắc quy (xe máy, ô tô) là car battery.
+  ex: The battery is drawn as two cells, with the long line marked + and the short line marked −.
+  us: ˈbætəri
+  pic: d24.battery
+electrical energy|n phr|năng lượng điện (điện năng)|The energy that a current carries and that a circuit uses: A = UIt.|ɪˌlektrɪkl ˈenədʒi
+  id: electrical-energy
+  vi: Năng lượng do dòng điện mang lại và mạch điện tiêu thụ: A = UIt.
+  ex: The meter adds up the electrical energy the kettle uses, in kilowatt-hours.
+  us: ɪˌlektrɪkl ˈenərdʒi
+  sym: A
+  unit: J
+  pic: d27.meter
+electrical power|n phr|công suất điện|The electrical energy used each second: P = UI.|ɪˌlektrɪkl ˈpaʊə
+  id: electrical-power-p
+  vi: Điện năng mà đoạn mạch tiêu thụ trong một đơn vị thời gian: P = UI.
+  ex: The kettle's electrical power is 1800 W, so it uses 1800 J every second.
+  us: ɪˌlektrɪkl ˈpaʊər
+  sym: P
+  unit: W
+  pic: d27.kettle
+Joule heating|n phr|tác dụng nhiệt của dòng điện|The heating of a conductor by the current that flows through it: Q = I²Rt.|ˈdʒuːl ˌhiːtɪŋ
+  id: joule-heating
+  vi: Hiện tượng vật dẫn nóng lên khi có dòng điện chạy qua; nhiệt lượng toả ra Q = I²Rt.
+  ex: Joule heating in the element warms the water in the kettle.
+  note: Also: resistive heating, ohmic heating.
+  pic: d27.heat
+heating element|n phr|dây đốt nóng (mâm nhiệt)|The coil of high-resistance wire in a heater or a kettle that gets hot when a current flows.|ˈhiːtɪŋ ˌelɪmənt
+  id: heating-element
+  vi: Cuộn dây có điện trở lớn trong bếp điện, ấm điện, nóng lên khi có dòng điện chạy qua.
+  ex: The heating element at the bottom of the kettle glows pink in the picture.
+  pic: d27.element
+electricity meter|n phr|công tơ điện|The meter that measures how much electrical energy a home uses, in kilowatt-hours.|ˌɪlekˈtrɪsəti ˌmiːtə
+  id: electricity-meter
+  vi: Dụng cụ đo điện năng tiêu thụ của một hộ gia đình, tính bằng kilôoát giờ (số điện).
+  ex: The electricity meter counts the kilowatt-hours as the kettle runs.
+  us: ˌɪlekˈtrɪsəti ˌmiːtər
+  note: One kWh is "one unit" (một số điện) on a bill.
+  pic: d27.meter
+switch|n|công tắc (khoá K)|A device that opens or closes a circuit.|swɪtʃ
+  id: switch
+  vi: Thiết bị dùng để đóng hoặc ngắt mạch điện.
+  ex: When the switch is closed, the circuit is complete and the current flows.
+  family: switch (noun, verb) · switch on · switch off
+  pic: d24.switch
+## Verbs
+connect|v|mắc, nối|To join a component into a circuit with wires.|kəˈnekt
+  id: connect-c
+  vi: Nối một linh kiện vào mạch điện bằng dây dẫn.
+  ex: Connect the ammeter in series and the voltmeter in parallel.
+  family: connect (verb) · connection (noun) · connecting wire (noun phrase)
+  pic: d24.voltmeter
+flow|v|chạy (dòng điện)|To move steadily along; a current flows round a closed circuit.|fləʊ
+  id: flow-c
+  vi: Chuyển động liên tục theo một hướng; dòng điện chạy trong mạch kín.
+  ex: The current flows from the + terminal, round the circuit, back to the − terminal.
+  us: floʊ
+  family: flow (verb, noun)
+  note: A current flows; we do not say a current "runs" in physics writing.
+  pic: d24.current
+drift|v|trôi, dịch chuyển chậm|To move slowly in one general direction while also moving about at random.|drɪft
+  id: drift-c
+  vi: Chuyển động chậm theo một hướng chung, đồng thời vẫn chuyển động hỗn loạn.
+  ex: The free electrons drift towards the + end of the wire.
+  pic: d23.drift-velocity
+glow|v|phát sáng|To give out light because it is hot.|ɡləʊ
+  id: glow-c
+  vi: Phát ra ánh sáng do bị nung nóng.
+  ex: The lamp with the larger power glows more brightly.
+  us: ɡloʊ
+  family: glow (verb, noun) · glowing (adjective)
+  pic: d25.glow
+draw|v|tiêu thụ, lấy (dòng điện)|To take a current or power from a source.|drɔː
+  id: draw-current
+  vi: Lấy (tiêu thụ) dòng điện hoặc công suất từ nguồn.
+  ex: A 1800 W kettle draws about 8 A from the 220 V mains.
+  family: draw – drew – drawn
+  note: "The motor draws a large current" = động cơ tiêu thụ dòng điện lớn.
+  pic: d27.current
+switch on|v phr|bật|To close a switch so that a device starts working.|ˌswɪtʃ ˈɒn
+  id: switch-on
+  vi: Đóng công tắc để thiết bị bắt đầu hoạt động.
+  ex: Switch on the kettle and the meter starts to count.
+  us: ˌswɪtʃ ˈɑːn
+  note: Opposite: switch off (tắt). Also: turn on, turn off.
+short-circuit|v|làm đoản mạch|To join two points with a path of almost no resistance, by accident or on purpose.|ˌʃɔːt ˈsɜːkɪt
+  id: short-circuit-v
+  vi: Nối hai điểm bằng một đường dẫn gần như không có điện trở, do vô tình hay cố ý.
+  ex: Never short-circuit a battery: the current would be ℰ ÷ r.
+  us: ˌʃɔːrt ˈsɜːrkɪt
+heat up|v phr|nóng lên|To become hotter.|ˌhiːt ˈʌp
+  id: heat-up
+  vi: Trở nên nóng hơn.
+  ex: As the filament heats up, its resistance rises.
+  pic: d27.element
+## Describing words
+ohmic|adj|tuân theo định luật Ôm|Obeying Ohm's law: its current is proportional to the voltage.|ˈəʊmɪk
+  id: ohmic
+  vi: Tuân theo định luật Ôm: cường độ dòng điện tỉ lệ thuận với hiệu điện thế.
+  ex: A metal wire at a steady temperature is ohmic; a filament lamp is not.
+  us: ˈoʊmɪk
+  note: Opposite: non-ohmic.
+closed|adj|kín (mạch kín)|With no gap, so the current can flow all the way round.|kləʊzd
+  id: closed-circuit
+  vi: Không có chỗ hở, nên dòng điện có thể chạy khắp mạch.
+  ex: A current flows only in a closed circuit.
+  us: kloʊzd
+  note: A closed switch lets current through; an open switch does not.
+  pic: d24.switch
+open|adj|hở (mạch hở)|With a gap, so no current can flow.|ˈəʊpən
+  id: open-circuit
+  vi: Có chỗ hở, nên không có dòng điện chạy qua.
+  ex: In an open circuit the current is zero, so the voltmeter reads the emf.
+  us: ˈoʊpən
+rated|adj|định mức|Made to work at a stated voltage, current or power, written on the device.|ˈreɪtɪd
+  id: rated
+  vi: Được chế tạo để hoạt động ở hiệu điện thế, cường độ dòng điện hoặc công suất ghi trên thiết bị.
+  ex: The kettle's rated power is 1800 W at 220 V.
+  family: rate (verb) · rating (noun) · rated (adjective)
+  pic: d27.kettle
+variable|adj|biến đổi được|Able to be changed or set to different values.|ˈveəriəbl
+  id: variable-adj
+  vi: Có thể thay đổi hoặc điều chỉnh được.
+  ex: A variable resistor lets you change the current in small steps.
+  us: ˈveriəbl
+  pic: d24.rheostat
+## Problem phrases
+connected in series|adj phr|mắc nối tiếp|Joined one after another, with no branches between them.|kəˌnektɪd ɪn ˈsɪəriːz
+  id: connected-in-series
+  vi: Được mắc liên tiếp nhau, không có nhánh rẽ.
+  ex: A 4 Ω and a 6 Ω resistor are connected in series to a 12 V battery.
+  us: kəˌnektɪd ɪn ˈsɪriːz
+  means: the same I through each; U = U₁ + U₂; R = R₁ + R₂
+  pic: d25.lamp-1
+connected in parallel|adj phr|mắc song song|Joined across the same two points, side by side.|kəˌnektɪd ɪn ˈpærəlel
+  id: connected-in-parallel
+  vi: Được mắc vào cùng hai điểm, thành các nhánh song song.
+  ex: Two lamps are connected in parallel to a 6 V battery.
+  means: the same U across each branch; I = I₁ + I₂; 1/R = 1/R₁ + 1/R₂
+is short-circuited|v phr|bị nối tắt (bị đoản mạch)|Its terminals are joined by a wire of almost no resistance.|ɪz ˌʃɔːt ˈsɜːkɪtɪd
+  id: is-short-circuited
+  vi: Hai cực bị nối với nhau bằng dây có điện trở gần như bằng 0.
+  ex: Find the current when the battery is short-circuited.
+  us: ɪz ˌʃɔːrt ˈsɜːrkɪtɪd
+  means: external R ≈ 0, so I = ℰ ÷ r and U ≈ 0
+rated 220 V – 1000 W|adj phr|ghi 220 V – 1000 W|Marked with its normal working voltage and the power it then uses.|ˌreɪtɪd tuː ˈhʌndrəd ən ˈtwenti ˈvəʊlts wʌn ˈθaʊznd ˈwɒts
+  id: rated-voltage-power
+  vi: Trên thiết bị ghi hiệu điện thế định mức và công suất định mức tương ứng.
+  ex: An electric iron is rated 220 V – 1000 W.
+  us: ˌreɪtɪd tuː ˈhʌndrəd ən ˈtwenti ˈvoʊlts wʌn ˈθaʊznd ˈwɑːts
+  means: at U = 220 V it uses P = 1000 W; then I = P ÷ U and R = U² ÷ P
+works normally|v phr|hoạt động bình thường (sáng bình thường)|It runs at exactly its rated voltage and power.|ˌwɜːks ˈnɔːməli
+  id: works-normally
+  vi: Thiết bị hoạt động đúng hiệu điện thế và công suất định mức.
+  ex: The lamp works normally, so the current through it is 0.5 A.
+  us: ˌwɜːrks ˈnɔːrməli
+  means: U = U_rated and P = P_rated (đèn sáng bình thường)
+an ideal ammeter|n phr|ampe kế lí tưởng|An ammeter with no resistance at all.|ən aɪˌdɪəl ˈæmiːtə
+  id: an-ideal-ammeter
+  vi: Ampe kế có điện trở bằng 0.
+  ex: Assume an ideal ammeter and find the reading.
+  us: ən aɪˌdiːəl ˈæmiːtər
+  means: R_A = 0: it does not change the current or take any voltage
+  pic: d24.ammeter
+an ideal voltmeter|n phr|vôn kế lí tưởng|A voltmeter with an extremely large resistance.|ən aɪˌdɪəl ˈvəʊltˌmiːtə
+  id: an-ideal-voltmeter
+  vi: Vôn kế có điện trở vô cùng lớn.
+  ex: An ideal voltmeter is connected across the terminals of the cell.
+  us: ən aɪˌdiːəl ˈvoʊltˌmiːtər
+  means: R_V → ∞: no current passes through it
+  pic: d26.voltmeter
+the internal resistance is negligible|phr|bỏ qua điện trở trong|The source can be treated as having no resistance of its own.|ði ɪnˌtɜːnl rɪˈzɪstəns ɪz ˈneɡlɪdʒəbl
+  id: internal-resistance-negligible
+  vi: Coi như nguồn điện không có điện trở trong.
+  ex: The battery's internal resistance is negligible.
+  us: ði ɪnˌtɜːrnl rɪˈzɪstəns ɪz ˈneɡlɪdʒəbl
+  means: r = 0, so U = ℰ whatever the current
+across the terminals|prep phr|giữa hai cực (của nguồn)|Joined to the two terminals of the source.|əˌkrɒs ðə ˈtɜːmɪnlz
+  id: across-the-terminals
+  vi: Được mắc vào hai cực của nguồn điện.
+  ex: A 5 Ω resistor is connected across the terminals of the battery.
+  us: əˌkrɔːs ðə ˈtɜːrmɪnlz
+  means: it is the external circuit: its U is the terminal voltage, U = ℰ − Ir
+  pic: d26.terminals
+the switch is open|phr|khoá K mở (ngắt)|The circuit has a gap at the switch.|ðə ˈswɪtʃ ɪz ˈəʊpən
+  id: the-switch-is-open
+  vi: Mạch bị hở tại khoá K.
+  ex: When the switch is open, the voltmeter across the cell reads 1.5 V.
+  us: ðə ˈswɪtʃ ɪz ˈoʊpən
+  means: I = 0; a voltmeter across the source reads ℰ (and "the switch is closed" means the current flows)
+
+## In real life
+dimmer|n|chiết áp đèn (bộ điều chỉnh độ sáng)|A switch on the wall that changes how bright a lamp is.|ˈdɪmə
+  real: r23
+  vi: Thiết bị gắn trên tường dùng để điều chỉnh độ sáng của đèn.
+  ex: Turn the dimmer down and the lamp glows less brightly.
+  us: ˈdɪmər
+  family: dim (adjective, verb) · dimmer (noun) · dimly (adverb)
+knob|n|núm xoay|A round handle that you turn to control a machine.|nɒb
+  real: r23
+  vi: Tay cầm hình tròn, xoay để điều chỉnh thiết bị.
+  ex: Turning the knob moves the contact along the coil.
+  us: nɑːb
+  note: The k is silent.
+sliding contact|n phr|con chạy|The part of a rheostat that slides along the coil and decides how much of it the current passes through.|ˌslaɪdɪŋ ˈkɒntækt
+  real: r23
+  vi: Bộ phận của biến trở trượt trên cuộn dây, quyết định dòng điện đi qua bao nhiêu vòng dây.
+  ex: The sliding contact moves along the resistance wire as the knob turns.
+  us: ˌslaɪdɪŋ ˈkɑːntækt
+brightness|n|độ sáng|How much light something gives out.|ˈbraɪtnəs
+  real: r23
+  vi: Mức độ phát sáng của một vật.
+  ex: The brightness of the lamp falls as the current gets smaller.
+  family: bright (adjective) · brightly (adverb) · brightness (noun)
+starter motor|n phr|củ đề (mô tơ khởi động)|The electric motor that turns an engine until it starts.|ˈstɑːtə ˌməʊtə
+  real: r24
+  vi: Động cơ điện quay máy xe cho đến khi máy nổ.
+  ex: The starter motor draws a very large current from the battery.
+  us: ˈstɑːrtər ˌmoʊtər
+crank|v|đề máy, quay khởi động|To turn an engine with the starter motor so that it starts.|kræŋk
+  real: r24
+  vi: Làm quay động cơ bằng củ đề để máy nổ.
+  ex: On a cold morning the engine cranks slowly and is hard to start.
+  family: crank (verb) · cranking (noun) · cranking current (noun phrase)
+cold cranking amps|n phr|dòng khởi động lạnh (CCA)|A battery rating: the current a new, fully charged battery can give for 30 s at −18 °C while its voltage stays above 7.2 V.|ˌkəʊld ˌkræŋkɪŋ ˈæmps
+  real: r24
+  vi: Thông số của ắc quy: dòng điện mà ắc quy mới, đầy điện cấp được trong 30 s ở −18 °C mà hiệu điện thế vẫn trên 7,2 V.
+  ex: A battery with more cold cranking amps can start an engine on a colder morning.
+  us: ˌkoʊld ˌkræŋkɪŋ ˈæmps
+  note: Written CCA on the battery's label.
+  also: CCA
+jump leads|n phr|dây câu bình (dây kích bình)|A pair of thick cables used to start a vehicle from another vehicle's battery.|ˈdʒʌmp liːdz
+  real: r24
+  vi: Cặp dây cáp to dùng để nối ắc quy của xe khác vào để khởi động xe.
+  ex: Connect the jump leads in the right order, positive first.
+  note: US: jumper cables.
+electric kettle|n phr|ấm siêu tốc (ấm đun nước điện)|A container with a heating element in the bottom, used for boiling water.|ɪˌlektrɪk ˈketl
+  real: r25
+  vi: Ấm có dây đốt nóng ở đáy, dùng để đun sôi nước.
+  ex: An electric kettle boils a litre of water in a few minutes.
+fuse|n|cầu chì|A safety part with a thin wire that melts and breaks the circuit when the current is too large.|fjuːz
+  real: r25
+  vi: Bộ phận an toàn có dây chì mảnh, nóng chảy làm ngắt mạch khi dòng điện quá lớn.
+  ex: The fuse melts if the current is much larger than its rating.
+  family: fuse (noun, verb) · fuse wire (noun phrase) · blow a fuse (phrase)
+  note: When a fuse melts, people say it has blown.
+circuit breaker|n phr|cầu dao tự động (aptomat)|A switch that turns itself off when the current is too large, and can be reset.|ˈsɜːkɪt ˌbreɪkə
+  real: r25
+  vi: Thiết bị tự ngắt mạch khi dòng điện quá lớn và có thể bật lại được.
+  ex: The circuit breaker trips, and the kitchen sockets go off.
+  us: ˈsɜːrkɪt ˌbreɪkər
+  note: A breaker trips (nhảy aptomat); a fuse blows.
+extension lead|n phr|ổ cắm kéo dài (ổ cắm nối dài)|A cable with sockets on the end, plugged into a wall socket to reach further.|ɪkˈstenʃn liːd
+  real: r25
+  vi: Dây điện có các ổ cắm ở đầu, cắm vào ổ tường để dùng ở xa hơn.
+  ex: Never plug a kettle and a heater into the same extension lead.
+  note: US: extension cord.
+overload|v|làm quá tải|To make a circuit carry more current than it is made for.|ˌəʊvəˈləʊd
+  real: r25
+  vi: Làm mạch điện phải chịu dòng điện lớn hơn mức cho phép.
+  ex: Too many appliances on one socket overload the circuit.
+  us: ˌoʊvərˈloʊd
+  family: overload (verb, noun) · overloaded (adjective)

@@ -326,3 +326,6 @@ p.ex { background: rgba(255, 212, 59, .12); border-left: 3px solid var(--hl); pa
 .ordered { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
 .ordered .btn { justify-content: flex-start; text-align: left; }
 @media print { .rfig { break-inside: avoid; } }
+/* Read the meter */
+.meterbox { max-width: 340px; margin: 10px auto 0; }
+.meterbox svg { display: block; }

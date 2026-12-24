@@ -7,7 +7,7 @@ import { parseWords } from '../js/engine/words.js';
 import { REAL_FILES } from '../js/real/index.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const ZONES = ['foundations', 'kinematics', 'forces', 'energy', 'thermal', 'gas'];
+import { ZONE_IDS as ZONES } from '../js/engine/content.js';
 export async function checkReal(only = []) {
   const errs = [], warns = [];
   const rules = {}, terms = {};

@@ -1,9 +1,10 @@
 /* The lessons, terms, formulas, rules and problems: read from data/zone-*.json the first time Kelvin starts,
    then kept offline by the service worker. No DOM. */
 
-/* The six zones of release 1, in the order of the Vietnamese programme (GDPT 2018).
+/* The zones, in the order of the Vietnamese programme (GDPT 2018): six from release 1 (Vật lí 10 and the
+   thermal and gas topics of Vật lí 12), then electric field and current and circuits (Vật lí 11, kelvin-v4).
    Zone ids are saved with progress: never rename them. tint is an index into the Atlat pastels (kit.js). */
-export const ZONE_IDS = ['foundations', 'kinematics', 'forces', 'energy', 'thermal', 'gas'];
+export const ZONE_IDS = ['foundations', 'kinematics', 'forces', 'energy', 'thermal', 'gas', 'electric', 'circuits'];
 
 import { parseWords, parseSay, short, number } from './words.js';
 

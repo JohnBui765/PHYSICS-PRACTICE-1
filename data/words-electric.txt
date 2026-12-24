@@ -1,0 +1,456 @@
+# 7. Electric field · Điện trường
+## Key terms
+electric charge|n phr|điện tích|A property of a particle or an object that makes it push or pull other charged things; it can be positive or negative.|ɪˌlektrɪk ˈtʃɑːdʒ
+  id: electric-charge
+  vi: Đại lượng đặc trưng cho tính chất nhiễm điện của hạt hoặc vật, có thể là điện tích dương hoặc điện tích âm.
+  ex: The red ball carries a positive electric charge of +3 μC.
+  us: ɪˌlektrɪk ˈtʃɑːrdʒ
+  note: Uncountable for the property ("electric charge"), countable for one charged particle ("two charges").
+  sym: q
+  unit: C
+  pic: d19.charge-1
+point charge|n phr|điện tích điểm|A charged object so small, compared with the distances in the problem, that it can be treated as a point.|ˈpɔɪnt tʃɑːdʒ
+  id: point-charge
+  vi: Vật tích điện có kích thước rất nhỏ so với khoảng cách tới điểm đang xét, nên có thể coi như một điểm.
+  ex: Each ball is so small compared with r that we treat it as a point charge.
+  us: ˈpɔɪnt tʃɑːrdʒ
+  pic: d19.charge-2
+coulomb|n|culông|The SI unit of charge, symbol C.|ˈkuːlɒm
+  id: coulomb-unit
+  vi: Đơn vị đo điện tích trong hệ SI, kí hiệu C.
+  ex: One coulomb is a huge charge, so charges in problems are usually given in μC or nC.
+  us: ˈkuːlɑːm
+  note: The unit has a small c (coulomb); the law has a capital C (Coulomb's law), after Charles-Augustin de Coulomb.
+  unit: C
+elementary charge|n phr|điện tích nguyên tố|The size of the charge on one electron or one proton: e = 1.6 × 10⁻¹⁹ C.|ˌelɪˌmentri ˈtʃɑːdʒ
+  id: elementary-charge
+  vi: Độ lớn điện tích của một electron hay một proton: e = 1,6.10⁻¹⁹ C.
+  ex: Every charge is a whole number of elementary charges.
+  us: ˌelɪˌmentri ˈtʃɑːrdʒ
+  sym: e
+  unit: C
+electron|n|electron|A tiny particle with a negative charge −e that moves round the nucleus of an atom.|ɪˈlektrɒn
+  id: electron
+  vi: Hạt rất nhẹ mang điện tích âm −e, chuyển động quanh hạt nhân nguyên tử.
+  ex: The electron curves up towards the positive plate.
+  family: electron (noun) · electronic (adjective) · electronics (noun)
+  us: ɪˈlektrɑːn
+  pic: d21.particle
+proton|n|proton|A particle in the nucleus of an atom with a positive charge +e.|ˈprəʊtɒn
+  id: proton
+  vi: Hạt nằm trong hạt nhân nguyên tử, mang điện tích dương +e.
+  ex: A proton carries the same size of charge as an electron, but it is about 1840 times heavier.
+  us: ˈproʊtɑːn
+electric force|n phr|lực điện (lực Coulomb)|The push or pull between charges.|ɪˌlektrɪk ˈfɔːs
+  id: electric-force
+  vi: Lực hút hoặc lực đẩy giữa các điện tích.
+  ex: The purple arrow is the electric force that q₂ exerts on q₁.
+  us: ɪˌlektrɪk ˈfɔːrs
+  note: Also called the Coulomb force or the electrostatic force.
+  sym: F
+  unit: N
+  pic: d19.force-on-1
+Coulomb's law|n phr|định luật Coulomb|The law that gives the force between two point charges at rest: F = kq₁q₂ ÷ (εr²), using the sizes of the charges.|ˈkuːlɒmz lɔː
+  id: coulombs-law
+  vi: Định luật cho biết lực tương tác giữa hai điện tích điểm đứng yên: F = k|q₁q₂|/(εr²).
+  ex: By Coulomb's law, F₂ is exactly as big as F₁, however different the charges are.
+  us: ˈkuːlɑːmz lɔː
+  pic: d19.force-on-2
+dielectric constant|n phr|hằng số điện môi|A number ε that tells you how many times weaker the force between charges is in a material than in a vacuum.|ˌdaɪɪˌlektrɪk ˈkɒnstənt
+  id: dielectric-constant
+  vi: Đại lượng ε cho biết lực tương tác giữa các điện tích trong môi trường đó nhỏ hơn bao nhiêu lần so với trong chân không.
+  ex: Pure water has a dielectric constant of about 81, so the force there is 81 times weaker.
+  us: ˌdaɪɪˌlektrɪk ˈkɑːnstənt
+  note: ε has no unit. ε = 1 in a vacuum and almost exactly 1 in air.
+  sym: ε
+  pic: d19.medium
+conductor|n|vật dẫn điện|A material in which charge can move easily, such as a metal.|kənˈdʌktə
+  id: conductor
+  vi: Vật hoặc chất mà điện tích có thể dịch chuyển dễ dàng trong đó, ví dụ kim loại.
+  ex: The plates are made of metal, a good conductor, so charge spreads over them.
+  family: conduct (verb) · conductor (noun) · conductive (adjective)
+  us: kənˈdʌktər
+insulator|n|vật cách điện|A material in which charge cannot move freely, such as glass, plastic or dry air.|ˈɪnsjuleɪtə
+  id: insulator
+  vi: Vật hoặc chất mà điện tích hầu như không thể dịch chuyển trong đó, ví dụ thuỷ tinh, nhựa, không khí khô.
+  ex: A plastic ruler is an insulator, so the charge you give it by rubbing stays where it is.
+  family: insulate (verb) · insulator (noun) · insulating (adjective)
+  us: ˈɪnsəleɪtər
+  note: In this topic an insulator between plates is also called a dielectric (điện môi).
+electric field|n phr|điện trường|The space round a charge in which another charge feels an electric force.|ɪˌlektrɪk ˈfiːld
+  id: electric-field-term
+  vi: Môi trường bao quanh điện tích, tác dụng lực điện lên điện tích khác đặt trong nó.
+  ex: The charge Q makes an electric field all round it, even where there are no lines drawn.
+electric field strength|n phr|cường độ điện trường|The electric force on each coulomb of positive charge at a point: E = F ÷ q, in V/m.|ɪˌlektrɪk ˈfiːld streŋθ
+  id: electric-field-strength
+  vi: Đại lượng đặc trưng cho tác dụng lực của điện trường tại một điểm: E = F/q, đơn vị V/m.
+  ex: The thick arrow shows the electric field strength at the test charge.
+  note: It is a vector: its direction is the direction of the force on a positive charge.
+  sym: E
+  unit: V/m
+  pic: d20.field-vector
+field line|n phr|đường sức điện|A line drawn so that at every point the field points along it; the lines go from + charges to − charges.|ˈfiːld laɪn
+  id: field-line
+  vi: Đường mà tiếp tuyến tại mỗi điểm trùng với phương của vectơ cường độ điện trường tại điểm đó; đi ra từ điện tích dương, kết thúc ở điện tích âm.
+  ex: Every field line leaves the + charge and ends on the − charge, and no two lines ever cross.
+  pic: d20.field-lines
+test charge|n phr|điện tích thử|A small positive charge put at a point to find the field there; it is too small to change the field.|ˈtest tʃɑːdʒ
+  id: test-charge
+  vi: Điện tích dương đủ nhỏ đặt vào một điểm để xác định điện trường tại đó mà không làm thay đổi điện trường.
+  ex: Drag the test charge closer to Q and the arrow grows.
+  us: ˈtest tʃɑːrdʒ
+  pic: d20.test-charge
+positive charge|n phr|điện tích dương|A charge of the same kind as a proton's; field lines start on it.|ˌpɒzətɪv ˈtʃɑːdʒ
+  id: positive-charge-term
+  vi: Điện tích cùng loại với điện tích của proton; các đường sức đi ra từ nó.
+  ex: The lines spread out from the positive charge on the left.
+  us: ˌpɑːzətɪv ˈtʃɑːrdʒ
+  pic: d20.positive-charge
+negative charge|n phr|điện tích âm|A charge of the same kind as an electron's; field lines end on it.|ˌneɡətɪv ˈtʃɑːdʒ
+  id: negative-charge-term
+  vi: Điện tích cùng loại với điện tích của electron; các đường sức kết thúc ở nó.
+  ex: The field lines all end on the negative charge on the right.
+  us: ˌneɡətɪv ˈtʃɑːrdʒ
+  pic: d20.negative-charge
+superposition of fields|n phr|nguyên lí chồng chất điện trường|Adding the fields of several charges as vectors to find the resultant field.|ˌsuːpəpəˈzɪʃn əv ˈfiːldz
+  id: superposition
+  vi: Cộng các vectơ cường độ điện trường do từng điện tích gây ra để được điện trường tổng hợp.
+  ex: By superposition of fields, the thick arrow E is the vector sum of the dashed arrows E₁ and E₂.
+  us: ˌsuːpərpəˈzɪʃn əv ˈfiːldz
+  pic: d20.components
+uniform electric field|n phr|điện trường đều|A field with the same size and direction at every point; its field lines are parallel and evenly spaced.|ˌjuːnɪfɔːm ɪˌlektrɪk ˈfiːld
+  id: uniform-electric-field
+  vi: Điện trường mà vectơ cường độ điện trường tại mọi điểm có cùng phương, chiều và độ lớn; đường sức là những đường thẳng song song cách đều.
+  ex: Between the plates there is a uniform electric field: the lines are straight, parallel and evenly spaced.
+  us: ˌjuːnɪfɔːrm ɪˌlektrɪk ˈfiːld
+  pic: d21.field-lines
+parallel plates|n phr|hai bản phẳng song song|Two flat metal plates facing each other at the same distance everywhere.|ˌpærəlel ˈpleɪts
+  id: parallel-plates
+  vi: Hai tấm kim loại phẳng đặt đối diện và song song với nhau.
+  ex: The parallel plates are joined to the two terminals of the source.
+  pic: d21.positive-plate
+plate separation|n phr|khoảng cách giữa hai bản|The distance d between two parallel plates.|ˈpleɪt sepəˌreɪʃn
+  id: plate-separation
+  vi: Khoảng cách d giữa hai bản phẳng song song.
+  ex: Double the plate separation and the field E = U ÷ d is halved.
+  sym: d
+  unit: m
+  pic: d21.separation
+parabola|n|đường parabol|The curved path of something that feels a constant force at right angles to the way it first moves.|pəˈræbələ
+  id: parabola
+  vi: Đường cong mà vật chuyển động theo khi chịu một lực không đổi vuông góc với vận tốc ban đầu.
+  ex: The electron's path between the plates is a parabola, like a ball thrown sideways.
+  family: parabola (noun) · parabolic (adjective)
+  pic: d21.path
+work of the electric force|n phr|công của lực điện|The energy given to a charge by the electric force as the charge moves: A = qEd in a uniform field.|ˌwɜːk əv ði ɪˌlektrɪk ˈfɔːs
+  id: work-of-the-electric-force
+  vi: Năng lượng mà lực điện truyền cho điện tích khi điện tích dịch chuyển; trong điện trường đều A = qEd.
+  ex: The work of the electric force depends only on how far q moves along the field, not on its path.
+  us: ˌwɜːrk əv ði ɪˌlektrɪk ˈfɔːrs
+  sym: A
+  unit: J
+electric potential energy|n phr|thế năng điện|The energy a charge has because of where it is in an electric field.|ɪˌlektrɪk pəˌtenʃl ˈenədʒi
+  id: electric-potential-energy-term
+  vi: Năng lượng mà điện tích có được do vị trí của nó trong điện trường.
+  ex: As q falls towards the negative plate, its electric potential energy goes down.
+  us: ɪˌlektrɪk pəˌtenʃl ˈenərdʒi
+  sym: W
+  unit: J
+equipotential surface|n phr|mặt đẳng thế|A surface on which every point has the same potential; it is at right angles to the field lines.|ˌiːkwɪpəˌtenʃl ˈsɜːfɪs
+  id: equipotential
+  vi: Mặt mà mọi điểm trên đó có cùng điện thế; vuông góc với các đường sức.
+  ex: The dashed lines are cuts through equipotential surfaces: moving along one takes no work.
+  us: ˌiːkwɪpəˌtenʃl ˈsɜːrfɪs
+  pic: d21.equipotential
+electric potential|n phr|điện thế|The potential energy per coulomb of charge at a point: V = W ÷ q, in volts.|ɪˌlektrɪk pəˈtenʃl
+  id: electric-potential
+  vi: Đại lượng đặc trưng cho điện trường về phương diện tạo ra thế năng tại một điểm: V = W/q, đơn vị vôn.
+  ex: The electric potential is 200 V at the positive plate and 0 V at the negative plate.
+  sym: V
+  unit: V
+potential difference|n phr|hiệu điện thế|The difference in potential between two points: Uₘₙ = Vₘ − Vₙ = Aₘₙ ÷ q.|pəˌtenʃl ˈdɪfrəns
+  id: potential-difference-term
+  vi: Hiệu giữa điện thế tại hai điểm: Uₘₙ = Vₘ − Vₙ = Aₘₙ/q.
+  ex: The source keeps a potential difference of 200 V between the plates.
+  note: In everyday English: voltage (điện áp). "A potential difference of 9 V" = "a voltage of 9 V".
+  sym: U
+  unit: V
+  pic: d21.source
+volt|n|vôn|The SI unit of potential and potential difference, symbol V: 1 V = 1 J/C.|vəʊlt
+  id: volt
+  vi: Đơn vị đo điện thế và hiệu điện thế trong hệ SI, kí hiệu V: 1 V = 1 J/C.
+  ex: One volt means one joule of work for each coulomb that moves between the two points.
+  family: volt (noun) · voltage (noun) · voltmeter (noun)
+  us: voʊlt
+  unit: V
+capacitor|n|tụ điện|A device made of two conductors (plates) with an insulator between them, which stores charge and energy.|kəˈpæsɪtə
+  id: capacitor
+  vi: Hệ gồm hai vật dẫn (hai bản) đặt gần nhau, ngăn cách bằng lớp điện môi, dùng để tích điện và tích năng lượng.
+  ex: When K₁ is closed, the capacitor fills with charge: + on the top plate, − on the bottom one.
+  us: kəˈpæsɪtər
+  pic: d22.capacitor
+capacitance|n|điện dung|The charge a capacitor stores for each volt across it: C = Q ÷ U, in farads.|kəˈpæsɪtəns
+  id: capacitance-term
+  vi: Đại lượng đặc trưng cho khả năng tích điện của tụ điện ở một hiệu điện thế nhất định: C = Q/U, đơn vị fara.
+  ex: A bigger capacitance means more charge on the plates at the same voltage.
+  sym: C
+  unit: F
+farad|n|fara|The SI unit of capacitance, symbol F: 1 F = 1 C/V.|ˈfærəd
+  id: farad
+  vi: Đơn vị đo điện dung trong hệ SI, kí hiệu F: 1 F = 1 C/V.
+  ex: One farad is enormous, so most capacitors are marked in microfarads (μF).
+  note: 1 μF = 10⁻⁶ F, 1 nF = 10⁻⁹ F, 1 pF = 10⁻¹² F. Do not confuse the unit F (farad) with the symbol F (force).
+  unit: F
+capacitor plate|n phr|bản tụ điện|One of the two conductors of a capacitor.|kəˈpæsɪtə pleɪt
+  id: capacitor-plate
+  vi: Một trong hai vật dẫn của tụ điện.
+  ex: The top capacitor plate becomes positive because it is joined to the battery's + terminal.
+  us: kəˈpæsɪtər pleɪt
+  pic: d22.positive-plate
+dielectric|n|điện môi|The insulating material between the plates of a capacitor.|ˌdaɪɪˈlektrɪk
+  id: dielectric
+  vi: Lớp chất cách điện ngăn cách giữa hai bản của tụ điện.
+  ex: No charge can cross the grey dielectric, so it piles up on the plates.
+  family: dielectric (noun, adjective)
+  pic: d22.dielectric
+energy of a capacitor|n phr|năng lượng của tụ điện|The energy stored in a charged capacitor: W = ½CU² = Q² ÷ (2C).|ˈenədʒi əv ə kəˈpæsɪtə
+  id: energy-of-a-capacitor
+  vi: Năng lượng dự trữ trong tụ điện đã tích điện: W = ½CU² = Q²/(2C).
+  ex: The energy of a capacitor grows with U², so doubling the voltage stores four times the energy.
+  us: ˈenərdʒi əv ə kəˈpæsɪtər
+  sym: W
+  unit: J
+breakdown voltage|n phr|hiệu điện thế giới hạn|The highest voltage a capacitor can take; above it the insulator breaks down and charge jumps across.|ˈbreɪkdaʊn ˌvəʊltɪdʒ
+  id: breakdown-voltage
+  vi: Hiệu điện thế lớn nhất mà tụ điện chịu được; vượt quá giá trị đó thì lớp điện môi bị đánh thủng.
+  ex: A capacitor marked 470 μF – 16 V must never be charged above its breakdown voltage.
+  us: ˈbreɪkdaʊn ˌvoʊltɪdʒ
+  note: On a capacitor the number in volts is its rated (working) voltage, a little below the breakdown voltage.
+charging current|n phr|dòng điện nạp (dòng nạp)|The current that flows into a capacitor while it is being charged; it is largest at the start and falls to zero.|ˈtʃɑːdʒɪŋ ˌkʌrənt
+  id: charging-current
+  vi: Dòng điện chạy vào tụ điện trong lúc tụ đang được nạp; lớn nhất lúc đầu rồi giảm dần về 0.
+  ex: The orange arrow shows the charging current getting smaller as the capacitor fills.
+  us: ˈtʃɑːrdʒɪŋ ˌkɜːrənt
+  sym: I
+  unit: A
+  pic: d22.current
+## Verbs
+attract|v|hút|To pull something towards itself.|əˈtrækt
+  id: attract
+  vi: Kéo vật khác về phía mình.
+  ex: A positive charge and a negative charge attract each other.
+  family: attract (verb) · attraction (noun) · attractive (adjective)
+  pic: d19.force-on-1
+repel|v|đẩy|To push something away.|rɪˈpel
+  id: repel
+  vi: Đẩy vật khác ra xa mình.
+  ex: Make both charges positive and they repel: the arrows point away from each other.
+  family: repel – repelled – repelled · repulsion (noun)
+  note: Double the l: repelled, repelling.
+rub|v|cọ xát|To move one surface against another, pressing hard.|rʌb
+  id: rub
+  vi: Làm cho bề mặt hai vật chà sát vào nhau.
+  ex: If you rub a plastic ruler with a dry cloth, it can pick up small bits of paper.
+  family: rub – rubbed – rubbed · rubbing (noun)
+charge|v|tích điện; nạp điện|To give an object an electric charge, or to fill a capacitor or a battery with charge.|tʃɑːdʒ
+  id: charge-v
+  vi: Làm cho vật nhiễm điện, hoặc nạp điện cho tụ điện, ắc quy.
+  ex: Close K₁ to charge the capacitor from the battery.
+  family: charge (verb, noun) · charged (adjective) · charger (noun)
+  us: tʃɑːrdʒ
+  pic: d22.switch
+discharge|v|phóng điện|To lose charge, or to let a capacitor give up its stored charge.|dɪsˈtʃɑːdʒ
+  id: discharge-v
+  vi: Mất điện tích, hoặc để tụ điện giải phóng điện tích đã tích.
+  ex: Press Discharge and the capacitor discharges through the lamp in a quick flash.
+  family: discharge (verb, noun)
+  us: dɪsˈtʃɑːrdʒ
+  pic: d22.lamp
+deflect|v|làm lệch|To make something change direction.|dɪˈflekt
+  id: deflect
+  vi: Làm cho vật đổi hướng chuyển động.
+  ex: The field between the plates deflects the electron upwards.
+  family: deflect (verb) · deflection (noun)
+  pic: d21.path
+earth|v|nối đất|To join an object to the ground with a conductor, so that charge can flow away and its potential is zero.|ɜːθ
+  id: earth
+  vi: Nối vật với đất bằng dây dẫn để điện tích có thể thoát đi và điện thế của vật bằng 0.
+  ex: The metal case of a washing machine is earthed for safety.
+  us: ɜːrθ
+  note: British English: earth, earthed; American English: ground, grounded.
+neutralise|v|trung hoà (về điện)|To cancel a charge with an equal charge of the other sign, so the total becomes zero.|ˈnjuːtrəlaɪz
+  id: neutralise
+  vi: Làm triệt tiêu điện tích bằng một điện tích bằng nhau nhưng trái dấu, để tổng điện tích bằng 0.
+  ex: When the two plates are joined by the lamp, their charges neutralise each other.
+  us: ˈnuːtrəlaɪz
+  also: neutralize
+## Describing words
+neutral|adj|trung hoà về điện|With no overall charge: the positive and negative charges are equal.|ˈnjuːtrəl
+  id: neutral
+  vi: Không mang điện tích tổng cộng: số điện tích dương và âm bằng nhau.
+  ex: An atom is neutral because it has as many electrons as protons.
+  us: ˈnuːtrəl
+charged|adj|nhiễm điện, tích điện|Carrying an overall electric charge.|tʃɑːdʒd
+  id: charged
+  vi: Mang điện tích (dương hoặc âm).
+  ex: A charged particle fired between the plates is pushed sideways.
+  us: tʃɑːrdʒd
+  note: "positively charged" = nhiễm điện dương; "negatively charged" = nhiễm điện âm.
+  pic: d21.particle
+like|adj|cùng dấu (cùng loại)|Of the same kind: like charges are both positive or both negative.|laɪk
+  id: like-adj
+  vi: Cùng loại: hai điện tích cùng dấu là cùng dương hoặc cùng âm.
+  ex: Like charges repel, so two positive balls push each other apart.
+  note: Only in fixed phrases: like charges, like poles.
+unlike|adj|trái dấu (khác loại)|Of different kinds: one positive and one negative.|ˌʌnˈlaɪk
+  id: unlike-adj
+  vi: Khác loại: một điện tích dương và một điện tích âm.
+  ex: Unlike charges attract, so the two arrows point towards each other.
+electrostatic|adj|tĩnh điện|To do with charges that are not moving.|ɪˌlektrəʊˈstætɪk
+  id: electrostatic
+  vi: Liên quan đến các điện tích đứng yên.
+  ex: Coulomb's law gives the electrostatic force between two charges at rest.
+  family: electrostatic (adjective) · electrostatics (noun) · static electricity (noun)
+  us: ɪˌlektroʊˈstætɪk
+## Problem phrases
+placed in a vacuum|v phr|đặt trong chân không|The charges have no material round them.|ˌpleɪst ɪn ə ˈvækjuːm
+  id: placed-in-a-vacuum
+  vi: Các điện tích không ở trong môi trường vật chất nào.
+  ex: Two point charges are placed in a vacuum 3 cm apart.
+  means: ε = 1 (in air, ε ≈ 1 too)
+  pic: d19.medium
+of the same sign|prep phr|cùng dấu|Both positive or both negative.|əv ðə ˌseɪm ˈsaɪn
+  id: of-the-same-sign
+  vi: Cùng dương hoặc cùng âm.
+  ex: Two charges of the same sign are 10 cm apart.
+  means: q₁q₂ > 0: the charges repel
+of opposite signs|prep phr|trái dấu|One positive and one negative.|əv ˌɒpəzɪt ˈsaɪnz
+  id: of-opposite-signs
+  vi: Một điện tích dương và một điện tích âm.
+  ex: Two point charges of opposite signs attract each other with a force of 0.9 N.
+  us: əv ˌɑːpəzɪt ˈsaɪnz
+  means: q₁q₂ < 0: the charges attract
+the resultant field is zero|phr|điện trường tổng hợp bằng 0|At that point the fields of the charges cancel.|ðə rɪˌzʌltənt ˈfiːld ɪz ˈzɪərəʊ
+  id: resultant-field-is-zero
+  vi: Tại điểm đó các điện trường thành phần triệt tiêu nhau.
+  ex: Find the point on the line joining the charges where the resultant field is zero.
+  us: ðə rɪˌzʌltənt ˈfiːld ɪz ˈzɪroʊ
+  means: E₁ = E₂ in size and opposite in direction
+between two parallel plates|prep phr|giữa hai bản phẳng song song|In the space between two flat charged plates.|bɪˌtwiːn ˌtuː ˌpærəlel ˈpleɪts
+  id: between-two-parallel-plates
+  vi: Trong khoảng không gian giữa hai bản kim loại phẳng tích điện.
+  ex: An electron is fired between two parallel plates 2 cm apart.
+  means: a uniform field: E = U ÷ d, and F = |q|E at every point
+perpendicular to the field lines|adj phr|vuông góc với đường sức|At right angles to the direction of the field.|ˌpɜːpənˌdɪkjələ tə ðə ˈfiːld laɪnz
+  id: perpendicular-to-the-field-lines
+  vi: Theo phương vuông góc với phương của điện trường.
+  ex: The charge moves 5 cm perpendicular to the field lines.
+  us: ˌpɜːrpənˌdɪkjələr tə ðə ˈfiːld laɪnz
+  means: d = 0 along the field, so A = qEd = 0
+  pic: d21.equipotential
+accelerated from rest through a potential difference|v phr|được tăng tốc từ trạng thái nghỉ bởi một hiệu điện thế|It starts with no speed and the field gives it kinetic energy as it crosses the potential difference.|əkˌseləreɪtɪd frəm ˈrest θruː ə pəˌtenʃl ˈdɪfrəns
+  id: accelerated-through-a-pd
+  vi: Hạt ban đầu đứng yên, được điện trường truyền động năng khi đi qua hiệu điện thế đó.
+  ex: An electron is accelerated from rest through a potential difference of 500 V.
+  means: v₀ = 0 and |q|U = ½mv²
+is disconnected from the source|v phr|được ngắt ra khỏi nguồn|The capacitor is no longer joined to the battery.|ɪz ˌdɪskəˈnektɪd frəm ðə ˈsɔːs
+  id: disconnected-from-the-source
+  vi: Tụ điện không còn được nối với nguồn điện.
+  ex: The charged capacitor is disconnected from the source and the plates are pulled apart.
+  us: ɪz ˌdɪskəˈnektɪd frəm ðə ˈsɔːrs
+  means: Q stays the same (the charge has nowhere to go)
+remains connected to the source|v phr|vẫn được nối với nguồn|The capacitor stays joined to the battery.|rɪˌmeɪnz kəˈnektɪd tə ðə ˈsɔːs
+  id: remains-connected-to-the-source
+  vi: Tụ điện vẫn được nối với nguồn điện.
+  ex: The capacitor remains connected to the source while a dielectric is slid between its plates.
+  us: rɪˌmeɪnz kəˈnektɪd tə ðə ˈsɔːrs
+  means: U stays the same (it equals the source's voltage)
+is fully charged|v phr|được tích điện đầy|The capacitor has stopped taking in charge.|ɪz ˌfʊli ˈtʃɑːdʒd
+  id: is-fully-charged
+  vi: Tụ điện không nhận thêm điện tích nữa.
+  ex: When the capacitor is fully charged, the ammeter reads zero.
+  us: ɪz ˌfʊli ˈtʃɑːrdʒd
+  means: U across C = the source's voltage, and I = 0
+  pic: d22.u-graph
+enters the field at right angles|v phr|bay vào điện trường theo phương vuông góc với đường sức|Its first velocity is perpendicular to the field lines.|ˌentəz ðə ˈfiːld ət ˌraɪt ˈæŋɡlz
+  id: enters-at-right-angles
+  vi: Vận tốc ban đầu của hạt vuông góc với các đường sức.
+  ex: A proton enters the field at right angles with a speed of 10⁶ m/s.
+  us: ˌentərz ðə ˈfiːld ət ˌraɪt ˈæŋɡlz
+  means: v₀ ⟂ E: the path between the plates is a parabola
+  pic: d21.velocity
+## In real life
+toner|n|bột mực (mực in laser)|The fine powder that a laser printer or a photocopier uses instead of ink.|ˈtəʊnə
+  real: r20
+  vi: Bột rất mịn mà máy in laser, máy photocopy dùng thay cho mực nước.
+  ex: The toner is given a negative charge, so it is pulled towards anything more positive.
+  us: ˈtoʊnər
+photosensitive drum|n phr|trống cảm quang (trống từ)|The turning cylinder in a laser printer whose coating holds charge in the dark but lets it leak away where light falls.|ˌfəʊtəʊˌsensətɪv ˈdrʌm
+  id: photosensitive-drum
+  real: r20
+  vi: Ống trụ quay trong máy in laser, lớp phủ của nó giữ điện tích trong tối nhưng để điện tích thoát đi ở chỗ bị chiếu sáng.
+  ex: The laser writes the page on the photosensitive drum as dots with no charge.
+  us: ˌfoʊtoʊˌsensətɪv ˈdrʌm
+  note: Vietnamese technicians usually just say "trống" or "drum".
+transfer roller|n phr|trục chuyển mực (rulô chuyển)|A charged roller under the paper that pulls the toner from the drum on to the paper.|ˈtrænsfɜː ˌrəʊlə
+  id: transfer-roller
+  real: r20
+  vi: Trục lăn tích điện nằm dưới tờ giấy, hút bột mực từ trống sang giấy.
+  ex: The transfer roller is positive, so the negative toner jumps on to the paper above it.
+  us: ˈtrænsfɜːr ˌroʊlər
+fuser|n|cụm sấy (lô sấy)|The part of a laser printer with hot rollers that melt the toner and fix it to the paper.|ˈfjuːzə
+  id: fuser
+  real: r20
+  vi: Bộ phận của máy in laser có các trục nóng làm chảy bột mực và ép cho mực bám chặt vào giấy.
+  ex: Pages are warm when they come out because they have just passed through the fuser.
+  us: ˈfjuːzər
+spray gun|n phr|súng phun sơn|A tool that blows paint out through a nozzle as a fine mist.|ˈspreɪ ɡʌn
+  id: spray-gun
+  real: r21
+  vi: Dụng cụ đẩy sơn ra qua đầu phun thành một màn sương mịn.
+  ex: An electrostatic spray gun gives every droplet of paint a negative charge.
+atomise|v|phun sương, tán thành hạt mịn|To break a liquid up into very small droplets.|ˈætəmaɪz
+  id: atomise
+  real: r21
+  vi: Làm cho chất lỏng vỡ ra thành những hạt rất nhỏ.
+  ex: The nozzle atomises the paint, so it leaves the gun as a fine mist.
+  family: atomise (verb) · atomiser (noun)
+  also: atomize
+overspray|n|sơn thất thoát (bụi sơn bay ra ngoài)|Paint from a spray gun that misses the object and is wasted.|ˈəʊvəspreɪ
+  id: overspray
+  real: r21
+  vi: Phần sơn phun ra nhưng không bám vào vật mà bay ra ngoài, bị lãng phí.
+  ex: Because the charged paint is pulled on to the part, there is very little overspray.
+  us: ˈoʊvərspreɪ
+transfer efficiency|n phr|hiệu suất bám sơn|The share of the sprayed paint that actually ends up on the object.|ˈtrænsfɜː ɪˌfɪʃnsi
+  id: transfer-efficiency
+  real: r21
+  vi: Tỉ lệ phần sơn phun ra thực sự bám lên vật.
+  ex: Electrostatic painting has a much higher transfer efficiency than a conventional gun.
+  us: ˈtrænsfɜːr ɪˌfɪʃnsi
+flash tube|n phr|bóng đèn chớp (đèn flash xenon)|A glass tube of xenon gas that gives a very bright, very short flash when a large current passes through it.|ˈflæʃ tjuːb
+  id: flash-tube
+  real: r22
+  vi: Ống thuỷ tinh chứa khí xenon, phát ra chớp sáng rất mạnh và rất ngắn khi có dòng điện lớn chạy qua.
+  ex: The capacitor empties into the flash tube in about a millisecond.
+  us: ˈflæʃ tuːb
+xenon|n|khí xenon|A gas that does not react with other substances and gives out bright white light when a current passes through it.|ˈzenɒn
+  id: xenon
+  real: r22
+  vi: Khí trơ, phát ra ánh sáng trắng chói khi có dòng điện chạy qua.
+  ex: The flash tube is filled with xenon at low pressure.
+  us: ˈziːnɑːn
+  note: The x is said like z: /ˈzenɒn/.
+trigger|n|bộ kích (mạch kích)|The part that starts something happening, here the circuit that makes the flash tube conduct.|ˈtrɪɡə
+  id: trigger
+  real: r22
+  vi: Bộ phận làm cho một quá trình bắt đầu, ở đây là mạch làm cho bóng đèn flash dẫn điện.
+  ex: When the shutter opens, the trigger fires the flash.
+  family: trigger (noun, verb)
+  us: ˈtrɪɡər
+voltage booster|n phr|mạch tăng áp|A circuit that turns a low voltage into a much higher one.|ˈvəʊltɪdʒ ˌbuːstə
+  id: voltage-booster
+  real: r22
+  vi: Mạch điện biến hiệu điện thế thấp thành hiệu điện thế cao hơn nhiều.
+  ex: A voltage booster lets a 1.5 V battery charge the capacitor to about 300 V.
+  us: ˈvoʊltɪdʒ ˌbuːstər

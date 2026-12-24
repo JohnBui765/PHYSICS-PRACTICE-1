@@ -5,7 +5,7 @@
    A new version installs quietly, then waits: the page shows "A new version of Kelvin is ready" and the new
    worker takes over only when the owner taps Update (the page posts 'skipWaiting'). */
 const PREFIX = 'physics-practice-1-';
-const VERSION = 'kelvin-v3';
+const VERSION = 'kelvin-v4';
 const CACHE = PREFIX + VERSION;
 const SHELL = [
   './',
@@ -14,12 +14,16 @@ const SHELL = [
   './css/app.css',
   './data/say-mistakes.txt',
   './data/say-units.txt',
+  './data/words-circuits.txt',
+  './data/words-electric.txt',
   './data/words-energy.txt',
   './data/words-forces.txt',
   './data/words-foundations.txt',
   './data/words-gas.txt',
   './data/words-kinematics.txt',
   './data/words-thermal.txt',
+  './data/zone-circuits.json',
+  './data/zone-electric.json',
   './data/zone-energy.json',
   './data/zone-forces.json',
   './data/zone-foundations.json',
@@ -35,6 +39,7 @@ const SHELL = [
   './icon-192.png',
   './icon-512-maskable.png',
   './icon-512.png',
+  './js/demos/ckit.js',
   './js/demos/d01-zoom.js',
   './js/demos/d02-ruler.js',
   './js/demos/d03-vectors.js',
@@ -53,6 +58,15 @@ const SHELL = [
   './js/demos/d16-firstlaw.js',
   './js/demos/d17-cylinder.js',
   './js/demos/d18-pressure.js',
+  './js/demos/d19-charges.js',
+  './js/demos/d20-fieldlines.js',
+  './js/demos/d21-plates.js',
+  './js/demos/d22-capacitor.js',
+  './js/demos/d23-current.js',
+  './js/demos/d24-ohm.js',
+  './js/demos/d25-series.js',
+  './js/demos/d26-cell.js',
+  './js/demos/d27-power.js',
   './js/demos/kit.js',
   './js/engine/check.js',
   './js/engine/content.js',
@@ -82,6 +96,12 @@ const SHELL = [
   './js/real/r17.js',
   './js/real/r18.js',
   './js/real/r19.js',
+  './js/real/r20.js',
+  './js/real/r21.js',
+  './js/real/r22.js',
+  './js/real/r23.js',
+  './js/real/r24.js',
+  './js/real/r25.js',
   './js/real/rkit.js',
   './js/ui/learn.js',
   './js/ui/practice.js',

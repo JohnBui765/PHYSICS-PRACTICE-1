@@ -4,7 +4,10 @@
 export const DEMO_FILES = {
   d01: 'd01-zoom', d02: 'd02-ruler', d03: 'd03-vectors', d04: 'd04-motion', d05: 'd05-freefall', d06: 'd06-projectile',
   d07: 'd07-slope', d08: 'd08-cart', d09: 'd09-lift', d10: 'd10-track', d11: 'd11-work', d12: 'd12-pendulum',
-  d13: 'd13-particles', d14: 'd14-heating', d15: 'd15-mixing', d16: 'd16-firstlaw', d17: 'd17-cylinder', d18: 'd18-pressure'
+  d13: 'd13-particles', d14: 'd14-heating', d15: 'd15-mixing', d16: 'd16-firstlaw', d17: 'd17-cylinder', d18: 'd18-pressure',
+  /* kelvin-v4: electric field (d19–d22) and current and circuits (d23–d27) */
+  d19: 'd19-charges', d20: 'd20-fieldlines', d21: 'd21-plates', d22: 'd22-capacitor',
+  d23: 'd23-current', d24: 'd24-ohm', d25: 'd25-series', d26: 'd26-cell', d27: 'd27-power'
 };
 const loaded = {};
 export function loadDemo(id) {

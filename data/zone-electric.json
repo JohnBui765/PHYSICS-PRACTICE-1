@@ -1,0 +1,1238 @@
+{
+ "id": "electric",
+ "name": "Electric field",
+ "vi": "Điện trường",
+ "tint": 6,
+ "idea": "Charges push and pull each other through the field they make around them.",
+ "lessons": [
+  {
+   "id": "coulomb",
+   "name": "Charges and Coulomb's law",
+   "vi": "Lực tương tác giữa hai điện tích",
+   "demo": "d19",
+   "setup": {
+    "q1": 3,
+    "q2": -2
+   },
+   "idea": "Two point charges push or pull each other along the line joining them: like charges repel, unlike charges attract. The force is F = k|q₁q₂| ÷ (εr²), so it becomes four times weaker when the distance doubles.",
+   "points": [
+    "Charge is measured in coulombs (C). An electron carries −e = −1.6 × 10⁻¹⁹ C; a proton carries +e.",
+    "F is proportional to |q₁q₂| and inversely proportional to r², with k = 9 × 10⁹ N·m²/C². Put r in metres.",
+    "In an insulating medium the force is ε times smaller than in a vacuum (ε = 1 in a vacuum, and almost exactly 1 in air)."
+   ],
+   "try": "Drag q₂ to half the distance and read F: it becomes four times bigger. Then make q₂ positive and watch both arrows turn round.",
+   "terms": [
+    "electric-charge",
+    "point-charge",
+    "coulomb-unit",
+    "elementary-charge",
+    "electron",
+    "proton",
+    "electric-force",
+    "coulombs-law",
+    "dielectric-constant",
+    "conductor",
+    "insulator",
+    "attract",
+    "repel",
+    "like-adj",
+    "unlike-adj",
+    "rub",
+    "neutral",
+    "electrostatic",
+    "placed-in-a-vacuum",
+    "of-the-same-sign",
+    "of-opposite-signs"
+   ],
+   "formulas": [
+    "coulomb-force"
+   ],
+   "rules": [
+    "coulomb-law",
+    "charge-conservation"
+   ]
+  },
+  {
+   "id": "electric-field",
+   "name": "The electric field",
+   "vi": "Khái niệm điện trường",
+   "demo": "d20",
+   "setup": {
+    "set": "p",
+    "comps": false
+   },
+   "idea": "A charge changes the space around it: any other charge placed there feels a force. This is its electric field. The field strength E = F ÷ q is the force on each coulomb; around a point charge E = k|Q| ÷ (εr²).",
+   "points": [
+    "E is a vector. A positive charge is pushed in the direction of E, a negative charge the opposite way.",
+    "Field lines leave + charges and end on − charges. They never cross, and they crowd together where E is strong.",
+    "With two or more charges, add their fields as vectors: E = E₁ + E₂ (superposition)."
+   ],
+   "try": "Drag the test charge towards Q and watch E grow. Then press + and −, turn on E₁ and E₂, and see how they add.",
+   "terms": [
+    "electric-field-term",
+    "electric-field-strength",
+    "field-line",
+    "test-charge",
+    "superposition",
+    "positive-charge-term",
+    "negative-charge-term",
+    "resultant-field-is-zero"
+   ],
+   "formulas": [
+    "field-strength",
+    "point-charge-field"
+   ],
+   "rules": [
+    "field-superposition"
+   ]
+  },
+  {
+   "id": "uniform-field",
+   "name": "A uniform electric field",
+   "vi": "Điện trường đều",
+   "demo": "d21",
+   "setup": {
+    "mode": "fire"
+   },
+   "idea": "Between two parallel plates with a voltage U across them, the field is uniform: the same size and direction everywhere, with E = U ÷ d. Its field lines are parallel and evenly spaced.",
+   "points": [
+    "E points from the + plate to the − plate. Its unit, V/m, is the same as N/C.",
+    "A charge between the plates feels the same force F = |q|E at every point.",
+    "A charge fired at right angles to the field moves along a parabola, just like a ball thrown horizontally."
+   ],
+   "try": "Fire an electron, then double U: E doubles and the path bends more. Then fire a proton: it bends the other way, and less.",
+   "terms": [
+    "uniform-electric-field",
+    "parallel-plates",
+    "plate-separation",
+    "parabola",
+    "deflect",
+    "charged",
+    "between-two-parallel-plates",
+    "enters-at-right-angles"
+   ],
+   "formulas": [
+    "uniform-field-strength"
+   ],
+   "rules": [
+    "uniform-field-rule"
+   ]
+  },
+  {
+   "id": "electric-potential-energy",
+   "name": "Electric potential energy",
+   "vi": "Thế năng điện",
+   "demo": "d21",
+   "setup": {
+    "mode": "potential"
+   },
+   "idea": "The electric force does work on a charge that moves in a field. In a uniform field A = qEd, where d is the distance moved along the field lines. The work does not depend on the path, so a charge in a field has electric potential energy.",
+   "points": [
+    "In A = qEd, d > 0 when the charge moves the way E points and d < 0 when it moves against E (q keeps its sign).",
+    "Moving at right angles to the field lines, along an equipotential line, takes no work (d = 0).",
+    "The work done by the electric force equals the fall in potential energy: Aₘₙ = Wₘ − Wₙ."
+   ],
+   "try": "Drag q sideways along a dashed line: the work stays the same. Then drag it towards the − plate and watch Aₘₙ grow.",
+   "terms": [
+    "work-of-the-electric-force",
+    "electric-potential-energy-term",
+    "equipotential",
+    "perpendicular-to-the-field-lines"
+   ],
+   "formulas": [
+    "electric-work"
+   ],
+   "rules": []
+  },
+  {
+   "id": "potential-difference",
+   "name": "Potential and potential difference",
+   "vi": "Điện thế",
+   "demo": "d21",
+   "setup": {
+    "mode": "potential",
+    "U": 300
+   },
+   "idea": "The electric potential at a point is the potential energy per coulomb there: Vₘ = Wₘ ÷ q. The potential difference between two points is Uₘₙ = Vₘ − Vₙ = Aₘₙ ÷ q. Both are measured in volts.",
+   "points": [
+    "1 V = 1 J/C: when 1 C moves through 1 V, the electric force does 1 J of work.",
+    "Potential falls in the direction of the field lines. In a uniform field U = Ed.",
+    "Only differences in potential matter: here the − plate is taken as 0 V."
+   ],
+   "try": "Move q from M down to the − plate and read Aₘₙ = qUₘₙ. Then change U and watch the labels on the dashed lines change.",
+   "terms": [
+    "electric-potential",
+    "potential-difference-term",
+    "volt",
+    "earth",
+    "accelerated-through-a-pd"
+   ],
+   "formulas": [
+    "potential-difference-work",
+    "uniform-field-strength"
+   ],
+   "rules": []
+  },
+  {
+   "id": "capacitors",
+   "name": "Capacitors",
+   "vi": "Tụ điện",
+   "demo": "d22",
+   "setup": {},
+   "idea": "A capacitor is two conductors (its plates) separated by an insulator. When it is charged, the plates carry +Q and −Q. Its capacitance C = Q ÷ U is the charge it stores for each volt, and it stores energy W = ½CU².",
+   "points": [
+    "1 F = 1 C/V is huge: real capacitors are marked in μF (10⁻⁶ F), nF (10⁻⁹ F) and pF (10⁻¹² F).",
+    "In parallel, C = C₁ + C₂ (the same U across each); in series, 1/C = 1/C₁ + 1/C₂ (the same Q on each).",
+    "Every capacitor has a highest voltage it can take. Above it the insulator breaks down and charge jumps across."
+   ],
+   "try": "Close K₁ and watch U rise while I falls. Then press Discharge: the stored energy comes out through the lamp in a flash.",
+   "terms": [
+    "capacitor",
+    "capacitance-term",
+    "farad",
+    "capacitor-plate",
+    "dielectric",
+    "energy-of-a-capacitor",
+    "breakdown-voltage",
+    "charge-v",
+    "discharge-v",
+    "charging-current",
+    "neutralise",
+    "is-fully-charged",
+    "disconnected-from-the-source",
+    "remains-connected-to-the-source"
+   ],
+   "formulas": [
+    "capacitance",
+    "capacitor-energy",
+    "capacitors-series"
+   ],
+   "rules": [
+    "capacitor-rule"
+   ]
+  }
+ ],
+ "formulas": [
+  {
+   "id": "coulomb-force",
+   "name": "Coulomb's law",
+   "vi": "Định luật Coulomb",
+   "say": "F equals k times the modulus of q one q two, divided by epsilon r squared",
+   "show": "F = k|q_1q_2| ÷ (εr²)",
+   "lhs": "F",
+   "rhs": "k*q1*q2/(eps*r^2)",
+   "vars": {
+    "F": {
+     "sym": "F",
+     "en": "electric force",
+     "vi": "lực điện (lực Coulomb)",
+     "unit": "N",
+     "range": [
+      1e-06,
+      100
+     ]
+    },
+    "k": {
+     "sym": "k",
+     "en": "Coulomb constant (9 × 10⁹)",
+     "vi": "hằng số Coulomb (9.10⁹)",
+     "unit": "N·m²/C²",
+     "range": [
+      8990000000.0,
+      9000000000.0
+     ]
+    },
+    "q1": {
+     "sym": "|q_1|",
+     "en": "size of the first charge",
+     "vi": "độ lớn điện tích thứ nhất",
+     "unit": "C",
+     "range": [
+      1e-09,
+      1e-05
+     ]
+    },
+    "q2": {
+     "sym": "|q_2|",
+     "en": "size of the second charge",
+     "vi": "độ lớn điện tích thứ hai",
+     "unit": "C",
+     "range": [
+      1e-09,
+      1e-05
+     ]
+    },
+    "eps": {
+     "sym": "ε",
+     "en": "dielectric constant of the medium",
+     "vi": "hằng số điện môi của môi trường",
+     "unit": "(no unit)",
+     "range": [
+      1,
+      81
+     ]
+    },
+    "r": {
+     "sym": "r",
+     "en": "distance between the charges",
+     "vi": "khoảng cách giữa hai điện tích",
+     "unit": "m",
+     "range": [
+      0.01,
+      1
+     ]
+    }
+   },
+   "solve": {
+    "q1": "F*eps*r^2/(k*q2)",
+    "q2": "F*eps*r^2/(k*q1)",
+    "r": "sqrt(k*q1*q2/(eps*F))",
+    "eps": "k*q1*q2/(F*r^2)"
+   },
+   "demo": "d19",
+   "parts": [
+    "force-on-1",
+    "force-on-2",
+    "distance",
+    "charge-1",
+    "charge-2"
+   ]
+  },
+  {
+   "id": "field-strength",
+   "name": "Electric field strength",
+   "vi": "Cường độ điện trường",
+   "say": "E equals F divided by q",
+   "show": "E = F ÷ q",
+   "lhs": "E",
+   "rhs": "F/q",
+   "vars": {
+    "E": {
+     "sym": "E",
+     "en": "electric field strength",
+     "vi": "cường độ điện trường",
+     "unit": "V/m",
+     "range": [
+      1,
+      1000000.0
+     ]
+    },
+    "F": {
+     "sym": "F",
+     "en": "electric force on the charge",
+     "vi": "lực điện tác dụng lên điện tích",
+     "unit": "N",
+     "range": [
+      1e-06,
+      10
+     ]
+    },
+    "q": {
+     "sym": "q",
+     "en": "size of the test charge",
+     "vi": "độ lớn điện tích thử",
+     "unit": "C",
+     "range": [
+      1e-09,
+      1e-05
+     ]
+    }
+   },
+   "solve": {
+    "F": "q*E",
+    "q": "F/E"
+   },
+   "demo": "d20",
+   "parts": [
+    "field-vector",
+    "test-charge"
+   ]
+  },
+  {
+   "id": "point-charge-field",
+   "name": "Field of a point charge",
+   "vi": "Cường độ điện trường của một điện tích điểm",
+   "say": "E equals k times the modulus of Q, divided by epsilon r squared",
+   "show": "E = k|Q| ÷ (εr²)",
+   "lhs": "E",
+   "rhs": "k*Q/(eps*r^2)",
+   "vars": {
+    "E": {
+     "sym": "E",
+     "en": "electric field strength",
+     "vi": "cường độ điện trường",
+     "unit": "V/m",
+     "range": [
+      1,
+      10000000.0
+     ]
+    },
+    "k": {
+     "sym": "k",
+     "en": "Coulomb constant (9 × 10⁹)",
+     "vi": "hằng số Coulomb (9.10⁹)",
+     "unit": "N·m²/C²",
+     "range": [
+      8990000000.0,
+      9000000000.0
+     ]
+    },
+    "Q": {
+     "sym": "|Q|",
+     "en": "size of the charge that makes the field",
+     "vi": "độ lớn điện tích gây ra điện trường",
+     "unit": "C",
+     "range": [
+      1e-10,
+      1e-05
+     ]
+    },
+    "eps": {
+     "sym": "ε",
+     "en": "dielectric constant of the medium",
+     "vi": "hằng số điện môi của môi trường",
+     "unit": "(no unit)",
+     "range": [
+      1,
+      81
+     ]
+    },
+    "r": {
+     "sym": "r",
+     "en": "distance from the charge",
+     "vi": "khoảng cách từ điện tích đến điểm xét",
+     "unit": "m",
+     "range": [
+      0.01,
+      1
+     ]
+    }
+   },
+   "solve": {
+    "Q": "E*eps*r^2/k",
+    "r": "sqrt(k*Q/(eps*E))",
+    "eps": "k*Q/(E*r^2)"
+   },
+   "demo": "d20",
+   "parts": [
+    "positive-charge",
+    "field-vector"
+   ]
+  },
+  {
+   "id": "uniform-field-strength",
+   "name": "Field between parallel plates",
+   "vi": "Cường độ điện trường đều giữa hai bản phẳng",
+   "say": "E equals U divided by d",
+   "show": "E = U ÷ d",
+   "lhs": "E",
+   "rhs": "U/d",
+   "vars": {
+    "E": {
+     "sym": "E",
+     "en": "electric field strength",
+     "vi": "cường độ điện trường",
+     "unit": "V/m",
+     "range": [
+      10,
+      1000000.0
+     ]
+    },
+    "U": {
+     "sym": "U",
+     "en": "voltage between the plates",
+     "vi": "hiệu điện thế giữa hai bản",
+     "unit": "V",
+     "range": [
+      1,
+      5000
+     ]
+    },
+    "d": {
+     "sym": "d",
+     "en": "distance between the plates",
+     "vi": "khoảng cách giữa hai bản",
+     "unit": "m",
+     "range": [
+      0.001,
+      0.2
+     ]
+    }
+   },
+   "solve": {
+    "U": "E*d",
+    "d": "U/E"
+   },
+   "demo": "d21",
+   "parts": [
+    "field-lines",
+    "separation",
+    "source"
+   ]
+  },
+  {
+   "id": "electric-work",
+   "name": "Work of the electric force",
+   "vi": "Công của lực điện trong điện trường đều",
+   "say": "A equals q E d",
+   "show": "A = qEd",
+   "lhs": "A",
+   "rhs": "q*E*d",
+   "vars": {
+    "A": {
+     "sym": "A",
+     "en": "work done by the electric force",
+     "vi": "công của lực điện",
+     "unit": "J",
+     "range": [
+      1e-09,
+      10
+     ]
+    },
+    "q": {
+     "sym": "q",
+     "en": "charge that moves",
+     "vi": "điện tích di chuyển",
+     "unit": "C",
+     "range": [
+      1e-09,
+      0.0001
+     ]
+    },
+    "E": {
+     "sym": "E",
+     "en": "electric field strength",
+     "vi": "cường độ điện trường",
+     "unit": "V/m",
+     "range": [
+      10,
+      1000000.0
+     ]
+    },
+    "d": {
+     "sym": "d",
+     "en": "distance moved along the field lines",
+     "vi": "độ dài đại số hình chiếu của độ dịch chuyển lên phương đường sức",
+     "unit": "m",
+     "range": [
+      0.001,
+      0.5
+     ]
+    }
+   },
+   "solve": {
+    "q": "A/(E*d)",
+    "E": "A/(q*d)",
+    "d": "A/(q*E)"
+   },
+   "demo": "d21",
+   "parts": [
+    "field-lines",
+    "equipotential"
+   ]
+  },
+  {
+   "id": "potential-difference-work",
+   "name": "Potential difference",
+   "vi": "Hiệu điện thế giữa hai điểm",
+   "say": "U M N equals A M N divided by q",
+   "show": "U_MN = A_MN ÷ q",
+   "lhs": "U",
+   "rhs": "A/q",
+   "vars": {
+    "U": {
+     "sym": "U_MN",
+     "en": "potential difference between M and N (Vₘ − Vₙ)",
+     "vi": "hiệu điện thế giữa M và N",
+     "unit": "V",
+     "range": [
+      0.1,
+      10000
+     ]
+    },
+    "A": {
+     "sym": "A_MN",
+     "en": "work done by the electric force from M to N",
+     "vi": "công của lực điện khi điện tích dịch chuyển từ M đến N",
+     "unit": "J",
+     "range": [
+      1e-09,
+      1
+     ]
+    },
+    "q": {
+     "sym": "q",
+     "en": "charge that moves",
+     "vi": "điện tích di chuyển",
+     "unit": "C",
+     "range": [
+      1e-09,
+      0.0001
+     ]
+    }
+   },
+   "solve": {
+    "A": "q*U",
+    "q": "A/U"
+   },
+   "demo": "d21",
+   "parts": [
+    "equipotential",
+    "source"
+   ]
+  },
+  {
+   "id": "capacitance",
+   "name": "Capacitance",
+   "vi": "Điện dung của tụ điện",
+   "say": "C equals Q divided by U",
+   "show": "C = Q ÷ U",
+   "lhs": "C",
+   "rhs": "Q/U",
+   "vars": {
+    "C": {
+     "sym": "C",
+     "en": "capacitance",
+     "vi": "điện dung",
+     "unit": "F",
+     "range": [
+      1e-12,
+      0.01
+     ]
+    },
+    "Q": {
+     "sym": "Q",
+     "en": "charge on the capacitor",
+     "vi": "điện tích của tụ điện",
+     "unit": "C",
+     "range": [
+      1e-12,
+      1
+     ]
+    },
+    "U": {
+     "sym": "U",
+     "en": "voltage across the capacitor",
+     "vi": "hiệu điện thế giữa hai bản tụ",
+     "unit": "V",
+     "range": [
+      1,
+      1000
+     ]
+    }
+   },
+   "solve": {
+    "Q": "C*U",
+    "U": "Q/C"
+   },
+   "demo": "d22",
+   "parts": [
+    "capacitor",
+    "positive-plate",
+    "negative-plate"
+   ]
+  },
+  {
+   "id": "capacitor-energy",
+   "name": "Energy stored in a capacitor",
+   "vi": "Năng lượng của tụ điện",
+   "say": "W equals a half C U squared",
+   "show": "W = ½CU²",
+   "lhs": "W",
+   "rhs": "0.5*C*U^2",
+   "vars": {
+    "W": {
+     "sym": "W",
+     "en": "energy stored",
+     "vi": "năng lượng của tụ điện",
+     "unit": "J",
+     "range": [
+      1e-09,
+      100
+     ]
+    },
+    "C": {
+     "sym": "C",
+     "en": "capacitance",
+     "vi": "điện dung",
+     "unit": "F",
+     "range": [
+      1e-09,
+      0.01
+     ]
+    },
+    "U": {
+     "sym": "U",
+     "en": "voltage across the capacitor",
+     "vi": "hiệu điện thế giữa hai bản tụ",
+     "unit": "V",
+     "range": [
+      1,
+      1000
+     ]
+    }
+   },
+   "solve": {
+    "C": "2*W/U^2",
+    "U": "sqrt(2*W/C)"
+   },
+   "demo": "d22",
+   "parts": [
+    "capacitor",
+    "u-graph"
+   ]
+  },
+  {
+   "id": "capacitors-series",
+   "name": "Two capacitors in series",
+   "vi": "Điện dung của bộ tụ ghép nối tiếp",
+   "say": "one over C equals one over C one plus one over C two",
+   "show": "1/C = 1/C_1 + 1/C_2",
+   "lhs": "Cs",
+   "rhs": "C1*C2/(C1+C2)",
+   "vars": {
+    "Cs": {
+     "sym": "C",
+     "en": "capacitance of the pair",
+     "vi": "điện dung của bộ tụ",
+     "unit": "F",
+     "range": [
+      1e-09,
+      0.01
+     ]
+    },
+    "C1": {
+     "sym": "C_1",
+     "en": "first capacitance",
+     "vi": "điện dung tụ thứ nhất",
+     "unit": "F",
+     "range": [
+      1e-09,
+      0.01
+     ]
+    },
+    "C2": {
+     "sym": "C_2",
+     "en": "second capacitance",
+     "vi": "điện dung tụ thứ hai",
+     "unit": "F",
+     "range": [
+      1e-09,
+      0.01
+     ]
+    }
+   },
+   "solve": {
+    "C1": "Cs*C2/(C2-Cs)",
+    "C2": "Cs*C1/(C1-Cs)"
+   },
+   "demo": "d22",
+   "parts": [
+    "capacitor"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "coulomb-law",
+   "name": "Coulomb's law",
+   "vi": "Định luật Coulomb",
+   "statement": "The force between two point charges at rest acts along the line joining them. It is proportional to the product of the sizes of the charges and inversely proportional to the square of the distance between them: F = k|q₁q₂| ÷ (εr²). Like charges repel; unlike charges attract.",
+   "viStatement": "Lực hút hay đẩy giữa hai điện tích điểm đặt đứng yên có phương trùng với đường thẳng nối hai điện tích, có độ lớn tỉ lệ thuận với tích độ lớn của hai điện tích và tỉ lệ nghịch với bình phương khoảng cách giữa chúng: F = k|q₁q₂|/(εr²). Hai điện tích cùng dấu thì đẩy nhau, trái dấu thì hút nhau.",
+   "when": "For point charges at rest (or small charged spheres, with r measured between their centres) in a vacuum, in air (ε = 1) or in a uniform insulating medium.",
+   "traps": [
+    "Forgetting to square r, or leaving r in cm instead of m.",
+    "Thinking the bigger charge feels the bigger force: the two forces are always equal and opposite."
+   ],
+   "tf": [
+    {
+     "s": "If the distance between two point charges is doubled, the force between them is halved.",
+     "a": false,
+     "why": "F ∝ 1/r², so it becomes four times smaller."
+    },
+    {
+     "s": "Two negative charges repel each other.",
+     "a": true,
+     "why": "Like charges repel, whatever their sign."
+    },
+    {
+     "s": "A +4 μC charge pulls a −1 μC charge with a bigger force than the −1 μC charge pulls it.",
+     "a": false,
+     "why": "The two forces are equal in size and opposite in direction."
+    },
+    {
+     "s": "The same two charges at the same distance attract each other less strongly in kerosene (ε ≈ 2) than in air.",
+     "a": true,
+     "why": "F = k|q₁q₂| ÷ (εr²): a bigger ε gives a smaller force."
+    },
+    {
+     "s": "The electric force between two point charges acts along the line joining them.",
+     "a": true,
+     "why": "That is part of Coulomb's law."
+    },
+    {
+     "s": "Doubling both charges doubles the force between them.",
+     "a": false,
+     "why": "F ∝ |q₁q₂|, so it becomes 2 × 2 = 4 times bigger."
+    },
+    {
+     "s": "In F = k|q₁q₂| ÷ (εr²) the charges must be in coulombs and r in metres.",
+     "a": true,
+     "why": "k = 9 × 10⁹ N·m²/C² is an SI value; μC and cm must be changed first."
+    }
+   ]
+  },
+  {
+   "id": "charge-conservation",
+   "name": "Conservation of charge",
+   "vi": "Định luật bảo toàn điện tích",
+   "statement": "In an isolated system the algebraic sum of the electric charges stays the same: charge can move from one object to another, but it is never made or destroyed.",
+   "viStatement": "Trong một hệ cô lập về điện, tổng đại số của các điện tích luôn không đổi.",
+   "when": "For any isolated system: when objects are rubbed together, when charged objects touch and share their charge, and when a capacitor is charged.",
+   "traps": [
+    "Adding the sizes of the charges and forgetting their signs.",
+    "Thinking that rubbing makes new charge: it only moves electrons from one object to the other."
+   ],
+   "tf": [
+    {
+     "s": "When a glass rod is rubbed with silk, new charge is made on the rod.",
+     "a": false,
+     "why": "Electrons move from the glass to the silk; the total charge of the pair stays zero."
+    },
+    {
+     "s": "Two identical metal spheres with charges +6 μC and −2 μC touch and are pulled apart: each now carries +2 μC.",
+     "a": true,
+     "why": "The total is +4 μC, shared equally between identical spheres."
+    },
+    {
+     "s": "An object becomes positively charged when it gains protons.",
+     "a": false,
+     "why": "It loses electrons; the protons stay in the nuclei."
+    },
+    {
+     "s": "The total charge of an isolated system can be negative, as long as it does not change.",
+     "a": true,
+     "why": "The law says the algebraic sum stays constant; it can have any sign."
+    },
+    {
+     "s": "A charged capacitor carries +Q on one plate and −Q on the other, so its total charge is zero.",
+     "a": true,
+     "why": "Charging only moves charge from one plate to the other through the circuit."
+    },
+    {
+     "s": "In an isolated system the sum of the sizes |q| of all the charges never changes.",
+     "a": false,
+     "why": "It is the sum with signs that is conserved: +q and −q can cancel each other."
+    }
+   ]
+  },
+  {
+   "id": "field-superposition",
+   "name": "Superposition of electric fields",
+   "vi": "Nguyên lí chồng chất điện trường",
+   "statement": "When several charges make fields at the same point, the resultant field there is the vector sum of the fields made by each charge on its own: E = E₁ + E₂ + …",
+   "viStatement": "Tại một điểm có nhiều điện trường, vectơ cường độ điện trường tổng hợp bằng tổng các vectơ cường độ điện trường do từng điện tích gây ra tại điểm đó.",
+   "when": "Always, for the fields of any number of charges: add them as vectors (head to tail, or with the parallelogram rule).",
+   "traps": [
+    "Adding the sizes E₁ + E₂ when the two fields point in different directions.",
+    "Forgetting that E points away from a + charge and towards a − charge."
+   ],
+   "tf": [
+    {
+     "s": "Midway between two equal positive charges, the electric field is zero.",
+     "a": true,
+     "why": "E₁ and E₂ are equal in size and opposite in direction there."
+    },
+    {
+     "s": "Midway between a charge +Q and a charge −Q, the electric field is zero.",
+     "a": false,
+     "why": "Both fields point towards −Q, so they add."
+    },
+    {
+     "s": "If E₁ and E₂ at a point are at right angles, the resultant field is √(E₁² + E₂²).",
+     "a": true,
+     "why": "Pythagoras: the parallelogram is a rectangle."
+    },
+    {
+     "s": "The resultant field is always bigger than each of the separate fields.",
+     "a": false,
+     "why": "Fields in different directions can partly or fully cancel."
+    },
+    {
+     "s": "Near a positive point charge, the field points away from that charge.",
+     "a": true,
+     "why": "A positive test charge would be pushed away from it."
+    },
+    {
+     "s": "Field lines from two charges can cross where their fields meet.",
+     "a": false,
+     "why": "The resultant field has only one direction at each point, so only one line passes through it."
+    }
+   ]
+  },
+  {
+   "id": "uniform-field-rule",
+   "name": "The uniform electric field",
+   "vi": "Điện trường đều",
+   "statement": "Between two parallel plates with opposite charges the field is uniform: it has the same size and direction everywhere, its field lines are parallel and evenly spaced, and E = U ÷ d. The electric force on a charge q there, F = |q|E, is the same at every point.",
+   "viStatement": "Điện trường giữa hai bản kim loại phẳng song song, tích điện trái dấu là điện trường đều: vectơ cường độ điện trường tại mọi điểm có cùng phương, chiều và độ lớn; các đường sức là những đường thẳng song song, cách đều nhau; E = U/d.",
+   "when": "Between large flat plates close together, away from their edges.",
+   "traps": [
+    "Leaving d in cm or mm in E = U ÷ d.",
+    "Thinking a charge is pushed harder near a plate than in the middle."
+   ],
+   "tf": [
+    {
+     "s": "Between two charged parallel plates, a charge feels a bigger force near the plates than in the middle.",
+     "a": false,
+     "why": "The field is uniform, so F = |q|E is the same everywhere between them."
+    },
+    {
+     "s": "If U is doubled and d stays the same, E doubles.",
+     "a": true,
+     "why": "E = U ÷ d."
+    },
+    {
+     "s": "Between the plates the field lines point from the negative plate to the positive plate.",
+     "a": false,
+     "why": "They point from + to −."
+    },
+    {
+     "s": "An electron fired between the plates at right angles to the field moves along a parabola.",
+     "a": true,
+     "why": "A constant force at right angles to v₀ gives the same path as a ball thrown horizontally."
+    },
+    {
+     "s": "1 V/m is the same unit as 1 N/C.",
+     "a": true,
+     "why": "1 V = 1 J/C and 1 J = 1 N·m, so V/m = N·m/(C·m) = N/C."
+    },
+    {
+     "s": "An electron between the plates is pushed towards the negative plate.",
+     "a": false,
+     "why": "Its charge is negative, so the force is opposite to E: towards the + plate."
+    },
+    {
+     "s": "If the plates are moved twice as far apart while U stays the same, E is halved.",
+     "a": true,
+     "why": "E = U ÷ d."
+    }
+   ]
+  },
+  {
+   "id": "capacitor-rule",
+   "name": "Charge and energy of a capacitor",
+   "vi": "Điện dung và năng lượng của tụ điện",
+   "statement": "The charge on a capacitor is proportional to the voltage across it: Q = CU. The capacitance C depends only on the capacitor itself (its plates and the insulator between them). A charged capacitor stores energy W = ½CU² = Q² ÷ (2C).",
+   "viStatement": "Điện tích của tụ điện tỉ lệ thuận với hiệu điện thế giữa hai bản tụ: Q = CU; điện dung C chỉ phụ thuộc vào cấu tạo của tụ điện. Tụ điện đã tích điện có năng lượng W = ½CU² = Q²/(2C).",
+   "when": "For any capacitor, as long as the voltage stays below the highest voltage it is made for.",
+   "traps": [
+    "Thinking C grows when U grows: C stays the same, and Q grows.",
+    "Forgetting to change μF into farads (× 10⁻⁶) before using W = ½CU²."
+   ],
+   "tf": [
+    {
+     "s": "If the voltage across a capacitor is doubled, its capacitance doubles.",
+     "a": false,
+     "why": "C depends only on the capacitor; Q doubles instead."
+    },
+    {
+     "s": "If the voltage across a capacitor is doubled, the energy it stores becomes four times bigger.",
+     "a": true,
+     "why": "W = ½CU² ∝ U²."
+    },
+    {
+     "s": "Two capacitors connected in parallel have a bigger capacitance than either one alone.",
+     "a": true,
+     "why": "C = C₁ + C₂."
+    },
+    {
+     "s": "Two equal capacitors connected in series have half the capacitance of one of them.",
+     "a": true,
+     "why": "1/C = 1/C₁ + 1/C₁ = 2/C₁, so C = C₁ ÷ 2."
+    },
+    {
+     "s": "While a capacitor charges, charge flows through the insulator from one plate to the other.",
+     "a": false,
+     "why": "No charge crosses the insulator; it flows round the circuit, on to one plate and off the other."
+    },
+    {
+     "s": "A capacitor can safely be connected to any voltage, however high.",
+     "a": false,
+     "why": "Above its highest voltage the insulator breaks down."
+    },
+    {
+     "s": "When a capacitor is charged from a battery through a resistor, the current is largest at the start.",
+     "a": true,
+     "why": "At the start U across C is zero, so the whole battery voltage drives current through R."
+    }
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "coulomb-air",
+   "lesson": "coulomb",
+   "text": "Two point charges of {q1} μC and {q2} μC are {r} cm apart in air. Find the size of the force between them, to 2 significant figures.",
+   "vars": {
+    "q1": [
+     1,
+     6,
+     1
+    ],
+    "q2": [
+     1,
+     6,
+     1
+    ],
+    "r": [
+     5,
+     30,
+     1
+    ]
+   },
+   "answer": "9e9*q1*1e-6*q2*1e-6/(r/100)^2",
+   "unit": "N",
+   "sf": 2,
+   "solution": "F = k|q₁q₂| ÷ r² = 9 × 10⁹ × {q1} × 10⁻⁶ × {q2} × 10⁻⁶ ÷ ({r} × 10⁻²)² = {ans} N"
+  },
+  {
+   "id": "coulomb-kerosene",
+   "lesson": "coulomb",
+   "text": "Two equal point charges of {q} μC are {r} cm apart in kerosene, whose dielectric constant is ε = 2.1. Find the force between them, to 2 significant figures.",
+   "vars": {
+    "q": [
+     0.5,
+     3,
+     0.5
+    ],
+    "r": [
+     5,
+     20,
+     1
+    ]
+   },
+   "answer": "9e9*(q*1e-6)^2/(2.1*(r/100)^2)",
+   "unit": "N",
+   "sf": 2,
+   "solution": "F = kq² ÷ (εr²) = 9 × 10⁹ × ({q} × 10⁻⁶)² ÷ (2.1 × ({r} × 10⁻²)²) = {ans} N"
+  },
+  {
+   "id": "coulomb-distance",
+   "lesson": "coulomb",
+   "text": "Two point charges of {q1} μC and −{q2} μC in air attract each other with a force of {F} N. How far apart are they, in centimetres?",
+   "vars": {
+    "q1": [
+     1,
+     5,
+     1
+    ],
+    "q2": [
+     1,
+     5,
+     1
+    ],
+    "F": [
+     1,
+     20,
+     1
+    ]
+   },
+   "answer": "100*sqrt(9e9*q1*1e-6*q2*1e-6/F)",
+   "unit": "cm",
+   "solution": "r = √(k|q₁q₂| ÷ F) = √(9 × 10⁹ × {q1} × 10⁻⁶ × {q2} × 10⁻⁶ ÷ {F}) m = {ans} cm"
+  },
+  {
+   "id": "field-from-force",
+   "lesson": "electric-field",
+   "text": "A charge of {q} μC placed at a point in an electric field feels a force of {F} mN. Find the electric field strength at that point.",
+   "vars": {
+    "q": [
+     1,
+     10,
+     1
+    ],
+    "F": [
+     2,
+     50,
+     2
+    ]
+   },
+   "answer": "F*1e-3/(q*1e-6)",
+   "unit": "V/m",
+   "solution": "E = F ÷ q = {F} × 10⁻³ ÷ ({q} × 10⁻⁶) = {ans} V/m"
+  },
+  {
+   "id": "point-charge-e",
+   "lesson": "electric-field",
+   "text": "Find the electric field strength {r} cm from a point charge of {Q} nC in air, to 2 significant figures.",
+   "vars": {
+    "Q": [
+     1,
+     20,
+     1
+    ],
+    "r": [
+     2,
+     30,
+     1
+    ]
+   },
+   "answer": "9e9*Q*1e-9/(r/100)^2",
+   "unit": "V/m",
+   "sf": 2,
+   "solution": "E = k|Q| ÷ r² = 9 × 10⁹ × {Q} × 10⁻⁹ ÷ ({r} × 10⁻²)² = {ans} V/m"
+  },
+  {
+   "id": "plates-e",
+   "lesson": "uniform-field",
+   "text": "Two parallel metal plates {d} cm apart are joined to a {U} V supply. Find the electric field strength between them.",
+   "vars": {
+    "U": [
+     12,
+     300,
+     6
+    ],
+    "d": [
+     0.5,
+     5,
+     0.5
+    ]
+   },
+   "answer": "U/(d/100)",
+   "unit": "V/m",
+   "solution": "E = U ÷ d = {U} ÷ ({d} × 10⁻²) = {ans} V/m"
+  },
+  {
+   "id": "work-along-field",
+   "lesson": "electric-potential-energy",
+   "text": "A charge of {q} μC moves {d} cm in the direction of the field lines of a uniform field of {E} V/m. How much work, in mJ, does the electric force do?",
+   "vars": {
+    "q": [
+     1,
+     10,
+     1
+    ],
+    "E": [
+     1000,
+     10000,
+     1000
+    ],
+    "d": [
+     1,
+     10,
+     1
+    ]
+   },
+   "answer": "1000*q*1e-6*E*d/100",
+   "unit": "mJ",
+   "solution": "A = qEd = {q} × 10⁻⁶ × {E} × {d} × 10⁻² J = {ans} mJ"
+  },
+  {
+   "id": "pd-from-work",
+   "lesson": "potential-difference",
+   "text": "The electric force does {A} μJ of work on a charge of {q} μC as it moves from M to N. Find the potential difference Uₘₙ.",
+   "vars": {
+    "A": [
+     10,
+     900,
+     10
+    ],
+    "q": [
+     1,
+     10,
+     1
+    ]
+   },
+   "answer": "A/q",
+   "unit": "V",
+   "solution": "Uₘₙ = Aₘₙ ÷ q = {A} × 10⁻⁶ ÷ ({q} × 10⁻⁶) = {ans} V"
+  },
+  {
+   "id": "electron-gun",
+   "lesson": "potential-difference",
+   "text": "An electron starts from rest and is accelerated through a potential difference of {U} V. Find its final speed, to 2 significant figures. (e = 1.6 × 10⁻¹⁹ C, mₑ = 9.1 × 10⁻³¹ kg)",
+   "vars": {
+    "U": [
+     100,
+     2000,
+     100
+    ]
+   },
+   "answer": "sqrt(2*1.6e-19*U/9.1e-31)",
+   "unit": "m/s",
+   "sf": 2,
+   "solution": "eU = ½mv², so v = √(2eU ÷ m) = √(2 × 1.6 × 10⁻¹⁹ × {U} ÷ 9.1 × 10⁻³¹) = {ans} m/s"
+  },
+  {
+   "id": "capacitor-charge",
+   "lesson": "capacitors",
+   "text": "A {C} μF capacitor is connected to a {U} V battery. Find the charge on it, in μC.",
+   "vars": {
+    "C": {
+     "pick": [
+      10,
+      22,
+      47,
+      100,
+      220,
+      470
+     ]
+    },
+    "U": [
+     3,
+     12,
+     1
+    ]
+   },
+   "answer": "C*U",
+   "unit": "μC",
+   "solution": "Q = CU = {C} × 10⁻⁶ × {U} C = {ans} μC"
+  },
+  {
+   "id": "flash-energy",
+   "lesson": "capacitors",
+   "text": "The capacitor of a camera flash has a capacitance of {C} μF and is charged to {U} V. How much energy does it store, to 2 significant figures?",
+   "vars": {
+    "C": {
+     "pick": [
+      100,
+      150,
+      220,
+      330
+     ]
+    },
+    "U": [
+     200,
+     330,
+     10
+    ]
+   },
+   "answer": "0.5*C*1e-6*U^2",
+   "unit": "J",
+   "sf": 2,
+   "solution": "W = ½CU² = 0.5 × {C} × 10⁻⁶ × {U}² = {ans} J"
+  },
+  {
+   "id": "series-pair",
+   "lesson": "capacitors",
+   "text": "Capacitors of {C1} μF and {C2} μF are connected in series. Find the capacitance of the pair, in μF, to 3 significant figures.",
+   "vars": {
+    "C1": [
+     2,
+     20,
+     1
+    ],
+    "C2": [
+     2,
+     20,
+     1
+    ]
+   },
+   "answer": "C1*C2/(C1+C2)",
+   "unit": "μF",
+   "sf": 3,
+   "solution": "1/C = 1/C₁ + 1/C₂, so C = C₁C₂ ÷ (C₁ + C₂) = {C1} × {C2} ÷ ({C1} + {C2}) = {ans} μF"
+  }
+ ]
+}

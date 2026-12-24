@@ -1,6 +1,28 @@
 # Kelvin — notes
 
-Current release: **kelvin-v3** (`VERSION` in `sw.js` and `js/engine/core.js`; the cache is `physics-practice-1-kelvin-v3`).
+Current release: **kelvin-v4** (`VERSION` in `sw.js` and `js/engine/core.js`; the cache is `physics-practice-1-kelvin-v4`).
+
+## What's in kelvin-v4: electricity, part 1 (Vật lí 11)
+Why: the owner chose electricity and magnetism as the next topic. Plan: `physics-app-assessment/electricity-assessment.md`, approved with
+all picks on 24 December 2026 (three topics, two releases with Vật lí 11 first, In real life included, Which way? and Read the meter).
+
+**Acceptance list**
+- [x] Two new zones: 7. Electric field · Điện trường (`electric`, tint 6, periwinkle) and 8. Current and circuits · Dòng điện, mạch
+  điện (`circuits`, tint 7, peach), Kết nối tri thức Vật lí 11 Bài 16–26: 12 lessons.
+- [x] Nine demonstrations: d19 two charges, d20 field lines, d21 parallel plates (fire a charge; potential and work), d22 charging a
+  capacitor, d23 current in a wire, d24 Ohm's law bench, d25 series and parallel, d26 a real cell (with the practical), d27 power and
+  energy. `js/demos/ckit.js` draws circuit symbols. New colours in kit.js: C.field, C.I, C.pos, C.neg (charges always with a sign).
+- [x] 20 formulas (50 rearrangements), 9 rules, 24 problems.
+- [x] 144 words (numbered 426 to 569: later zones are numbered in full after release 3's 425, so no old number moves);
+  electricity units and symbols in How to say it (C, A, V, V/m, Ω, F, μF, kWh, ℰ, ε…).
+- [x] In real life r20–r25: laser printer, spray painting, camera flash, dimmer, motorbike starter, kettle and fuse; sources checked.
+- [x] New practice mode Read the meter (7 lab dials: read the needle, or find the smallest division); Daily review brings it back.
+- [x] Tests: validate covers the new zones and demos; e2e checks 25 processes and the new mode.
+
+## Test results (kelvin-v4)
+- `node tests/validate.mjs`: no errors (8 zones, 47 lessons, 569 words, 66 formulas, 30 rules, 94 problems, 27 demos, 25 processes).
+- `node tests/e2e.mjs`: 73 of 73 in headless Chrome. Not tested on a real phone.
+
 
 ## What's in kelvin-v3: In real life
 Why: the owner asked for an everyday application of each law, drawn like an IELTS Writing Task 1 process map, with the law's stage

@@ -1,7 +1,7 @@
 /* Version, seeded random numbers, dates, saved data and settings (no DOM in this file) */
 import { srsPrune } from './srs.js';
 
-export const VERSION = 'kelvin-v3';   /* keep in step with VERSION in sw.js (the tests check) */
+export const VERSION = 'kelvin-v4';   /* keep in step with VERSION in sw.js (the tests check) */
 export const APP = 'Kelvin';
 
 /* ---------- randomness: one seedable source; ?seed=N replays a session ---------- */

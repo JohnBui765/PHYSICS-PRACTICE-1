@@ -34,6 +34,18 @@ L|litres|ˈliːtəz|US spelling: liters. 1 L = 1 dm³ = 10⁻³ m³
 m³|cubic metres|ˈkjuːbɪk ˈmiːtəz|"Metres cubed" is also heard
 m²|square metres|ˈskweə ˈmiːtəz|"Metres squared" is also heard
 kg/m³|kilograms per cubic metre|ˈkɪləɡræmz pə ˈkjuːbɪk ˈmiːtə|Unit of density ρ
+C|coulombs|ˈkuːlɒmz|Unit of charge q. One coulomb
+μC|microcoulombs|ˈmaɪkrəʊˌkuːlɒmz|1 μC = 10⁻⁶ C. μ is read "micro"
+A|amperes|ˈæmpeəz|Usually shortened to "amps" (æmps). Unit of current I
+mA|milliamperes|ˈmɪliˌæmpeəz|Usually "milliamps"; 1 mA = 10⁻³ A
+V|volts|vəʊlts|Unit of potential difference U and of emf ℰ. US: voʊlts
+V/m|volts per metre|vəʊlts pə ˈmiːtə|Unit of electric field strength E; the same as newtons per coulomb (N/C)
+Ω|ohms|əʊmz|Unit of resistance R. "A 10-ohm resistor". US: oʊmz
+Ω·m|ohm metres|ˈəʊm ˌmiːtəz|Unit of resistivity ρ
+F|farads|ˈfærədz|Unit of capacitance C. Real capacitors are in μF, nF or pF
+μF|microfarads|ˈmaɪkrəʊˌfærədz|1 μF = 10⁻⁶ F
+pF|picofarads|ˈpiːkəʊˌfærədz|1 pF = 10⁻¹² F
+kWh|kilowatt hours|ˌkɪləwɒt ˈaʊəz|The unit on an electricity bill (số điện): 1 kWh = 3.6 × 10⁶ J
 ## Symbols
 Δ|delta|ˈdeltə|Δt is "delta t": the change in t (final minus initial)
 δ|small delta|ˈsmɔːl ˈdeltə|δA is the relative error of A
@@ -59,6 +71,9 @@ x²|x squared|ˌeks ˈskweəd|
 x³|x cubed|ˌeks ˈkjuːbd|
 √x|the square root of x|ðə ˌskweə ˈruːt əv ˈeks|
 x⁻¹|x to the minus one|ˌeks tə ðə ˌmaɪnəs ˈwʌn|With units it means "per": mol⁻¹ is "per mole"
+ℰ|emf, or script E|ˌiː em ˈef|Suất điện động. Written in script so it is not mixed up with the field E
+ε|epsilon|ˈepsɪlɒn|The dielectric constant (hằng số điện môi). US: ˈepsɪlɑːn
+U_MN|U M N|ˌjuː em ˈen|The potential difference between M and N: V_M minus V_N
 ## Numbers
 9.8 m/s²|nine point eight metres per second squared|ˈnaɪn pɔɪnt ˈeɪt ˈmiːtəz pə ˈsekənd ˈskweəd|Read each digit after the point: 9.81 is "nine point eight one", never "nine point eighty-one"
 0.5|nought point five|ˈnɔːt pɔɪnt ˈfaɪv|Also "zero point five" or "point five". US: "zero point five"

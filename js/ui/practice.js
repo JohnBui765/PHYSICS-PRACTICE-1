@@ -24,11 +24,12 @@ export const MODES = [
   { id: 'order', name: 'Put the stages in order', desc: 'An everyday process from In real life: tap its stages in order.', ico: '1·2·3' },
   { id: 'where', name: 'Where does the law apply?', desc: 'Tap the stage where the law does its work.', ico: '✦' },
   { id: 'fill', name: 'Fill the paragraph', desc: 'A model IELTS Task 1 paragraph: choose the missing passive verb.', ico: '¶' },
+  { id: 'meter', name: 'Read the meter', desc: 'An ammeter, voltmeter or galvanometer dial: read it, or find its smallest division.', ico: '◔' },
   { id: 'tf', name: 'True or false', desc: 'Four statements about one rule, as in the exam.', ico: 'Đ/S' },
   { id: 'compute', name: 'Compute', desc: 'Number problems on the keypad, with units.', ico: '7' },
   { id: 'sprint', name: 'Sprint', desc: '60 seconds. As many as you can.', ico: '60' }
 ];
-const LEN = { review: 12, find: 10, name: 10, tiles: 8, tf: 5, compute: 8, lesson: 10, meaning: 10, spell: 8, listen: 10, decode: 8, order: 6, where: 8, fill: 8 };
+const LEN = { review: 12, find: 10, name: 10, tiles: 8, tf: 5, compute: 8, lesson: 10, meaning: 10, spell: 8, listen: 10, decode: 8, order: 6, where: 8, fill: 8, meter: 8 };
 
 /* ---------- what is in scope ---------- */
 const inScope = z => !S.cfg.scope || S.cfg.scope === 'all' || z === S.cfg.scope;
@@ -41,6 +42,47 @@ const rules = () => C.rules.filter(r => inScope(r.zone) && (r.tf || []).length >
 const problems = () => C.problems.filter(p => inScope(p.zone));
 /* In real life: the processes in scope (or just one, from its page) */
 const procs = opt => R.list.filter(p => (opt && opt.real ? p.id === opt.real : inScope(p.zone)));
+/* Read the meter: the dials of the school lab (Vật lí 11, Bài 22–26). min/max of the scale, div the smallest division,
+   lab the labelled steps, mid the longer ticks between them */
+export const METERS = [
+  { id: 'ammeter-3', name: 'ammeter', vi: 'ampe kế', letter: 'A', unit: 'A', min: 0, max: 3, div: 0.1, lab: 1, mid: 0.5 },
+  { id: 'ammeter-06', name: 'ammeter', vi: 'ampe kế', letter: 'A', unit: 'A', min: 0, max: 0.6, div: 0.02, lab: 0.2, mid: 0.1 },
+  { id: 'milliammeter-100', name: 'milliammeter', vi: 'miliampe kế', letter: 'mA', unit: 'mA', min: 0, max: 100, div: 2, lab: 20, mid: 10 },
+  { id: 'voltmeter-3', name: 'voltmeter', vi: 'vôn kế', letter: 'V', unit: 'V', min: 0, max: 3, div: 0.1, lab: 1, mid: 0.5 },
+  { id: 'voltmeter-6', name: 'voltmeter', vi: 'vôn kế', letter: 'V', unit: 'V', min: 0, max: 6, div: 0.2, lab: 2, mid: 1 },
+  { id: 'voltmeter-15', name: 'voltmeter', vi: 'vôn kế', letter: 'V', unit: 'V', min: 0, max: 15, div: 0.5, lab: 5, mid: 2.5 },
+  { id: 'galvanometer-50', name: 'galvanometer', vi: 'điện kế', letter: 'G', unit: 'μA', min: -50, max: 50, div: 5, lab: 25, mid: 0 }
+];
+const near = (a, b) => Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
+const onStep = (x, st) => st > 0 && near(Math.round(x / st) * st, x);
+/* the dial as SVG: an arc of 120°, minor ticks every div, longer ticks at mid, numbers at lab */
+export function meterSvg(m, value) {
+  const cx = 160, cy = 176, R = 132, span = Math.PI * 2 / 3;
+  const ang = x => -span / 2 + (x - m.min) / (m.max - m.min) * span;
+  const P = (a, r) => [cx + r * Math.sin(a), cy - r * Math.cos(a)];
+  const r2 = x => Math.round(x * 100) / 100;
+  let ticks = '';
+  const n = Math.round((m.max - m.min) / m.div);
+  for (let k = 0; k <= n; k++) {
+    const x = m.min + k * m.div, a = ang(x), big = onStep(x - m.min, m.lab) || near(x, 0), md = m.mid && onStep(x - m.min, m.mid);
+    const [x1, y1] = P(a, R), [x2, y2] = P(a, R - (big ? 16 : md ? 11 : 7));
+    ticks += `<line x1="${r2(x1)}" y1="${r2(y1)}" x2="${r2(x2)}" y2="${r2(y2)}" stroke="#3f4b57" stroke-width="${big ? 1.8 : 1}"/>`;
+    if (big) { const [tx, ty] = P(a, R - 30); ticks += `<text x="${r2(tx)}" y="${r2(ty)}" font-size="13" font-weight="600" text-anchor="middle" dominant-baseline="middle" fill="#1f2b33">${fmt(x, 3)}</text>`; }
+  }
+  const [a0x, a0y] = P(-span / 2, R), [a1x, a1y] = P(span / 2, R), [nx, ny] = P(ang(value), R - 8);
+  return `<svg class="meter" viewBox="0 0 320 214" width="100%" role="img" aria-label="The dial of a ${esc(m.name)}">
+    <rect x="4" y="4" width="312" height="206" rx="18" fill="#fff" stroke="#3f4b57" stroke-width="1.5"/>
+    <path d="M${r2(a0x)} ${r2(a0y)}A${R} ${R} 0 0 1 ${r2(a1x)} ${r2(a1y)}" fill="none" stroke="#3f4b57" stroke-width="1.5"/>${ticks}
+    <circle cx="${cx}" cy="${cy - 30}" r="17" fill="none" stroke="#3f4b57" stroke-width="1.5"/><text x="${cx}" y="${cy - 30}" font-size="${m.letter.length > 1 ? 12 : 15}" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1f2b33">${esc(m.letter)}</text>
+    <text x="${cx}" y="${cy + 24}" font-size="12" text-anchor="middle" fill="#5b6870">${esc(m.unit)}</text>
+    <line x1="${cx}" y1="${cy}" x2="${r2(nx)}" y2="${r2(ny)}" stroke="#c0631b" stroke-width="2.6" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="5" fill="#3f4b57"/></svg>`;
+}
+const qMeter = (m, kind) => {
+  const n = Math.round((m.max - m.min) / m.div);
+  let k; do { k = 1 + Math.floor(rng() * (n - 1)); } while (near(m.min + k * m.div, 0));
+  return { kind: 'meter', key: 'meter:' + m.id + (kind === 'div' ? ':div' : ''), m, ask: kind, value: Math.round((m.min + k * m.div) * 1e6) / 1e6 };
+};
+const meters = () => (inScope('circuits') ? METERS : []);
 const gapsOf = p => [...p.para.matchAll(/\{\{(.+?)\}\}/g)].map(m => m[1]);
 
 /* ---------- making questions ---------- */
@@ -67,6 +109,7 @@ function fromKey(key) {
   if (kind === 'formula' && C.formula[id] && (C.formula[id].solve || {})[v]) return qTiles(C.formula[id], v);
   if (kind === 'rule' && C.rule[id]) return qTf(C.rule[id]);
   if (kind === 'problem' && C.problem[id]) return qCompute(C.problem[id]);
+  if (kind === 'meter') { const m = METERS.find(x => x.id === id); if (m) return qMeter(m, v === 'div' ? 'div' : 'read'); }
   if (kind === 'real' && R.by[id]) {
     const p = R.by[id];
     if (v === 'order') return qOrder(p);
@@ -88,6 +131,7 @@ function build(mode, opt) {
   if (mode === 'spell') return byNeed(wordsIn().filter(t => t.en.length <= 32).map(qSpell)).slice(0, LEN.spell);
   if (mode === 'listen') return byNeed(wordsIn().filter(t => t.group !== 'Problem phrases').map(qListen)).slice(0, LEN.listen);
   if (mode === 'decode') return byNeed(phrases().map(qDecode)).slice(0, LEN.decode);
+  if (mode === 'meter') return byNeed(meters().flatMap(m => [qMeter(m, 'read'), qMeter(m, 'read'), qMeter(m, 'div')])).slice(0, LEN.meter);
   if (mode === 'order') return byNeed(procs(opt).map(qOrder)).slice(0, LEN.order);
   if (mode === 'where') return byNeed(procs(opt).map(qWhere)).slice(0, LEN.where);
   if (mode === 'fill') return byNeed(procs(opt).flatMap(p => gapsOf(p).map((g, k) => qFill(p, k)))).slice(0, LEN.fill);
@@ -113,7 +157,8 @@ function build(mode, opt) {
   }
   /* review: what's due, then new items (pictured terms first) */
   const real = procs().flatMap(p => ['real:' + p.id + ':order', 'real:' + p.id + ':where'].concat(gapsOf(p).map((g, k) => 'real:' + p.id + ':fill' + k))).filter(tried);
-  const all = wordsIn().map(t => 'term:' + t.id).concat(formulaItems().map(x => 'formula:' + x.f.id + ':' + x.v), rules().map(r => 'rule:' + r.id), problems().map(p => 'problem:' + p.id), real);
+  const meterKeys = meters().flatMap(m => ['meter:' + m.id, 'meter:' + m.id + ':div']).filter(tried);
+  const all = wordsIn().map(t => 'term:' + t.id).concat(formulaItems().map(x => 'formula:' + x.f.id + ':' + x.v), rules().map(r => 'rule:' + r.id), problems().map(p => 'problem:' + p.id), real, meterKeys);
   const due = shuffle(all.filter(isDue));
   const fresh = all.filter(k => !tried(k)).slice(0, 6);
   return due.concat(fresh).slice(0, LEN.review).map(fromKey).filter(Boolean);
@@ -157,7 +202,7 @@ function next() {
   if (ses.i >= ses.qs.length) return finish();
   meta();
   const q = ses.qs[ses.i];
-  ({ find: askFind, name: askName, tiles: askTiles, tf: askTf, tf1: askTf1, compute: askCompute, meaning: askMeaning, spell: askSpell, listen: askListen, decode: askDecode, order: askOrder, where: askWhere, fill: askFill })[q.kind](q);
+  ({ find: askFind, name: askName, tiles: askTiles, tf: askTf, tf1: askTf1, compute: askCompute, meaning: askMeaning, spell: askSpell, listen: askListen, decode: askDecode, order: askOrder, where: askWhere, fill: askFill, meter: askMeter })[q.kind](q);
 }
 function answered(q, ok, o = {}) {
   ses.done++;
@@ -470,6 +515,7 @@ function finish() {
   ses = null;
 }
 function missLine(q) {
+  if (q.m) return q.m.name + ' 0 to ' + fmt(q.m.max, 3) + ' ' + q.m.unit + (q.ask === 'div' ? ': smallest division ' + fmt(q.m.div, 3) + ' ' + q.m.unit : ': read ' + fmt(q.value, 3) + ' ' + q.m.unit);
   if (q.pr) return q.pr.title + (q.kind === 'where' ? ' · the law works at: ' + q.pr.stages.find(x => x.law).name : q.kind === 'fill' ? ' · ' + gapsOf(q.pr)[q.k] : ' · ' + q.pr.stages.map(x => x.name).join(' → '));
   if (q.t) return q.t.en + ' · ' + q.t.vi + (q.t.means ? ' → ' + q.t.means : '');
   if (q.f) return q.f.name + ': ' + q.f.show;
@@ -536,6 +582,31 @@ function askFill(q) {
   const html = paraHtml(p.para.replace(/\{\{(.+?)\}\}/g, (m, g) => (++k === q.k ? '\u0000' : m))).replace('\u0000', '<span class="gap">?</span>');
   choose(q, { kicker: 'Fill the paragraph · ' + esc(p.title), html: `<div class="gapq rpara" lang="en-GB">${html}</div>` },
     list.map(x => ({ html: esc(x), lang: 'en-GB' })), list.indexOf(want), `The missing words: <i>${esc(want)}</i>`);
+}
+
+/* ----- Read the meter: four choices; the wrong ones are one division off, a longer tick off, or a misread scale ----- */
+function askMeter(q) {
+  const m = q.m, u = ' ' + m.unit, f = x => fmt(Math.round(x * 1e6) / 1e6, 3);
+  let right, cands, prompt;
+  if (q.ask === 'div') {
+    right = m.div;
+    cands = [m.div, m.div * 2, m.mid || m.lab / 2, m.lab / 10, m.div / 2];
+    prompt = `What is the smallest division of this ${esc(m.name)}'s scale?<div class="small">${esc(m.vi)} · độ chia nhỏ nhất</div>`;
+  } else {
+    right = q.value;
+    cands = [q.value, q.value + m.div, q.value - m.div, q.value + (m.mid || m.lab / 2), q.value + 2 * m.div, q.value - 2 * m.div];
+    prompt = `Read the ${esc(m.name)}.<div class="small">${esc(m.vi)} · scale ${f(m.min)} to ${f(m.max)}${u}</div>`;
+  }
+  const seen = new Set(), opts = [];
+  cands.forEach(x => { const k = f(x); if (!seen.has(k) && x >= m.min - 1e-9 && x <= m.max + 1e-9 && (q.ask !== 'div' || x > 0)) { seen.add(k); opts.push(x); } });
+  const list = shuffle(opts.slice(0, 4));
+  if (list.indexOf(right) < 0) list[0] = right;
+  const k = Math.round((q.value - m.min) / m.div), lastLab = Math.floor((q.value - m.min) / m.lab + 1e-9) * m.lab + m.min;
+  const why = q.ask === 'div'
+    ? `Between two numbers ${f(m.lab)}${u} apart there are ${Math.round(m.lab / m.div)} spaces, so each is ${f(m.div)}${u}.`
+    : `The needle is ${Math.round((q.value - lastLab) / m.div)} divisions past ${f(lastLab)}, and each division is ${f(m.div)}${u}: ${f(lastLab)} + ${Math.round((q.value - lastLab) / m.div)} × ${f(m.div)} = ${f(q.value)}${u}.`;
+  choose(q, { kicker: 'Read the meter', html: prompt + `<div class="meterbox">${meterSvg(m, q.value)}</div>` }, list.map(x => ({ html: esc(f(x) + u) })), list.indexOf(right), `${q.ask === 'div' ? 'Smallest division' : 'It reads'}: <b>${esc(f(right) + u)}</b><div class="why">${esc(why)}</div>`);
+  void k;
 }
 
 /* ---------- the Practice screen ---------- */

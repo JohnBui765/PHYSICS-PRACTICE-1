@@ -1,4 +1,4 @@
-/* Learn: the six zones as chips (Map Learning's region chips), each zone's lessons, and a lesson built
+/* Learn: the zones as chips (Map Learning's region chips), each zone's lessons, and a lesson built
    around its live picture. Tapping a part of the picture opens its term card. */
 import { NO_REAL } from '../real/index.js';
 import { S, save, today } from '../engine/core.js';

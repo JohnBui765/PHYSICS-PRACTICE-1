@@ -36,10 +36,15 @@ export function short(t) {
 export const listDef = d => String(d).replace(/\.\s*$/, '').replace(/^(\(?)([A-Z])(?=[a-z\s])/, (m, b, c) => b + c.toLowerCase());
 /* one running number per word, in the order of the full list (topics, then groups, then the file's order),
    so a word keeps its number in a topic, in search results and on the printed list */
+/* Numbers follow the releases, so a released word never changes its number: release 2's words of zones 1–6 (1 to 337),
+   release 3's In real life words of zones 1–6 (338 to 425), then each later zone in full, group by group (426 on). */
+const OLD = ['foundations', 'kinematics', 'forces', 'energy', 'thermal', 'gas'];
 export function number(terms, zones) {
   let n = 0;
-  zones.forEach(z => FIRST.forEach(g => terms.forEach(t => { if (t.zone === z.id && t.group === g) t.n = ++n; })));
-  zones.forEach(z => terms.forEach(t => { if (t.zone === z.id && t.group === 'In real life') t.n = ++n; }));
+  const old = zones.filter(z => OLD.includes(z.id)), later = zones.filter(z => !OLD.includes(z.id));
+  old.forEach(z => FIRST.forEach(g => terms.forEach(t => { if (t.zone === z.id && t.group === g) t.n = ++n; })));
+  old.forEach(z => terms.forEach(t => { if (t.zone === z.id && t.group === 'In real life') t.n = ++n; }));
+  later.forEach(z => GROUPS.forEach(g => terms.forEach(t => { if (t.zone === z.id && t.group === g) t.n = ++n; })));
 }
 const KEYS = ['id', 'vi', 'ex', 'family', 'us', 'sym', 'unit', 'pic', 'means', 'note', 'also', 'real'];
 
