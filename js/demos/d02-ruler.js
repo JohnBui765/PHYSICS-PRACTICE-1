@@ -15,15 +15,18 @@ export const demo = {
     { id: 'smallest-division', en: 'smallest division' },
     { id: 'reading', en: 'the reading' },
     { id: 'uncertainty', en: 'uncertainty (± half a division)' },
-    { id: 'sig-figs', en: 'the result with its significant figures' }
+    { id: 'sig-figs', en: 'the result with its significant figures' },
+    { id: 'ruler', en: 'the ruler (measuring instrument)' },
+    { id: 'relative-error', en: 'relative error δ' }
   ],
   mount(st) {
     const s = Object.assign({ L: 43.4, fine: true, start: 0 }, st.setup);
     const bg = layer(st.svg), fg = layer(st.svg);
 
     /* the main ruler (drawn once) */
-    rect(bg, X0 - 10, RY, MAX * PX + 20, RH, { fill: C.paper, stroke: C.ax, w: 1.2, r: 3 });
-    const marksMain = layer(bg);
+    const rul = part(el(bg, 'g'), 'ruler');
+    rect(rul, X0 - 10, RY, MAX * PX + 20, RH, { fill: C.paper, stroke: C.ax, w: 1.2, r: 3 });
+    const marksMain = layer(rul);
     const zg = part(el(bg, 'g'), 'zero-mark');
     line(zg, X0, RY, X0, RY + 16, C.ax, { w: 2.4 });
     label(zg, X0, RY + 25, '0', { size: 10, weight: 700, colour: C.ax, cls: 'tick' });
@@ -101,6 +104,9 @@ export const demo = {
       const fg2 = part(el(box, 'g'), 'sig-figs');
       rect(fg2, 30, 216, 300, 30, { fill: C.paper, stroke: C.hair, r: 8 });
       label(fg2, 180, 231, `L = (${vText} ± ${uText}) ${un}  ·  ${nsf} significant figures`, { size: 11, colour: C.ink });
+      const eg = part(el(box, 'g'), 'relative-error');
+      rect(eg, 6, 14, 72, 34, { fill: C.paper, stroke: C.hair, r: 8 });
+      label(eg, 42, 31, 'δ = ' + fmt(dL / L * 100, 2) + ' %', { size: 11, colour: C.ink, cls: 'tick' });
       ro.set('r', (s.start ? fmt(rb, 4) + ' − ' + fmt(ra, 4) + ' = ' : '') + fmt(L, 4) + ' mm');
       ro.set('u', '± ' + fmt(dL, 2) + ' mm');
       ro.set('d', fmt(dL / L * 100, 2) + ' %');

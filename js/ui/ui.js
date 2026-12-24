@@ -15,7 +15,7 @@ export const tintOf = zoneId => TINTS[(C.zone[zoneId] && C.zone[zoneId].tint) ||
 const painters = {};
 export const onShow = (id, fn) => { painters[id] = fn; };
 export let screen = '';
-const TAB_OF = { learn: 'learn', lesson: 'learn', practice: 'practice', session: 'practice', ref: 'ref', progress: 'progress' };
+const TAB_OF = { learn: 'learn', lesson: 'learn', words: 'words', tour: 'words', practice: 'practice', session: 'practice', ref: 'ref', progress: 'progress' };
 const leaving = {};
 export const onLeave = (id, fn) => { leaving[id] = fn; };
 export function show(id, arg) {
@@ -74,16 +74,23 @@ export function haptic(kind) {
 }
 export function feedback(ok) { haptic(ok ? 'good' : 'bad'); blip(ok ? 880 : 220, ok ? 120 : 220, 0.05); }
 
-/* ---------- the term card: English, Vietnamese, IPA, definition, symbol and unit, where it appears ---------- */
+/* ---------- the word card: as the person's own vocabulary lists are written ----------
+   word (class) /IPA/: English definition | Vietnamese: Vietnamese definition, then the example, the family and notes.
+   [data-say] buttons read their text aloud and [data-tour] opens the word's picture (wordlist.js listens for both). */
+export const speakBtn = (text, label = 'Listen', us) => `<button class="spk" type="button" data-say="${esc(text)}"${us ? ' data-us="1"' : ''} aria-label="${esc(label)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>`;
 export function termHtml(t, o = {}) {
   const f = C.formulas.filter(x => Object.keys(x.vars || {}).some(k => x.vars[k].en === t.en) || (t.symbol && x.show.indexOf(t.symbol) > -1 && x.zone === t.zone)).slice(0, 3);
-  return `<div class="row"><div class="grow"><div class="kicker">${esc((C.zone[t.zone] || {}).name || '')} · term</div>
-      <h2>${esc(t.en)}</h2><div><span class="ipa">${esc(t.ipa)}</span> <span class="small">(${esc(t.pos)})</span></div></div>${closeBtn()}</div>
-    <p>${esc(t.def)}</p>
-    <p class="vi"><b>${esc(t.vi)}</b>: ${esc(t.viDef)}</p>
-    ${t.symbol || t.unit ? `<dl class="facts">${t.symbol ? `<dt>Symbol</dt><dd><i>${esc(t.symbol)}</i></dd>` : ''}${t.unit ? `<dt>Unit</dt><dd>${esc(t.unit)}</dd>` : ''}</dl>` : ''}
+  return `<div class="row"><div class="grow"><div class="kicker">${esc((C.zone[t.zone] || {}).name || '')} · ${esc(t.group || 'term')}</div>
+      <h2 lang="en-GB">${esc(t.en)}</h2><div><span class="small">${esc(t.posName || t.pos)}</span> <span class="ipa">${esc(t.ipa)}</span>${t.ipaUS ? ` <span class="small">US</span> <span class="ipa">${esc(t.ipaUS)}</span>` : ''}</div></div>
+      ${speakBtn(t.en, 'Listen to ' + t.en)}${closeBtn()}</div>
+    <p lang="en-GB">${esc(t.def)}</p>
+    <p class="vi" lang="vi"><b>${esc(t.vi)}</b>${t.viDef ? ': ' + esc(t.viDef) : ''}</p>
+    ${t.means ? `<p class="means"><b>Write down:</b> ${mx(t.means)}</p>` : ''}
+    ${t.ex ? `<p class="ex" lang="en-GB"><span class="small">Example</span> ${esc(t.ex)} ${speakBtn(t.ex, 'Listen to the example')}</p>` : ''}
+    ${t.symbol || t.unit || t.family ? `<dl class="facts">${t.symbol ? `<dt>Symbol</dt><dd><i>${mx(t.symbol)}</i></dd>` : ''}${t.unit ? `<dt>Unit</dt><dd>${esc(t.unit)}</dd>` : ''}${t.family ? `<dt>Family</dt><dd>${esc(t.family)}</dd>` : ''}</dl>` : ''}
+    ${t.note ? `<p class="small">${esc(t.note)}</p>` : ''}
     ${f.length ? `<h3>In formulas</h3>${f.map(x => `<span class="fbox">${mx(x.show)}</span>`).join('')}` : ''}
-    ${o.link && t.demo ? `<div class="btnrow"><button class="btn" type="button" data-see="${esc(t.id)}">See it in the picture</button></div>` : ''}`;
+    ${t.demo && o.link !== false ? `<div class="btnrow"><button class="btn" type="button" data-tour="${esc(t.id)}">See it in the picture</button></div>` : ''}`;
 }
 /* a part of a picture that no term names: show what the demonstration calls it */
 export function partHtml(demo, pid) {

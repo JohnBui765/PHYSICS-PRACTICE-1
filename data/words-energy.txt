@@ -1,0 +1,376 @@
+# 4. Energy, work and power · Năng lượng, công, công suất
+## Key terms
+work|n|công|The energy transferred when a force moves an object: A = F s cos α.|wɜːk
+  id: work-done
+  vi: Đại lượng đo phần năng lượng được truyền khi lực làm vật dịch chuyển: A = F.s.cos α.
+  ex: The shaded area under the graph is the work done by the force as the box moves.
+  family: work (noun) · do work (verb phrase) · work done (noun phrase)
+  us: wɜːrk
+  note: In physics, work is done, never made: "the force does work", not "makes work".
+  sym: A
+  unit: J
+  pic: d11.area-work
+joule|n|jun|The SI unit of work and energy: 1 J is the work done by a force of 1 N moving an object 1 m along the force.|dʒuːl
+  id: joule
+  vi: Đơn vị của công và năng lượng trong hệ SI: 1 J là công của lực 1 N làm vật dịch chuyển 1 m theo hướng của lực.
+  ex: The readout on the right gives the work done in joules: A = F s cos α.
+  family: joule (J) · kilojoule (kJ) · megajoule (MJ)
+  note: The unit is written with a small j (joule), but its symbol is a capital J.
+  pic: d11.work-value
+component of a force|n phr|thành phần của lực|The part of a force in one direction; along the motion it is F cos α.|kəmˈpəʊnənt əv ə fɔːs
+  id: force-component
+  vi: Phần của lực theo một phương; theo phương chuyển động, thành phần đó là F.cos α.
+  ex: The dashed arrow is the component of the force along the floor, F cos α.
+  us: kəmˈpoʊnənt əv ə fɔːrs
+  pic: d11.force-component
+force–displacement graph|n phr|đồ thị lực – độ dịch chuyển|A graph of force against displacement; the area under it is the work done.|ˈfɔːs dɪsˈpleɪsmənt ɡrɑːf
+  id: fs-graph
+  vi: Đồ thị biểu diễn lực theo độ dịch chuyển; diện tích dưới đồ thị bằng công của lực.
+  ex: On this force–displacement graph, the flat line shows a force that does not change.
+  us: ˈfɔːrs dɪsˈpleɪsmənt ɡræf
+  note: Also called an F–s graph (say "F s graph").
+  pic: d11.fs-graph
+resistive work|n phr|công cản|Negative work, done by a force that acts against the motion (90° < α ≤ 180°), such as friction.|rɪˈzɪstɪv wɜːk
+  id: resistive-work
+  vi: Công âm, do lực có thành phần ngược chiều chuyển động sinh ra (90° < α ≤ 180°), ví dụ lực ma sát.
+  ex: Friction pulls backwards on the box, so it does resistive work: its work is negative.
+  family: resist (verb) · resistance (noun) · resistive (adjective)
+  us: rɪˈzɪstɪv wɜːrk
+  sym: A
+  unit: J
+  pic: d11.friction
+power|n|công suất|The rate of doing work: the work done per unit time, P = A ÷ t.|ˈpaʊə
+  id: power
+  vi: Đại lượng đặc trưng cho tốc độ thực hiện công, bằng công thực hiện trong một đơn vị thời gian: P = A/t.
+  ex: The middle readout shows the power: the work done each second as the box is pulled.
+  family: power (noun) · powerful (adjective) · powered (adjective)
+  us: ˈpaʊər
+  note: Công suất is power. Capacity means how much something can hold (dung tích, sức chứa).
+  sym: P
+  unit: W
+  pic: d11.power
+watt|n|oát|The SI unit of power: 1 W = 1 J/s.|wɒt
+  id: watt
+  vi: Đơn vị của công suất trong hệ SI: 1 W = 1 J/s.
+  ex: The number under the heater is its power in watts; 1 W is one joule per second.
+  family: watt (W) · kilowatt (kW) · megawatt (MW)
+  us: wɑːt
+  pic: d14.heater
+kinetic energy|n phr|động năng|The energy an object has because it is moving: Wđ = ½mv².|kɪˌnetɪk ˈenədʒi
+  id: kinetic-energy
+  vi: Năng lượng mà vật có được do chuyển động: Wđ = ½mv².
+  ex: The first bar shows the ball's kinetic energy; it is largest where the ball moves fastest.
+  us: kɪˌnetɪk ˈenərdʒi
+  sym: Wđ
+  unit: J
+  pic: d10.ke-bar
+gravitational potential energy|n phr|thế năng trọng trường|The energy an object has because of its height above the reference level: Wt = mgh.|ˌɡrævɪˌteɪʃənl pəˌtenʃl ˈenədʒi
+  id: gravitational-potential-energy
+  vi: Năng lượng mà vật có được do vị trí của vật so với mốc thế năng: Wt = mgh.
+  ex: The second bar is the ball's gravitational potential energy; it grows as the ball climbs.
+  family: gravity (noun) · gravitational (adjective)
+  us: ˌɡrævɪˌteɪʃənl pəˌtenʃl ˈenərdʒi
+  sym: Wt
+  unit: J
+  pic: d10.pe-bar
+reference level|n phr|mốc thế năng|The height chosen as zero for potential energy (h = 0).|ˈrefrəns ˌlevl
+  id: reference-level
+  vi: Vị trí được chọn làm gốc, tại đó thế năng bằng 0 (h = 0).
+  ex: Through the lowest point of the swing, the dashed line is the reference level, where h = 0.
+  pic: d12.lowest-point
+height|n|độ cao|How far an object is above the reference level.|haɪt
+  id: height-h
+  vi: Khoảng cách từ vật đến mốc thế năng theo phương thẳng đứng.
+  ex: The dashed blue line shows the ball's height above the reference level.
+  family: high (adjective) · height (noun) · heighten (verb)
+  note: Spelt height but said /haɪt/, with a t at the end and no "th" sound.
+  sym: h
+  unit: m
+  pic: d10.height
+mechanical energy|n phr|cơ năng|The sum of the kinetic and potential energy of an object: W = Wđ + Wt.|mɪˌkænɪkl ˈenədʒi
+  id: mechanical-energy
+  vi: Tổng động năng và thế năng của vật: W = Wđ + Wt.
+  ex: The bracket beside the total bar marks the mechanical energy: kinetic plus potential.
+  us: mɪˌkænɪkl ˈenərdʒi
+  sym: W
+  unit: J
+  pic: d10.mechanical
+simple pendulum|n phr|con lắc đơn|A small heavy object (the bob) hanging on a light string that swings to and fro.|ˌsɪmpl ˈpendjələm
+  id: pendulum
+  vi: Vật nhỏ, nặng treo vào đầu một sợi dây nhẹ, dao động qua lại quanh vị trí cân bằng.
+  ex: A simple pendulum is just a heavy bob on a light string, swinging to and fro.
+  us: ˌsɪmpl ˈpendʒələm
+  pic: d12.bob
+release angle|n phr|góc lệch cực đại|The angle between the string and the vertical when the pendulum is let go; the largest angle of the swing.|rɪˈliːs ˌæŋɡl
+  id: release-angle
+  vi: Góc giữa dây treo và phương thẳng đứng khi thả con lắc; đó là góc lệch lớn nhất.
+  ex: The dashed line and the arc show the release angle, where the bob was let go.
+  sym: α₀
+  unit: °
+  pic: d12.release-angle
+thermal energy|n phr|nhiệt năng|Energy of the random motion of particles; friction turns mechanical energy into thermal energy.|ˌθɜːml ˈenədʒi
+  id: thermal-energy
+  vi: Năng lượng gắn với chuyển động hỗn loạn của các hạt; lực ma sát làm một phần cơ năng chuyển hoá thành nhiệt năng.
+  ex: The pink bar shows thermal energy made by friction; with no friction it stays empty.
+  us: ˌθɜːrml ˈenərdʒi
+  sym: Q
+  unit: J
+  pic: d10.thermal-bar
+total energy|n phr|năng lượng toàn phần|All the energy of a closed system added together; it never changes.|ˌtəʊtl ˈenədʒi
+  id: total-energy
+  vi: Tổng tất cả các dạng năng lượng của một hệ kín; nó không thay đổi.
+  ex: The last bar is the total energy; its height never changes as the ball rolls.
+  us: ˌtoʊtl ˈenərdʒi
+  unit: J
+  pic: d10.total
+efficiency|n|hiệu suất|The useful energy (or work) as a percentage of the total energy put in: H = A_useful ÷ A_total × 100%.|ɪˈfɪʃnsi
+  id: efficiency
+  vi: Tỉ số giữa năng lượng (công) có ích và năng lượng toàn phần, tính theo phần trăm: H = A_ci/A_tp.100%.
+  ex: The readout at the top shows the efficiency: with no friction, none of the energy is wasted.
+  family: efficient (adjective) · efficiency (noun) · efficiently (adverb)
+  sym: H
+  unit: %
+  pic: d10.efficiency
+energy|n|năng lượng|What an object or system has that lets it do work or warm something up; measured in joules.|ˈenədʒi
+  id: energy
+  vi: Đại lượng đặc trưng cho khả năng thực hiện công hoặc truyền nhiệt của vật hay hệ; đơn vị là jun (J).
+  ex: Energy is never used up; it only changes from one form to another.
+  family: energy (noun) · energetic (adjective)
+  us: ˈenərdʒi
+  sym: W
+  unit: J
+positive work|n phr|công phát động|Work done by a force that helps the motion (0° ≤ α < 90°), so A > 0.|ˌpɒzətɪv ˈwɜːk
+  id: positive-work
+  vi: Công dương (A > 0) của lực có thành phần cùng chiều chuyển động (0° ≤ α < 90°).
+  ex: The pull makes an angle smaller than 90° with the motion, so it does positive work.
+  us: ˌpɑːzətɪv ˈwɜːrk
+  note: Opposite: resistive work (công cản), A < 0.
+  sym: A
+  unit: J
+  pic: d11.force
+angle between the force and the displacement|n phr|góc hợp bởi lực và hướng dịch chuyển|The angle α between the direction of the force and the direction of motion; it decides the sign of the work.|ˈæŋɡl bɪˌtwiːn ðə ˈfɔːs ənd ðə dɪsˈpleɪsmənt
+  id: force-displacement-angle
+  vi: Góc α giữa hướng của lực và hướng dịch chuyển của vật; góc này quyết định dấu của công.
+  ex: The small arc marks the angle between the force and the displacement, α.
+  us: ˈæŋɡl bɪˌtwiːn ðə ˈfɔːrs ənd ðə dɪsˈpleɪsmənt
+  sym: α
+  unit: °
+  pic: d11.angle
+useful energy|n phr|năng lượng có ích|The part of the energy put in that does the job we want; the rest is wasted, often as heat.|ˌjuːsfl ˈenədʒi
+  id: useful-energy
+  vi: Phần năng lượng được dùng đúng mục đích mong muốn; phần còn lại là năng lượng hao phí, thường toả ra dưới dạng nhiệt.
+  ex: A filament bulb turns only about 5% of its electrical energy into useful energy as light.
+  family: use (verb) · useful (adjective) · useless (adjective)
+  us: ˌjuːsfl ˈenərdʒi
+law of conservation of energy|n phr|định luật bảo toàn năng lượng|Energy cannot be created or destroyed; it only changes form or passes from one object to another.|ˌlɔː əv ˌkɒnsəˈveɪʃn əv ˈenədʒi
+  id: conservation-of-energy
+  vi: Năng lượng không tự sinh ra cũng không tự mất đi mà chỉ chuyển hoá từ dạng này sang dạng khác hoặc truyền từ vật này sang vật khác.
+  ex: The total bar never changes height: that is the law of conservation of energy at work.
+  family: conserve (verb) · conservation (noun) · conserved (adjective)
+  us: ˌlɑː əv ˌkɑːnsərˈveɪʃn əv ˈenərdʒi
+  pic: d10.total
+kilowatt-hour|n|kilôoát giờ|A unit of energy used on electricity bills: the energy a 1 kW device uses in 1 hour, 3.6 × 10⁶ J.|ˌkɪləwɒt ˈaʊə
+  id: kilowatt-hour
+  vi: Đơn vị năng lượng dùng trong hoá đơn tiền điện: điện năng một thiết bị 1 kW tiêu thụ trong 1 giờ, bằng 3,6.10⁶ J.
+  ex: A 2 kW kettle used for half an hour uses one kilowatt-hour of energy.
+  us: ˌkɪləwɑːt ˈaʊər
+  note: Symbol kWh (Vietnamese books: kW.h). On a Vietnamese bill, 1 kWh is "một số điện".
+  unit: kWh
+equilibrium position|n phr|vị trí cân bằng|The position where the pendulum hangs at rest, with the string straight down.|ˌiːkwɪˈlɪbriəm pəˌzɪʃn
+  id: equilibrium-position
+  vi: Vị trí con lắc nằm yên khi không dao động: dây treo có phương thẳng đứng.
+  ex: The dotted vertical line is the equilibrium position; the bob is fastest as it passes it.
+  pic: d12.equilibrium-position
+string|n|dây treo|The light thread that holds a pendulum's bob; its length is l.|strɪŋ
+  id: pendulum-string
+  vi: Sợi dây nhẹ, không dãn dùng để treo vật nặng của con lắc; chiều dài kí hiệu là l.
+  ex: The string stays tight and straight as the bob swings, so the bob moves along a circle.
+  sym: l
+  unit: m
+  pic: d12.string
+## Verbs
+do work|v phr|thực hiện công|To transfer energy by a force moving something: a force does work on an object.|ˌduː ˈwɜːk
+  id: do-work
+  vi: Truyền năng lượng cho vật bằng cách tác dụng lực làm vật dịch chuyển.
+  ex: The pulling force does work on the box as it slides along the floor.
+  family: do work (verb phrase) · work done (noun phrase)
+  us: ˌduː ˈwɜːrk
+  note: Say "does work", never "makes work" (thực hiện công).
+  pic: d11.force
+lift|v|nâng|To raise something to a higher position, working against its weight.|lɪft
+  id: lift-en
+  vi: Đưa vật lên cao, thực hiện công chống lại trọng lực.
+  ex: A crane lifts a 200 kg load 10 m, doing 19 600 J of work.
+  family: lift (verb, noun) · lifting force (noun)
+transfer|v|truyền|To move energy from one object or place to another.|trænsˈfɜː
+  id: transfer-en
+  vi: Làm năng lượng chuyển từ vật này (nơi này) sang vật khác (nơi khác).
+  ex: When you push a swing, you transfer energy from your arms to the swing.
+  family: transfer (verb) /trænsˈfɜː/ · transfer (noun) /ˈtrænsfɜː/
+  us: trænsˈfɜːr
+  note: The verb is stressed on the second syllable, the noun on the first.
+convert|v|chuyển hoá|To change energy from one form into another.|kənˈvɜːt
+  id: convert-en
+  vi: Biến đổi năng lượng từ dạng này sang dạng khác.
+  ex: As the ball rolls down, potential energy is converted into kinetic energy and this bar grows.
+  family: convert (verb) · conversion (noun) · converter (noun)
+  us: kənˈvɜːrt
+  pic: d10.ke-bar
+dissipate|v|tiêu hao, làm hao phí|To spread energy out into the surroundings, usually as heat, so it can no longer be used.|ˈdɪsɪpeɪt
+  id: dissipate-en
+  vi: Làm năng lượng phân tán ra môi trường xung quanh, thường dưới dạng nhiệt, nên không còn sử dụng được.
+  ex: With friction on, energy is dissipated as heat and fills this pink bar.
+  family: dissipate (verb) · dissipation (noun)
+  pic: d10.thermal-bar
+store|v|dự trữ, tích trữ|To keep energy in an object so that it can be used later.|stɔː
+  id: store-en
+  vi: Giữ năng lượng trong vật để có thể dùng về sau.
+  ex: High on the track, the ball stores energy as gravitational potential energy.
+  family: store (verb) · storage (noun) · energy store (noun)
+  us: stɔːr
+  pic: d10.pe-bar
+release|v|thả|To let go of an object so that it starts to move.|rɪˈliːs
+  id: release-en
+  vi: Buông vật ra để vật bắt đầu chuyển động.
+  ex: The bob was released from the dashed position, at an angle α₀ to the vertical.
+  family: release (verb, noun) · released (adjective)
+  note: The same verb is used for energy: heat is released (toả ra).
+  pic: d12.release-angle
+swing|v|dao động, đung đưa|To move to and fro, or along a curve, while hanging from a fixed point.|swɪŋ
+  id: swing-en
+  vi: Chuyển động qua lại quanh một vị trí khi được treo vào một điểm cố định.
+  ex: The bob swings to and fro and is fastest at the lowest point.
+  family: swing – swung – swung · swing (noun)
+  pic: d12.bob
+roll|v|lăn|To move along a surface by turning over and over.|rəʊl
+  id: roll-en
+  vi: Chuyển động trên một bề mặt bằng cách quay tròn.
+  ex: The ball rolls down the track and speeds up as it loses height.
+  us: roʊl
+  pic: d10.ball
+pull|v|kéo|To move something along, or towards you, with a force.|pʊl
+  id: pull-en
+  vi: Tác dụng lực làm vật chuyển động theo hướng của lực.
+  ex: A rope pulls the box forwards at an angle α above the floor.
+  family: pull (verb, noun) · pulling force (noun)
+  pic: d11.force
+slide|v|trượt|To move smoothly over a surface while staying in contact with it.|slaɪd
+  id: slide-en
+  vi: Chuyển động trên bề mặt vật khác mà vẫn luôn tiếp xúc với bề mặt đó.
+  ex: The box slides along the floor at a steady speed.
+  family: slide – slid – slid · sliding (adjective)
+  pic: d11.box
+gain|v|tăng thêm, nhận thêm|To get more of something: an object gains kinetic energy when it speeds up.|ɡeɪn
+  id: gain-en
+  vi: Có thêm, tăng thêm; vật nhận thêm động năng khi tốc độ tăng.
+  ex: As the ball rolls down, it gains kinetic energy and loses potential energy.
+  family: gain (verb, noun) · lose (verb, its opposite)
+  note: "Gains 20 J" means the energy goes up by 20 J; "loses 20 J" means it goes down by 20 J.
+  pic: d10.ke-bar
+## Describing words
+kinetic|adj|động (thuộc về chuyển động)|To do with motion.|kɪˈnetɪk
+  id: kinetic-en
+  vi: Liên quan đến chuyển động.
+  ex: Kinetic energy belongs to anything that moves, from a ball to a molecule.
+  family: kinetic (adjective) · kinetics (noun)
+  pic: d10.ke-bar
+potential|adj|thế|Stored and waiting to be used; potential energy depends on position.|pəˈtenʃl
+  id: potential-en
+  vi: Được tích trữ, chờ được sử dụng; thế năng phụ thuộc vào vị trí của vật.
+  ex: The ball high on the track has potential energy because of its height.
+  note: In everyday English potential means "possible" (tiềm năng); in physics it is stored energy of position (thế năng).
+  pic: d10.pe-bar
+mechanical|adj|cơ (thuộc về cơ học)|To do with forces and motion, as opposed to heat or electricity.|mɪˈkænɪkl
+  id: mechanical-en
+  vi: Liên quan đến lực và chuyển động, khác với nhiệt hay điện.
+  ex: Mechanical energy is the sum of an object's kinetic and potential energy.
+  family: mechanics (noun) · mechanical (adjective) · mechanic (noun, a person)
+  note: Mechanics is cơ học; a mechanic is thợ máy.
+useful|adj|có ích|Doing the job that we want.|ˈjuːsfl
+  id: useful-en
+  vi: Phục vụ đúng mục đích mong muốn.
+  ex: An electric motor turns most of its energy into useful work.
+wasted|adj|hao phí|Not doing the job we want; wasted energy usually ends up as heat in the surroundings.|ˈweɪstɪd
+  id: wasted-en
+  vi: Không phục vụ mục đích mong muốn; năng lượng hao phí thường toả ra môi trường dưới dạng nhiệt.
+  ex: In a car engine, most of the energy from the fuel is wasted as heat.
+  family: waste (verb, noun) · wasted (adjective) · wasteful (adjective)
+conserved|adj|được bảo toàn|Staying the same in total, however it changes form.|kənˈsɜːvd
+  id: conserved-en
+  vi: Có tổng không đổi, dù chuyển hoá từ dạng này sang dạng khác.
+  ex: With no friction, the mechanical energy is conserved: kinetic plus potential stays the same.
+  family: conserve (verb) · conservation (noun) · conserved (adjective)
+  us: kənˈsɜːrvd
+  pic: d10.mechanical
+efficient|adj|hiệu quả, có hiệu suất cao|Wasting little energy: an efficient machine has a high efficiency.|ɪˈfɪʃnt
+  id: efficient-en
+  vi: Ít hao phí năng lượng: máy hiệu quả có hiệu suất cao.
+  ex: LED bulbs are more efficient than filament bulbs because they waste less energy as heat.
+  family: efficient (adjective) · efficiency (noun) · efficiently (adverb)
+steady|adj|đều, không đổi|Not changing: a steady speed stays the same.|ˈstedi
+  id: steady-en
+  vi: Không thay đổi: tốc độ đều là tốc độ không đổi.
+  ex: The box is pulled at a steady speed, so friction balances the forward pull.
+  family: steady (adjective) · steadily (adverb)
+  pic: d11.box
+## Problem phrases
+is lifted at a steady speed|v phr|được nâng đều (tốc độ không đổi)|The lifting force just balances the weight, so there is no acceleration.|ɪz ˈlɪftɪd ət ə ˌstedi ˈspiːd
+  id: lifted-steady-speed
+  vi: Lực nâng cân bằng với trọng lực, vật chuyển động không có gia tốc.
+  ex: A 50 kg crate is lifted at a steady speed to a height of 4 m.
+  means: lifting force F = weight mg, so A = F h = mgh
+friction is ignored|phr|bỏ qua ma sát|The surfaces are treated as smooth; no energy turns into heat.|ˈfrɪkʃn ɪz ɪɡˈnɔːd
+  id: friction-ignored
+  vi: Coi như không có ma sát; không có phần năng lượng nào chuyển thành nhiệt.
+  ex: Friction is ignored, so find the speed at the bottom from mgh = ½mv².
+  us: ˈfrɪkʃn ɪz ɪɡˈnɔːrd
+  note: Also: neglect friction, a smooth surface, air resistance is negligible.
+  means: mechanical energy is conserved: Wđ₁ + Wt₁ = Wđ₂ + Wt₂
+  pic: d10.mechanical
+is released from rest|v phr|được thả không vận tốc đầu|It starts with no speed.|ɪz rɪˌliːst frəm ˈrest
+  id: released-from-rest-energy
+  vi: Vật bắt đầu chuyển động từ trạng thái đứng yên.
+  ex: The bob is released from rest at an angle of 40° to the vertical.
+  means: v₀ = 0, so Wđ = 0 at the start
+  pic: d12.release-angle
+reaches its highest point|v phr|lên đến điểm cao nhất|It has risen as far as it can go.|ˈriːtʃɪz ɪts ˌhaɪɪst ˈpɔɪnt
+  id: reaches-highest-point
+  vi: Vật đã lên tới vị trí cao nhất có thể.
+  ex: A ball thrown straight up stops for a moment when it reaches its highest point.
+  means: thrown straight up (or a pendulum at the end of its swing): v = 0 there, so W = Wt = mgh_max
+at the lowest point|prep phr|tại vị trí thấp nhất|At the bottom of the path, often chosen as the reference level.|ət ðə ˌləʊɪst ˈpɔɪnt
+  id: at-lowest-point
+  vi: Tại điểm thấp nhất của quỹ đạo, thường được chọn làm mốc thế năng.
+  ex: At the lowest point, all the pendulum's mechanical energy is kinetic.
+  us: ət ðə ˌloʊɪst ˈpɔɪnt
+  means: h = 0 if it is the reference level, so Wt = 0 and W = Wđ = ½mv²
+  pic: d12.lowest-point
+take the ground as the reference level|v phr|chọn mốc thế năng tại mặt đất|Potential energy is measured from the ground.|ˌteɪk ðə ˈɡraʊnd əz ðə ˈrefrəns ˌlevl
+  id: ground-reference-level
+  vi: Thế năng được tính từ mặt đất (h = 0 tại mặt đất).
+  ex: Take the ground as the reference level and find Wt at a height of 5 m.
+  means: h is the height above the ground; Wt = 0 on the ground
+along the direction of motion|prep phr|theo hướng chuyển động|The force points the same way as the object moves.|əˌlɒŋ ðə dəˌrekʃn əv ˈməʊʃn
+  id: along-direction-of-motion
+  vi: Lực có hướng trùng với hướng chuyển động của vật.
+  ex: A force of 20 N acts along the direction of motion for 3 m.
+  us: əˌlɔːŋ ðə dəˌrekʃn əv ˈmoʊʃn
+  means: α = 0, cos α = 1, so A = F s (and P = F v)
+perpendicular to the displacement|adj phr|vuông góc với độ dịch chuyển|At 90° to the direction of motion.|ˌpɜːpənˈdɪkjələ tə ðə dɪsˈpleɪsmənt
+  id: perpendicular-to-displacement
+  vi: Hợp với hướng dịch chuyển một góc 90°.
+  ex: The normal force is perpendicular to the displacement, so it does no work.
+  us: ˌpɜːrpənˈdɪkjələr tə ðə dɪsˈpleɪsmənt
+  means: α = 90°, cos α = 0, so A = 0: the force does no work
+is thrown vertically upwards|v phr|được ném thẳng đứng lên trên|It starts moving straight up with some speed.|ɪz ˌθrəʊn ˌvɜːtɪkli ˈʌpwədz
+  id: thrown-vertically-upwards
+  vi: Vật bắt đầu chuyển động thẳng đứng hướng lên với một vận tốc ban đầu.
+  ex: A stone is thrown vertically upwards at 10 m/s from the ground.
+  us: ɪz ˌθroʊn ˌvɜːrtɪkli ˈʌpwərdz
+  note: US: upward.
+  means: v₀ points up; at the top v = 0; with no air resistance ½mv₀² = mgh_max
+has an efficiency of|v phr|có hiệu suất là|Gives the useful share of the energy as a percentage.|hæz ən ɪˈfɪʃnsi əv
+  id: has-efficiency-of
+  vi: Cho biết phần năng lượng có ích tính theo phần trăm.
+  ex: The motor has an efficiency of 80%, so 20% of the energy is wasted.
+  means: write H as a decimal (80% → H = 0.8), then A_useful = H × A_total

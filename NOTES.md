@@ -1,8 +1,37 @@
 # Kelvin — notes
 
-Current release: **kelvin-v1** (`VERSION` in `sw.js` and `js/engine/core.js`; the cache is `physics-practice-1-kelvin-v1`).
+Current release: **kelvin-v2** (`VERSION` in `sw.js` and `js/engine/core.js`; the cache is `physics-practice-1-kelvin-v2`).
 
-## What's in kelvin-v1: release 1
+## What's in kelvin-v2: the Words section
+Why: the owner asked to focus on vocabulary, learning from Drill's SAT vocabulary. Plan: `physics-app-assessment/vocabulary-assessment.md`,
+approved with all picks on 24 December 2026 (a fifth Words tab, the list drafted by Claude for the owner to correct, British IPA first,
+a speaker on each word now).
+
+**Acceptance list**
+- [x] Words tab (fifth tab): Word list and How to say it, topic chips, Print.
+- [x] The words live in `data/words-<zone>.txt`, in Drill's plain text format (`word|class|Vietnamese|definition|IPA`) with indented
+      fields (`id`, `vi`, `ex`, `family`, `us`, `sym`, `unit`, `pic`, `means`, `note`, `also`). Release 1's 117 terms moved there with their
+      ids and picture parts unchanged, so saved progress keeps working. Zone JSON files no longer hold terms.
+- [x] 337 entries in four groups per topic: Key terms 172, Verbs 63, Describing words 42, Problem phrases 60; every entry with class
+      in full, British IPA (American where it differs), English definition, Vietnamese term and definition, an example sentence.
+      Problem phrases say what to write down (`starts from rest` → v₀ = 0).
+- [x] The list matches the owner's vocabulary-list picture: `N. word (class) /IPA/: definition | Vietnamese`, one plain line
+  per word, numbers running on (fixed per word: `number()` in `words.js`), short classes n, v, adj, phr, phr v (`short()`),
+  definitions lower-case with no full stop (`listDef()`); the rest is on the word card. The printed word list uses the same line.
+- [x] Search folds case and Vietnamese accents ("noi nang" finds "nội năng"); words that start with the search come first; at most 50.
+- [x] The word card: word (class) /IPA/: definition | Vietnamese: definition, example, family, notes, symbol and unit, formulas, speaker.
+- [x] Word tours: 234 words have a part on a picture; a word opens its picture at its step (the part pings), with Back and Next
+      through the picture's words. New picture parts were added in 16 of the 18 demonstrations; none was removed or renamed.
+- [x] How to say it: all 46 formulas read aloud (with US readings where they differ), 33 units, 24 symbols, 15 numbers,
+      38 ways to say it and 32 mistakes traced to Vietnamese (✗, ✓, the Vietnamese it comes from, why).
+- [x] Speaker buttons use Drill's voice ranking (Premium, Enhanced, Standard; British first; online voices skipped offline).
+- [x] Practice: Meaning, Spell it, Listen (shown only where the device can speak), Decode the problem; Daily review and
+      lesson practice take words too. Find it and Name it keep to key terms on pictures.
+- [x] Tests: `validate.mjs` checks the word files (format, classes, IPA, vi, ex, means, ids, picture parts, group sizes) and
+      the say files; `e2e.mjs` 58 checks, including search, every tour step, the speaker, every word mode right and wrong.
+
+
+## What was in kelvin-v1: release 1
 Why: the owner wants a physics app in the spirit of Drill, for the Vietnamese programme taught in English, built around
 terminology, formulas and rules, with live graphic demonstrations as the most important part, in Map Learning's look.
 Plan: `physics-app-assessment/assessment.md` (version 2), approved with all picks on 24 December 2026.
@@ -32,6 +61,12 @@ Plan: `physics-app-assessment/assessment.md` (version 2), approved with all pick
       download) and import.
 - [x] Tests: `tests/validate.mjs` (content, parts, rearrangements, problems dealt 60 times each), `tests/e2e.mjs`
       (42 checks in headless Chrome, incl. offline and update), `tests/demo-lab.html`.
+
+## Test results (kelvin-v2)
+- `node tests/validate.mjs`: no errors (337 words, 234 with a picture; 46 formulas, 106 rearrangements).
+- `node tests/e2e.mjs`: 58 of 58 in headless Chrome. Two test fixes: tile text with a subscript (ΔA_dc) is matched as shown, and a
+  wrong formula answer taps an operator tile, which can never be right on its own.
+- Not tested on a real iPhone or Android phone.
 
 ## Test results (kelvin-v1)
 - `node tests/validate.mjs`: no errors.

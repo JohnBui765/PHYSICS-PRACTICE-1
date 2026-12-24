@@ -9,10 +9,13 @@ Every lesson is built around a live picture you can touch.
 
 - **Learn:** six topics (Foundations, Kinematics, Forces, Energy, Thermal physics, Ideal gas), 35 lessons and 18 live
   pictures. Drag, slide and play them; tap any part for its term in English and Vietnamese, with IPA, its unit and formula.
-- **Practice:** Daily review, Find it, Name it, Rebuild a picture, Rebuild a formula, True or false (four statements, as in
+- **Words:** 337 words in four groups per topic (key terms, verbs, describing words and problem phrases), each with its class,
+  British IPA, English and Vietnamese, an example and a speaker; word tours on the pictures; How to say it for formulas, units
+  and numbers, and mistakes that come from Vietnamese. Search works with or without Vietnamese accents.
+- **Practice:** Daily review, Find it, Name it, Rebuild a picture, Rebuild a formula, Meaning, Spell it, Listen, Decode the problem, True or false (four statements, as in
   part 2 of the national exam), Compute (numbers with units on the app's own keypad, with ×10ⁿ) and a 60-second Sprint.
-- **Formulas:** every formula with its symbols and SI units, the glossary (searchable in English or Vietnamese) and the rules.
-  **Print** makes A4 sheets: formula sheet, glossary, rules, or 12 problems with the answers on the last page.
+- **Formulas:** every formula with its symbols and SI units, and the rules.
+  **Print** makes A4 sheets: formula sheet, word list, rules, or 12 problems with the answers on the last page.
 - **Progress:** a concept map whose lessons fill with colour as you master them, settings, and a backup file.
 
 ## Put it on your iPhone
@@ -32,7 +35,7 @@ GitHub Pages must be switched on once: **Settings › Pages › Deploy from a br
 | File | What it is |
 |---|---|
 | `CLAUDE.md` | How the code is organised, and the rules for changing it |
-| `CONTENT.md` | How the lessons, terms, formulas, rules and problems are written |
+| `CONTENT.md` | How the lessons, formulas, rules and problems are written (the word lists: `js/engine/words.js`) |
 | `NOTES.md` | What each release changed |
 | `_config.yml` | Keeps the notes and tests off the public website |
 

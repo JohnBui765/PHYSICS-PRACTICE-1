@@ -5,7 +5,7 @@ import { C, GROUND, el, layer, part, label, line, rect, circle, arrow, path, sli
 const G = 9.8, MU = 0.04;
 const KEYS = [[0, 4], [3, 0.3], [5.5, 2.4], [7.5, 0.8], [10, 4]];   /* (x m, h m), joined by cosine curves */
 const X0 = 14, PXX = 23, BASE = 222, PXH = 34;                       /* picture scale */
-const BX = 262, BW = 18, BGAP = 23, BTOP = 52, BH = 150;              /* energy bars */
+const BX = 254, BW = 18, BGAP = 23, BTOP = 52, BH = 150;              /* energy bars */
 
 function h(x) {
   x = Math.max(0, Math.min(10, x));
@@ -29,7 +29,9 @@ export const demo = {
     { id: 'ke-bar', en: 'kinetic energy' },
     { id: 'pe-bar', en: 'gravitational potential energy' },
     { id: 'thermal-bar', en: 'thermal energy from friction' },
-    { id: 'total', en: 'total energy' }
+    { id: 'total', en: 'total energy' },
+    { id: 'mechanical', en: 'mechanical energy (Wđ + Wt)' },
+    { id: 'efficiency', en: 'efficiency H (useful share of the energy)' }
   ],
   mount(st) {
     const s = Object.assign({ m: 1, h0: 3.6, friction: false }, st.setup);
@@ -85,6 +87,15 @@ export const demo = {
       rect(tg, x3, BTOP, BW, BH, { stroke: C.ax, w: 1.2 });
       label(tg, x3 + BW / 2, BTOP + BH + 12, 'W', { size: 11, colour: C.ax, italic: true });
       label(tg, x3 + BW / 2, BTOP - 9, fmt(E0, 3), { size: 10, colour: C.ax });
+      /* mechanical energy: a bracket beside the total, over the Wđ and Wt parts */
+      const mg = part(el(bars, 'g'), 'mechanical'), mx = x3 + BW + 5, my = BTOP + BH - (ke + pe) * k;
+      rect(mg, mx - 3, my, 12, (ke + pe) * k, { fill: 'transparent' });
+      path(mg, [[mx - 2, my + 1], [mx + 1, my + 1], [mx + 1, BTOP + BH - 1], [mx - 2, BTOP + BH - 1]], C.E, { w: 1.5 });
+      label(mg, mx + 6, (my + BTOP + BH) / 2, 'Wđ + Wt', { size: 9, colour: C.E }).setAttribute('transform', `rotate(-90 ${(mx + 6).toFixed(1)} ${((my + BTOP + BH) / 2).toFixed(1)})`);
+      /* efficiency: the share of the starting energy that is still mechanical (useful) */
+      const eg = part(el(bars, 'g'), 'efficiency');
+      rect(eg, 14, 12, 92, 24, { fill: '#fff', stroke: C.E, w: 1.5, r: 12 });
+      label(eg, 60, 24, 'H = ' + fmt(100 * mech() / E0, 3) + ' %', { size: 11, colour: C.E });
       ro.set('ke', fmt(ke, 3) + ' J'); ro.set('pe', fmt(pe, 3) + ' J'); ro.set('q', fmt(Q, 3) + ' J'); ro.set('w', fmt(E0, 3) + ' J');
     }
 

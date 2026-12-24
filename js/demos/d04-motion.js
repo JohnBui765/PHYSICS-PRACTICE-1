@@ -4,11 +4,11 @@
 import { C, ATLAS, GROUND, el, layer, part, label, sym, line, rect, circle, path, arrow, graph, slider, readout, note, loop, fmt } from './kit.js';
 
 const T = 8, RX0 = 30, RX1 = 330, RY = 58;
-const GS = { x: 36, y: 118, w: 128, h: 132 }, GV = { x: 214, y: 118, w: 128, h: 132 };
+const GS = { x: 36, y: 140, w: 128, h: 132 }, GV = { x: 214, y: 140, w: 128, h: 132 };
 function nice(x) { const p = Math.pow(10, Math.floor(Math.log10(x))); for (const k of [1, 2, 2.5, 5, 10]) if (k * p >= x - 1e-9) return k * p; return 10 * p; }
 
 export const demo = {
-  id: 'd04', name: 'Motion strip', vi: 'Chuyển động và đồ thị', zone: 'kinematics', h: 278,
+  id: 'd04', name: 'Motion strip', vi: 'Chuyển động và đồ thị', zone: 'kinematics', h: 300,
   parts: [
     { id: 'car', en: 'the car' },
     { id: 'dots', en: 'positions every second' },
@@ -18,7 +18,9 @@ export const demo = {
     { id: 'vt-graph', en: 'velocity–time graph' },
     { id: 'gradient', en: 'gradient of the v–t graph (= acceleration)' },
     { id: 'area', en: 'area under the v–t graph (= displacement)' },
-    { id: 'initial-velocity', en: 'initial velocity v₀' }
+    { id: 'initial-velocity', en: 'initial velocity v₀' },
+    { id: 'distance', en: 'distance travelled' },
+    { id: 'displacement', en: 'displacement s' }
   ],
   mount(st) {
     const s = Object.assign({ v0: 2, a: 1 }, st.setup);
@@ -62,6 +64,13 @@ export const demo = {
     function draw() {
       dyn.replaceChildren();
       const x = RX0 + sAt(t) * k, v = vAt(t);
+      /* distance travelled (a length along the road) and displacement (an arrow from the start) */
+      const dsg = part(el(dyn, 'g'), 'distance');
+      line(dsg, RX0, RY + 37, x, RY + 37, C.s, { w: 1.4, dash: '4 3' });
+      line(dsg, RX0, RY + 33, RX0, RY + 41, C.s, { w: 1.4 }); line(dsg, x, RY + 33, x, RY + 41, C.s, { w: 1.4 });
+      label(dsg, x + 4, RY + 37, 'distance', { size: 9, anchor: 'start', colour: C.s });
+      const dpg = arrow(dyn, RX0, RY + 55, x, RY + 55, C.s, { w: 2.2, part: 'displacement' });
+      sym(dpg, x + 9, RY + 55, 's', C.s, { size: 11 });
       /* dots every second */
       const dg = part(el(dyn, 'g'), 'dots');
       for (let i = 0; i <= Math.floor(t + 1e-9); i++) circle(dg, RX0 + sAt(i) * k, RY + 6, 2.8, { fill: C.s });

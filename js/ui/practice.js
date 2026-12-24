@@ -5,7 +5,8 @@ import { C } from '../engine/content.js';
 import { sameValue, tiles as toTiles } from '../engine/expr.js';
 import { deal, judge, readTyped, fmt } from '../engine/check.js';
 import { record, isDue, tried, bumpStreak, boxOf } from '../engine/mastery.js';
-import { $, esc, mx, show, onShow, onLeave, feedback, tintOf, openSheet, termHtml } from './ui.js';
+import { $, esc, mx, show, onShow, onLeave, feedback, tintOf, speakBtn } from './ui.js';
+import { say, SPEECH } from './speech.js';
 import { mountDemo } from './stage.js';
 
 /* ---------- modes ---------- */
@@ -15,15 +16,22 @@ export const MODES = [
   { id: 'name', name: 'Name it', desc: 'A part lights up. Name it.', ico: 'Aa' },
   { id: 'label', name: 'Rebuild a picture', desc: 'Find every labelled part of one picture, against the clock.', ico: '⌖' },
   { id: 'tiles', name: 'Rebuild a formula', desc: 'Make a quantity the subject, with tiles.', ico: '=' },
+  { id: 'meaning', name: 'Meaning', desc: 'An English word: choose its Vietnamese, or the other way round.', ico: 'A→Ă' },
+  { id: 'spell', name: 'Spell it', desc: 'The Vietnamese and the meaning: type the English word.', ico: 'abc' },
+  { id: 'listen', name: 'Listen', desc: 'Hear a word, then choose it.', ico: '♪', speech: true },
+  { id: 'decode', name: 'Decode the problem', desc: 'A phrase from a problem: what does it tell you?', ico: '→' },
   { id: 'tf', name: 'True or false', desc: 'Four statements about one rule, as in the exam.', ico: 'Đ/S' },
   { id: 'compute', name: 'Compute', desc: 'Number problems on the keypad, with units.', ico: '7' },
   { id: 'sprint', name: 'Sprint', desc: '60 seconds. As many as you can.', ico: '60' }
 ];
-const LEN = { review: 12, find: 10, name: 10, tiles: 8, tf: 5, compute: 8, lesson: 10 };
+const LEN = { review: 12, find: 10, name: 10, tiles: 8, tf: 5, compute: 8, lesson: 10, meaning: 10, spell: 8, listen: 10, decode: 8 };
 
 /* ---------- what is in scope ---------- */
 const inScope = z => !S.cfg.scope || S.cfg.scope === 'all' || z === S.cfg.scope;
-const pictured = () => C.terms.filter(t => t.demo && t.part && inScope(t.zone));
+/* Find it and Name it use the key terms on pictures; the word modes use every word */
+const pictured = () => C.terms.filter(t => t.demo && t.part && t.group === 'Key terms' && inScope(t.zone));
+const wordsIn = () => C.terms.filter(t => inScope(t.zone));
+const phrases = () => C.terms.filter(t => t.group === 'Problem phrases' && t.means && inScope(t.zone));
 const formulaItems = () => C.formulas.filter(f => inScope(f.zone)).flatMap(f => Object.keys(f.solve || {}).map(v => ({ f, v })));
 const rules = () => C.rules.filter(r => inScope(r.zone) && (r.tf || []).length >= 4);
 const problems = () => C.problems.filter(p => inScope(p.zone));
@@ -34,9 +42,18 @@ const qName = t => ({ kind: 'name', key: 'term:' + t.id, t });
 const qTiles = (f, v) => ({ kind: 'tiles', key: 'formula:' + f.id + ':' + v, f, v });
 const qTf = r => ({ kind: 'tf', key: 'rule:' + r.id, r, set: shuffle(r.tf).slice(0, 4) });
 const qCompute = p => ({ kind: 'compute', key: 'problem:' + p.id, p });
+const qMeaning = t => ({ kind: 'meaning', key: 'term:' + t.id, t, toVi: rng() < 0.6 });
+const qSpell = t => ({ kind: 'spell', key: 'term:' + t.id, t });
+const qListen = t => ({ kind: 'listen', key: 'term:' + t.id, t });
+const qDecode = t => ({ kind: 'decode', key: 'term:' + t.id, t });
 function fromKey(key) {
   const [kind, id, v] = key.split(':');
-  if (kind === 'term' && C.term[id] && C.term[id].demo) return rng() < 0.5 ? qFind(C.term[id]) : qName(C.term[id]);
+  if (kind === 'term' && C.term[id]) {
+    const t = C.term[id];
+    if (t.demo && t.group === 'Key terms') return rng() < 0.5 ? qFind(t) : qName(t);
+    if (t.group === 'Problem phrases' && t.means) return qDecode(t);
+    return rng() < 0.6 ? qMeaning(t) : qSpell(t);
+  }
   if (kind === 'formula' && C.formula[id] && (C.formula[id].solve || {})[v]) return qTiles(C.formula[id], v);
   if (kind === 'rule' && C.rule[id]) return qTf(C.rule[id]);
   if (kind === 'problem' && C.problem[id]) return qCompute(C.problem[id]);
@@ -51,6 +68,10 @@ function build(mode, opt) {
   if (mode === 'tiles') return byNeed(formulaItems().map(x => qTiles(x.f, x.v))).slice(0, LEN.tiles);
   if (mode === 'tf') return byNeed(rules().map(qTf)).slice(0, LEN.tf);
   if (mode === 'compute') return byNeed(problems().map(qCompute)).slice(0, LEN.compute);
+  if (mode === 'meaning') return byNeed(wordsIn().map(qMeaning)).slice(0, LEN.meaning);
+  if (mode === 'spell') return byNeed(wordsIn().filter(t => t.en.length <= 32).map(qSpell)).slice(0, LEN.spell);
+  if (mode === 'listen') return byNeed(wordsIn().filter(t => t.group !== 'Problem phrases').map(qListen)).slice(0, LEN.listen);
+  if (mode === 'decode') return byNeed(phrases().map(qDecode)).slice(0, LEN.decode);
   if (mode === 'label') {
     const demos = [...new Set(pictured().map(t => t.demo))];
     const d = opt.demo || pick(demos);
@@ -65,14 +86,14 @@ function build(mode, opt) {
   if (mode === 'lesson') {
     const l = C.lesson[opt.lesson];
     const out = [];
-    (l.terms || []).map(id => C.term[id]).filter(t => t && t.demo).forEach(t => out.push(rng() < 0.5 ? qFind(t) : qName(t)));
+    (l.terms || []).map(id => C.term[id]).filter(Boolean).forEach(t => out.push(t.demo && t.group === 'Key terms' ? (rng() < 0.5 ? qFind(t) : qName(t)) : qMeaning(t)));
     (l.formulas || []).map(id => C.formula[id]).filter(Boolean).forEach(f => Object.keys(f.solve || {}).slice(0, 2).forEach(v => out.push(qTiles(f, v))));
     (l.rules || []).map(id => C.rule[id]).filter(r => r && r.tf.length >= 4).forEach(r => out.push(qTf(r)));
     C.problems.filter(p => p.lesson === l.id).forEach(p => out.push(qCompute(p)));
     return shuffle(out).slice(0, LEN.lesson);
   }
   /* review: what's due, then new items (pictured terms first) */
-  const all = pictured().map(t => 'term:' + t.id).concat(formulaItems().map(x => 'formula:' + x.f.id + ':' + x.v), rules().map(r => 'rule:' + r.id), problems().map(p => 'problem:' + p.id));
+  const all = wordsIn().map(t => 'term:' + t.id).concat(formulaItems().map(x => 'formula:' + x.f.id + ':' + x.v), rules().map(r => 'rule:' + r.id), problems().map(p => 'problem:' + p.id));
   const due = shuffle(all.filter(isDue));
   const fresh = all.filter(k => !tried(k)).slice(0, 6);
   return due.concat(fresh).slice(0, LEN.review).map(fromKey).filter(Boolean);
@@ -116,7 +137,7 @@ function next() {
   if (ses.i >= ses.qs.length) return finish();
   meta();
   const q = ses.qs[ses.i];
-  ({ find: askFind, name: askName, tiles: askTiles, tf: askTf, tf1: askTf1, compute: askCompute })[q.kind](q);
+  ({ find: askFind, name: askName, tiles: askTiles, tf: askTf, tf1: askTf1, compute: askCompute, meaning: askMeaning, spell: askSpell, listen: askListen, decode: askDecode })[q.kind](q);
 }
 function answered(q, ok, o = {}) {
   ses.done++;
@@ -290,6 +311,69 @@ function askTf1(q) {
   });
 }
 
+/* ----- the word modes ----- */
+/* three other words of the same kind: same group, same topic first */
+function others(t, n = 3, key = x => x.en) {
+  const pool = C.terms.filter(x => x.id !== t.id && key(x) && key(x) !== key(t));
+  const near = shuffle(pool.filter(x => x.group === t.group && x.zone === t.zone)), far = shuffle(pool.filter(x => x.group === t.group && x.zone !== t.zone));
+  return near.concat(far).filter((x, i, a) => a.findIndex(y => key(y) === key(x)) === i).slice(0, n);
+}
+function choose(q, prompt, opts, right, show2, after) {
+  dropStage();
+  $('#sesBody').innerHTML = slip(prompt.kicker, prompt.html) + `<div class="choices" id="choices">${opts.map((x, i) => `<button class="btn" type="button" data-i="${i}" ${x.lang ? 'lang="' + x.lang + '"' : ''}>${x.html}</button>`).join('')}</div>`;
+  $('#choices').querySelectorAll('button').forEach(b => b.onclick = () => {
+    const ok = +b.dataset.i === right;
+    $('#choices').querySelectorAll('button').forEach(x => { x.disabled = true; if (+x.dataset.i === right) x.classList.add('right'); });
+    if (!ok) b.classList.add('wrong');
+    answered(q, ok);
+    $('#fb').className = 'fb ' + (ok ? 'ok' : 'bad');
+    $('#fb').innerHTML = show2 + (after || '');
+    if (ok) advance(1100); else nextBtn();
+  });
+}
+const wordLine = t => `<b lang="en-GB">${esc(t.en)}</b> <span class="small">(${esc(t.posName)})</span> <span class="ipa">${esc(t.ipa)}</span> · <span class="vi" lang="vi">${esc(t.vi)}</span>`;
+function askMeaning(q) {
+  const t = q.t, list = shuffle([t].concat(others(t, 3, q.toVi ? x => x.vi : x => x.en)));
+  const opts = list.map(x => (q.toVi ? { html: esc(x.vi), lang: 'vi' } : { html: esc(x.en), lang: 'en-GB' }));
+  const prompt = q.toVi
+    ? { kicker: 'Meaning · choose the Vietnamese', html: `<span lang="en-GB">${esc(t.en)}</span> <span class="small">(${esc(t.posName)})</span> ${speakBtn(t.en)}<div class="small">${esc(t.def)}</div>` }
+    : { kicker: 'Meaning · choose the English', html: `<span lang="vi">${esc(t.vi)}</span><div class="small" lang="vi">${esc(t.viDef)}</div>` };
+  choose(q, prompt, opts, list.indexOf(t), wordLine(t));
+}
+function askDecode(q) {
+  const t = q.t, list = shuffle([t].concat(others(t, 3, x => x.means)));
+  choose(q, { kicker: 'Decode the problem', html: `“<span class="hlw" lang="en-GB">${esc(t.en)}</span>” tells you…` },
+    list.map(x => ({ html: mx(x.means) })), list.indexOf(t), `${wordLine(t)}<div class="why">${esc(t.ex)}</div>`);
+}
+function askListen(q) {
+  const t = q.t, list = shuffle([t].concat(others(t, 3)));
+  choose(q, { kicker: 'Listen', html: `Which word do you hear? <button class="btn small" type="button" data-say="${esc(t.en)}">Play again</button>` },
+    list.map(x => ({ html: esc(x.en), lang: 'en-GB' })), list.indexOf(t), wordLine(t));
+  setTimeout(() => say(t.en), 250);
+}
+const norm = s => String(s).toLowerCase().replace(/[‘’]/g, "'").replace(/[-‐–]/g, ' ').replace(/\s+/g, ' ').replace(/^(the|a|an) /, '').trim();
+function askSpell(q) {
+  dropStage();
+  const t = q.t;
+  $('#sesBody').innerHTML = slip('Spell it', `<span lang="vi">${esc(t.vi)}</span> <span class="small">(${esc(t.posName)})</span><div class="small">${esc(t.def)}</div><div class="small">${t.en.split(' ').map(w => w[0] + '·'.repeat(Math.max(0, w.length - 1))).join(' ')}</div>`) +
+    `<input class="typed" id="spellIn" lang="en-GB" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the English word"><div class="btnrow"><button class="btn" type="button" id="spellHint">Hear it</button><button class="btn primary" type="button" id="spellGo">Check</button></div>`;
+  $('#spellHint').onclick = () => say(t.en);
+  if (!SPEECH) $('#spellHint').hidden = true;
+  const go = () => {
+    const v = norm($('#spellIn').value);
+    if (!v) return;
+    $('#spellIn').disabled = true; $('#spellGo').disabled = true; $('#spellHint').disabled = true;
+    const ok = [t.en].concat(t.also || []).some(a => norm(a) === v);
+    answered(q, ok);
+    $('#fb').className = 'fb ' + (ok ? 'ok' : 'bad');
+    $('#fb').innerHTML = (ok ? 'Right: ' : 'It is ') + wordLine(t);
+    if (ok) advance(1200); else nextBtn();
+  };
+  $('#spellGo').onclick = go;
+  $('#spellIn').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  setTimeout(() => { const i = $('#spellIn'); if (i) i.focus({ preventScroll: true }); }, 50);
+}
+
 /* ----- Compute: the keypad ----- */
 let pad = null;
 function askCompute(q) {
@@ -366,7 +450,7 @@ function finish() {
   ses = null;
 }
 function missLine(q) {
-  if (q.t) return q.t.en + ' · ' + q.t.vi;
+  if (q.t) return q.t.en + ' · ' + q.t.vi + (q.t.means ? ' → ' + q.t.means : '');
   if (q.f) return q.f.name + ': ' + q.f.show;
   if (q.r) return q.r.name + ' · ' + q.r.vi;
   if (q.p) return (C.lesson[q.p.lesson] || {}).name + ': ' + q.p.text.replace(/\{\w+\}/g, '…');
@@ -381,7 +465,7 @@ export function paintPractice() {
   $('#scopeChips').querySelectorAll('[data-s]').forEach(b => b.onclick = () => { S.cfg.scope = b.dataset.s; save('cfg'); paintPractice(); });
   $('#streak').textContent = S.streak.n ? S.streak.n + '-day streak' : '';
   const due = build('review', {}).length;
-  $('#modeList').innerHTML = MODES.map(m => `<button class="mode" type="button" data-m="${m.id}"><span class="ico" style="background:var(--fill)">${esc(m.ico)}</span>
+  $('#modeList').innerHTML = MODES.filter(m => !m.speech || SPEECH).map(m => `<button class="mode" type="button" data-m="${m.id}"><span class="ico" style="background:var(--fill)">${esc(m.ico)}</span>
     <span class="grow"><span class="t">${esc(m.name)}${m.id === 'review' && due ? ` · ${due}` : ''}</span><span class="s">${esc(m.desc)}</span></span></button>`).join('');
   $('#modeList').querySelectorAll('[data-m]').forEach(b => b.onclick = () => startSession(b.dataset.m));
 }

@@ -5,10 +5,18 @@
    Zone ids are saved with progress: never rename them. tint is an index into the Atlat pastels (kit.js). */
 export const ZONE_IDS = ['foundations', 'kinematics', 'forces', 'energy', 'thermal', 'gas'];
 
+import { parseWords, parseSay, short, number } from './words.js';
+
 export const C = {
   zones: [], zone: {}, lessons: [], lesson: {}, terms: [], term: {}, formulas: [], formula: {},
-  rules: [], rule: {}, problems: [], problem: {}, ready: false
+  rules: [], rule: {}, problems: [], problem: {}, say: { units: {}, mistakes: {} }, ready: false
 };
+/* one zone's word list (data/words-<zone>.txt): its entries become the zone's terms */
+export function addWords(text, zoneId) {
+  const w = parseWords(text, zoneId);
+  w.terms.forEach(t => { C.terms.push(t); C.term[t.id] = t; });
+  return w;
+}
 
 /* Index one zone's file. Exported so tests can index files read from disk. */
 export function addZone(z) {
@@ -22,15 +30,24 @@ export function addZone(z) {
 export function sortZones() {
   C.zones.sort((a, b) => ZONE_IDS.indexOf(a.id) - ZONE_IDS.indexOf(b.id));
   C.lessons.sort((a, b) => ZONE_IDS.indexOf(a.zone) - ZONE_IDS.indexOf(b.zone));
+  C.terms.forEach(t => { t.cls = short(t); });
+  number(C.terms, C.zones);
 }
 
 let loading = null;
 export function loadContent() {
   if (loading) return loading;
-  loading = Promise.all(ZONE_IDS.map(id => fetch('./data/zone-' + id + '.json').then(r => {
-    if (!r.ok) throw new Error('data/zone-' + id + '.json: ' + r.status);
-    return r.json();
-  }))).then(list => { list.forEach(addZone); sortZones(); C.ready = true; return C; });
+  const get = (url, kind) => fetch(url).then(r => { if (!r.ok) throw new Error(url + ': ' + r.status); return kind === 'json' ? r.json() : r.text(); });
+  loading = Promise.all([
+    Promise.all(ZONE_IDS.map(id => get('./data/zone-' + id + '.json', 'json'))),
+    Promise.all(ZONE_IDS.map(id => get('./data/words-' + id + '.txt'))),
+    get('./data/say-units.txt'), get('./data/say-mistakes.txt')
+  ]).then(([zones, words, units, mistakes]) => {
+    zones.forEach(addZone);
+    words.forEach((t, i) => addWords(t, ZONE_IDS[i]));
+    C.say = { units: parseSay(units), mistakes: parseSay(mistakes) };
+    sortZones(); C.ready = true; return C;
+  });
   return loading;
 }
 

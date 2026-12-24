@@ -1,0 +1,370 @@
+# 2. Kinematics · Động học
+## Key terms
+distance|n|quãng đường|The total length of the path travelled. It is a scalar and is never negative.|ˈdɪstəns
+  id: distance
+  vi: Tổng độ dài đường đi được. Là đại lượng vô hướng, không bao giờ âm.
+  ex: The dashed line under the road shows the distance the car has travelled.
+  family: distance (noun) · distant (adjective)
+  sym: s
+  unit: m
+  pic: d04.distance
+displacement|n|độ dịch chuyển|The change of position: the straight-line distance from start to finish, with its direction. It is a vector.|dɪsˈpleɪsmənt
+  id: displacement
+  vi: Sự thay đổi vị trí của vật: khoảng cách theo đường thẳng từ vị trí đầu đến vị trí cuối, kèm theo hướng. Là đại lượng vectơ (sách giáo khoa kí hiệu d).
+  ex: The blue arrow from the start to the car is its displacement.
+  family: displace (verb) · displacement (noun)
+  note: Vietnamese textbooks write d for displacement; many English books write s. Check which letter a problem uses.
+  sym: s
+  unit: m
+  pic: d04.displacement
+speed|n|tốc độ|How fast something moves: distance ÷ time. Speed has no direction.|spiːd
+  id: speed
+  vi: Đại lượng cho biết vật chuyển động nhanh hay chậm: quãng đường chia cho thời gian. Tốc độ không có hướng.
+  ex: A car's speedometer shows its speed, not its velocity: it cannot tell north from south.
+  family: speed (noun, verb) · speedy (adjective)
+  sym: v
+  unit: m/s
+velocity|n|vận tốc|Displacement ÷ time: how fast something moves and in which direction. It is a vector.|vəˈlɒsəti
+  id: velocity
+  vi: Độ dịch chuyển chia cho thời gian: cho biết vật chuyển động nhanh hay chậm và theo hướng nào. Là đại lượng vectơ.
+  ex: The green arrow above the car is its velocity: it grows longer as the car speeds up.
+  us: vəˈlɑːsəti
+  sym: v
+  unit: m/s
+  pic: d04.velocity
+acceleration|n|gia tốc|How fast the velocity changes: a = Δv ÷ Δt. It is a vector.|əkˌseləˈreɪʃn
+  id: acceleration
+  vi: Đại lượng cho biết vận tốc thay đổi nhanh hay chậm: a = Δv/Δt. Là đại lượng vectơ.
+  ex: The orange arrow at the top is the car's acceleration: it stays the same size all the way.
+  family: accelerate (verb) · acceleration (noun) · accelerator (noun)
+  sym: a
+  unit: m/s²
+  pic: d04.acceleration
+uniformly accelerated motion|n phr|chuyển động thẳng biến đổi đều|Motion in a straight line with a constant acceleration: the velocity changes by the same amount every second.|ˈjuːnɪfɔːmli əkˈseləreɪtɪd ˈməʊʃn
+  id: uniformly-accelerated-motion
+  vi: Chuyển động thẳng có gia tốc không đổi: vận tốc tăng hoặc giảm những lượng bằng nhau sau mỗi giây.
+  ex: In uniformly accelerated motion the gap between the dots grows by the same amount each second.
+  note: Vietnamese splits it into "nhanh dần đều" (speeding up) and "chậm dần đều" (slowing down); English says "uniformly accelerated" or "uniformly decelerated".
+  pic: d04.dots
+initial velocity|n phr|vận tốc ban đầu|The velocity at the start, when t = 0. On a v–t graph it is where the line meets the v-axis.|ɪˈnɪʃl vəˈlɒsəti
+  id: initial-velocity
+  vi: Vận tốc tại thời điểm bắt đầu khảo sát (t = 0). Trên đồ thị v – t, đó là giao điểm của đồ thị với trục v.
+  ex: The green dot on the v-axis marks the initial velocity, v₀ = 2 m/s.
+  us: ɪˈnɪʃl vəˈlɑːsəti
+  note: v₀ is read "v nought" in Britain and "v zero" or "v naught" in America.
+  sym: v₀
+  unit: m/s
+  pic: d04.initial-velocity
+displacement–time graph|n phr|đồ thị độ dịch chuyển – thời gian|A graph of displacement against time. Its gradient is the velocity.|dɪsˈpleɪsmənt taɪm ɡrɑːf
+  id: displacement-time-graph
+  vi: Đồ thị biểu diễn độ dịch chuyển theo thời gian. Độ dốc của đồ thị cho biết vận tốc.
+  ex: The displacement–time graph on the left curves upwards because the car speeds up.
+  us: dɪsˈpleɪsmənt taɪm ɡræf
+  pic: d04.st-graph
+velocity–time graph|n phr|đồ thị vận tốc – thời gian|A graph of velocity against time. Its gradient is the acceleration and the area under it is the displacement.|vəˈlɒsəti taɪm ɡrɑːf
+  id: velocity-time-graph
+  vi: Đồ thị biểu diễn vận tốc theo thời gian. Độ dốc cho biết gia tốc, diện tích dưới đồ thị cho biết độ dịch chuyển.
+  ex: The velocity–time graph on the right is a straight line, so the acceleration is constant.
+  us: vəˈlɑːsəti taɪm ɡræf
+  pic: d04.vt-graph
+gradient|n|độ dốc (hệ số góc) của đồ thị|The steepness of a graph line: rise ÷ run. On a v–t graph the gradient Δv ÷ Δt is the acceleration.|ˈɡreɪdiənt
+  id: gradient
+  vi: Độ nghiêng của đường đồ thị, bằng độ tăng theo trục tung chia cho độ tăng theo trục hoành. Trên đồ thị v – t, độ dốc Δv/Δt bằng gia tốc.
+  ex: The orange triangle measures the gradient: Δv divided by Δt.
+  note: British "gradient"; American books often say "slope".
+  pic: d04.gradient
+area under a v–t graph|n phr|diện tích dưới đồ thị v – t|The area between a velocity–time graph and the time axis. It equals the displacement.|ˈeəriə ˈʌndər ə ˌviː ˈtiː ɡrɑːf
+  id: area-under-graph
+  vi: Diện tích giới hạn bởi đồ thị vận tốc – thời gian và trục thời gian. Diện tích này bằng độ dịch chuyển.
+  ex: The shaded area under the v–t graph equals the displacement so far.
+  us: ˈeriə ˈʌndər ə ˌviː ˈtiː ɡræf
+  pic: d04.area
+free fall|n phr|sự rơi tự do|Falling under gravity alone, with no air resistance.|ˌfriː ˈfɔːl
+  id: free-fall
+  vi: Sự rơi của vật chỉ dưới tác dụng của trọng lực, bỏ qua sức cản của không khí.
+  ex: The dropped ball is in free fall: only gravity acts on it.
+  family: fall freely (verb phrase) · free-falling (adjective)
+  pic: d05.ball
+acceleration of free fall|n phr|gia tốc rơi tự do|The acceleration of every object falling freely near the Earth: about 9.8 m/s², straight down.|əkˌseləˈreɪʃn əv ˌfriː ˈfɔːl
+  id: acceleration-of-free-fall
+  vi: Gia tốc của mọi vật rơi tự do gần mặt đất: khoảng 9,8 m/s², hướng thẳng đứng xuống dưới.
+  ex: The orange arrow g beside each ball is the acceleration of free fall, the same for both.
+  note: Also called "the acceleration due to gravity".
+  sym: g
+  unit: m/s²
+  pic: d05.acceleration-g
+stroboscopic photograph|n phr|ảnh hoạt nghiệm|One photograph showing a moving object at equal time intervals, taken with a flashing light.|ˌstrəʊbəˈskɒpɪk ˈfəʊtəɡrɑːf
+  id: stroboscopic-photo
+  vi: Bức ảnh ghi lại vị trí của vật chuyển động sau những khoảng thời gian bằng nhau, chụp nhờ đèn chớp.
+  ex: The faint balls form a stroboscopic photograph: one image every 0.2 s, further apart each time.
+  us: ˌstroʊbəˈskɑːpɪk ˈfoʊtəɡræf
+  pic: d05.strobe
+trajectory|n|quỹ đạo|The path that a moving object follows. A projectile's trajectory is a parabola.|trəˈdʒektəri
+  id: trajectory
+  vi: Đường mà vật vạch ra khi chuyển động. Quỹ đạo của vật bị ném là một đường parabol.
+  ex: The dashed curve is the ball's trajectory, a parabola from the launcher to the ground.
+  pic: d06.path
+range|n|tầm xa|The horizontal distance from the launch point to where the projectile lands.|reɪndʒ
+  id: range
+  vi: Khoảng cách theo phương ngang từ điểm ném đến điểm vật chạm đất.
+  ex: The line L under the ground marks the range of the throw.
+  sym: L
+  unit: m
+  pic: d06.range
+maximum height|n phr|tầm cao (độ cao cực đại)|The greatest height a projectile reaches, where its vertical velocity is zero.|ˈmæksɪməm haɪt
+  id: maximum-height
+  vi: Độ cao lớn nhất mà vật bị ném đạt được, tại đó thành phần vận tốc theo phương thẳng đứng bằng 0.
+  ex: The dashed line H rises to the maximum height, at the top of the curve.
+  family: high (adjective) · height (noun) · heighten (verb)
+  note: "Height" rhymes with "light" /haɪt/; it has no th sound at the end.
+  sym: H
+  unit: m
+  pic: d06.max-height
+angle of projection|n phr|góc ném|The angle between the initial velocity and the horizontal.|ˈæŋɡl əv prəˈdʒekʃn
+  id: launch-angle
+  vi: Góc hợp bởi vectơ vận tốc ban đầu và phương ngang.
+  ex: The arc α at the launcher is the angle of projection, 45° here.
+  note: Also called "the launch angle".
+  sym: α
+  unit: °
+  pic: d06.launch-angle
+horizontal component of velocity|n phr|thành phần vận tốc theo phương ngang|The part of the velocity along the ground: vx = v₀cos α. With no air resistance it stays the same.|ˌhɒrɪˈzɒntl kəmˈpəʊnənt əv vəˈlɒsəti
+  id: horizontal-velocity
+  vi: Thành phần của vận tốc theo phương nằm ngang: vx = v₀cos α. Bỏ qua sức cản không khí, nó không đổi.
+  ex: The horizontal component of velocity, the arrow vx, is the same length at every point.
+  us: ˌhɔːrəˈzɑːntl kəmˈpoʊnənt əv vəˈlɑːsəti
+  sym: vx
+  unit: m/s
+  pic: d06.vx
+vertical component of velocity|n phr|thành phần vận tốc theo phương thẳng đứng|The up-and-down part of the velocity: vy = v₀sin α − gt. It falls by 9.8 m/s every second.|ˈvɜːtɪkl kəmˈpəʊnənt əv vəˈlɒsəti
+  id: vertical-velocity
+  vi: Thành phần của vận tốc theo phương thẳng đứng: vy = v₀sin α − gt. Nó giảm 9,8 m/s sau mỗi giây.
+  ex: The vertical component of velocity, the arrow vy, shrinks on the way up and points down after the top.
+  us: ˈvɜːrtɪkl kəmˈpoʊnənt əv vəˈlɑːsəti
+  sym: vy
+  unit: m/s
+  pic: d06.vy
+position|n|vị trí|Where an object is, measured from a chosen origin along an axis.|pəˈzɪʃn
+  id: position
+  vi: Nơi vật ở, được xác định so với gốc tọa độ đã chọn trên một trục.
+  ex: Each blue dot on the road marks the car's position at the end of one second.
+  sym: x
+  unit: m
+  pic: d04.dots
+time interval|n phr|khoảng thời gian|The time between two moments: Δt = t₂ − t₁.|ˈtaɪm ˌɪntəvl
+  id: time-interval
+  vi: Thời gian giữa hai thời điểm: Δt = t₂ − t₁.
+  ex: The strobe images are taken at equal time intervals of 0.2 s.
+  us: ˈtaɪm ˌɪntərvl
+  note: A "moment" or "instant" (thời điểm) is one value of t; an "interval" (khoảng thời gian) is a stretch between two.
+  sym: Δt
+  unit: s
+  pic: d05.strobe
+average speed|n phr|tốc độ trung bình|The total distance travelled divided by the total time taken.|ˈævərɪdʒ ˈspiːd
+  id: average-speed-term
+  vi: Tổng quãng đường đi được chia cho tổng thời gian đi.
+  ex: A bus that travels 30 km in half an hour has an average speed of 60 km/h.
+  sym: v
+  unit: m/s
+instantaneous velocity|n phr|vận tốc tức thời|The velocity at one instant, shown by a speedometer and its direction.|ˌɪnstənˈteɪniəs vəˈlɒsəti
+  id: instantaneous-velocity
+  vi: Vận tốc tại một thời điểm, có độ lớn bằng số chỉ của tốc kế và có hướng chuyển động.
+  ex: The green arrow shows the car's instantaneous velocity at t = 5 s.
+  us: ˌɪnstənˈteɪniəs vəˈlɑːsəti
+  pic: d04.velocity
+reference frame|n phr|hệ quy chiếu|An object chosen as fixed, with an origin, axes and a clock, from which motion is measured.|ˈrefrəns freɪm
+  id: reference-frame
+  vi: Hệ gồm vật làm gốc gắn với hệ tọa độ và đồng hồ đo thời gian, dùng để xác định chuyển động.
+  ex: In the reference frame of the road, the car moves; in the frame of the car, the road moves.
+  note: Also "frame of reference".
+relative velocity|n phr|vận tốc tương đối|The velocity of one object as seen from another moving object.|ˈrelətɪv vəˈlɒsəti
+  id: relative-velocity
+  vi: Vận tốc của vật này đối với một vật khác đang chuyển động.
+  ex: Two cars at 60 km/h side by side have a relative velocity of zero.
+  us: ˈrelətɪv vəˈlɑːsəti
+projectile|n|vật bị ném|An object thrown or launched into the air that then moves under gravity alone.|prəˈdʒektaɪl
+  id: projectile
+  vi: Vật được ném hoặc phóng lên rồi chuyển động chỉ dưới tác dụng của trọng lực.
+  ex: The orange ball is a projectile: once launched, only gravity acts on it.
+  us: prəˈdʒektl
+  family: project (verb) · projectile (noun) · projection (noun)
+  pic: d06.ball
+air resistance|n phr|sức cản của không khí|The force of the air pushing against a moving object, opposite to its velocity.|ˈeə rɪˌzɪstəns
+  id: air-resistance
+  vi: Lực do không khí tác dụng lên vật đang chuyển động, ngược chiều với vận tốc.
+  ex: A feather falls slowly because air resistance is large compared with its weight.
+  us: ˈer rɪˌzɪstəns
+  note: Also called "drag".
+## Verbs
+accelerate|v|tăng tốc; có gia tốc|To change velocity; in everyday English, to speed up.|əkˈseləreɪt
+  id: accelerate
+  vi: Thay đổi vận tốc; trong lời nói hằng ngày là tăng tốc.
+  ex: The car accelerates at 1 m/s², shown by the orange arrow.
+  family: accelerate (verb) · acceleration (noun) · accelerator (noun)
+  pic: d04.acceleration
+decelerate|v|giảm tốc, chậm dần|To slow down: the acceleration points opposite to the velocity.|ˌdiːˈseləreɪt
+  id: decelerate
+  vi: Chuyển động chậm dần: gia tốc ngược chiều với vận tốc.
+  ex: A car that decelerates at 2 m/s² loses 2 m/s of speed every second.
+  family: decelerate (verb) · deceleration (noun)
+  note: A deceleration of 2 m/s² is an acceleration of −2 m/s² along the motion.
+travel|v|đi được, di chuyển|To move from one place to another; to cover a distance.|ˈtrævl
+  id: travel
+  vi: Di chuyển từ nơi này đến nơi khác; đi được một quãng đường.
+  ex: In 5 seconds the car travels the distance shown by the dashed line.
+  note: British spelling doubles the l: travelled, travelling. American: traveled, traveling.
+  pic: d04.distance
+overtake|v|vượt (xe)|To catch up with and go past a vehicle moving the same way.|ˌəʊvəˈteɪk
+  id: overtake
+  vi: Đuổi kịp và vượt qua một xe đi cùng chiều.
+  ex: The motorbike overtakes the bus when their positions are equal.
+  us: ˌoʊvərˈteɪk
+  note: Americans usually say "pass". Past tense overtook, past participle overtaken.
+launch|v|phóng, ném (lên)|To send an object into the air with a starting velocity.|lɔːntʃ
+  id: launch
+  vi: Đưa một vật vào không khí với một vận tốc ban đầu.
+  ex: The launcher launches the ball at 16 m/s and 45°.
+  us: lɔːntʃ
+  family: launch (verb, noun) · launcher (noun)
+  pic: d06.launcher
+drop|v|thả rơi|To let something fall from rest.|drɒp
+  id: drop
+  vi: Thả cho vật rơi xuống mà không truyền vận tốc ban đầu.
+  ex: Ball A is dropped from 20 m and falls with acceleration g.
+  us: drɑːp
+  note: Doubles the p: dropped, dropping.
+  pic: d05.ball
+throw|v|ném|To send an object through the air with your hand or a launcher.|θrəʊ
+  id: throw
+  vi: Làm cho vật bay đi bằng tay hoặc bằng thiết bị phóng.
+  ex: Ball B is thrown upwards at the same moment as ball A is dropped.
+  us: θroʊ
+  note: Irregular: throw, threw /θruː/, thrown /θrəʊn/.
+  pic: d05.thrown-ball
+fall|v|rơi|To move down under gravity.|fɔːl
+  id: fall
+  vi: Chuyển động xuống dưới do trọng lực.
+  ex: Both balls fall with the same acceleration, whatever their mass.
+  note: Irregular: fall, fell, fallen. "The ball fell 20 m."
+  pic: d05.ball
+land|v|chạm đất, rơi xuống đất|To come down and hit the ground at the end of a flight.|lænd
+  id: land
+  vi: Rơi xuống và chạm mặt đất ở cuối quá trình bay.
+  ex: The ring on the ground marks where the ball lands, about 26 m away.
+  family: land (verb, noun) · landing (noun)
+  pic: d06.landing-point
+reach|v|đạt tới|To arrive at a place, height or speed.|riːtʃ
+  id: reach
+  vi: Đi tới một vị trí, độ cao hay tốc độ nào đó.
+  ex: The ball reaches its maximum height H when vy = 0.
+  pic: d06.max-height
+## Describing words
+uniform|adj|đều|The same everywhere or all the time; not changing.|ˈjuːnɪfɔːm
+  id: uniform
+  vi: Như nhau ở mọi nơi hoặc mọi lúc; không thay đổi.
+  ex: The car's acceleration is uniform: the arrow a never changes.
+  us: ˈjuːnɪfɔːrm
+  family: uniform (adjective) · uniformly (adverb)
+  pic: d04.acceleration
+constant|adj|không đổi|Staying the same; not changing with time.|ˈkɒnstənt
+  id: constant
+  vi: Giữ nguyên giá trị, không thay đổi theo thời gian.
+  ex: The horizontal velocity of the ball stays constant all the way.
+  us: ˈkɑːnstənt
+  family: constant (adjective, noun) · constantly (adverb)
+  pic: d06.vx
+instantaneous|adj|tức thời|At one instant, not averaged over time.|ˌɪnstənˈteɪniəs
+  id: instantaneous
+  vi: Tại một thời điểm, không lấy trung bình theo thời gian.
+  ex: The speedometer shows the instantaneous speed of the car.
+  family: instant (noun) · instantaneous (adjective) · instantaneously (adverb)
+average|adj|trung bình|Found by dividing a total by the number of parts or by the total time.|ˈævərɪdʒ
+  id: average
+  vi: Tính bằng cách chia tổng cho số phần hay cho tổng thời gian.
+  ex: The average velocity is the total displacement divided by the total time.
+  family: average (adjective, noun, verb)
+initial|adj|ban đầu|At the start, when t = 0.|ɪˈnɪʃl
+  id: initial
+  vi: Tại lúc bắt đầu, khi t = 0.
+  ex: The initial velocity v₀ is where the green line meets the v-axis.
+  family: initial (adjective) · initially (adverb)
+  pic: d04.initial-velocity
+final|adj|lúc sau, cuối|At the end of the time interval.|ˈfaɪnl
+  id: final
+  vi: Tại thời điểm cuối của khoảng thời gian khảo sát.
+  ex: The final velocity v is found from v = v₀ + at.
+  family: final (adjective) · finally (adverb)
+horizontal|adj|nằm ngang|Flat, parallel to the ground.|ˌhɒrɪˈzɒntl
+  id: horizontal
+  vi: Song song với mặt đất.
+  ex: The arrow vx is horizontal, parallel to the ground.
+  us: ˌhɔːrəˈzɑːntl
+  family: horizon (noun) · horizontal (adjective) · horizontally (adverb)
+  pic: d06.vx
+vertical|adj|thẳng đứng|Straight up or down, at right angles to the ground.|ˈvɜːtɪkl
+  id: vertical
+  vi: Theo phương thẳng đứng, vuông góc với mặt đất.
+  ex: The arrow vy is vertical: it points straight up on the way up.
+  us: ˈvɜːrtɪkl
+  family: vertical (adjective) · vertically (adverb)
+  pic: d06.vy
+## Problem phrases
+starts from rest|v phr|bắt đầu chuyển động từ trạng thái đứng yên|At t = 0 the object is not moving.|stɑːts frəm ˈrest
+  id: starts-from-rest
+  vi: Tại t = 0 vật đang đứng yên.
+  ex: A car starts from rest and accelerates at 2 m/s² for 5 s.
+  means: v₀ = 0
+comes to rest|v phr|dừng lại|The object stops at the end of the motion.|kʌmz tə ˈrest
+  id: comes-to-rest
+  vi: Vật dừng lại ở cuối chuyển động.
+  ex: The train brakes and comes to rest after 200 m.
+  means: v = 0 (final velocity)
+moves at constant velocity|v phr|chuyển động thẳng đều|Speed and direction do not change.|muːvz ət ˈkɒnstənt vəˈlɒsəti
+  id: moves-at-constant-velocity
+  vi: Tốc độ và hướng chuyển động không đổi.
+  ex: The cyclist moves at constant velocity for the next 10 s.
+  means: a = 0, so s = vt
+accelerates uniformly|v phr|chuyển động biến đổi đều|The acceleration does not change.|əkˈseləreɪts ˈjuːnɪfɔːmli
+  id: accelerates-uniformly
+  vi: Gia tốc không đổi.
+  ex: A motorbike accelerates uniformly from 5 m/s to 15 m/s in 4 s.
+  means: a is constant: use v = v₀ + at and s = v₀t + ½at²
+released from rest|v phr|thả rơi không vận tốc đầu|The object is let go without being thrown.|rɪˈliːst frəm ˈrest
+  id: released-from-rest
+  vi: Vật được thả ra mà không được ném.
+  ex: A stone is released from rest at the top of a 45 m cliff.
+  means: v₀ = 0, a = g downwards
+  pic: d05.ball
+thrown horizontally|v phr|ném ngang|The starting velocity is parallel to the ground.|θrəʊn ˌhɒrɪˈzɒntəli
+  id: thrown-horizontally
+  vi: Vận tốc ban đầu song song với mặt đất.
+  ex: A ball is thrown horizontally at 10 m/s from a 20 m tower.
+  means: α = 0: vx = v₀ and vy starts at 0
+air resistance is negligible|phr|bỏ qua sức cản của không khí|You may ignore the air.|ˈeə rɪˌzɪstəns ɪz ˈneɡlɪdʒəbl
+  id: air-resistance-negligible
+  vi: Được phép bỏ qua tác dụng của không khí.
+  ex: Air resistance is negligible, so the two balls land together.
+  means: only gravity acts: a = g downwards, vx stays constant
+take g = 9.8 m/s²|v phr|lấy g = 9,8 m/s²|Use this value for the acceleration of free fall.|teɪk ˈdʒiː ɪkwəlz ˈnaɪn pɔɪnt ˈeɪt ˈmiːtəz pə ˈsekənd ˈskweəd
+  id: take-g
+  vi: Dùng giá trị này cho gia tốc rơi tự do.
+  ex: Take g = 9.8 m/s² and give your answer to 2 significant figures.
+  means: g = 9.8 m/s² (some problems say g = 10 m/s²)
+reaches its maximum height|v phr|đạt độ cao cực đại|The projectile is at the top of its path.|ˈriːtʃɪz ɪts ˈmæksɪməm ˈhaɪt
+  id: reaches-maximum-height
+  vi: Vật bị ném đang ở điểm cao nhất của quỹ đạo.
+  ex: How long does the ball take to reach its maximum height?
+  means: vy = 0 at the top
+  pic: d06.max-height
+hits the ground|v phr|chạm đất|The object arrives back at ground level.|hɪts ðə ˈɡraʊnd
+  id: hits-the-ground
+  vi: Vật trở về mặt đất.
+  ex: Find the speed of the stone just before it hits the ground.
+  means: the height above the ground is 0: it has fallen the whole height h
+  pic: d05.ground
+in the third second|prep phr|trong giây thứ ba|Only the one second from t = 2 s to t = 3 s, not the first three seconds.|ɪn ðə ˈθɜːd ˈsekənd
+  id: in-the-third-second
+  vi: Chỉ trong một giây từ t = 2 s đến t = 3 s, không phải ba giây đầu.
+  ex: How far does the ball fall in the third second?
+  means: s(3 s) − s(2 s)
+  note: Compare "in the first 3 seconds": that is s(3 s) − s(0).

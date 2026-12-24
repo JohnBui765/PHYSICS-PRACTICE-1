@@ -1,0 +1,353 @@
+# 6. Ideal gases · Khí lí tưởng
+## Key terms
+gas molecule|n phr|phân tử khí|One of the tiny particles a gas is made of; it moves fast and randomly.|ˈɡæs ˌmɒlɪkjuːl
+  id: gas-molecule
+  vi: Hạt rất nhỏ cấu tạo nên chất khí; chuyển động hỗn loạn và nhanh.
+  ex: Each brown dot is a gas molecule, flying in a straight line until it hits something.
+  us: ˈɡæs ˌmɑːlɪkjuːl
+  pic: d18.particle
+ideal gas|n phr|khí lí tưởng|A model gas whose molecules are points that only interact when they collide; real gases behave like it at low pressure.|aɪˌdɪəl ˈɡæs
+  id: ideal-gas
+  vi: Chất khí trong đó các phân tử được coi là chất điểm và chỉ tương tác khi va chạm; khí thực ở áp suất thấp gần giống khí lí tưởng.
+  ex: The gas in the cylinder is treated as an ideal gas, so pV = nRT holds.
+  us: aɪˌdiːəl ˈɡæs
+  note: Lí tưởng here means "a perfect model", not "the best".
+  pic: d17.gas
+wall of the container|n phr|thành bình|The side of the vessel that holds the gas; the molecules push on it when they hit it.|wɔːl əv ðə kənˈteɪnə
+  id: container-wall
+  vi: Mặt bao quanh của bình chứa khí; các phân tử khí va chạm và tác dụng lực lên nó.
+  ex: The thick right-hand line is the wall of the container that the molecules hit.
+  us: wɔːl əv ðə kənˈteɪnər
+  pic: d18.wall
+collision with the wall|n phr|va chạm với thành bình|A molecule hitting the wall and bouncing back; each hit gives the wall a small push.|kəˈlɪʒn wɪð ðə wɔːl
+  id: wall-collision
+  vi: Phân tử khí đập vào thành bình rồi bật ra; mỗi va chạm tác dụng lên thành một lực nhỏ.
+  ex: The small arrow shows the push on the wall from a collision with the wall.
+  family: collide (verb) · collision (noun)
+  pic: d18.collision
+Brownian motion|n phr|chuyển động Brown|The random zigzag motion of small specks (such as pollen in water or smoke in air), caused by molecules hitting them.|ˌbraʊniən ˈməʊʃn
+  id: brownian-motion
+  vi: Chuyển động hỗn loạn, không ngừng của các hạt nhỏ (như hạt phấn hoa trong nước) do các phân tử va chạm vào chúng.
+  ex: Under a microscope, specks of smoke show Brownian motion: jerky, random movements.
+  us: ˌbraʊniən ˈmoʊʃn
+  note: Named after the botanist Robert Brown, so it has a capital B.
+gas pressure|n phr|áp suất chất khí|The force per unit area that a gas puts on the walls of its container, caused by its molecules hitting them.|ˈɡæs ˌpreʃə
+  id: gas-pressure
+  vi: Áp lực trên một đơn vị diện tích mà khí tác dụng lên thành bình, do các phân tử khí va chạm vào thành bình.
+  ex: The gauge shows the gas pressure made by all the hits on the walls.
+  us: ˈɡæs ˌpreʃər
+  sym: p
+  unit: Pa
+  pic: d18.pressure
+pressure gauge|n phr|áp kế|An instrument that measures the pressure of a gas.|ˈpreʃə ɡeɪdʒ
+  id: pressure-gauge
+  vi: Dụng cụ dùng để đo áp suất chất khí.
+  ex: The round dial under the cylinder is a pressure gauge, reading p in kilopascals.
+  us: ˈpreʃər ɡeɪdʒ
+  note: Gauge is spelt with "au" but said /ɡeɪdʒ/, like "page".
+  pic: d17.gauge
+volume of a gas|n phr|thể tích khí|The space a gas fills; it is the volume of its container.|ˈvɒljuːm əv ə ɡæs
+  id: gas-volume
+  vi: Phần không gian mà khối khí chiếm; bằng thể tích của bình chứa.
+  ex: The blue area shows the volume of the gas, which the piston can change.
+  us: ˈvɑːljuːm əv ə ɡæs
+  sym: V
+  unit: m³
+  pic: d17.gas
+piston|n|pit-tông|A close-fitting plate that slides in a cylinder to change the volume of the gas inside.|ˈpɪstən
+  id: piston
+  vi: Bộ phận trượt khít trong xi lanh, dùng để thay đổi thể tích khí bên trong.
+  ex: Pushing the piston in squeezes the gas into a smaller volume.
+  pic: d17.piston
+state parameters|n phr|thông số trạng thái|The quantities that describe the state of a gas: pressure p, volume V and absolute temperature T.|steɪt pəˈræmɪtəz
+  id: state-parameters
+  vi: Các đại lượng xác định trạng thái của một lượng khí: áp suất p, thể tích V và nhiệt độ tuyệt đối T.
+  ex: The three state parameters, p, V and T, fix where the dot sits on each graph.
+  us: steɪt pəˈræmɪtərz
+  note: Parameter is stressed on the second syllable: pa-RA-me-ter.
+  pic: d17.state-dot
+isothermal process|n phr|quá trình đẳng nhiệt|A change of state at constant temperature; on a p–V graph it follows an isotherm.|ˌaɪsəʊˌθɜːml ˈprəʊses
+  id: isothermal-process
+  vi: Quá trình biến đổi trạng thái khi nhiệt độ được giữ không đổi; trên đồ thị p–V là đường đẳng nhiệt.
+  ex: The dashed curve shows an isothermal process: the temperature stays the same all along it.
+  us: ˌaɪsəˌθɜːrml ˈprɑːses
+  pic: d17.isotherm
+p–V graph|n phr|đồ thị p–V|A graph of pressure against volume; each point is one state of the gas.|ˌpiː ˈviː ɡrɑːf
+  id: pv-diagram
+  vi: Đồ thị biểu diễn áp suất theo thể tích; mỗi điểm là một trạng thái của khối khí.
+  ex: On the p–V graph, the curve shows the pressure rising as the volume falls.
+  us: ˌpiː ˈviː ɡræf
+  note: Also called a p–V diagram.
+  pic: d17.pv-graph
+isobaric process|n phr|quá trình đẳng áp|A change of state at constant pressure; on a V–T graph it is a straight line through the origin.|ˌaɪsəʊˌbærɪk ˈprəʊses
+  id: isobaric-process
+  vi: Quá trình biến đổi trạng thái khi áp suất được giữ không đổi; trên đồ thị V–T là đường thẳng đi qua gốc toạ độ.
+  ex: On this V–T graph, an isobaric process is a straight line through the origin.
+  us: ˌaɪsəˌbærɪk ˈprɑːses
+  pic: d17.vt-graph
+isochoric process|n phr|quá trình đẳng tích|A change of state at constant volume; p/T stays the same, so on a p–T graph it is a straight line through the origin.|ˌaɪsəʊˌkɒrɪk ˈprəʊses
+  id: isochoric-process
+  vi: Quá trình biến đổi trạng thái khi thể tích được giữ không đổi; p/T không đổi, trên đồ thị p–T là đường thẳng đi qua gốc toạ độ.
+  ex: On this p–T graph, an isochoric process is a straight line through the origin.
+  us: ˌaɪsəˌkɔːrɪk ˈprɑːses
+  pic: d17.pt-graph
+molar gas constant|n phr|hằng số khí lí tưởng|The constant in pV = nRT: R = 8.31 J/(mol·K).|ˌməʊlə ˈɡæs ˌkɒnstənt
+  id: molar-gas-constant
+  vi: Hằng số trong phương trình pV = nRT: R = 8,31 J/(mol.K).
+  ex: The molar gas constant R = 8.31 J/(mol·K) links p, V, n and T.
+  us: ˌmoʊlər ˈɡæs ˌkɑːnstənt
+  note: Also called the universal gas constant.
+  sym: R
+  unit: J/(mol·K)
+Boltzmann constant|n phr|hằng số Boltzmann|The gas constant for one molecule: k = R ÷ N_A = 1.38 × 10⁻²³ J/K.|ˈbɒltsmən ˌkɒnstənt
+  id: boltzmann-constant
+  vi: Hằng số khí tính cho một phân tử: k = R/N_A = 1,38.10⁻²³ J/K.
+  ex: The Boltzmann constant is tiny because it is the gas constant for a single molecule.
+  us: ˈboʊltsmən ˌkɑːnstənt
+  sym: k
+  unit: J/K
+mean kinetic energy of a molecule|n phr|động năng trung bình của phân tử|The average kinetic energy of the molecules of a gas; it depends only on temperature: Wđ = 3/2 kT.|miːn kɪˌnetɪk ˈenədʒi əv ə ˈmɒlɪkjuːl
+  id: mean-kinetic-energy
+  vi: Giá trị trung bình động năng chuyển động của các phân tử khí; chỉ phụ thuộc nhiệt độ: Wđ = 3/2 kT.
+  ex: Double the absolute temperature and the mean kinetic energy of a molecule doubles too.
+  us: miːn kɪˌnetɪk ˈenərdʒi əv ə ˈmɑːlɪkjuːl
+  sym: Wđ
+  unit: J
+root-mean-square speed|n phr|tốc độ căn quân phương|The square root of the mean of the squares of the molecular speeds: v = √(3kT ÷ m).|ˌruːt miːn ˈskweə spiːd
+  id: rms-speed
+  vi: Căn bậc hai của trung bình bình phương tốc độ các phân tử: v = √(3kT/m).
+  ex: The solid green line marks the root-mean-square speed, a little above the mean speed.
+  us: ˌruːt miːn ˈskwer spiːd
+  note: Usually shortened to rms speed (say "R M S speed").
+  also: rms speed
+  sym: v
+  unit: m/s
+  pic: d18.rms-speed
+spread of molecular speeds|n phr|sự phân bố tốc độ phân tử|How many molecules have each speed: a few are slow, a few very fast, most in between.|spred əv məˈlekjələ spiːdz
+  id: speed-distribution
+  vi: Số phân tử ứng với mỗi tốc độ: một số chậm, một số rất nhanh, phần lớn có tốc độ trung gian.
+  ex: The histogram shows the spread of molecular speeds: most molecules have middling speeds.
+  us: spred əv məˈlekjələr spiːdz
+  note: Also called the distribution of molecular speeds.
+  pic: d18.histogram
+mean speed of the molecules|n phr|tốc độ trung bình của các phân tử|The average of the speeds of all the molecules; it rises with temperature.|miːn spiːd əv ðə ˈmɒlɪkjuːlz
+  id: molecular-mean-speed
+  vi: Giá trị trung bình tốc độ của tất cả các phân tử; tăng khi nhiệt độ tăng.
+  ex: The dashed green line marks the mean speed of the molecules.
+  us: miːn spiːd əv ðə ˈmɑːlɪkjuːlz
+  unit: m/s
+  pic: d18.mean-speed
+isotherm|n|đường đẳng nhiệt|A line on a p–V graph joining states at the same temperature; for an ideal gas it is a curve (a hyperbola).|ˈaɪsəʊθɜːm
+  id: isotherm
+  vi: Đường biểu diễn các trạng thái có cùng nhiệt độ trên đồ thị p–V; với khí lí tưởng, đó là một đường hypebol.
+  ex: The dashed curve on the p–V graph is an isotherm: every point on it has the same temperature.
+  family: isotherm (noun) · isothermal (adjective)
+  us: ˈaɪsəθɜːrm
+  note: iso- means "equal" (đẳng): isotherm = equal temperature.
+  pic: d17.isotherm
+isobar|n|đường đẳng áp|A line joining states at the same pressure; on a V–T graph it is a straight line through the origin.|ˈaɪsəʊbɑː
+  id: isobar
+  vi: Đường biểu diễn các trạng thái có cùng áp suất; trên đồ thị V–T là đường thẳng đi qua gốc toạ độ.
+  ex: The dashed line on the V–T graph is an isobar, marked p = const.
+  family: isobar (noun) · isobaric (adjective)
+  us: ˈaɪsəbɑːr
+  note: On weather maps, isobars join places with the same air pressure.
+  pic: d17.isobar
+isochore|n|đường đẳng tích|A line joining states at the same volume; on a p–T graph it is a straight line through the origin.|ˈaɪsəʊkɔː
+  id: isochore
+  vi: Đường biểu diễn các trạng thái có cùng thể tích; trên đồ thị p–T là đường thẳng đi qua gốc toạ độ.
+  ex: The dashed line on the p–T graph is an isochore, marked V = const.
+  family: isochore (noun) · isochoric (adjective)
+  us: ˈaɪsəkɔːr
+  pic: d17.isochore
+cylinder|n|xi lanh|A closed tube in which a piston slides; it holds the gas.|ˈsɪlɪndə
+  id: cylinder
+  vi: Ống kín trong đó pit-tông có thể trượt; dùng để chứa khí.
+  ex: The gas is trapped in the cylinder between its closed end and the piston.
+  us: ˈsɪlɪndər
+  pic: d17.gas
+absolute temperature|n phr|nhiệt độ tuyệt đối|Temperature on the Kelvin scale, measured from absolute zero: T = t + 273.|ˌæbsəluːt ˈtemprətʃə
+  id: absolute-temperature
+  vi: Nhiệt độ theo thang Kelvin, tính từ độ không tuyệt đối: T = t + 273.
+  ex: The thermometer gives the absolute temperature in kelvin, as the gas laws need.
+  us: ˌæbsəluːt ˈtemprətʃər
+  sym: T
+  unit: K
+  pic: d17.thermometer
+mole|n|mol|The SI unit of amount of substance: 1 mol holds N_A = 6.02 × 10²³ particles.|məʊl
+  id: mole
+  vi: Đơn vị lượng chất trong hệ SI: 1 mol chứa N_A = 6,02.10²³ hạt.
+  ex: One mole of any gas holds 6.02 × 10²³ molecules.
+  us: moʊl
+  note: Unit symbol mol; the quantity is n, the amount of substance (lượng chất).
+  unit: mol
+Boyle's law|n phr|định luật Boyle|For a fixed mass of gas at constant temperature, the pressure is inversely proportional to the volume: pV = constant.|ˈbɔɪlz lɔː
+  id: boyles-law
+  vi: Với một lượng khí xác định ở nhiệt độ không đổi, áp suất tỉ lệ nghịch với thể tích: pV = hằng số.
+  ex: Along the isotherm Boyle's law holds: halve the volume and the pressure doubles.
+  us: ˈbɔɪlz lɑː
+  note: Older Vietnamese books: định luật Bôi-lơ – Ma-ri-ốt.
+  pic: d17.isotherm
+Charles's law|n phr|định luật Charles|For a fixed mass of gas at constant pressure, the volume is proportional to the absolute temperature: V/T = constant.|ˈtʃɑːlzɪz lɔː
+  id: charles-law
+  vi: Với một lượng khí xác định ở áp suất không đổi, thể tích tỉ lệ thuận với nhiệt độ tuyệt đối: V/T = hằng số.
+  ex: Charles's law shows up as the straight isobar on the V–T graph.
+  us: ˈtʃɑːrlzɪz lɑː
+  note: Also written Charles' law. Older Vietnamese books gave the name Sác-lơ to the constant-volume law (p/T) instead.
+  also: Charles' law
+  pic: d17.isobar
+## Verbs
+compress|v|nén|To squeeze a gas into a smaller volume.|kəmˈpres
+  id: compress-g
+  vi: Làm cho khí có thể tích nhỏ hơn.
+  ex: Pushing the piston in compresses the gas, so its pressure rises.
+  family: compress (verb) · compression (noun) · compressed (adjective)
+  pic: d17.piston
+expand|v|dãn nở|To get bigger; a gas expands when its volume increases.|ɪkˈspænd
+  id: expand-g
+  vi: Tăng thể tích; khí dãn nở khi thể tích của nó tăng.
+  ex: Here the gas expands and pushes the piston up, so it does work: A < 0.
+  family: expand (verb) · expansion (noun)
+  pic: d16.work
+collide|v|va chạm|To hit something while moving.|kəˈlaɪd
+  id: collide-g
+  vi: Đập vào vật khác khi đang chuyển động.
+  ex: Molecules that collide with the wall push on it for a moment.
+  family: collide (verb) · collision (noun)
+  note: Collide with something, not "collide to".
+  pic: d18.collision
+rebound|v|bật ra, nảy lại|To bounce back after hitting something.|rɪˈbaʊnd
+  id: rebound-g
+  vi: Bật ngược trở lại sau khi va chạm.
+  ex: Each molecule rebounds from the wall and flies back into the gas.
+  family: rebound (verb) /rɪˈbaʊnd/ · rebound (noun) /ˈriːbaʊnd/
+  pic: d18.wall
+exert|v|tác dụng (lực, áp suất)|To put a force or a pressure on something.|ɪɡˈzɜːt
+  id: exert-g
+  vi: Gây ra lực hoặc áp suất lên vật khác.
+  ex: The molecules exert a force on the wall each time they hit it.
+  us: ɪɡˈzɜːrt
+  note: Say "exerts a force on" or "exerts a pressure on".
+  pic: d18.collision
+plot|v|vẽ (đồ thị)|To mark points on a graph and join them up.|plɒt
+  id: plot-g
+  vi: Đánh dấu các điểm trên hệ trục rồi nối chúng lại thành đồ thị.
+  ex: Here p is plotted against V, so p goes up the side and V along the bottom.
+  family: plot (verb, noun) · plotted (adjective)
+  us: plɑːt
+  note: "p is plotted against V": the first quantity goes on the vertical axis.
+  pic: d17.pv-graph
+keep constant|v phr|giữ không đổi|To stop a quantity from changing while others change.|ˌkiːp ˈkɒnstənt
+  id: keep-constant
+  vi: Giữ cho một đại lượng không thay đổi trong khi các đại lượng khác thay đổi.
+  ex: To test Boyle's law, keep the temperature constant and change the volume.
+  us: ˌkiːp ˈkɑːnstənt
+  note: The object goes in the middle: keep T constant, keep it constant.
+  pic: d17.thermometer
+pump|v|bơm|To push gas or liquid into or out of something with a pump.|pʌmp
+  id: pump-g
+  vi: Đẩy khí (chất lỏng) vào hoặc ra khỏi một vật bằng máy bơm.
+  ex: Each stroke pumps 0.1 L of air into the tyre.
+  family: pump (verb, noun)
+  note: British tyre, American tire.
+squeeze|v|nén, ép|To press something hard so that it gets smaller; the everyday word for compress.|skwiːz
+  id: squeeze-g
+  vi: Ép mạnh làm vật nhỏ lại; từ thông dụng của compress.
+  ex: Squeeze a sealed syringe and you can feel the air pushing back.
+  pic: d17.piston
+## Describing words
+ideal|adj|lí tưởng|Treated as perfect in a model, ignoring small real effects.|aɪˈdɪəl
+  id: ideal-adj
+  vi: Được coi là hoàn hảo trong một mô hình, bỏ qua các ảnh hưởng nhỏ của thực tế.
+  ex: Ideal here means the molecules are points that only push on each other when they collide.
+  us: aɪˈdiːəl
+isothermal|adj|đẳng nhiệt|At constant temperature.|ˌaɪsəʊˈθɜːml
+  id: isothermal-adj
+  vi: Có nhiệt độ không đổi.
+  ex: An isothermal change keeps T the same, so pV stays constant.
+  us: ˌaɪsəˈθɜːrml
+  pic: d17.isotherm
+isobaric|adj|đẳng áp|At constant pressure.|ˌaɪsəʊˈbærɪk
+  id: isobaric-adj
+  vi: Có áp suất không đổi.
+  ex: In an isobaric change, V ÷ T stays the same.
+  us: ˌaɪsəˈbærɪk
+  pic: d17.isobar
+isochoric|adj|đẳng tích|At constant volume.|ˌaɪsəʊˈkɒrɪk
+  id: isochoric-adj
+  vi: Có thể tích không đổi.
+  ex: Heating the gas in a sealed can is isochoric: its volume cannot change.
+  us: ˌaɪsəˈkɔːrɪk
+  note: Some books say isovolumetric.
+  pic: d17.isochore
+inversely proportional|adj phr|tỉ lệ nghịch|When one doubles, the other halves: y ∝ 1/x.|ɪnˌvɜːsli prəˈpɔːʃənl
+  id: inversely-proportional
+  vi: Khi đại lượng này tăng gấp đôi thì đại lượng kia giảm một nửa: y ∝ 1/x.
+  ex: At constant temperature, the pressure is inversely proportional to the volume.
+  us: ɪnˌvɜːrsli prəˈpɔːrʃənl
+  pic: d17.isotherm
+directly proportional|adj phr|tỉ lệ thuận|When one doubles, the other doubles too: y ∝ x, a straight line through the origin.|dəˌrektli prəˈpɔːʃənl
+  id: directly-proportional
+  vi: Khi đại lượng này tăng gấp đôi thì đại lượng kia cũng tăng gấp đôi: y ∝ x, đồ thị là đường thẳng qua gốc toạ độ.
+  ex: At constant pressure, the volume is directly proportional to the absolute temperature.
+  us: dəˌrektli prəˈpɔːrʃənl
+  pic: d17.isobar
+## Problem phrases
+a fixed mass of gas|n phr|một lượng khí xác định|The same gas the whole time: none gets in or out.|ə ˌfɪkst ˈmæs əv ˈɡæs
+  id: fixed-mass-of-gas
+  vi: Lượng khí không đổi trong suốt quá trình: không có khí vào hay ra.
+  ex: A fixed mass of gas is compressed from 2 L to 1 L.
+  means: n (the amount of gas) stays the same, so pV ÷ T = constant
+  pic: d17.gas
+at constant temperature|prep phr|ở nhiệt độ không đổi|The temperature does not change during the process.|ət ˌkɒnstənt ˈtemprətʃə
+  id: at-constant-temperature
+  vi: Nhiệt độ không thay đổi trong suốt quá trình.
+  ex: At constant temperature, the gas is squeezed to half its volume.
+  us: ət ˌkɑːnstənt ˈtemprətʃər
+  means: isothermal: p₁V₁ = p₂V₂
+  pic: d17.isotherm
+at constant pressure|prep phr|ở áp suất không đổi|The pressure does not change during the process.|ət ˌkɒnstənt ˈpreʃə
+  id: at-constant-pressure
+  vi: Áp suất không thay đổi trong suốt quá trình.
+  ex: The gas is heated at constant pressure from 300 K to 450 K.
+  us: ət ˌkɑːnstənt ˈpreʃər
+  means: isobaric: V₁ ÷ T₁ = V₂ ÷ T₂
+  pic: d17.isobar
+in a closed container|prep phr|trong bình kín|In a sealed, rigid vessel that cannot change its size.|ɪn ə ˌkləʊzd kənˈteɪnə
+  id: in-closed-container
+  vi: Trong một bình được đậy kín, cứng, không thay đổi kích thước.
+  ex: Air in a closed container is heated from 27 °C to 127 °C.
+  us: ɪn ə ˌkloʊzd kənˈteɪnər
+  note: Also: a sealed or rigid container.
+  means: V stays the same (isochoric): p₁ ÷ T₁ = p₂ ÷ T₂
+at standard atmospheric pressure|prep phr|ở áp suất khí quyển tiêu chuẩn|At the normal pressure of the air at sea level.|ət ˌstændəd ˌætməsˈferɪk ˈpreʃə
+  id: standard-atmospheric-pressure
+  vi: Ở áp suất bình thường của không khí tại mực nước biển.
+  ex: Water boils at 100 °C at standard atmospheric pressure.
+  us: ət ˌstændərd ˌætməsˈferɪk ˈpreʃər
+  means: p ≈ 1.013 × 10⁵ Pa (1 atm = 760 mmHg)
+at standard temperature and pressure|prep phr|ở điều kiện tiêu chuẩn|At 0 °C and 1 atm, the conditions used to compare gases.|ət ˌstændəd ˈtemprətʃər ən ˈpreʃə
+  id: at-stp
+  vi: Ở 0 °C và 1 atm, điều kiện dùng để so sánh các chất khí.
+  ex: At standard temperature and pressure, 1 mol of oxygen fills 22.4 L.
+  us: ət ˌstændərd ˈtemprətʃər ən ˈpreʃər
+  note: Shortened to STP; Vietnamese books write đktc (điều kiện tiêu chuẩn).
+  means: T = 273 K, p = 1.013 × 10⁵ Pa; 1 mol of gas fills 22.4 L
+is compressed slowly|v phr|bị nén chậm|Squeezed so gently that it stays at the temperature of its surroundings.|ɪz kəmˌprest ˈsləʊli
+  id: compressed-slowly
+  vi: Bị nén rất chậm nên nhiệt độ của khí luôn bằng nhiệt độ môi trường.
+  ex: Air in a pump is compressed slowly from 600 cm³ to 200 cm³.
+  us: ɪz kəmˌprest ˈsloʊli
+  means: the temperature stays the same: isothermal, p₁V₁ = p₂V₂
+the volume is halved|phr|thể tích giảm một nửa|The new volume is half the old one.|ðə ˈvɒljuːm ɪz ˈhɑːvd
+  id: volume-halved
+  vi: Thể tích lúc sau bằng một nửa thể tích lúc đầu.
+  ex: When the volume is halved at constant temperature, the pressure doubles.
+  us: ðə ˈvɑːljuːm ɪz ˈhævd
+  means: V₂ = V₁ ÷ 2 (at constant T, p doubles)
+the absolute temperature is doubled|phr|nhiệt độ tuyệt đối tăng gấp đôi|The temperature in kelvin becomes twice as big.|ðiː ˌæbsəluːt ˈtemprətʃər ɪz ˈdʌbld
+  id: absolute-temperature-doubled
+  vi: Nhiệt độ tính theo kenvin tăng lên gấp hai lần.
+  ex: If the absolute temperature is doubled at constant volume, the pressure doubles.
+  us: ðiː ˌæbsəluːt ˈtemprətʃər ɪz ˈdʌbld
+  means: T₂ = 2T₁ in kelvin: 27 °C (300 K) becomes 600 K = 327 °C, not 54 °C

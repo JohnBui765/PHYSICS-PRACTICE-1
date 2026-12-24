@@ -16,7 +16,9 @@ export const demo = {
     { id: 'head-to-tail', en: 'head-to-tail joint' },
     { id: 'x-component', en: 'x-component of R' },
     { id: 'y-component', en: 'y-component of R' },
-    { id: 'angle', en: 'angle of R with the x-axis' }
+    { id: 'angle', en: 'angle of R with the x-axis' },
+    { id: 'x-axis', en: 'the x-axis' },
+    { id: 'origin', en: 'the origin O' }
   ],
   mount(st) {
     const s = Object.assign({ ax: 5, ay: 2, bx: 2, by: 4 }, st.setup);
@@ -24,11 +26,13 @@ export const demo = {
     /* grid and axes */
     for (let x = Math.ceil((BOX.x0 - OX) / K); OX + x * K <= BOX.x1; x++) line(bg, OX + x * K, BOX.y0, OX + x * K, BOX.y1, C.hair, { w: 1 });
     for (let y = Math.ceil((OY - BOX.y1) / K); OY - y * K >= BOX.y0; y++) line(bg, BOX.x0, OY - y * K, BOX.x1, OY - y * K, C.hair, { w: 1 });
-    arrow(bg, BOX.x0, OY, BOX.x1 + 6, OY, C.ax, { w: 1.3 });
+    arrow(bg, BOX.x0, OY, BOX.x1 + 6, OY, C.ax, { w: 1.3, part: 'x-axis' });
     arrow(bg, OX, BOX.y1, OX, BOX.y0 - 4, C.ax, { w: 1.3 });
     label(bg, BOX.x1 - 2, OY + 12, 'x (m)', { size: 10, anchor: 'end', colour: C.ax, italic: true, cls: 'axis' });
     label(bg, OX + 6, BOX.y0 + 4, 'y (m)', { size: 10, anchor: 'start', colour: C.ax, italic: true, cls: 'axis' });
-    label(bg, OX - 8, OY + 11, 'O', { size: 10, colour: C.ax, cls: 'axis' });
+    const og = part(el(bg, 'g'), 'origin');
+    circle(og, OX, OY, 2.5, { fill: C.ax });
+    label(og, OX - 8, OY + 11, 'O', { size: 10, colour: C.ax, cls: 'axis' });
     for (let x = 2; OX + x * K <= BOX.x1 - 20; x += 2) label(bg, OX + x * K, OY + 10, String(x), { size: 9, weight: 400, colour: C.muted, cls: 'tick' });
     for (let y = 2; OY - y * K >= BOX.y0 + 10; y += 2) label(bg, OX - 5, OY - y * K, String(y), { size: 9, weight: 400, colour: C.muted, anchor: 'end', cls: 'tick' });
 

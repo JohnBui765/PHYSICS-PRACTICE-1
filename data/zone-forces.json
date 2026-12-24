@@ -1,315 +1,1017 @@
 {
-  "id": "forces", "name": "Forces", "vi": "Lực và chuyển động", "tint": 2,
-  "idea": "Why things move as they do: forces, Newton's three laws, weight, friction, slopes and lifts.",
-  "lessons": [
-    { "id": "newton-first-law", "name": "Newton's first law", "vi": "Định luật I Newton",
-      "demo": "d08", "setup": { "F": 0, "m": 2, "friction": false },
-      "idea": "If the forces on an object balance (ΣF = 0), it stays at rest or keeps moving at a constant velocity. Objects keep doing what they are doing: this is inertia.",
-      "points": ["A force is needed to change the velocity, not to keep it.",
-        "In real life friction slows things down, so we push to keep them moving.",
-        "The bigger the mass, the bigger the inertia: a full trolley is harder to start and to stop."],
-      "try": "With friction off, give the cart a pull, press Play, then set F back to 0. The cart keeps moving at the same velocity.",
-      "terms": ["force", "resultant-force", "inertia", "equilibrium"], "formulas": [], "rules": ["newton-1-law"] },
-    { "id": "second-law", "name": "Newton's second law", "vi": "Định luật II Newton",
-      "demo": "d08", "setup": { "F": 12, "m": 2, "friction": true },
-      "idea": "The resultant force makes an object accelerate: a = ΣF ÷ m. A bigger force gives a bigger acceleration; a bigger mass gives a smaller one.",
-      "points": ["Find the resultant first: add the forces as vectors.",
-        "The acceleration points the same way as the resultant force.",
-        "1 N is the force that gives 1 kg an acceleration of 1 m/s²."],
-      "try": "Double the mass and watch the acceleration arrow halve. Then double the pull.",
-      "terms": ["resultant-force", "mass"], "formulas": ["newton-2"], "rules": ["newton-2-law"] },
-    { "id": "weight-mass", "name": "Mass and weight", "vi": "Khối lượng và trọng lượng",
-      "demo": "d08", "setup": { "F": 12, "m": 4, "friction": true },
-      "idea": "Mass is the amount of matter and measures inertia, in kg. Weight is the pull of the Earth on the object, P = mg, in newtons.",
-      "points": ["Weight acts at the centre of gravity, straight down.",
-        "On the Moon your mass is the same but your weight is about a sixth.",
-        "On a flat floor the normal force balances the weight: N = P."],
-      "try": "Change the mass and watch the weight arrow P and the normal force N change together.",
-      "terms": ["mass", "weight", "normal-force"], "formulas": ["weight-formula"], "rules": ["newton-2-law"] },
-    { "id": "third-law", "name": "Newton's third law", "vi": "Định luật III Newton",
-      "demo": "d07", "setup": { "ang": 20, "mu": 0.5 },
-      "idea": "Forces come in pairs. When A pushes on B, B pushes back on A with a force of the same size in the opposite direction. The two forces act on different objects.",
-      "points": ["The slope pushes the block (N); the block presses on the slope (N′). N and N′ are a pair.",
-        "A pair never cancels, because the two forces act on different objects.",
-        "Weight and the normal force are NOT a pair: both act on the block."],
-      "try": "Tap N and then N′: same size, opposite directions, on different objects.",
-      "terms": ["action-reaction", "pressing-force", "normal-force"], "formulas": [], "rules": ["newton-3-law"] },
-    { "id": "friction", "name": "Friction", "vi": "Lực ma sát",
-      "demo": "d07", "setup": { "ang": 15, "mu": 0.4 },
-      "idea": "Friction acts along the surface against the relative motion, or against the tendency to move. Static friction holds an object still; sliding friction is Fms = μN.",
-      "points": ["Static friction grows to match the push, up to a maximum.",
-        "Sliding friction depends on the surfaces (μ) and the normal force, not on the contact area.",
-        "μ has no unit: it is a ratio of two forces."],
-      "try": "Raise the angle slowly. The block starts to slide when tan θ is bigger than μ.",
-      "terms": ["friction-force", "coefficient-of-friction", "static-friction", "sliding-friction"], "formulas": ["friction-formula"], "rules": ["friction-law"] },
-    { "id": "on-a-slope", "name": "Forces on a slope", "vi": "Vật trên mặt phẳng nghiêng",
-      "demo": "d07", "setup": { "ang": 30, "mu": 0.3 },
-      "idea": "On a slope, split the weight into Px = P sin θ along the slope and Py = P cos θ into it. The normal force balances Py; Px and friction decide the motion along the slope.",
-      "points": ["N = P cos θ, so N is smaller than the weight.",
-        "With no friction, a = g sin θ.",
-        "With sliding friction, a = g(sin θ − μ cos θ)."],
-      "try": "Set μ to 0 and compare the acceleration with g sin θ. Then raise μ until the block stops sliding.",
-      "terms": ["inclined-plane", "angle-of-incline", "weight-component-parallel", "weight-component-perp"], "formulas": ["slope-parallel", "slope-normal", "slope-acceleration"], "rules": ["friction-law"] },
-    { "id": "in-a-lift", "name": "Apparent weight in a lift", "vi": "Trọng lượng biểu kiến trong thang máy",
-      "demo": "d09", "setup": { "m": 60 },
-      "idea": "Scales measure the normal force, not the weight. In a lift with acceleration a (up positive), N − mg = ma, so N = m(g + a).",
-      "points": ["Speeding up going up, or slowing down going down: a points up, N > P, you feel heavier.",
-        "Speeding up going down, or slowing down going up: a points down, N < P, you feel lighter.",
-        "At constant velocity a = 0 and N = P. If the lift fell freely, N = 0: weightlessness."],
-      "try": "Press Play and watch the scale reading in each part of the ride.",
-      "terms": ["apparent-weight", "weightlessness", "tension"], "formulas": ["apparent-weight-formula"], "rules": ["newton-2-law"] }
-  ],
-  "terms": [
-    { "id": "force", "en": "force", "pos": "n", "ipa": "/fɔːs/",
-      "def": "A push or a pull. It can change an object's velocity or its shape. It is a vector, measured in newtons.",
-      "vi": "lực", "viDef": "Tác dụng đẩy hoặc kéo. Lực có thể làm thay đổi vận tốc hoặc làm biến dạng vật. Là đại lượng vectơ, đơn vị niutơn (N).",
-      "symbol": "F", "unit": "N", "demo": "d08", "part": "pull" },
-    { "id": "resultant-force", "en": "resultant force", "pos": "n phr", "ipa": "/rɪˈzʌltənt fɔːs/",
-      "def": "The single force that has the same effect as all the forces on an object together.",
-      "vi": "hợp lực", "viDef": "Một lực duy nhất có tác dụng giống hệt tác dụng của tất cả các lực cùng tác dụng lên vật.",
-      "symbol": "ΣF", "unit": "N", "demo": "d08", "part": "resultant" },
-    { "id": "mass", "en": "mass", "pos": "n", "ipa": "/mæs/",
-      "def": "The amount of matter in an object. It measures the object's inertia.",
-      "vi": "khối lượng", "viDef": "Lượng chất chứa trong vật; là đại lượng đặc trưng cho mức quán tính của vật.",
-      "symbol": "m", "unit": "kg", "demo": "d08", "part": "cart" },
-    { "id": "weight", "en": "weight", "pos": "n", "ipa": "/weɪt/",
-      "def": "The gravitational pull of the Earth on an object, straight down: P = mg.",
-      "vi": "trọng lực (độ lớn: trọng lượng)", "viDef": "Lực hút của Trái Đất tác dụng lên vật, có phương thẳng đứng, chiều từ trên xuống. Độ lớn của trọng lực gọi là trọng lượng: P = mg.",
-      "symbol": "P", "unit": "N", "demo": "d08", "part": "weight" },
-    { "id": "normal-force", "en": "normal force", "pos": "n phr", "ipa": "/ˈnɔːml fɔːs/",
-      "def": "The push of a surface on an object, at right angles to the surface.",
-      "vi": "phản lực (lực pháp tuyến)", "viDef": "Lực do mặt tiếp xúc tác dụng lên vật, có phương vuông góc với mặt tiếp xúc.",
-      "symbol": "N", "unit": "N", "demo": "d08", "part": "normal" },
-    { "id": "pressing-force", "en": "pressing force", "pos": "n phr", "ipa": "/ˈpresɪŋ fɔːs/",
-      "def": "The push of an object on the surface it rests on, at right angles to the surface. It is the third-law partner of the normal force.",
-      "vi": "áp lực", "viDef": "Lực ép của vật lên mặt đỡ, có phương vuông góc với mặt đỡ. Đây là lực trực đối với phản lực của mặt đỡ (định luật III Newton).",
-      "symbol": "N′", "unit": "N", "demo": "d07", "part": "normal-pair" },
-    { "id": "action-reaction", "en": "action and reaction", "pos": "n phr", "ipa": "/ˈækʃn ənd riˈækʃn/",
-      "def": "The two forces of a Newton's-third-law pair: equal in size, opposite in direction, on two different objects.",
-      "vi": "lực và phản lực", "viDef": "Hai lực theo định luật III Newton: cùng độ lớn, ngược chiều, cùng giá, đặt vào hai vật khác nhau." },
-    { "id": "inertia", "en": "inertia", "pos": "n", "ipa": "/ɪˈnɜːʃə/",
-      "def": "The tendency of an object to keep its velocity. The bigger the mass, the bigger the inertia.",
-      "vi": "quán tính", "viDef": "Tính chất của mọi vật có xu hướng bảo toàn vận tốc cả về hướng và độ lớn. Khối lượng càng lớn thì quán tính càng lớn." },
-    { "id": "equilibrium", "en": "equilibrium", "pos": "n", "ipa": "/ˌiːkwɪˈlɪbriəm/",
-      "def": "The state of an object when the resultant force on it is zero: it is at rest or moves at constant velocity.",
-      "vi": "trạng thái cân bằng", "viDef": "Trạng thái của vật khi hợp lực tác dụng lên vật bằng không: vật đứng yên hoặc chuyển động thẳng đều." },
-    { "id": "friction-force", "en": "friction", "pos": "n", "ipa": "/ˈfrɪkʃn/",
-      "def": "A force along the surface between two objects in contact that opposes their relative motion, or the tendency to move.",
-      "vi": "lực ma sát", "viDef": "Lực xuất hiện ở mặt tiếp xúc giữa hai vật, có phương dọc theo mặt tiếp xúc, cản trở chuyển động tương đối (hoặc xu hướng chuyển động) của vật.",
-      "symbol": "Fms", "unit": "N", "demo": "d07", "part": "friction" },
-    { "id": "coefficient-of-friction", "en": "coefficient of friction", "pos": "n phr", "ipa": "/ˌkəʊɪˈfɪʃnt əv ˈfrɪkʃn/",
-      "def": "The number μ = Fms ÷ N that describes how rough two surfaces are. It has no unit.",
-      "vi": "hệ số ma sát", "viDef": "Hệ số μ = Fms/N đặc trưng cho mức độ nhám của hai mặt tiếp xúc. Không có đơn vị.",
-      "symbol": "μ" },
-    { "id": "static-friction", "en": "static friction", "pos": "n phr", "ipa": "/ˈstætɪk ˈfrɪkʃn/",
-      "def": "Friction that stops an object starting to slide. It matches the push, up to a maximum.",
-      "vi": "lực ma sát nghỉ", "viDef": "Lực ma sát giữ cho vật không trượt khi có ngoại lực tác dụng. Độ lớn của nó bằng lực đẩy, đến một giá trị cực đại." },
-    { "id": "sliding-friction", "en": "sliding friction", "pos": "n phr", "ipa": "/ˈslaɪdɪŋ ˈfrɪkʃn/",
-      "def": "Friction on an object that slides over a surface: Fms = μN.",
-      "vi": "lực ma sát trượt", "viDef": "Lực ma sát xuất hiện khi vật trượt trên một bề mặt: Fms = μN." },
-    { "id": "tension", "en": "tension", "pos": "n", "ipa": "/ˈtenʃn/",
-      "def": "The pull of a stretched string, rope or cable on the objects at its ends, along the string.",
-      "vi": "lực căng dây", "viDef": "Lực do sợi dây (dây thừng, dây cáp) bị kéo căng tác dụng lên vật gắn ở hai đầu, có phương dọc theo sợi dây.",
-      "symbol": "T", "unit": "N" },
-    { "id": "inclined-plane", "en": "inclined plane", "pos": "n phr", "ipa": "/ɪnˌklaɪnd ˈpleɪn/",
-      "def": "A flat surface that makes an angle with the horizontal: a slope.",
-      "vi": "mặt phẳng nghiêng", "viDef": "Mặt phẳng hợp với phương nằm ngang một góc nào đó." },
-    { "id": "angle-of-incline", "en": "angle of inclination", "pos": "n phr", "ipa": "/ˈæŋɡl əv ˌɪnklɪˈneɪʃn/",
-      "def": "The angle between a slope and the horizontal.",
-      "vi": "góc nghiêng", "viDef": "Góc hợp bởi mặt phẳng nghiêng và mặt phẳng nằm ngang.",
-      "symbol": "θ", "unit": "°", "demo": "d07", "part": "angle" },
-    { "id": "weight-component-parallel", "en": "component of weight along the slope", "pos": "n phr", "ipa": "/kəmˈpəʊnənt əv weɪt əˈlɒŋ ðə sləʊp/",
-      "def": "The part of the weight that pulls an object down the slope: Px = P sin θ.",
-      "vi": "thành phần trọng lực song song với mặt phẳng nghiêng", "viDef": "Thành phần của trọng lực kéo vật xuống dọc theo mặt phẳng nghiêng: Px = P sin θ.",
-      "symbol": "Px", "unit": "N", "demo": "d07", "part": "weight-parallel" },
-    { "id": "weight-component-perp", "en": "component of weight into the slope", "pos": "n phr", "ipa": "/kəmˈpəʊnənt əv weɪt ˈɪntə ðə sləʊp/",
-      "def": "The part of the weight at right angles to the slope: Py = P cos θ. The normal force balances it.",
-      "vi": "thành phần trọng lực vuông góc với mặt phẳng nghiêng", "viDef": "Thành phần của trọng lực vuông góc với mặt phẳng nghiêng: Py = P cos θ. Phản lực N cân bằng với thành phần này.",
-      "symbol": "Py", "unit": "N", "demo": "d07", "part": "weight-perp" },
-    { "id": "apparent-weight", "en": "apparent weight", "pos": "n phr", "ipa": "/əˈpærənt weɪt/",
-      "def": "The weight you seem to have: the push of the floor or the scales on you. In a lift it is N = m(g + a).",
-      "vi": "trọng lượng biểu kiến", "viDef": "Trọng lượng mà ta cảm nhận được, bằng lực đỡ của sàn hay của cân lên người. Trong thang máy: N = m(g + a).",
-      "symbol": "N", "unit": "N", "demo": "d09", "part": "scale-reading" },
-    { "id": "weightlessness", "en": "weightlessness", "pos": "n", "ipa": "/ˈweɪtləsnəs/",
-      "def": "The state of feeling no weight because nothing pushes on you (N = 0), as in free fall or in orbit. Your weight is still there.",
-      "vi": "sự không trọng lượng", "viDef": "Trạng thái không cảm thấy trọng lượng vì không có lực đỡ (N = 0), như khi rơi tự do hay bay quanh Trái Đất. Trọng lực vẫn tác dụng lên vật." }
-  ],
-  "formulas": [
-    { "id": "newton-2", "name": "Newton's second law", "vi": "Định luật II Newton",
-      "show": "a = ΣF ÷ m", "lhs": "a", "rhs": "F/m",
-      "vars": {
-        "a": { "sym": "a", "en": "acceleration", "vi": "gia tốc", "unit": "m/s²", "range": [0.1, 20] },
-        "F": { "sym": "ΣF", "en": "resultant force", "vi": "hợp lực", "unit": "N", "range": [1, 100] },
-        "m": { "sym": "m", "en": "mass", "vi": "khối lượng", "unit": "kg", "range": [0.1, 50] } },
-      "solve": { "F": "m*a", "m": "F/a" },
-      "demo": "d08", "parts": ["accel", "resultant", "cart"] },
-    { "id": "weight-formula", "name": "Weight", "vi": "Trọng lượng",
-      "show": "P = mg", "lhs": "P", "rhs": "m*g",
-      "vars": {
-        "P": { "sym": "P", "en": "weight", "vi": "trọng lượng", "unit": "N", "range": [1, 1000] },
-        "m": { "sym": "m", "en": "mass", "vi": "khối lượng", "unit": "kg", "range": [0.1, 100] },
-        "g": { "sym": "g", "en": "acceleration of free fall", "vi": "gia tốc rơi tự do", "unit": "m/s²", "range": [1.6, 9.8] } },
-      "solve": { "m": "P/g", "g": "P/m" },
-      "demo": "d08", "parts": ["weight", "cart"] },
-    { "id": "friction-formula", "name": "Sliding friction", "vi": "Lực ma sát trượt",
-      "show": "Fms = μN", "lhs": "F", "rhs": "mu*N",
-      "vars": {
-        "F": { "sym": "Fms", "en": "sliding friction", "vi": "lực ma sát trượt", "unit": "N", "range": [0.5, 500] },
-        "mu": { "sym": "μ", "en": "coefficient of friction", "vi": "hệ số ma sát trượt", "unit": "(no unit)", "range": [0.05, 0.9] },
-        "N": { "sym": "N", "en": "normal force", "vi": "áp lực (độ lớn phản lực)", "unit": "N", "range": [5, 1000] } },
-      "solve": { "mu": "F/N", "N": "F/mu" },
-      "demo": "d07", "parts": ["friction", "normal"] },
-    { "id": "slope-parallel", "name": "Weight along a slope", "vi": "Thành phần trọng lực dọc mặt phẳng nghiêng",
-      "show": "Px = P sin θ", "lhs": "Px", "rhs": "P*sin(t)",
-      "vars": {
-        "Px": { "sym": "Px", "en": "component of weight along the slope", "vi": "thành phần trọng lực song song với mặt nghiêng", "unit": "N", "range": [1, 500] },
-        "P": { "sym": "P", "en": "weight", "vi": "trọng lượng", "unit": "N", "range": [5, 1000] },
-        "t": { "sym": "θ", "en": "angle of the slope", "vi": "góc nghiêng", "unit": "°", "range": [5, 70] } },
-      "solve": { "P": "Px/sin(t)", "t": "asin(Px/P)" },
-      "demo": "d07", "parts": ["weight-parallel", "weight", "angle"] },
-    { "id": "slope-normal", "name": "Normal force on a slope", "vi": "Phản lực trên mặt phẳng nghiêng",
-      "show": "N = P cos θ", "lhs": "N", "rhs": "P*cos(t)",
-      "vars": {
-        "N": { "sym": "N", "en": "normal force", "vi": "phản lực", "unit": "N", "range": [1, 1000] },
-        "P": { "sym": "P", "en": "weight", "vi": "trọng lượng", "unit": "N", "range": [5, 1000] },
-        "t": { "sym": "θ", "en": "angle of the slope", "vi": "góc nghiêng", "unit": "°", "range": [5, 70] } },
-      "solve": { "P": "N/cos(t)", "t": "acos(N/P)" },
-      "demo": "d07", "parts": ["normal", "weight-perp", "angle"] },
-    { "id": "slope-acceleration", "name": "Sliding down a rough slope", "vi": "Gia tốc của vật trượt xuống mặt phẳng nghiêng",
-      "show": "a = g(sin θ − μ cos θ)", "lhs": "a", "rhs": "g*(sin(t)-mu*cos(t))",
-      "vars": {
-        "a": { "sym": "a", "en": "acceleration down the slope", "vi": "gia tốc", "unit": "m/s²", "range": [0.1, 9] },
-        "g": { "sym": "g", "en": "acceleration of free fall", "vi": "gia tốc rơi tự do", "unit": "m/s²", "range": [9.78, 9.83] },
-        "t": { "sym": "θ", "en": "angle of the slope", "vi": "góc nghiêng", "unit": "°", "range": [30, 60] },
-        "mu": { "sym": "μ", "en": "coefficient of friction", "vi": "hệ số ma sát trượt", "unit": "(no unit)", "range": [0.05, 0.5] } },
-      "solve": { "mu": "(sin(t)-a/g)/cos(t)" },
-      "demo": "d07", "parts": ["acceleration", "weight-parallel", "friction"] },
-    { "id": "apparent-weight-formula", "name": "Apparent weight in a lift", "vi": "Trọng lượng biểu kiến trong thang máy",
-      "show": "N = m(g + a)", "lhs": "N", "rhs": "m*(g+a)",
-      "vars": {
-        "N": { "sym": "N", "en": "apparent weight (scale push)", "vi": "trọng lượng biểu kiến (lực đỡ của cân)", "unit": "N", "range": [50, 2000] },
-        "m": { "sym": "m", "en": "mass", "vi": "khối lượng", "unit": "kg", "range": [20, 120] },
-        "g": { "sym": "g", "en": "acceleration of free fall", "vi": "gia tốc rơi tự do", "unit": "m/s²", "range": [9.78, 9.83] },
-        "a": { "sym": "a", "en": "acceleration of the lift (up positive)", "vi": "gia tốc của thang máy (chiều dương hướng lên)", "unit": "m/s²", "range": [-4, 4] } },
-      "solve": { "m": "N/(g+a)", "a": "N/m-g" },
-      "demo": "d09", "parts": ["normal", "scale-reading", "lift-acceleration"] }
-  ],
-  "rules": [
-    { "id": "newton-1-law", "name": "Newton's first law", "vi": "Định luật I Newton",
-      "statement": "If no force acts on an object, or the forces on it balance (ΣF = 0), an object at rest stays at rest and a moving object keeps moving in a straight line at constant velocity.",
-      "viStatement": "Nếu một vật không chịu tác dụng của lực nào hoặc chịu tác dụng của các lực có hợp lực bằng không thì vật đang đứng yên sẽ tiếp tục đứng yên, vật đang chuyển động sẽ tiếp tục chuyển động thẳng đều.",
-      "when": "For any object, seen from the ground or from anything moving at constant velocity.",
-      "traps": ["A moving object does not need a force to keep moving; it needs one to change its velocity.", "ΣF = 0 does not mean the object is at rest.", "Inertia depends on mass, not on speed."],
-      "tf": [
-        { "s": "A puck sliding on frictionless ice keeps going at constant velocity.", "a": true, "why": "No resultant force acts, so its velocity does not change." },
-        { "s": "A moving object needs a resultant force to keep moving at constant velocity.", "a": false, "why": "With ΣF = 0 it keeps moving. We push only to balance friction." },
-        { "s": "If ΣF = 0 the object must be at rest.", "a": false, "why": "It may also be moving in a straight line at constant velocity." },
-        { "s": "Passengers lurch forward when a bus brakes suddenly, because of inertia.", "a": true, "why": "Their bodies keep moving forward while the bus slows down." },
-        { "s": "A book lying still on a table has a resultant force of zero on it.", "a": true, "why": "Its weight is balanced by the normal force from the table." },
-        { "s": "The faster an object moves, the more inertia it has.", "a": false, "why": "Inertia depends only on mass." }
-      ] },
-    { "id": "newton-2-law", "name": "Newton's second law", "vi": "Định luật II Newton",
-      "statement": "The acceleration of an object is in the direction of the resultant force, proportional to it and inversely proportional to the mass: a = ΣF ÷ m.",
-      "viStatement": "Gia tốc của vật cùng hướng với hợp lực tác dụng lên vật, có độ lớn tỉ lệ thuận với độ lớn của hợp lực và tỉ lệ nghịch với khối lượng của vật: a = F/m.",
-      "when": "For any object whose mass stays the same, with ΣF the vector sum of all the forces on it.",
-      "traps": ["Use the resultant force, not just one of the forces.", "The acceleration, not the velocity, points along ΣF.", "At constant velocity the engine force is not zero: it balances the resistance."],
-      "tf": [
-        { "s": "With the same mass, doubling the resultant force doubles the acceleration.", "a": true, "why": "a is proportional to ΣF." },
-        { "s": "With the same force, doubling the mass doubles the acceleration.", "a": false, "why": "a = ΣF ÷ m: doubling the mass halves the acceleration." },
-        { "s": "The acceleration is always in the direction of the resultant force.", "a": true, "why": "a and ΣF are vectors in the same direction." },
-        { "s": "An object always moves in the direction of the resultant force.", "a": false, "why": "The acceleration does; the velocity need not. A ball thrown up moves up while ΣF points down." },
-        { "s": "1 N is the force that gives a mass of 1 kg an acceleration of 1 m/s².", "a": true, "why": "1 N = 1 kg × 1 m/s²." },
-        { "s": "A car moving at constant velocity has no driving force from its engine.", "a": false, "why": "The driving force balances the resistive forces, so the resultant is zero." },
-        { "s": "In a lift accelerating upwards, the floor pushes on you with more than your weight.", "a": true, "why": "N − mg = ma with a > 0, so N > mg." }
-      ] },
-    { "id": "newton-3-law", "name": "Newton's third law", "vi": "Định luật III Newton",
-      "statement": "When object A exerts a force on object B, B exerts a force on A that is equal in size and opposite in direction, along the same line. The two forces act on different objects and are of the same type.",
-      "viStatement": "Trong mọi trường hợp, khi vật A tác dụng lên vật B một lực thì vật B cũng tác dụng lại vật A một lực. Hai lực này có cùng giá, cùng độ lớn nhưng ngược chiều, và đặt vào hai vật khác nhau.",
-      "when": "Always, for every interaction: pushes, pulls, contact forces and gravity.",
-      "traps": ["Action and reaction never cancel: they act on different objects.", "Weight and the normal force on the same object are not a third-law pair.", "The bigger object does not push harder."],
-      "tf": [
-        { "s": "The normal force on a block and the block's push on the slope are a third-law pair.", "a": true, "why": "Same size, opposite directions, on two different objects (block and slope)." },
-        { "s": "The weight of a book and the table's normal force on it are a third-law pair.", "a": false, "why": "Both act on the book. The partner of the weight is the book's pull on the Earth." },
-        { "s": "Action and reaction cancel each other out.", "a": false, "why": "They act on different objects, so they cannot cancel." },
-        { "s": "When you push a wall, the wall pushes you back with a force of the same size.", "a": true, "why": "This is Newton's third law." },
-        { "s": "When a lorry hits a fly, the lorry exerts a bigger force on the fly than the fly on the lorry.", "a": false, "why": "The forces are equal; the fly's tiny mass gives it a huge acceleration." },
-        { "s": "The Earth pulls an apple down, and the apple pulls the Earth up with a force of the same size.", "a": true, "why": "Gravity forces come in third-law pairs too." }
-      ] },
-    { "id": "friction-law", "name": "Friction", "vi": "Lực ma sát",
-      "statement": "Sliding friction acts against the relative motion and has size Fms = μN; it hardly depends on the contact area or the speed. Static friction holds an object still and can grow up to a maximum. On a slope a block stays still while tan θ ≤ μ.",
-      "viStatement": "Lực ma sát trượt ngược chiều chuyển động tương đối, có độ lớn Fms = μN, hầu như không phụ thuộc vào diện tích tiếp xúc và tốc độ của vật. Lực ma sát nghỉ giữ cho vật đứng yên và có thể tăng đến một giá trị cực đại. Trên mặt phẳng nghiêng, vật nằm yên khi tan θ ≤ μ.",
-      "when": "For dry surfaces in contact. The slope test tan θ ≤ μ takes the same μ for static and sliding friction.",
-      "traps": ["On a slope N = P cos θ, not P.", "Friction on a block resting on a slope points up the slope.", "μ has no unit."],
-      "tf": [
-        { "s": "Sliding friction is proportional to the normal force.", "a": true, "why": "Fms = μN." },
-        { "s": "Sliding friction gets bigger when the contact area is bigger.", "a": false, "why": "It depends on μ and N, hardly on the area." },
-        { "s": "Friction acts against the relative motion, or against the tendency to move.", "a": true, "why": "That is its direction, along the surface." },
-        { "s": "On a slope, friction on a block at rest points down the slope.", "a": false, "why": "The block tends to slide down, so friction points up the slope." },
-        { "s": "A block stays at rest on a slope while tan θ ≤ μ.", "a": true, "why": "Then the largest friction μP cos θ can balance P sin θ." },
-        { "s": "The coefficient of friction μ is measured in newtons.", "a": false, "why": "μ = Fms ÷ N is a ratio of two forces, so it has no unit." },
-        { "s": "On a slope the normal force equals the full weight P.", "a": false, "why": "N = P cos θ, which is smaller than P." }
-      ] }
-  ],
-  "problems": [
-    { "id": "cart-accel", "lesson": "second-law",
-      "text": "A trolley of mass {m} kg is pulled with a resultant force of {F} N. Find its acceleration, to 2 significant figures.",
-      "vars": { "m": [1, 8, 0.5], "F": [4, 40, 2] },
-      "answer": "F/m", "unit": "m/s²", "sf": 2,
-      "solution": "a = ΣF ÷ m = {F} ÷ {m} = {ans} m/s²" },
-    { "id": "force-needed", "lesson": "second-law",
-      "text": "What resultant force gives a {m} kg box an acceleration of {a} m/s²?",
-      "vars": { "m": [2, 20, 1], "a": [0.5, 4, 0.5] },
-      "answer": "m*a", "unit": "N",
-      "solution": "ΣF = ma = {m} × {a} = {ans} N" },
-    { "id": "weight-of-bag", "lesson": "weight-mass",
-      "text": "Find the weight of a {m} kg bag on Earth. Take g = 9.8 m/s².",
-      "vars": { "m": [2, 25, 0.5] },
-      "answer": "m*9.8", "unit": "N",
-      "solution": "P = mg = {m} × 9.8 = {ans} N" },
-    { "id": "mass-from-weight", "lesson": "weight-mass",
-      "text": "An object weighs {P} N on Earth. Find its mass, to 3 significant figures. Take g = 9.8 m/s².",
-      "vars": { "P": [20, 900, 10] },
-      "answer": "P/9.8", "unit": "kg", "sf": 3,
-      "solution": "m = P ÷ g = {P} ÷ 9.8 = {ans} kg" },
-    { "id": "crate-friction", "lesson": "friction",
-      "text": "A {m} kg crate slides across a level floor. The coefficient of sliding friction is {mu}. Find the friction force, to 3 significant figures. Take g = 9.8 m/s².",
-      "vars": { "m": [5, 50, 1], "mu": [0.1, 0.6, 0.05] },
-      "answer": "mu*m*9.8", "unit": "N", "sf": 3,
-      "solution": "N = mg on a level floor, so Fms = μmg = {mu} × {m} × 9.8 = {ans} N" },
-    { "id": "pull-with-friction", "lesson": "second-law",
-      "text": "A {m} kg box is pulled along a level floor by a horizontal force of {F} N. The coefficient of sliding friction is {mu}. Find the acceleration, to 2 significant figures. Take g = 9.8 m/s².",
-      "vars": { "m": [2, 10, 1], "mu": [0.1, 0.3, 0.05], "F": [40, 80, 5] },
-      "answer": "(F-mu*m*9.8)/m", "unit": "m/s²", "sf": 2,
-      "solution": "a = (F − μmg) ÷ m = ({F} − {mu} × {m} × 9.8) ÷ {m} = {ans} m/s²" },
-    { "id": "smooth-slope-accel", "lesson": "on-a-slope",
-      "text": "A block slides down a smooth (frictionless) slope at {t}° to the horizontal. Find its acceleration, to 3 significant figures. Take g = 9.8 m/s².",
-      "vars": { "t": [10, 60, 5] },
-      "answer": "9.8*sin(t)", "unit": "m/s²", "sf": 3,
-      "solution": "a = g sin θ = 9.8 × sin {t}° = {ans} m/s²" },
-    { "id": "rough-slope-accel", "lesson": "on-a-slope",
-      "text": "A block slides down a slope at {t}° to the horizontal. The coefficient of sliding friction is {mu}. Find its acceleration, to 2 significant figures. Take g = 9.8 m/s².",
-      "vars": { "t": [35, 60, 5], "mu": [0.1, 0.4, 0.05] },
-      "answer": "9.8*(sin(t)-mu*cos(t))", "unit": "m/s²", "sf": 2,
-      "solution": "a = g(sin θ − μ cos θ) = 9.8 × (sin {t}° − {mu} × cos {t}°) = {ans} m/s²" },
-    { "id": "slope-normal-force", "lesson": "on-a-slope",
-      "text": "A {m} kg block rests on a slope at {t}° to the horizontal. Find the normal force on the block, to 3 significant figures. Take g = 9.8 m/s².",
-      "vars": { "m": [1, 20, 1], "t": [10, 50, 5] },
-      "answer": "m*9.8*cos(t)", "unit": "N", "sf": 3,
-      "solution": "N = P cos θ = {m} × 9.8 × cos {t}° = {ans} N" },
-    { "id": "lift-going-up", "lesson": "in-a-lift",
-      "text": "A {m} kg student stands on bathroom scales in a lift that accelerates upwards at {a} m/s². Find the push of the scales on the student (the apparent weight), to 3 significant figures. Take g = 9.8 m/s².",
-      "vars": { "m": [40, 80, 5], "a": [0.5, 3, 0.5] },
-      "answer": "m*(9.8+a)", "unit": "N", "sf": 3,
-      "solution": "N − mg = ma, so N = m(g + a) = {m} × (9.8 + {a}) = {ans} N" },
-    { "id": "lift-going-down", "lesson": "in-a-lift",
-      "text": "A {m} kg student stands on bathroom scales in a lift that accelerates downwards at {a} m/s². Find the push of the scales on the student, to 3 significant figures. Take g = 9.8 m/s².",
-      "vars": { "m": [40, 80, 5], "a": [0.5, 3, 0.5] },
-      "answer": "m*(9.8-a)", "unit": "N", "sf": 3,
-      "solution": "With up positive the lift's acceleration is −{a} m/s², so N = m(g − a) = {m} × (9.8 − {a}) = {ans} N" },
-    { "id": "lift-cable-tension", "lesson": "in-a-lift",
-      "text": "A lift of mass {m} kg is pulled up by its cable with an acceleration of {a} m/s². Find the tension in the cable, to 3 significant figures. Take g = 9.8 m/s².",
-      "vars": { "m": [400, 1200, 50], "a": [0.5, 2, 0.5] },
-      "answer": "m*(9.8+a)", "unit": "N", "sf": 3,
-      "solution": "T − mg = ma, so T = m(g + a) = {m} × (9.8 + {a}) = {ans} N" }
-  ]
+ "id": "forces",
+ "name": "Forces",
+ "vi": "Lực và chuyển động",
+ "tint": 2,
+ "idea": "Why things move as they do: forces, Newton's three laws, weight, friction, slopes and lifts.",
+ "lessons": [
+  {
+   "id": "newton-first-law",
+   "name": "Newton's first law",
+   "vi": "Định luật I Newton",
+   "demo": "d08",
+   "setup": {
+    "F": 0,
+    "m": 2,
+    "friction": false
+   },
+   "idea": "If the forces on an object balance (ΣF = 0), it stays at rest or keeps moving at a constant velocity. Objects keep doing what they are doing: this is inertia.",
+   "points": [
+    "A force is needed to change the velocity, not to keep it.",
+    "In real life friction slows things down, so we push to keep them moving.",
+    "The bigger the mass, the bigger the inertia: a full trolley is harder to start and to stop."
+   ],
+   "try": "With friction off, give the cart a pull, press Play, then set F back to 0. The cart keeps moving at the same velocity.",
+   "terms": [
+    "force",
+    "resultant-force",
+    "inertia",
+    "equilibrium"
+   ],
+   "formulas": [],
+   "rules": [
+    "newton-1-law"
+   ]
+  },
+  {
+   "id": "second-law",
+   "name": "Newton's second law",
+   "vi": "Định luật II Newton",
+   "demo": "d08",
+   "setup": {
+    "F": 12,
+    "m": 2,
+    "friction": true
+   },
+   "idea": "The resultant force makes an object accelerate: a = ΣF ÷ m. A bigger force gives a bigger acceleration; a bigger mass gives a smaller one.",
+   "points": [
+    "Find the resultant first: add the forces as vectors.",
+    "The acceleration points the same way as the resultant force.",
+    "1 N is the force that gives 1 kg an acceleration of 1 m/s²."
+   ],
+   "try": "Double the mass and watch the acceleration arrow halve. Then double the pull.",
+   "terms": [
+    "resultant-force",
+    "mass"
+   ],
+   "formulas": [
+    "newton-2"
+   ],
+   "rules": [
+    "newton-2-law"
+   ]
+  },
+  {
+   "id": "weight-mass",
+   "name": "Mass and weight",
+   "vi": "Khối lượng và trọng lượng",
+   "demo": "d08",
+   "setup": {
+    "F": 12,
+    "m": 4,
+    "friction": true
+   },
+   "idea": "Mass is the amount of matter and measures inertia, in kg. Weight is the pull of the Earth on the object, P = mg, in newtons.",
+   "points": [
+    "Weight acts at the centre of gravity, straight down.",
+    "On the Moon your mass is the same but your weight is about a sixth.",
+    "On a flat floor the normal force balances the weight: N = P."
+   ],
+   "try": "Change the mass and watch the weight arrow P and the normal force N change together.",
+   "terms": [
+    "mass",
+    "weight",
+    "normal-force"
+   ],
+   "formulas": [
+    "weight-formula"
+   ],
+   "rules": [
+    "newton-2-law"
+   ]
+  },
+  {
+   "id": "third-law",
+   "name": "Newton's third law",
+   "vi": "Định luật III Newton",
+   "demo": "d07",
+   "setup": {
+    "ang": 20,
+    "mu": 0.5
+   },
+   "idea": "Forces come in pairs. When A pushes on B, B pushes back on A with a force of the same size in the opposite direction. The two forces act on different objects.",
+   "points": [
+    "The slope pushes the block (N); the block presses on the slope (N′). N and N′ are a pair.",
+    "A pair never cancels, because the two forces act on different objects.",
+    "Weight and the normal force are NOT a pair: both act on the block."
+   ],
+   "try": "Tap N and then N′: same size, opposite directions, on different objects.",
+   "terms": [
+    "action-reaction",
+    "pressing-force",
+    "normal-force"
+   ],
+   "formulas": [],
+   "rules": [
+    "newton-3-law"
+   ]
+  },
+  {
+   "id": "friction",
+   "name": "Friction",
+   "vi": "Lực ma sát",
+   "demo": "d07",
+   "setup": {
+    "ang": 15,
+    "mu": 0.4
+   },
+   "idea": "Friction acts along the surface against the relative motion, or against the tendency to move. Static friction holds an object still; sliding friction is Fms = μN.",
+   "points": [
+    "Static friction grows to match the push, up to a maximum.",
+    "Sliding friction depends on the surfaces (μ) and the normal force, not on the contact area.",
+    "μ has no unit: it is a ratio of two forces."
+   ],
+   "try": "Raise the angle slowly. The block starts to slide when tan θ is bigger than μ.",
+   "terms": [
+    "friction-force",
+    "coefficient-of-friction",
+    "static-friction",
+    "sliding-friction"
+   ],
+   "formulas": [
+    "friction-formula"
+   ],
+   "rules": [
+    "friction-law"
+   ]
+  },
+  {
+   "id": "on-a-slope",
+   "name": "Forces on a slope",
+   "vi": "Vật trên mặt phẳng nghiêng",
+   "demo": "d07",
+   "setup": {
+    "ang": 30,
+    "mu": 0.3
+   },
+   "idea": "On a slope, split the weight into Px = P sin θ along the slope and Py = P cos θ into it. The normal force balances Py; Px and friction decide the motion along the slope.",
+   "points": [
+    "N = P cos θ, so N is smaller than the weight.",
+    "With no friction, a = g sin θ.",
+    "With sliding friction, a = g(sin θ − μ cos θ)."
+   ],
+   "try": "Set μ to 0 and compare the acceleration with g sin θ. Then raise μ until the block stops sliding.",
+   "terms": [
+    "inclined-plane",
+    "angle-of-incline",
+    "weight-component-parallel",
+    "weight-component-perp"
+   ],
+   "formulas": [
+    "slope-parallel",
+    "slope-normal",
+    "slope-acceleration"
+   ],
+   "rules": [
+    "friction-law"
+   ]
+  },
+  {
+   "id": "in-a-lift",
+   "name": "Apparent weight in a lift",
+   "vi": "Trọng lượng biểu kiến trong thang máy",
+   "demo": "d09",
+   "setup": {
+    "m": 60
+   },
+   "idea": "Scales measure the normal force, not the weight. In a lift with acceleration a (up positive), N − mg = ma, so N = m(g + a).",
+   "points": [
+    "Speeding up going up, or slowing down going down: a points up, N > P, you feel heavier.",
+    "Speeding up going down, or slowing down going up: a points down, N < P, you feel lighter.",
+    "At constant velocity a = 0 and N = P. If the lift fell freely, N = 0: weightlessness."
+   ],
+   "try": "Press Play and watch the scale reading in each part of the ride.",
+   "terms": [
+    "apparent-weight",
+    "weightlessness",
+    "tension"
+   ],
+   "formulas": [
+    "apparent-weight-formula"
+   ],
+   "rules": [
+    "newton-2-law"
+   ]
+  }
+ ],
+ "formulas": [
+  {
+   "id": "newton-2",
+   "name": "Newton's second law",
+   "vi": "Định luật II Newton",
+   "show": "a = ΣF ÷ m",
+   "say": "a equals the resultant force divided by m",
+   "lhs": "a",
+   "rhs": "F/m",
+   "vars": {
+    "a": {
+     "sym": "a",
+     "en": "acceleration",
+     "vi": "gia tốc",
+     "unit": "m/s²",
+     "range": [
+      0.1,
+      20
+     ]
+    },
+    "F": {
+     "sym": "ΣF",
+     "en": "resultant force",
+     "vi": "hợp lực",
+     "unit": "N",
+     "range": [
+      1,
+      100
+     ]
+    },
+    "m": {
+     "sym": "m",
+     "en": "mass",
+     "vi": "khối lượng",
+     "unit": "kg",
+     "range": [
+      0.1,
+      50
+     ]
+    }
+   },
+   "solve": {
+    "F": "m*a",
+    "m": "F/a"
+   },
+   "demo": "d08",
+   "parts": [
+    "accel",
+    "resultant",
+    "cart"
+   ]
+  },
+  {
+   "id": "weight-formula",
+   "name": "Weight",
+   "vi": "Trọng lượng",
+   "show": "P = mg",
+   "say": "P equals m g",
+   "lhs": "P",
+   "rhs": "m*g",
+   "vars": {
+    "P": {
+     "sym": "P",
+     "en": "weight",
+     "vi": "trọng lượng",
+     "unit": "N",
+     "range": [
+      1,
+      1000
+     ]
+    },
+    "m": {
+     "sym": "m",
+     "en": "mass",
+     "vi": "khối lượng",
+     "unit": "kg",
+     "range": [
+      0.1,
+      100
+     ]
+    },
+    "g": {
+     "sym": "g",
+     "en": "acceleration of free fall",
+     "vi": "gia tốc rơi tự do",
+     "unit": "m/s²",
+     "range": [
+      1.6,
+      9.8
+     ]
+    }
+   },
+   "solve": {
+    "m": "P/g",
+    "g": "P/m"
+   },
+   "demo": "d08",
+   "parts": [
+    "weight",
+    "cart"
+   ]
+  },
+  {
+   "id": "friction-formula",
+   "name": "Sliding friction",
+   "vi": "Lực ma sát trượt",
+   "show": "Fms = μN",
+   "say": "F m s equals mu N",
+   "lhs": "F",
+   "rhs": "mu*N",
+   "vars": {
+    "F": {
+     "sym": "Fms",
+     "en": "sliding friction",
+     "vi": "lực ma sát trượt",
+     "unit": "N",
+     "range": [
+      0.5,
+      500
+     ]
+    },
+    "mu": {
+     "sym": "μ",
+     "en": "coefficient of friction",
+     "vi": "hệ số ma sát trượt",
+     "unit": "(no unit)",
+     "range": [
+      0.05,
+      0.9
+     ]
+    },
+    "N": {
+     "sym": "N",
+     "en": "normal force",
+     "vi": "áp lực (độ lớn phản lực)",
+     "unit": "N",
+     "range": [
+      5,
+      1000
+     ]
+    }
+   },
+   "solve": {
+    "mu": "F/N",
+    "N": "F/mu"
+   },
+   "demo": "d07",
+   "parts": [
+    "friction",
+    "normal"
+   ]
+  },
+  {
+   "id": "slope-parallel",
+   "name": "Weight along a slope",
+   "vi": "Thành phần trọng lực dọc mặt phẳng nghiêng",
+   "show": "Px = P sin θ",
+   "say": "P x equals P sine theta",
+   "lhs": "Px",
+   "rhs": "P*sin(t)",
+   "vars": {
+    "Px": {
+     "sym": "Px",
+     "en": "component of weight along the slope",
+     "vi": "thành phần trọng lực song song với mặt nghiêng",
+     "unit": "N",
+     "range": [
+      1,
+      500
+     ]
+    },
+    "P": {
+     "sym": "P",
+     "en": "weight",
+     "vi": "trọng lượng",
+     "unit": "N",
+     "range": [
+      5,
+      1000
+     ]
+    },
+    "t": {
+     "sym": "θ",
+     "en": "angle of the slope",
+     "vi": "góc nghiêng",
+     "unit": "°",
+     "range": [
+      5,
+      70
+     ]
+    }
+   },
+   "solve": {
+    "P": "Px/sin(t)",
+    "t": "asin(Px/P)"
+   },
+   "demo": "d07",
+   "parts": [
+    "weight-parallel",
+    "weight",
+    "angle"
+   ]
+  },
+  {
+   "id": "slope-normal",
+   "name": "Normal force on a slope",
+   "vi": "Phản lực trên mặt phẳng nghiêng",
+   "show": "N = P cos θ",
+   "say": "N equals P cos theta",
+   "lhs": "N",
+   "rhs": "P*cos(t)",
+   "vars": {
+    "N": {
+     "sym": "N",
+     "en": "normal force",
+     "vi": "phản lực",
+     "unit": "N",
+     "range": [
+      1,
+      1000
+     ]
+    },
+    "P": {
+     "sym": "P",
+     "en": "weight",
+     "vi": "trọng lượng",
+     "unit": "N",
+     "range": [
+      5,
+      1000
+     ]
+    },
+    "t": {
+     "sym": "θ",
+     "en": "angle of the slope",
+     "vi": "góc nghiêng",
+     "unit": "°",
+     "range": [
+      5,
+      70
+     ]
+    }
+   },
+   "solve": {
+    "P": "N/cos(t)",
+    "t": "acos(N/P)"
+   },
+   "demo": "d07",
+   "parts": [
+    "normal",
+    "weight-perp",
+    "angle"
+   ]
+  },
+  {
+   "id": "slope-acceleration",
+   "name": "Sliding down a rough slope",
+   "vi": "Gia tốc của vật trượt xuống mặt phẳng nghiêng",
+   "show": "a = g(sin θ − μ cos θ)",
+   "say": "a equals g times, sine theta minus mu cos theta",
+   "lhs": "a",
+   "rhs": "g*(sin(t)-mu*cos(t))",
+   "vars": {
+    "a": {
+     "sym": "a",
+     "en": "acceleration down the slope",
+     "vi": "gia tốc",
+     "unit": "m/s²",
+     "range": [
+      0.1,
+      9
+     ]
+    },
+    "g": {
+     "sym": "g",
+     "en": "acceleration of free fall",
+     "vi": "gia tốc rơi tự do",
+     "unit": "m/s²",
+     "range": [
+      9.78,
+      9.83
+     ]
+    },
+    "t": {
+     "sym": "θ",
+     "en": "angle of the slope",
+     "vi": "góc nghiêng",
+     "unit": "°",
+     "range": [
+      30,
+      60
+     ]
+    },
+    "mu": {
+     "sym": "μ",
+     "en": "coefficient of friction",
+     "vi": "hệ số ma sát trượt",
+     "unit": "(no unit)",
+     "range": [
+      0.05,
+      0.5
+     ]
+    }
+   },
+   "solve": {
+    "mu": "(sin(t)-a/g)/cos(t)"
+   },
+   "demo": "d07",
+   "parts": [
+    "acceleration",
+    "weight-parallel",
+    "friction"
+   ]
+  },
+  {
+   "id": "apparent-weight-formula",
+   "name": "Apparent weight in a lift",
+   "vi": "Trọng lượng biểu kiến trong thang máy",
+   "show": "N = m(g + a)",
+   "say": "N equals m times, g plus a",
+   "lhs": "N",
+   "rhs": "m*(g+a)",
+   "vars": {
+    "N": {
+     "sym": "N",
+     "en": "apparent weight (scale push)",
+     "vi": "trọng lượng biểu kiến (lực đỡ của cân)",
+     "unit": "N",
+     "range": [
+      50,
+      2000
+     ]
+    },
+    "m": {
+     "sym": "m",
+     "en": "mass",
+     "vi": "khối lượng",
+     "unit": "kg",
+     "range": [
+      20,
+      120
+     ]
+    },
+    "g": {
+     "sym": "g",
+     "en": "acceleration of free fall",
+     "vi": "gia tốc rơi tự do",
+     "unit": "m/s²",
+     "range": [
+      9.78,
+      9.83
+     ]
+    },
+    "a": {
+     "sym": "a",
+     "en": "acceleration of the lift (up positive)",
+     "vi": "gia tốc của thang máy (chiều dương hướng lên)",
+     "unit": "m/s²",
+     "range": [
+      -4,
+      4
+     ]
+    }
+   },
+   "solve": {
+    "m": "N/(g+a)",
+    "a": "N/m-g"
+   },
+   "demo": "d09",
+   "parts": [
+    "normal",
+    "scale-reading",
+    "lift-acceleration"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "newton-1-law",
+   "name": "Newton's first law",
+   "vi": "Định luật I Newton",
+   "statement": "If no force acts on an object, or the forces on it balance (ΣF = 0), an object at rest stays at rest and a moving object keeps moving in a straight line at constant velocity.",
+   "viStatement": "Nếu một vật không chịu tác dụng của lực nào hoặc chịu tác dụng của các lực có hợp lực bằng không thì vật đang đứng yên sẽ tiếp tục đứng yên, vật đang chuyển động sẽ tiếp tục chuyển động thẳng đều.",
+   "when": "For any object, seen from the ground or from anything moving at constant velocity.",
+   "traps": [
+    "A moving object does not need a force to keep moving; it needs one to change its velocity.",
+    "ΣF = 0 does not mean the object is at rest.",
+    "Inertia depends on mass, not on speed."
+   ],
+   "tf": [
+    {
+     "s": "A puck sliding on frictionless ice keeps going at constant velocity.",
+     "a": true,
+     "why": "No resultant force acts, so its velocity does not change."
+    },
+    {
+     "s": "A moving object needs a resultant force to keep moving at constant velocity.",
+     "a": false,
+     "why": "With ΣF = 0 it keeps moving. We push only to balance friction."
+    },
+    {
+     "s": "If ΣF = 0 the object must be at rest.",
+     "a": false,
+     "why": "It may also be moving in a straight line at constant velocity."
+    },
+    {
+     "s": "Passengers lurch forward when a bus brakes suddenly, because of inertia.",
+     "a": true,
+     "why": "Their bodies keep moving forward while the bus slows down."
+    },
+    {
+     "s": "A book lying still on a table has a resultant force of zero on it.",
+     "a": true,
+     "why": "Its weight is balanced by the normal force from the table."
+    },
+    {
+     "s": "The faster an object moves, the more inertia it has.",
+     "a": false,
+     "why": "Inertia depends only on mass."
+    }
+   ]
+  },
+  {
+   "id": "newton-2-law",
+   "name": "Newton's second law",
+   "vi": "Định luật II Newton",
+   "statement": "The acceleration of an object is in the direction of the resultant force, proportional to it and inversely proportional to the mass: a = ΣF ÷ m.",
+   "viStatement": "Gia tốc của vật cùng hướng với hợp lực tác dụng lên vật, có độ lớn tỉ lệ thuận với độ lớn của hợp lực và tỉ lệ nghịch với khối lượng của vật: a = F/m.",
+   "when": "For any object whose mass stays the same, with ΣF the vector sum of all the forces on it.",
+   "traps": [
+    "Use the resultant force, not just one of the forces.",
+    "The acceleration, not the velocity, points along ΣF.",
+    "At constant velocity the engine force is not zero: it balances the resistance."
+   ],
+   "tf": [
+    {
+     "s": "With the same mass, doubling the resultant force doubles the acceleration.",
+     "a": true,
+     "why": "a is proportional to ΣF."
+    },
+    {
+     "s": "With the same force, doubling the mass doubles the acceleration.",
+     "a": false,
+     "why": "a = ΣF ÷ m: doubling the mass halves the acceleration."
+    },
+    {
+     "s": "The acceleration is always in the direction of the resultant force.",
+     "a": true,
+     "why": "a and ΣF are vectors in the same direction."
+    },
+    {
+     "s": "An object always moves in the direction of the resultant force.",
+     "a": false,
+     "why": "The acceleration does; the velocity need not. A ball thrown up moves up while ΣF points down."
+    },
+    {
+     "s": "1 N is the force that gives a mass of 1 kg an acceleration of 1 m/s².",
+     "a": true,
+     "why": "1 N = 1 kg × 1 m/s²."
+    },
+    {
+     "s": "A car moving at constant velocity has no driving force from its engine.",
+     "a": false,
+     "why": "The driving force balances the resistive forces, so the resultant is zero."
+    },
+    {
+     "s": "In a lift accelerating upwards, the floor pushes on you with more than your weight.",
+     "a": true,
+     "why": "N − mg = ma with a > 0, so N > mg."
+    }
+   ]
+  },
+  {
+   "id": "newton-3-law",
+   "name": "Newton's third law",
+   "vi": "Định luật III Newton",
+   "statement": "When object A exerts a force on object B, B exerts a force on A that is equal in size and opposite in direction, along the same line. The two forces act on different objects and are of the same type.",
+   "viStatement": "Trong mọi trường hợp, khi vật A tác dụng lên vật B một lực thì vật B cũng tác dụng lại vật A một lực. Hai lực này có cùng giá, cùng độ lớn nhưng ngược chiều, và đặt vào hai vật khác nhau.",
+   "when": "Always, for every interaction: pushes, pulls, contact forces and gravity.",
+   "traps": [
+    "Action and reaction never cancel: they act on different objects.",
+    "Weight and the normal force on the same object are not a third-law pair.",
+    "The bigger object does not push harder."
+   ],
+   "tf": [
+    {
+     "s": "The normal force on a block and the block's push on the slope are a third-law pair.",
+     "a": true,
+     "why": "Same size, opposite directions, on two different objects (block and slope)."
+    },
+    {
+     "s": "The weight of a book and the table's normal force on it are a third-law pair.",
+     "a": false,
+     "why": "Both act on the book. The partner of the weight is the book's pull on the Earth."
+    },
+    {
+     "s": "Action and reaction cancel each other out.",
+     "a": false,
+     "why": "They act on different objects, so they cannot cancel."
+    },
+    {
+     "s": "When you push a wall, the wall pushes you back with a force of the same size.",
+     "a": true,
+     "why": "This is Newton's third law."
+    },
+    {
+     "s": "When a lorry hits a fly, the lorry exerts a bigger force on the fly than the fly on the lorry.",
+     "a": false,
+     "why": "The forces are equal; the fly's tiny mass gives it a huge acceleration."
+    },
+    {
+     "s": "The Earth pulls an apple down, and the apple pulls the Earth up with a force of the same size.",
+     "a": true,
+     "why": "Gravity forces come in third-law pairs too."
+    }
+   ]
+  },
+  {
+   "id": "friction-law",
+   "name": "Friction",
+   "vi": "Lực ma sát",
+   "statement": "Sliding friction acts against the relative motion and has size Fms = μN; it hardly depends on the contact area or the speed. Static friction holds an object still and can grow up to a maximum. On a slope a block stays still while tan θ ≤ μ.",
+   "viStatement": "Lực ma sát trượt ngược chiều chuyển động tương đối, có độ lớn Fms = μN, hầu như không phụ thuộc vào diện tích tiếp xúc và tốc độ của vật. Lực ma sát nghỉ giữ cho vật đứng yên và có thể tăng đến một giá trị cực đại. Trên mặt phẳng nghiêng, vật nằm yên khi tan θ ≤ μ.",
+   "when": "For dry surfaces in contact. The slope test tan θ ≤ μ takes the same μ for static and sliding friction.",
+   "traps": [
+    "On a slope N = P cos θ, not P.",
+    "Friction on a block resting on a slope points up the slope.",
+    "μ has no unit."
+   ],
+   "tf": [
+    {
+     "s": "Sliding friction is proportional to the normal force.",
+     "a": true,
+     "why": "Fms = μN."
+    },
+    {
+     "s": "Sliding friction gets bigger when the contact area is bigger.",
+     "a": false,
+     "why": "It depends on μ and N, hardly on the area."
+    },
+    {
+     "s": "Friction acts against the relative motion, or against the tendency to move.",
+     "a": true,
+     "why": "That is its direction, along the surface."
+    },
+    {
+     "s": "On a slope, friction on a block at rest points down the slope.",
+     "a": false,
+     "why": "The block tends to slide down, so friction points up the slope."
+    },
+    {
+     "s": "A block stays at rest on a slope while tan θ ≤ μ.",
+     "a": true,
+     "why": "Then the largest friction μP cos θ can balance P sin θ."
+    },
+    {
+     "s": "The coefficient of friction μ is measured in newtons.",
+     "a": false,
+     "why": "μ = Fms ÷ N is a ratio of two forces, so it has no unit."
+    },
+    {
+     "s": "On a slope the normal force equals the full weight P.",
+     "a": false,
+     "why": "N = P cos θ, which is smaller than P."
+    }
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "cart-accel",
+   "lesson": "second-law",
+   "text": "A trolley of mass {m} kg is pulled with a resultant force of {F} N. Find its acceleration, to 2 significant figures.",
+   "vars": {
+    "m": [
+     1,
+     8,
+     0.5
+    ],
+    "F": [
+     4,
+     40,
+     2
+    ]
+   },
+   "answer": "F/m",
+   "unit": "m/s²",
+   "sf": 2,
+   "solution": "a = ΣF ÷ m = {F} ÷ {m} = {ans} m/s²"
+  },
+  {
+   "id": "force-needed",
+   "lesson": "second-law",
+   "text": "What resultant force gives a {m} kg box an acceleration of {a} m/s²?",
+   "vars": {
+    "m": [
+     2,
+     20,
+     1
+    ],
+    "a": [
+     0.5,
+     4,
+     0.5
+    ]
+   },
+   "answer": "m*a",
+   "unit": "N",
+   "solution": "ΣF = ma = {m} × {a} = {ans} N"
+  },
+  {
+   "id": "weight-of-bag",
+   "lesson": "weight-mass",
+   "text": "Find the weight of a {m} kg bag on Earth. Take g = 9.8 m/s².",
+   "vars": {
+    "m": [
+     2,
+     25,
+     0.5
+    ]
+   },
+   "answer": "m*9.8",
+   "unit": "N",
+   "solution": "P = mg = {m} × 9.8 = {ans} N"
+  },
+  {
+   "id": "mass-from-weight",
+   "lesson": "weight-mass",
+   "text": "An object weighs {P} N on Earth. Find its mass, to 3 significant figures. Take g = 9.8 m/s².",
+   "vars": {
+    "P": [
+     20,
+     900,
+     10
+    ]
+   },
+   "answer": "P/9.8",
+   "unit": "kg",
+   "sf": 3,
+   "solution": "m = P ÷ g = {P} ÷ 9.8 = {ans} kg"
+  },
+  {
+   "id": "crate-friction",
+   "lesson": "friction",
+   "text": "A {m} kg crate slides across a level floor. The coefficient of sliding friction is {mu}. Find the friction force, to 3 significant figures. Take g = 9.8 m/s².",
+   "vars": {
+    "m": [
+     5,
+     50,
+     1
+    ],
+    "mu": [
+     0.1,
+     0.6,
+     0.05
+    ]
+   },
+   "answer": "mu*m*9.8",
+   "unit": "N",
+   "sf": 3,
+   "solution": "N = mg on a level floor, so Fms = μmg = {mu} × {m} × 9.8 = {ans} N"
+  },
+  {
+   "id": "pull-with-friction",
+   "lesson": "second-law",
+   "text": "A {m} kg box is pulled along a level floor by a horizontal force of {F} N. The coefficient of sliding friction is {mu}. Find the acceleration, to 2 significant figures. Take g = 9.8 m/s².",
+   "vars": {
+    "m": [
+     2,
+     10,
+     1
+    ],
+    "mu": [
+     0.1,
+     0.3,
+     0.05
+    ],
+    "F": [
+     40,
+     80,
+     5
+    ]
+   },
+   "answer": "(F-mu*m*9.8)/m",
+   "unit": "m/s²",
+   "sf": 2,
+   "solution": "a = (F − μmg) ÷ m = ({F} − {mu} × {m} × 9.8) ÷ {m} = {ans} m/s²"
+  },
+  {
+   "id": "smooth-slope-accel",
+   "lesson": "on-a-slope",
+   "text": "A block slides down a smooth (frictionless) slope at {t}° to the horizontal. Find its acceleration, to 3 significant figures. Take g = 9.8 m/s².",
+   "vars": {
+    "t": [
+     10,
+     60,
+     5
+    ]
+   },
+   "answer": "9.8*sin(t)",
+   "unit": "m/s²",
+   "sf": 3,
+   "solution": "a = g sin θ = 9.8 × sin {t}° = {ans} m/s²"
+  },
+  {
+   "id": "rough-slope-accel",
+   "lesson": "on-a-slope",
+   "text": "A block slides down a slope at {t}° to the horizontal. The coefficient of sliding friction is {mu}. Find its acceleration, to 2 significant figures. Take g = 9.8 m/s².",
+   "vars": {
+    "t": [
+     35,
+     60,
+     5
+    ],
+    "mu": [
+     0.1,
+     0.4,
+     0.05
+    ]
+   },
+   "answer": "9.8*(sin(t)-mu*cos(t))",
+   "unit": "m/s²",
+   "sf": 2,
+   "solution": "a = g(sin θ − μ cos θ) = 9.8 × (sin {t}° − {mu} × cos {t}°) = {ans} m/s²"
+  },
+  {
+   "id": "slope-normal-force",
+   "lesson": "on-a-slope",
+   "text": "A {m} kg block rests on a slope at {t}° to the horizontal. Find the normal force on the block, to 3 significant figures. Take g = 9.8 m/s².",
+   "vars": {
+    "m": [
+     1,
+     20,
+     1
+    ],
+    "t": [
+     10,
+     50,
+     5
+    ]
+   },
+   "answer": "m*9.8*cos(t)",
+   "unit": "N",
+   "sf": 3,
+   "solution": "N = P cos θ = {m} × 9.8 × cos {t}° = {ans} N"
+  },
+  {
+   "id": "lift-going-up",
+   "lesson": "in-a-lift",
+   "text": "A {m} kg student stands on bathroom scales in a lift that accelerates upwards at {a} m/s². Find the push of the scales on the student (the apparent weight), to 3 significant figures. Take g = 9.8 m/s².",
+   "vars": {
+    "m": [
+     40,
+     80,
+     5
+    ],
+    "a": [
+     0.5,
+     3,
+     0.5
+    ]
+   },
+   "answer": "m*(9.8+a)",
+   "unit": "N",
+   "sf": 3,
+   "solution": "N − mg = ma, so N = m(g + a) = {m} × (9.8 + {a}) = {ans} N"
+  },
+  {
+   "id": "lift-going-down",
+   "lesson": "in-a-lift",
+   "text": "A {m} kg student stands on bathroom scales in a lift that accelerates downwards at {a} m/s². Find the push of the scales on the student, to 3 significant figures. Take g = 9.8 m/s².",
+   "vars": {
+    "m": [
+     40,
+     80,
+     5
+    ],
+    "a": [
+     0.5,
+     3,
+     0.5
+    ]
+   },
+   "answer": "m*(9.8-a)",
+   "unit": "N",
+   "sf": 3,
+   "solution": "With up positive the lift's acceleration is −{a} m/s², so N = m(g − a) = {m} × (9.8 − {a}) = {ans} N"
+  },
+  {
+   "id": "lift-cable-tension",
+   "lesson": "in-a-lift",
+   "text": "A lift of mass {m} kg is pulled up by its cable with an acceleration of {a} m/s². Find the tension in the cable, to 3 significant figures. Take g = 9.8 m/s².",
+   "vars": {
+    "m": [
+     400,
+     1200,
+     50
+    ],
+    "a": [
+     0.5,
+     2,
+     0.5
+    ]
+   },
+   "answer": "m*(9.8+a)",
+   "unit": "N",
+   "sf": 3,
+   "solution": "T − mg = ma, so T = m(g + a) = {m} × (9.8 + {a}) = {ans} N"
+  }
+ ]
 }

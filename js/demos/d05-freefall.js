@@ -14,14 +14,17 @@ export const demo = {
     { id: 'velocity', en: 'velocity of the dropped ball' },
     { id: 'acceleration-g', en: 'acceleration of free fall g' },
     { id: 'strobe', en: 'positions every 0.2 s (strobe)' },
-    { id: 'height-scale', en: 'height scale' }
+    { id: 'height-scale', en: 'height scale' },
+    { id: 'ground', en: 'the ground' },
+    { id: 'release-height', en: 'the height the balls start from' }
   ],
   mount(st) {
     const s = Object.assign({ vB: 8 }, st.setup);
     let t = st.mode === 'practice' ? 1.2 : 1;
     const bg = layer(st.svg), ghosts = layer(st.svg), fg = layer(st.svg);
-    rect(bg, 0, GY, 360, 24, { fill: GROUND });
-    line(bg, 0, GY, 360, GY, C.ax, { w: 1.2 });
+    const gr = part(el(bg, 'g'), 'ground');
+    rect(gr, 0, GY, 360, 24, { fill: GROUND });
+    line(gr, 0, GY, 360, GY, C.ax, { w: 1.2 });
     const hs = part(el(bg, 'g'), 'height-scale');
     line(hs, 46, y(0), 46, y(25), C.ax, { w: 1.4 });
     for (let h = 0; h <= 25; h += 1) {
@@ -29,7 +32,9 @@ export const demo = {
       if (h % 5 === 0) label(hs, 41, y(h), h + (h === 25 ? ' m' : ''), { size: 10, weight: 400, colour: C.muted, anchor: 'end', cls: 'tick' });
     }
     rect(hs, 20, y(25), 36, 25 * K, { fill: 'transparent' });
-    line(bg, 60, y(H0), 330, y(H0), C.hair, { w: 1, dash: '4 3' });
+    const rh = part(el(bg, 'g'), 'release-height');
+    line(rh, 60, y(H0), 330, y(H0), C.muted, { w: 1, dash: '4 3' });
+    rect(rh, 60, y(H0) - 5, 270, 10, { fill: 'transparent' });
     label(bg, XA, 14, 'dropped', { size: 10, colour: C.muted });
     label(bg, XB, 14, 'thrown', { size: 10, colour: C.muted });
 

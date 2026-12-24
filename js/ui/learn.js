@@ -43,7 +43,7 @@ export async function openLesson(id, focus) {
   if (!l) return;
   lessonNow = l; zoneNow = l.zone;
   if (!S.seen[l.id]) { S.seen[l.id] = today(); save('seen'); }
-  show('lesson');
+  show('lesson', { opening: true });
   const z = C.zone[l.zone], idx = C.lessons.filter(x => x.zone === l.zone).indexOf(l) + 1;
   $('#lessonKicker').textContent = z.name + ' · lesson ' + idx;
   $('#lessonTitle').textContent = l.name;
@@ -98,6 +98,8 @@ export const prettyExpr = (src, f) => pretty(src, n => (f.vars[n] ? f.vars[n].sy
 
 export function init() {
   onShow('learn', paintLearn);
+  /* coming back to a lesson (from a word tour): open it again, so its picture is mounted */
+  onShow('lesson', a => { if (!(a && a.opening) && lessonNow) openLesson(lessonNow.id); });
   onLeave('lesson', () => { if (stage) { stage.destroy(); stage = null; } closeSheet(); });
   $('#lessonBack').onclick = () => show('learn');
   $('#labelsBtn').onclick = () => {

@@ -18,7 +18,8 @@ export const demo = {
     { id: 'resultant', en: 'resultant force' },
     { id: 'accel', en: 'acceleration' },
     { id: 'velocity', en: 'velocity' },
-    { id: 'trail', en: 'positions every 0.5 s' }
+    { id: 'trail', en: 'positions every 0.5 s' },
+    { id: 'surface', en: 'the surface of the track' }
   ],
   mount(st) {
     const s = Object.assign({ F: 12, m: 2, mu: 0.1, friction: true }, st.setup);
@@ -27,8 +28,9 @@ export const demo = {
 
     const bg = layer(st.svg), trail = layer(st.svg), fg = layer(st.svg);
     /* the track and a scale in metres */
-    rect(bg, 0, TRACK_Y, 360, 70, { fill: GROUND });
-    line(bg, 0, TRACK_Y, 360, TRACK_Y, '#a99d87', { w: 1.5 });
+    const sf = part(el(bg, 'g'), 'surface');
+    rect(sf, 0, TRACK_Y, 360, 70, { fill: GROUND });
+    line(sf, 0, TRACK_Y, 360, TRACK_Y, '#a99d87', { w: 1.5 });
     for (let mtr = 0; X0 + mtr * PX <= X_END; mtr += 2) {
       line(bg, X0 + mtr * PX, TRACK_Y, X0 + mtr * PX, TRACK_Y + 5, C.ax, { w: 1 });
       label(bg, X0 + mtr * PX, TRACK_Y + 13, mtr + ' m', { size: 8, weight: 400, colour: C.muted, cls: 'tick' });

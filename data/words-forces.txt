@@ -1,0 +1,360 @@
+# 3. Forces · Lực và chuyển động
+## Key terms
+force|n|lực|A push or a pull. It can change an object's velocity or its shape. It is a vector, measured in newtons.|fɔːs
+  id: force
+  vi: Tác dụng đẩy hoặc kéo. Lực có thể làm thay đổi vận tốc hoặc làm biến dạng vật. Là đại lượng vectơ, đơn vị niutơn (N).
+  ex: The arrow F on the right of the cart is a pulling force of 12 N.
+  sym: F
+  unit: N
+  pic: d08.pull
+  family: force (noun, verb) · forceful (adjective)
+resultant force|n phr|hợp lực|The single force that has the same effect as all the forces on an object together.|rɪˈzʌltənt fɔːs
+  id: resultant-force
+  vi: Một lực duy nhất có tác dụng giống hệt tác dụng của tất cả các lực cùng tác dụng lên vật.
+  ex: The dashed arrow ΣF above the cart is the resultant force: the pull minus friction.
+  sym: ΣF
+  unit: N
+  pic: d08.resultant
+  note: Also called "the net force". Vietnamese "hợp lực".
+mass|n|khối lượng|The amount of matter in an object. It measures the object's inertia.|mæs
+  id: mass
+  vi: Lượng chất chứa trong vật; là đại lượng đặc trưng cho mức quán tính của vật.
+  ex: The cart has a mass of 2 kg; double the mass and the acceleration halves.
+  sym: m
+  unit: kg
+  pic: d08.cart
+  note: In physics mass (kg) and weight (N) are different; in everyday English "weight" often means mass.
+weight|n|trọng lực (độ lớn: trọng lượng)|The gravitational pull of the Earth on an object, straight down: P = mg.|weɪt
+  id: weight
+  vi: Lực hút của Trái Đất tác dụng lên vật, có phương thẳng đứng, chiều từ trên xuống. Độ lớn của trọng lực gọi là trọng lượng: P = mg.
+  ex: The arrow P pointing straight down from the cart is its weight, mg.
+  sym: P
+  unit: N
+  pic: d08.weight
+  family: weigh (verb) · weight (noun) · weightless (adjective)
+  note: Vietnamese textbooks use P for weight; many English books use W.
+normal force|n phr|phản lực (lực pháp tuyến)|The push of a surface on an object, at right angles to the surface.|ˈnɔːml fɔːs
+  id: normal-force
+  vi: Lực do mặt tiếp xúc tác dụng lên vật, có phương vuông góc với mặt tiếp xúc.
+  ex: The arrow N pointing up from the cart is the normal force of the track.
+  sym: N
+  unit: N
+  pic: d08.normal
+  note: "Normal" here means "at right angles", not "ordinary". Also called "normal reaction".
+pressing force|n phr|áp lực|The push of an object on the surface it rests on, at right angles to the surface. It is the third-law partner of the normal force.|ˈpresɪŋ fɔːs
+  id: pressing-force
+  vi: Lực ép của vật lên mặt đỡ, có phương vuông góc với mặt đỡ. Đây là lực trực đối với phản lực của mặt đỡ (định luật III Newton).
+  ex: The arrow N′ below the block is the pressing force of the block on the slope.
+  sym: N′
+  unit: N
+  pic: d07.normal-pair
+  note: English books rarely name this force; they say "the force of the block on the slope".
+action and reaction|n phr|lực và phản lực|The two forces of a Newton's-third-law pair: equal in size, opposite in direction, on two different objects.|ˈækʃn ənd riˈækʃn
+  id: action-reaction
+  vi: Hai lực theo định luật III Newton: cùng độ lớn, ngược chiều, cùng giá, đặt vào hai vật khác nhau.
+  ex: N on the block and N′ on the slope are action and reaction: equal and opposite.
+  pic: d07.normal-pair
+inertia|n|quán tính|The tendency of an object to keep its velocity. The bigger the mass, the bigger the inertia.|ɪˈnɜːʃə
+  id: inertia
+  vi: Tính chất của mọi vật có xu hướng bảo toàn vận tốc cả về hướng và độ lớn. Khối lượng càng lớn thì quán tính càng lớn.
+  ex: Because of its inertia, a loaded cart is hard to start and hard to stop.
+  family: inert (adjective) · inertia (noun)
+  pic: d08.cart
+equilibrium|n|trạng thái cân bằng|The state of an object when the resultant force on it is zero: it is at rest or moves at constant velocity.|ˌiːkwɪˈlɪbriəm
+  id: equilibrium
+  vi: Trạng thái của vật khi hợp lực tác dụng lên vật bằng không: vật đứng yên hoặc chuyển động thẳng đều.
+  ex: A book resting on a table is in equilibrium: its weight and the normal force cancel.
+  us: ˌiːkwəˈlɪbriəm
+  note: The plural is "equilibria".
+friction|n|lực ma sát|A force along the surface between two objects in contact that opposes their relative motion, or the tendency to move.|ˈfrɪkʃn
+  id: friction-force
+  vi: Lực xuất hiện ở mặt tiếp xúc giữa hai vật, có phương dọc theo mặt tiếp xúc, cản trở chuyển động tương đối (hoặc xu hướng chuyển động) của vật.
+  ex: The arrow Fms along the slope is friction, pointing up the slope against the sliding.
+  sym: Fms
+  unit: N
+  pic: d07.friction
+  family: friction (noun) · frictional (adjective) · frictionless (adjective)
+  note: Fms comes from "ma sát"; English books write F or f for friction.
+coefficient of friction|n phr|hệ số ma sát|The number μ = Fms ÷ N that describes how rough two surfaces are. It has no unit.|ˌkəʊɪˈfɪʃnt əv ˈfrɪkʃn
+  id: coefficient-of-friction
+  vi: Hệ số μ = Fms/N đặc trưng cho mức độ nhám của hai mặt tiếp xúc. Không có đơn vị.
+  ex: Rubber on dry road has a coefficient of friction of about 0.7.
+  sym: μ
+static friction|n phr|lực ma sát nghỉ|Friction that stops an object starting to slide. It matches the push, up to a maximum.|ˈstætɪk ˈfrɪkʃn
+  id: static-friction
+  vi: Lực ma sát giữ cho vật không trượt khi có ngoại lực tác dụng. Độ lớn của nó bằng lực đẩy, đến một giá trị cực đại.
+  ex: Static friction stops a parked car rolling down a hill.
+sliding friction|n phr|lực ma sát trượt|Friction on an object that slides over a surface: Fms = μN.|ˈslaɪdɪŋ ˈfrɪkʃn
+  id: sliding-friction
+  vi: Lực ma sát xuất hiện khi vật trượt trên một bề mặt: Fms = μN.
+  ex: The block slides, so the arrow Fms is sliding friction, μN.
+  note: Also called "kinetic friction" or "dynamic friction".
+  pic: d07.friction
+tension|n|lực căng dây|The pull of a stretched string, rope or cable on the objects at its ends, along the string.|ˈtenʃn
+  id: tension
+  vi: Lực do sợi dây (dây thừng, dây cáp) bị kéo căng tác dụng lên vật gắn ở hai đầu, có phương dọc theo sợi dây.
+  ex: The arrow T on the cable is the tension that holds the lift up.
+  sym: T
+  unit: N
+  family: tense (adjective) · tension (noun)
+  pic: d09.tension
+inclined plane|n phr|mặt phẳng nghiêng|A flat surface that makes an angle with the horizontal: a slope.|ɪnˌklaɪnd ˈpleɪn
+  id: inclined-plane
+  vi: Mặt phẳng hợp với phương nằm ngang một góc nào đó.
+  ex: The green wedge is an inclined plane, 30° to the horizontal.
+  pic: d07.inclined-plane
+angle of inclination|n phr|góc nghiêng|The angle between a slope and the horizontal.|ˈæŋɡl əv ˌɪnklɪˈneɪʃn
+  id: angle-of-incline
+  vi: Góc hợp bởi mặt phẳng nghiêng và mặt phẳng nằm ngang.
+  ex: The arc θ at the foot of the slope is the angle of inclination.
+  sym: θ
+  unit: °
+  pic: d07.angle
+  family: incline (verb, noun) · inclined (adjective) · inclination (noun)
+component of weight along the slope|n phr|thành phần trọng lực song song với mặt phẳng nghiêng|The part of the weight that pulls an object down the slope: Px = P sin θ.|kəmˈpəʊnənt əv weɪt əˈlɒŋ ðə sləʊp
+  id: weight-component-parallel
+  vi: Thành phần của trọng lực kéo vật xuống dọc theo mặt phẳng nghiêng: Px = P sin θ.
+  ex: The dashed arrow Px is the component of weight along the slope: it pulls the block down.
+  sym: Px
+  unit: N
+  pic: d07.weight-parallel
+component of weight into the slope|n phr|thành phần trọng lực vuông góc với mặt phẳng nghiêng|The part of the weight at right angles to the slope: Py = P cos θ. The normal force balances it.|kəmˈpəʊnənt əv weɪt ˈɪntə ðə sləʊp
+  id: weight-component-perp
+  vi: Thành phần của trọng lực vuông góc với mặt phẳng nghiêng: Py = P cos θ. Phản lực N cân bằng với thành phần này.
+  ex: The dashed arrow Py is the component of weight into the slope; N balances it.
+  sym: Py
+  unit: N
+  pic: d07.weight-perp
+apparent weight|n phr|trọng lượng biểu kiến|The weight you seem to have: the push of the floor or the scales on you. In a lift it is N = m(g + a).|əˈpærənt weɪt
+  id: apparent-weight
+  vi: Trọng lượng mà ta cảm nhận được, bằng lực đỡ của sàn hay của cân lên người. Trong thang máy: N = m(g + a).
+  ex: The scales show the apparent weight: 72 kg for a 60 kg person while the lift speeds up going up.
+  sym: N
+  unit: N
+  pic: d09.scale-reading
+  family: appear (verb) · apparent (adjective) · apparently (adverb)
+weightlessness|n|sự không trọng lượng|The state of feeling no weight because nothing pushes on you (N = 0), as in free fall or in orbit. Your weight is still there.|ˈweɪtləsnəs
+  id: weightlessness
+  vi: Trạng thái không cảm thấy trọng lượng vì không có lực đỡ (N = 0), như khi rơi tự do hay bay quanh Trái Đất. Trọng lực vẫn tác dụng lên vật.
+  ex: Astronauts in orbit feel weightlessness because they are falling freely.
+  family: weight (noun) · weightless (adjective) · weightlessness (noun)
+newton|n|niutơn (N)|The SI unit of force: 1 N gives a mass of 1 kg an acceleration of 1 m/s². 1 N = 1 kg·m/s².|ˈnjuːtn
+  id: newton
+  vi: Đơn vị lực trong hệ SI: 1 N truyền cho vật khối lượng 1 kg gia tốc 1 m/s². 1 N = 1 kg·m/s².
+  ex: An apple weighs about one newton.
+  us: ˈnuːtn
+  note: The unit is written with a small n (newton, N); the scientist is Newton with a capital.
+  unit: N
+free-body diagram|n phr|hình biểu diễn các lực tác dụng lên vật (giản đồ lực)|A drawing of one object, as a dot or box, with an arrow for every force acting on it.|ˌfriː ˈbɒdi ˌdaɪəɡræm
+  id: free-body-diagram
+  vi: Hình vẽ một vật (thu gọn thành một chấm hoặc một khối) cùng các mũi tên biểu diễn mọi lực tác dụng lên vật đó.
+  ex: The free-body diagram on the right shows the person as a dot with two forces, N and P.
+  us: ˌfriː ˈbɑːdi ˌdaɪəɡræm
+  note: Draw only the forces ON the object, never the forces it exerts on other things.
+  pic: d09.free-body-diagram
+contact force|n phr|lực tiếp xúc|A force between two objects that touch, such as the normal force, friction or tension.|ˈkɒntækt fɔːs
+  id: contact-force
+  vi: Lực xuất hiện khi hai vật tiếp xúc nhau, như phản lực, lực ma sát, lực căng dây.
+  ex: The normal force N from the track is a contact force: it needs the cart to touch the track.
+  us: ˈkɑːntækt fɔːrs
+  pic: d08.normal
+gravity|n|trọng lực; lực hấp dẫn|The pull of the Earth (or any mass) on objects; near the Earth it gives every falling object the acceleration g.|ˈɡrævəti
+  id: gravity
+  vi: Lực hút của Trái Đất (hay của mọi vật có khối lượng) lên các vật; gần mặt đất nó truyền cho mọi vật rơi gia tốc g.
+  ex: Gravity pulls the cart straight down with the force P.
+  family: gravity (noun) · gravitational (adjective)
+  pic: d08.weight
+drag|n|lực cản (của chất lưu)|The force of air or water against an object moving through it, opposite to its velocity.|dræɡ
+  id: drag
+  vi: Lực do không khí hoặc nước tác dụng lên vật chuyển động trong đó, ngược chiều với vận tốc.
+  ex: A parachute makes the drag on a skydiver much larger.
+  note: In the air it is also called "air resistance".
+lift|n|thang máy|A small room that carries people up and down a building, pulled by a cable.|lɪft
+  id: lift
+  vi: Buồng nâng hạ người và hàng giữa các tầng của tòa nhà, được kéo bằng dây cáp.
+  ex: The lift car is pulled up its shaft by a steel cable.
+  note: British "lift", American "elevator". In aeroplane physics "lift" is also the upward force on a wing.
+  pic: d09.lift-car
+scales|n|cái cân|An instrument that measures how hard you push down on it, shown as a mass in kg.|skeɪlz
+  id: scales
+  vi: Dụng cụ đo lực ép lên nó và hiển thị dưới dạng khối lượng (kg).
+  ex: The person stands on bathroom scales on the floor of the lift.
+  note: British English usually says "scales" (plural); American English says "a scale".
+  pic: d09.scales
+surface|n|mặt tiếp xúc; bề mặt|The top or outside of an object, where another object touches it.|ˈsɜːfɪs
+  id: surface
+  vi: Mặt ngoài của vật, nơi vật khác tiếp xúc với nó.
+  ex: The cart rolls along the grey surface of the track.
+  us: ˈsɜːrfɪs
+  pic: d08.surface
+point of application|n phr|điểm đặt (của lực)|The point on an object where a force acts: the tail of the force arrow.|ˌpɔɪnt əv ˌæplɪˈkeɪʃn
+  id: point-of-application
+  vi: Điểm trên vật mà lực tác dụng vào: gốc của mũi tên biểu diễn lực.
+  ex: The point of application of the weight is the centre of the object.
+  family: apply (verb) · application (noun)
+line of action|n phr|giá của lực|The straight line along which a force acts, through the arrow.|ˌlaɪn əv ˈækʃn
+  id: line-of-action
+  vi: Đường thẳng mang vectơ lực.
+  ex: Action and reaction act along the same line of action.
+  note: Vietnamese splits direction into "phương" (the line) and "chiều" (which way along it); English "direction" means both together.
+## Verbs
+exert|v|tác dụng (lực)|To apply a force to something.|ɪɡˈzɜːt
+  id: exert
+  vi: Tác dụng một lực lên vật nào đó.
+  ex: The rope exerts a pull of 12 N on the cart, the arrow F.
+  us: ɪɡˈzɜːrt
+  family: exert (verb) · exertion (noun)
+  note: You exert a force ON something: "the Earth exerts a force on the Moon".
+  pic: d08.pull
+act on|v phr|tác dụng lên|(Of a force) to push or pull a particular object.|ˈækt ɒn
+  id: act-on
+  vi: (Nói về lực) đẩy hoặc kéo một vật cụ thể.
+  ex: Three forces act on the block: its weight P, the normal force N and friction.
+  us: ˈækt ɑːn
+  pic: d07.weight
+balance|v|cân bằng (với)|To cancel another force exactly: equal in size, opposite in direction.|ˈbæləns
+  id: balance
+  vi: Triệt tiêu hoàn toàn một lực khác: cùng độ lớn, ngược chiều.
+  ex: The normal force N balances Py, the component of weight into the slope.
+  family: balance (verb, noun) · balanced (adjective)
+  pic: d07.normal
+oppose|v|cản trở, chống lại|To act against a motion or another force.|əˈpəʊz
+  id: oppose
+  vi: Tác dụng ngược lại một chuyển động hoặc một lực khác.
+  ex: Friction opposes the motion: the arrow Fms points backwards.
+  us: əˈpoʊz
+  family: oppose (verb) · opposite (adjective) · opposition (noun)
+  pic: d08.friction
+slide|v|trượt|To move smoothly along a surface while staying in contact with it.|slaɪd
+  id: slide
+  vi: Chuyển động dọc theo bề mặt mà vẫn tiếp xúc với nó.
+  ex: The block slides down the slope because Px is bigger than the friction.
+  note: Irregular: slide, slid, slid. "The block slid 2 m."
+  pic: d07.block
+pull|v|kéo|To move something towards you or along with you with a force.|pʊl
+  id: pull
+  vi: Dùng lực làm vật di chuyển về phía mình hoặc theo mình.
+  ex: A rope pulls the cart to the right with a force F.
+  family: pull (verb, noun)
+  pic: d08.pull
+push|v|đẩy|To move something away from you with a force.|pʊʃ
+  id: push
+  vi: Dùng lực làm vật di chuyển ra xa mình.
+  ex: The scales push up on the person's feet with the normal force N.
+  family: push (verb, noun)
+  pic: d09.normal
+tilt|v|nghiêng|To raise one end so that a surface slopes.|tɪlt
+  id: tilt
+  vi: Nâng một đầu lên làm cho mặt phẳng bị nghiêng.
+  ex: Tilt the slope more and the angle θ grows until the block slides.
+  pic: d07.angle
+stretch|v|kéo dãn, kéo căng|To make a string, spring or cable longer by pulling it.|stretʃ
+  id: stretch
+  vi: Kéo làm cho dây, lò xo hay cáp dài ra.
+  ex: The weight of the lift stretches the cable, and the cable pulls back with tension T.
+  family: stretch (verb, noun) · stretchy (adjective)
+  pic: d09.tension
+support|v|đỡ|To hold an object up so that it does not fall.|səˈpɔːt
+  id: support
+  vi: Giữ cho vật không bị rơi.
+  ex: The wedge supports the block with the normal force N.
+  us: səˈpɔːrt
+  family: support (verb, noun)
+  pic: d07.inclined-plane
+## Describing words
+smooth|adj|nhẵn|With no friction: in a problem, a smooth surface gives no friction force.|smuːð
+  id: smooth
+  vi: Không có ma sát: trong bài tập, mặt nhẵn nghĩa là không có lực ma sát.
+  ex: On a smooth table a small push keeps the block moving.
+  note: The th is voiced /ð/, as in "this"; the word rhymes with "soothe".
+rough|adj|nhám, có ma sát|With friction between the surfaces.|rʌf
+  id: rough
+  vi: Có ma sát giữa hai mặt tiếp xúc.
+  ex: The slope is rough, with μ = 0.3, so friction acts up the slope.
+  note: The "gh" is /f/: rough rhymes with "stuff".
+  pic: d07.inclined-plane
+light|adj|nhẹ (khối lượng không đáng kể)|In a problem, so light that its mass can be ignored.|laɪt
+  id: light
+  vi: Trong bài tập: nhẹ đến mức bỏ qua khối lượng.
+  ex: A light string joins the two blocks.
+inextensible|adj|không dãn|Not able to stretch: its length stays the same.|ˌɪnɪkˈstensəbl
+  id: inextensible
+  vi: Không bị dãn ra: chiều dài luôn không đổi.
+  ex: An inextensible rope keeps the two boxes the same distance apart.
+  family: extend (verb) · extension (noun) · inextensible (adjective)
+frictionless|adj|không ma sát|With no friction at all.|ˈfrɪkʃnləs
+  id: frictionless
+  vi: Hoàn toàn không có ma sát.
+  ex: Ice is nearly frictionless, so a puck slides a long way.
+negligible|adj|không đáng kể (có thể bỏ qua)|So small that it can be ignored.|ˈneɡlɪdʒəbl
+  id: negligible
+  vi: Nhỏ đến mức có thể bỏ qua.
+  ex: The mass of the string is negligible compared with the blocks.
+  family: neglect (verb) · negligible (adjective)
+stationary|adj|đứng yên|Not moving.|ˈsteɪʃənri
+  id: stationary
+  vi: Không chuyển động.
+  ex: A stationary car on a level road has zero resultant force on it.
+  us: ˈsteɪʃəneri
+  note: Do not confuse with "stationery" (paper, pens): stationary with an a means "standing still".
+balanced|adj|cân bằng|(Of forces) adding up to zero, so they cause no acceleration.|ˈbælənst
+  id: balanced
+  vi: (Nói về các lực) có hợp lực bằng không nên không gây ra gia tốc.
+  ex: Balanced forces keep an object at rest or moving at constant velocity.
+  family: balance (verb, noun) · balanced (adjective) · unbalanced (adjective)
+## Problem phrases
+in equilibrium|prep phr|ở trạng thái cân bằng|The forces on the object cancel.|ɪn ˌiːkwɪˈlɪbriəm
+  id: in-equilibrium
+  vi: Các lực tác dụng lên vật triệt tiêu nhau.
+  ex: The lamp hangs in equilibrium from two strings.
+  means: ΣF = 0, so a = 0
+a smooth surface|n phr|mặt nhẵn|The surface gives no friction.|ə ˈsmuːð ˈsɜːfɪs
+  id: a-smooth-surface
+  vi: Mặt tiếp xúc không tạo ra lực ma sát.
+  ex: A block is pulled along a smooth surface by a force of 6 N.
+  means: no friction: Fms = 0
+a light string|n phr|dây nhẹ|The string has no mass to worry about.|ə ˈlaɪt ˈstrɪŋ
+  id: a-light-string
+  vi: Bỏ qua khối lượng của sợi dây.
+  ex: Two blocks are joined by a light string over a pulley.
+  means: the string's mass is ignored: the tension T is the same all along it
+an inextensible string|n phr|dây không dãn|The string does not stretch.|ən ˌɪnɪkˈstensəbl ˈstrɪŋ
+  id: an-inextensible-string
+  vi: Sợi dây không bị dãn.
+  ex: The two carts are joined by an inextensible string.
+  means: both objects move with the same speed and the same acceleration a
+on the point of sliding|prep phr|sắp trượt|The object has not moved yet, but any extra push would move it.|ɒn ðə ˈpɔɪnt əv ˈslaɪdɪŋ
+  id: on-the-point-of-sliding
+  vi: Vật chưa chuyển động nhưng chỉ cần đẩy thêm một chút là trượt.
+  ex: The box is on the point of sliding when the slope is at 20°.
+  means: static friction is at its maximum: Fms = μN, and a = 0
+  note: Also "about to slide" or "on the point of moving".
+at a steady speed|prep phr|với tốc độ không đổi|The speed does not change; in a straight line, the velocity is constant.|ət ə ˈstedi ˈspiːd
+  id: at-a-steady-speed
+  vi: Tốc độ không đổi; nếu chuyển động thẳng thì vận tốc không đổi.
+  ex: A crate is pushed across the floor at a steady speed.
+  means: a = 0, so ΣF = 0: the push equals the friction
+pulled horizontally|v phr|được kéo theo phương ngang|The pulling force is parallel to the ground.|pʊld ˌhɒrɪˈzɒntəli
+  id: pulled-horizontally
+  vi: Lực kéo song song với mặt đất.
+  ex: A 2 kg cart is pulled horizontally by a force of 12 N.
+  means: F is horizontal, so on level ground N = P = mg
+  pic: d08.pull
+the lift accelerates upwards|phr|thang máy chuyển động có gia tốc hướng lên|The acceleration points up: speeding up going up, or slowing down going down.|ðə ˈlɪft əkˈseləreɪts ˈʌpwədz
+  id: lift-accelerates-upwards
+  vi: Gia tốc hướng lên: thang đi lên nhanh dần, hoặc đi xuống chậm dần.
+  ex: The lift accelerates upwards at 2 m/s², so the scales read more than your mass.
+  means: a > 0 (up +): N = m(g + a) > mg
+  note: American English says "the elevator accelerates upward".
+  pic: d09.lift-acceleration
+the lift falls freely|phr|thang máy rơi tự do|The lift moves down with acceleration g.|ðə ˈlɪft fɔːlz ˈfriːli
+  id: lift-falls-freely
+  vi: Thang máy chuyển động xuống với gia tốc g.
+  ex: If the cable broke, the lift would fall freely and the scales would read zero.
+  means: a = −g: N = 0, the person is weightless
+inclined at 30° to the horizontal|adj phr|nghiêng 30° so với phương ngang|The slope makes an angle of 30° with the ground.|ɪnˈklaɪnd ət ˈθɜːti dɪˈɡriːz tə ðə ˌhɒrɪˈzɒntl
+  id: inclined-at-angle
+  vi: Mặt phẳng nghiêng hợp với mặt đất một góc 30°.
+  ex: A block rests on a plane inclined at 30° to the horizontal.
+  means: θ = 30°: Px = P sin 30°, N = P cos 30°
+  pic: d07.angle

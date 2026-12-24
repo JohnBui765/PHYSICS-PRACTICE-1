@@ -7,6 +7,8 @@ import { init as initPractice, startSession, _test } from './ui/practice.js';
 import { init as initRef, sheetHtml } from './ui/reference.js';
 import { init as initProgress, backupData, importBackup } from './ui/progress.js';
 import { mountDemo } from './ui/stage.js';
+import { init as initWords, openTour, _wtest } from './ui/wordlist.js';
+import { init as initSpeech, spoken } from './ui/speech.js';
 import { evaluate, sameValue } from './engine/expr.js';
 import { deal, judge } from './engine/check.js';
 
@@ -25,7 +27,7 @@ function offerUpdate(reg) {
 initCore();
 await Store.open();
 loadState();
-initUi(); initLearn(); initPractice(); initRef(); initProgress();
+initUi(); initSpeech(); initLearn(); initWords(); initPractice(); initRef(); initProgress();
 try {
   await loadContent();
   show('learn');
@@ -43,7 +45,7 @@ if (!Store.live) {
 window.__kelvin = {
   version: VERSION, C, S: () => S, saved: k => Store.saved(k), storeMode: () => Store.mode,
   show, openLesson, startSession, practice: _test, mountDemo, evaluate, sameValue, deal, judge, sheetHtml, backupData, importBackup,
-  hapticCount: () => hapticN
+  hapticCount: () => hapticN, openTour, words: _wtest, spoken: () => spoken
 };
 
 if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {

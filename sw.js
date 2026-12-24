@@ -5,7 +5,7 @@
    A new version installs quietly, then waits: the page shows "A new version of Kelvin is ready" and the new
    worker takes over only when the owner taps Update (the page posts 'skipWaiting'). */
 const PREFIX = 'physics-practice-1-';
-const VERSION = 'kelvin-v1';
+const VERSION = 'kelvin-v2';
 const CACHE = PREFIX + VERSION;
 const SHELL = [
   './',
@@ -16,6 +16,14 @@ const SHELL = [
   './icon-512-maskable.png',
   './apple-touch-icon.png',
   './css/app.css',
+  './data/say-mistakes.txt',
+  './data/say-units.txt',
+  './data/words-energy.txt',
+  './data/words-forces.txt',
+  './data/words-foundations.txt',
+  './data/words-gas.txt',
+  './data/words-kinematics.txt',
+  './data/words-thermal.txt',
   './data/zone-energy.json',
   './data/zone-forces.json',
   './data/zone-foundations.json',
@@ -53,13 +61,16 @@ const SHELL = [
   './js/engine/expr.js',
   './js/engine/mastery.js',
   './js/engine/srs.js',
+  './js/engine/words.js',
   './js/main.js',
   './js/ui/learn.js',
   './js/ui/practice.js',
   './js/ui/progress.js',
   './js/ui/reference.js',
+  './js/ui/speech.js',
   './js/ui/stage.js',
-  './js/ui/ui.js'
+  './js/ui/ui.js',
+  './js/ui/wordlist.js'
 ];
 
 self.addEventListener('install', e => {

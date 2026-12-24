@@ -1,0 +1,75 @@
+# How to say it: mistakes and ways to say it.
+# ## Mistakes: wrong|right|the Vietnamese it comes from|why
+# ## Ways to say it: idea|way of saying it|where you hear it
+## Mistakes
+He weighs 60 kg of weight.|His mass is 60 kg; his weight is about 588 N.|cân nặng|Cân nặng covers both; in physics mass is in kg, but weight is a force, in newtons.
+The heat of the water is 30 degrees.|The temperature of the water is 30 °C.|nóng bao nhiêu độ|Temperature is how hot something is; heat is energy that flows, measured in joules.
+The gas makes work.|The gas does work.|thực hiện công|In English, work is done, never made.
+The gas receives work.|Work is done on the gas.|nhận công|English makes the gas the object: work is done on it (A > 0).
+The gas receives heat 200 J.|The gas takes in 200 J of heat.|nhận nhiệt lượng 200 J|The amount comes first with of; take in (or absorb) is the usual verb.
+The car's velocity is 60 km/h all the way round the bend.|The car's speed is 60 km/h all the way round the bend.|vận tốc|Vận tốc is often used for both; in English velocity has a direction, and round a bend it keeps changing.
+The car runs with a speed of 20 m/s.|The car travels at 20 m/s.|chạy với tốc độ|Things travel or move at a speed; "runs with a speed of" is word-for-word translation.
+The gravity force pulls the ball down.|The force of gravity pulls the ball down.|lực hấp dẫn, trọng lực|Say the force of gravity, the gravitational force or the ball's weight.
+The temperature is 300 degrees kelvin.|The temperature is 300 kelvin (300 K).|độ K|The kelvin has no degrees and no ° sign.
+The room is 25 °C degrees.|The room is at 25 °C (twenty-five degrees Celsius).|25 độ C|°C already means degrees Celsius, so don't add degrees again.
+The capacity of the motor is 2 kW.|The power of the motor is 2 kW.|công suất|Công suất is power; capacity is how much a container holds (dung tích).
+Water has a big heat capacity specific.|Water has a high specific heat capacity.|nhiệt dung riêng|English puts the describing words first, and a capacity is high or low, not big.
+The boiling degree of water is 100 °C.|The boiling point of water is 100 °C.|nhiệt độ sôi|English says boiling point and melting point, not boiling degree.
+The ice is melted at 0 °C.|The ice melts at 0 °C.|bị nóng chảy|Melt, freeze and boil are usually active: the ice melts by itself as it takes in heat.
+The water is evaporating at 100 °C with big bubbles.|The water is boiling at 100 °C.|bay hơi, hoá hơi|Boiling makes bubbles all through the liquid at the boiling point; evaporation is only at the surface, at any temperature.
+The energy is lost.|The energy is wasted: it spreads out into the surroundings as heat.|năng lượng bị mất|Energy is never destroyed; say wasted, dissipated or transferred to the surroundings.
+Increase the temperature to 20 °C.|Increase the temperature by 20 °C.|tăng thêm 20 °C|By gives the change (ΔT); to gives the final value. Thêm is by, lên is to.
+The pressure is proportional with the temperature.|The pressure is proportional to the temperature.|tỉ lệ với|Proportional always takes to.
+The volume is inverse proportional to the pressure.|The volume is inversely proportional to the pressure.|tỉ lệ nghịch|Proportional is an adjective, so it needs the adverb inversely (or directly).
+Pressure of gas depends from temperature.|The pressure of a gas depends on its temperature.|phụ thuộc vào|Depend takes on; and English needs the articles the and a.
+The molecules crash to the wall.|The molecules collide with the wall.|va chạm vào thành bình|Collide with, or hit the wall with no preposition.
+The force makes the box to move.|The force makes the box move.|làm cho vật chuyển động|After make + object, use the verb with no to.
+The work of the friction is negative.|The work done by friction is negative.|công của lực ma sát|English says the work done by a force, and friction needs no the.
+Kinetic energy is a half m v square.|Kinetic energy is a half m v squared.|bình phương|Say squared (v²) and cubed (v³); square is the noun.
+The ball falls with acceleration 9.8 m/s².|The ball falls with an acceleration of 9.8 m/s².|với gia tốc 9,8 m/s²|Before a value English needs a(n) … of: a speed of, a mass of, an acceleration of.
+The object is at height 2 m.|The object is at a height of 2 m.|ở độ cao 2 m|A height of, a depth of, a distance of: the article and of are needed.
+The gas has 3 litres.|The gas has a volume of 3 litres.|khí có thể tích 3 lít|Give the quantity: has a volume of, or takes up 3 litres.
+Efficiency of the engine is 30%.|The efficiency of the engine is 30%.|hiệu suất của động cơ|A noun followed by of needs the: the efficiency of, the mass of, the speed of.
+The water is heated in 5 minutes.|The water is heated for 5 minutes.|đun trong 5 phút|For gives how long something lasts; in 5 minutes means "5 minutes from now" or "within 5 minutes".
+The pendulum oscillates around the balance position.|The pendulum swings about its equilibrium position.|vị trí cân bằng|Cân bằng here is equilibrium, not balance; and English says about (or either side of) a position.
+The force acts on the direction of motion.|The force acts along the direction of motion.|theo hướng chuyển động|Along or in the direction of, never on.
+The specific heat capacity of water is 4200.|The specific heat capacity of water is 4200 J/(kg·K).|nhiệt dung riêng của nước là 4200|A quantity needs its unit; a bare number is not an answer.
+## Ways to say it
+a force acts|exerts a force on|textbook
+…|pushes on, pulls on|everyday
+…|acts on|textbook
+proportional|is directly proportional to|textbook
+…|varies directly with|US textbook
+…|goes up in step with|everyday
+inversely proportional|is inversely proportional to|textbook
+…|varies inversely with|US textbook
+plotting|p is plotted against V|exam
+…|a graph of p against V|textbook
+…|p up the side, V along the bottom|everyday
+heating|heat is supplied to|textbook
+…|is heated|everyday
+…|takes in heat, absorbs heat|textbook
+cooling|gives out heat, releases heat|textbook
+…|loses heat to the surroundings|exam
+change of state|turns into|everyday
+…|changes from solid to liquid|textbook
+…|undergoes a change of state|formal
+no friction|friction is negligible|exam
+…|a smooth surface|exam
+…|ignore friction|everyday
+work done on the gas|work is done on the gas|textbook
+…|the gas is compressed|everyday
+work done by the gas|the gas does work on its surroundings|textbook
+…|the gas expands and pushes the piston out|everyday
+energy change|is converted into|textbook
+…|turns into|everyday
+…|is transferred to|textbook
+a quantity stays the same|remains constant|textbook
+…|is conserved|textbook (energy, momentum)
+…|stays the same|everyday
+heat balance|heat lost = heat gained|UK textbook
+…|heat given out equals heat taken in|textbook
+efficiency|has an efficiency of 80%|textbook
+…|is 80% efficient|everyday
+reading an instrument|the thermometer reads 25 °C|everyday
+…|the reading on the gauge is 200 kPa|exam

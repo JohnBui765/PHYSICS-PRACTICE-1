@@ -1,0 +1,77 @@
+# How to say it: units, symbols and numbers. One line: shown|read aloud|IPA (British)|note
+// Units are read in the plural after any number but 1 ("one metre", "2.5 metres", "0.5 metres").
+## Units
+m|metres|ˈmiːtəz|US spelling: meters. One metre, two metres
+cm|centimetres|ˈsentɪmiːtəz|US: centimeters
+mm|millimetres|ˈmɪlɪmiːtəz|US: millimeters
+km|kilometres|ˈkɪləmiːtəz|Also kɪˈlɒmɪtəz (stress on "lom"); US: kilometers
+m/s|metres per second|ˈmiːtəz pə ˈsekənd|US: meters per second
+m/s²|metres per second squared|ˈmiːtəz pə ˈsekənd ˈskweəd|Also "metres per second per second"
+km/h|kilometres per hour|ˈkɪləmiːtəz pər ˈaʊə|The h of hour is silent. UK road signs use mph (miles per hour)
+s|seconds|ˈsekəndz|Write s, never sec or secs
+min|minutes|ˈmɪnɪts|
+h|hours|ˈaʊəz|Silent h: "an hour", "half an hour"
+kg|kilograms|ˈkɪləɡræmz|"Kilos" only in everyday speech
+g|grams|ɡræmz|Old British spelling "grammes" is no longer used
+N|newtons|ˈnjuːtnz|US: ˈnuːtnz. The unit is newton (small n); the symbol is N
+N/m|newtons per metre|ˈnjuːtnz pə ˈmiːtə|Unit of the spring constant k (độ cứng của lò xo)
+J|joules|dʒuːlz|Rhymes with "pools"
+kJ|kilojoules|ˈkɪlədʒuːlz|
+W|watts|wɒts|US: wɑːts
+kW|kilowatts|ˈkɪləwɒts|
+kWh|kilowatt-hours|ˌkɪləwɒt ˈaʊəz|The unit on an electricity bill: 1 kWh = 3.6 × 10⁶ J
+Pa|pascals|ˈpæskəlz|1 Pa = 1 N/m²
+kPa|kilopascals|ˈkɪləpæskəlz|
+atm|atmospheres|ˈætməsfɪəz|1 atm = 101 325 Pa
+°C|degrees Celsius|dɪˈɡriːz ˈselsiəs|Older British speakers also say "degrees centigrade"
+K|kelvin|ˈkelvɪn|300 K is "three hundred kelvin" (or kelvins). Never "degrees kelvin" and never °K
+°|degrees|dɪˈɡriːz|For angles: 30° is "thirty degrees"
+J/(kg·K)|joules per kilogram kelvin|dʒuːlz pə ˈkɪləɡræm ˈkelvɪn|Unit of specific heat capacity c. Also "joules per kilogram per kelvin"
+J/kg|joules per kilogram|dʒuːlz pə ˈkɪləɡræm|Unit of specific latent heat (λ, L)
+mol|moles|məʊlz|US: moʊlz
+g/mol|grams per mole|ɡræmz pə ˈməʊl|Unit of molar mass M
+L|litres|ˈliːtəz|US spelling: liters. 1 L = 1 dm³ = 10⁻³ m³
+m³|cubic metres|ˈkjuːbɪk ˈmiːtəz|"Metres cubed" is also heard
+m²|square metres|ˈskweə ˈmiːtəz|"Metres squared" is also heard
+kg/m³|kilograms per cubic metre|ˈkɪləɡræmz pə ˈkjuːbɪk ˈmiːtə|Unit of density ρ
+## Symbols
+Δ|delta|ˈdeltə|Δt is "delta t": the change in t (final minus initial)
+δ|small delta|ˈsmɔːl ˈdeltə|δA is the relative error of A
+Σ|sigma|ˈsɪɡmə|ΣF is "sigma F", "the sum of the forces" or "the resultant force"
+λ|lambda|ˈlæmdə|The b is silent. In Vietnamese textbooks λ is the specific latent heat of fusion
+μ|mu|mjuː|US: muː. The coefficient of friction; also the prefix micro- (µm)
+θ|theta|ˈθiːtə|US: ˈθeɪtə
+α|alpha|ˈælfə|
+ρ|rho|rəʊ|Rhymes with "go". Density
+π|pi|paɪ|Rhymes with "pie"
+∝|is proportional to|ɪz prəˈpɔːʃənl tə|p ∝ 1/V: "p is inversely proportional to V"
+≈|is approximately equal to|ɪz əˈprɒksɪmətli ˈiːkwəl tə|Shorter: "is about"
+≠|is not equal to|ɪz ˈnɒt ˈiːkwəl tə|
+≤|is less than or equal to|ɪz ˈles ðən ər ˈiːkwəl tə|≥ is "is greater than or equal to"
+→|becomes; tends to|bɪˈkʌmz; ˈtendz tə|1 → 2 in a process is "from state 1 to state 2"
+×|times|taɪmz|Also "multiplied by"
+÷|divided by|dɪˈvaɪdɪd baɪ|In formulas also "over": s/t is "s over t"
+±|plus or minus|ˌplʌs ɔː ˈmaɪnəs|(43.5 ± 0.5) mm is "forty-three point five, plus or minus nought point five, millimetres"
+v₀|v nought|ˌviː ˈnɔːt|US: "v zero" or "v naught"
+t₁|t one|ˌtiː ˈwʌn|Subscripts are read as plain numbers: t₂ is "t two"
+Ā|A bar|ˌeɪ ˈbɑː|The mean value of A
+x²|x squared|ˌeks ˈskweəd|
+x³|x cubed|ˌeks ˈkjuːbd|
+√x|the square root of x|ðə ˌskweə ˈruːt əv ˈeks|
+x⁻¹|x to the minus one|ˌeks tə ðə ˌmaɪnəs ˈwʌn|With units it means "per": mol⁻¹ is "per mole"
+## Numbers
+9.8 m/s²|nine point eight metres per second squared|ˈnaɪn pɔɪnt ˈeɪt ˈmiːtəz pə ˈsekənd ˈskweəd|Read each digit after the point: 9.81 is "nine point eight one", never "nine point eighty-one"
+0.5|nought point five|ˈnɔːt pɔɪnt ˈfaɪv|Also "zero point five" or "point five". US: "zero point five"
+0.0450|nought point nought four five nought|ˈnɔːt pɔɪnt ˈnɔːt ˈfɔː ˈfaɪv ˈnɔːt|Say the last zero: it is significant
+½|a half|ə ˈhɑːf|"One half" in America; ¼ is "a quarter", ¾ "three quarters"
+2.5 × 10³|two point five times ten to the three|ˈtuː pɔɪnt ˈfaɪv taɪmz ˈten tə ðə ˈθriː|That is two thousand five hundred. Also "ten to the power of three", "ten cubed"
+3.0 × 10⁸ m/s|three point oh times ten to the eight metres per second|ˈθriː pɔɪnt ˈəʊ taɪmz ˈten tə ði ˈeɪt ˈmiːtəz pə ˈsekənd|The speed of light. British speakers often say "oh" for 0
+1.38 × 10⁻²³ J/K|one point three eight times ten to the minus twenty-three joules per kelvin|ˈwʌn pɔɪnt ˈθriː ˈeɪt taɪmz ˈten tə ðə ˈmaɪnəs ˌtwenti ˈθriː dʒuːlz pə ˈkelvɪn|The Boltzmann constant k. US: "negative twenty-three" is also heard
+6.02 × 10²³ mol⁻¹|six point oh two times ten to the twenty-three per mole|ˈsɪks pɔɪnt ˈəʊ ˈtuː taɪmz ˈten tə ðə ˌtwenti ˈθriː pə ˈməʊl|The Avogadro constant N_A
+8.31 J/(mol·K)|eight point three one joules per mole kelvin|ˈeɪt pɔɪnt ˈθriː ˈwʌn dʒuːlz pə ˈməʊl ˈkelvɪn|The gas constant R
+−20 °C|minus twenty degrees Celsius|ˈmaɪnəs ˈtwenti dɪˈɡriːz ˈselsiəs|Also "twenty degrees below zero". US also "negative twenty"
+100 °C|a hundred degrees Celsius|ə ˈhʌndrəd dɪˈɡriːz ˈselsiəs|"One hundred" in careful speech
+273 K|two hundred and seventy-three kelvin|ˈtuː ˈhʌndrəd ənd ˌsevnti ˈθriː ˈkelvɪn|British English puts "and" after hundred; American English usually leaves it out
+101 325 Pa|a hundred and one thousand, three hundred and twenty-five pascals|ə ˈhʌndrəd ənd ˈwʌn ˈθaʊznd ˈθriː ˈhʌndrəd ənd ˌtwenti ˈfaɪv ˈpæskəlz|Normal air pressure. A space (not a comma) separates thousands in science
+4200 J/(kg·K)|four thousand two hundred joules per kilogram kelvin|ˈfɔː ˈθaʊznd ˈtuː ˈhʌndrəd dʒuːlz pə ˈkɪləɡræm ˈkelvɪn|The specific heat capacity of water. Also "forty-two hundred"
+1.5 × 10⁻³ m³|one point five times ten to the minus three cubic metres|ˈwʌn pɔɪnt ˈfaɪv taɪmz ˈten tə ðə ˈmaɪnəs ˈθriː ˈkjuːbɪk ˈmiːtəz|That is 1.5 litres

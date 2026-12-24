@@ -46,6 +46,36 @@
   </div></div>
 </section>
 
+<!-- ===================== Words: the word list and How to say it (Drill's SAT vocabulary, for physics) ===================== -->
+<section class="screen" id="words" aria-label="Words">
+  <div class="top material"><div class="wrap">
+    <div class="row"><h1 class="grow">Words</h1><button class="btn small" type="button" id="wordsPrint">Print</button></div>
+    <div class="seg" id="wordsSeg" role="group" aria-label="Show">
+      <button type="button" data-k="list" aria-pressed="true">Word list</button>
+      <button type="button" data-k="say" aria-pressed="false">How to say it</button>
+    </div>
+    <div class="searchrow" id="wordSearchRow"><input class="search" id="wordSearch" type="search" placeholder="Search in English or Vietnamese" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search the words"><button class="x" type="button" id="wordSearchClear" aria-label="Clear the search" hidden>×</button></div>
+    <div class="chips" id="wordChips" role="toolbar" aria-label="Topics"></div>
+  </div></div>
+  <div class="body"><div class="wrap" id="wordsBody"></div></div>
+</section>
+
+<!-- ===================== A word tour: one word a step on a picture ===================== -->
+<section class="screen" id="tour" aria-label="Word tour">
+  <div class="top material"><div class="wrap">
+    <div class="row">
+      <button class="x" type="button" id="tourBack" aria-label="Back">‹</button>
+      <div class="grow"><div class="kicker" id="tourKicker"></div><div class="progressbar"><i id="tourBar"></i></div></div>
+      <span class="meta" id="tourMeta"></span>
+    </div>
+  </div></div>
+  <div class="body"><div class="wrap">
+    <div id="tourStage"></div>
+    <div class="slip material" id="tourWord"></div>
+    <div class="btnrow" style="justify-content:space-between"><button class="btn" type="button" id="tourPrev">Back</button><button class="btn primary" type="button" id="tourNext">Next</button></div>
+  </div></div>
+</section>
+
 <!-- ===================== Practice: choose a mode ===================== -->
 <section class="screen" id="practice" aria-label="Practice">
   <div class="top material"><div class="wrap">
@@ -73,7 +103,6 @@
     <div class="row"><h1 class="grow">Formulas</h1><button class="btn small" type="button" id="printBtn">Print</button></div>
     <div class="seg" id="refSeg" role="group" aria-label="Show">
       <button type="button" data-k="formulas" aria-pressed="true">Formulas</button>
-      <button type="button" data-k="terms" aria-pressed="false">Terms</button>
       <button type="button" data-k="rules" aria-pressed="false">Rules</button>
     </div>
     <div class="chips" id="refChips" role="toolbar" aria-label="Topics" style="margin-top:8px"></div>
@@ -90,6 +119,8 @@
 <nav class="tabs material" role="tablist" aria-label="Sections">
   <button class="tab" type="button" role="tab" data-tab="learn" aria-selected="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/></svg>Learn</button>
+  <button class="tab" type="button" role="tab" data-tab="words" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 18 8 6l4.5 12M5.2 13.5h5.6"/><path d="M14.5 10.5c.6-1 1.6-1.5 2.8-1.5 1.8 0 3 1 3 2.8V18M20.3 14c-3.8 0-5.8.8-5.8 2.3 0 1 .8 1.7 2 1.7 2.1 0 3.8-1.6 3.8-4"/></svg>Words</button>
   <button class="tab" type="button" role="tab" data-tab="practice" aria-selected="false">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Practice</button>
   <button class="tab" type="button" role="tab" data-tab="ref" aria-selected="false">

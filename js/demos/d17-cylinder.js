@@ -25,7 +25,10 @@ export const demo = {
     { id: 'pt-graph', en: 'p–T graph' },
     { id: 'vt-graph', en: 'V–T graph' },
     { id: 'state-dot', en: 'the state of the gas (p, V, T)' },
-    { id: 'isotherm', en: 'isotherm (constant temperature)' }
+    { id: 'isotherm', en: 'isotherm (constant temperature)' },
+    { id: 'isochore', en: 'isochore (constant volume) on the p–T graph' },
+    { id: 'isobar', en: 'isobar (constant pressure) on the V–T graph' },
+    { id: 'absolute-zero', en: 'absolute zero (0 K), where the line meets the axis' }
   ],
   mount(st) {
     const s = Object.assign({ V: 1.5, T: 300, n: 0.1, lock: '' }, st.setup);
@@ -78,11 +81,17 @@ export const demo = {
       a.plot(iso, C.muted, { w: 1.5, dash: '4 3', into: ig });
       label(ig, a.px(VMAX) - 2, a.py(iso[iso.length - 1][1]) - 9, 'T = ' + fmt(s.T, 3) + ' K', { size: 10, anchor: 'end', colour: C.muted });
       const Tp = Math.min(600, PMAX * s.V * 1e-3 * 1000 / (s.n * R));
-      b.plot([[0, 0], [Tp, pOf(s.n, Tp, s.V)]], C.muted, { w: 1.5, dash: '4 3' });
-      label(gr, b.px(Tp) - 2, b.py(pOf(s.n, Tp, s.V)) - 9, 'V = const', { size: 10, anchor: 'end', colour: C.muted });
+      const ic = part(el(gr, 'g'), 'isochore');
+      b.plot([[0, 0], [Tp, pOf(s.n, Tp, s.V)]], C.muted, { w: 1.5, dash: '4 3', into: ic });
+      label(ic, b.px(Tp) - 2, b.py(pOf(s.n, Tp, s.V)) - 9, 'V = const', { size: 10, anchor: 'end', colour: C.muted });
       const Vp = T => s.n * R * T / (p * 1000) * 1000, Tv = Math.min(600, VMAX / Vp(1));
-      c.plot([[0, 0], [Tv, Vp(Tv)]], C.muted, { w: 1.5, dash: '4 3' });
-      label(gr, c.px(Tv) - 2, c.py(Vp(Tv)) - 9, 'p = const', { size: 10, anchor: 'end', colour: C.muted });
+      const ib = part(el(gr, 'g'), 'isobar');
+      c.plot([[0, 0], [Tv, Vp(Tv)]], C.muted, { w: 1.5, dash: '4 3', into: ib });
+      label(ib, c.px(Tv) - 2, c.py(Vp(Tv)) - 9, 'p = const', { size: 10, anchor: 'end', colour: C.muted });
+      /* absolute zero: the V–T line, followed back, meets the T axis at 0 K */
+      const az = part(el(gr, 'g'), 'absolute-zero');
+      circle(az, c.px(0), c.py(0), 5, { fill: C.paper, stroke: C.Q, w: 2 });
+      label(az, c.px(0) + 4, c.py(0) + 21, '0 K = −273 °C', { size: 9, anchor: 'start', colour: C.Q });
       /* the path traced while a quantity is locked */
       if (trace.length > 1) {
         a.plot(trace.map(q => [q.V, pOf(q.n, q.T, q.V)]), C.ink, { w: 2.5 });

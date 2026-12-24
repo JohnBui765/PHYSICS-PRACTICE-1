@@ -15,7 +15,9 @@ export const demo = {
     { id: 'initial-velocity', en: 'initial velocity v₀' },
     { id: 'launch-angle', en: 'launch angle α' },
     { id: 'max-height', en: 'maximum height H' },
-    { id: 'range', en: 'range L' }
+    { id: 'range', en: 'range L' },
+    { id: 'launcher', en: 'the launcher' },
+    { id: 'landing-point', en: 'where the ball lands' }
   ],
   mount(st) {
     const s = Object.assign({ v: 16, ang: 45, h: 0 }, st.setup);
@@ -56,7 +58,7 @@ export const demo = {
       }
       /* the launcher */
       const ca = Math.cos(a), sa = Math.sin(a), bw = 7;
-      path(stat, [[lx - sa * bw, ly - ca * bw], [lx + ca * 22 - sa * bw, ly - sa * 22 - ca * bw], [lx + ca * 22 + sa * bw * 0.3, ly - sa * 22 + ca * bw * 0.3], [lx + sa * bw * 0.3, ly + ca * bw * 0.3]], C.ax, { fill: '#b8c2c9', stroke: true, close: true, w: 1 });
+      path(part(el(stat, 'g'), 'launcher'), [[lx - sa * bw, ly - ca * bw], [lx + ca * 22 - sa * bw, ly - sa * 22 - ca * bw], [lx + ca * 22 + sa * bw * 0.3, ly - sa * 22 + ca * bw * 0.3], [lx + sa * bw * 0.3, ly + ca * bw * 0.3]], C.ax, { fill: '#b8c2c9', stroke: true, close: true, w: 1 });
       /* angle and initial velocity */
       const ag = part(el(stat, 'g'), 'launch-angle');
       line(ag, lx, ly, lx + 46, ly, C.ax, { w: 1, dash: '3 3' });
@@ -75,6 +77,9 @@ export const demo = {
       line(rg, X0, GY + 10, xe, GY + 10, C.ax, { w: 1.4 });
       line(rg, X0, GY + 5, X0, GY + 15, C.ax, { w: 1.4 }); line(rg, xe, GY + 5, xe, GY + 15, C.ax, { w: 1.4 });
       sym(rg, (X0 + xe) / 2, GY + 10, 'L', C.ax);
+      const lg = part(el(stat, 'g'), 'landing-point');
+      circle(lg, xe, GY, 5, { stroke: C.s, w: 1.6, fill: 'none' });
+      line(lg, xe - 8, GY, xe + 8, GY, C.s, { w: 1.6 });
       ro.set('L', fmt(q.L, 3) + ' m'); ro.set('H', fmt(q.H, 3) + ' m'); ro.set('T', fmt(q.T, 3) + ' s');
     }
     function draw() {

@@ -1,0 +1,355 @@
+# 1. Foundations · Mở đầu: đo lường và vectơ
+## Key terms
+SI unit|n phr|đơn vị SI|A unit of the International System of Units, the system used by scientists everywhere.|ˌes ˈaɪ ˈjuːnɪt
+  id: si-unit
+  vi: Đơn vị thuộc Hệ đơn vị quốc tế SI, hệ đơn vị được dùng thống nhất trong khoa học.
+  ex: The metre, marked 1 m on the scale, is the SI unit of length.
+  note: Say the letters: "S I unit". SI comes from the French Système international.
+  pic: d01.metre
+base unit|n phr|đơn vị cơ bản|One of the seven SI units that all other units are built from: m, kg, s, A, K, mol, cd.|ˈbeɪs ˌjuːnɪt
+  id: base-unit
+  vi: Một trong bảy đơn vị của hệ SI làm nền cho mọi đơn vị khác: m, kg, s, A, K, mol, cd.
+  ex: One metre, the base unit of length, sits in the middle of the scale.
+  pic: d01.metre
+derived unit|n phr|đơn vị dẫn xuất|A unit made from base units, for example m/s for speed or N = kg·m/s² for force.|dɪˈraɪvd ˈjuːnɪt
+  id: derived-unit
+  vi: Đơn vị được suy ra từ các đơn vị cơ bản, ví dụ m/s cho tốc độ, N = kg·m/s² cho lực.
+  ex: The newton is a derived unit: 1 N = 1 kg·m/s².
+  family: derive (verb) · derived (adjective)
+kilo- (k)|prefix|kilô (k)|A prefix meaning 10³ (a thousand): 1 km = 1000 m.|ˈkɪləʊ
+  id: kilo
+  vi: Tiền tố chỉ 10³ (một nghìn): 1 km = 1000 m.
+  ex: The prefix kilo- (k) sits at 10³ on the scale: a kilometre is a thousand metres.
+  us: ˈkɪloʊ
+  note: In "kilometre" British speakers stress the first syllable (KIL-o-metre) or the second (kil-OM-etre); both are heard.
+  pic: d01.prefix-kilo
+milli- (m)|prefix|mili (m)|A prefix meaning 10⁻³ (a thousandth): 1 mm = 0.001 m.|ˈmɪli
+  id: milli
+  vi: Tiền tố chỉ 10⁻³ (một phần nghìn): 1 mm = 0,001 m.
+  ex: The prefix milli- (m) marks 10⁻³ on the scale, so a millimetre is a thousandth of a metre.
+  note: The same letter m means "metre" after a number (5 m) but "milli-" before a unit (5 mm).
+  pic: d01.prefix-milli
+micro- (µ)|prefix|micrô (µ)|A prefix meaning 10⁻⁶ (a millionth): 1 µm = 10⁻⁶ m, about the size of a bacterium.|ˈmaɪkrəʊ
+  id: micro
+  vi: Tiền tố chỉ 10⁻⁶ (một phần triệu): 1 µm = 10⁻⁶ m, cỡ một con vi khuẩn.
+  ex: The prefix micro- (µ) marks 10⁻⁶, close to the size of a cell on the scale.
+  us: ˈmaɪkroʊ
+  pic: d01.prefix-micro
+nano- (n)|prefix|nanô (n)|A prefix meaning 10⁻⁹ (a billionth): 1 nm = 10⁻⁹ m, a few atoms across.|ˈnænəʊ
+  id: nano
+  vi: Tiền tố chỉ 10⁻⁹ (một phần tỉ): 1 nm = 10⁻⁹ m, cỡ vài nguyên tử.
+  ex: The prefix nano- (n) marks 10⁻⁹, near the atom at the left end of the scale.
+  us: ˈnænoʊ
+  pic: d01.prefix-nano
+scientific notation|n phr|cách viết khoa học (dạng a × 10ⁿ)|Writing a number as a × 10ⁿ, with 1 ≤ a < 10 and n a whole number: 0.00052 = 5.2 × 10⁻⁴.|ˌsaɪənˈtɪfɪk nəʊˈteɪʃn
+  id: scientific-notation
+  vi: Cách viết một số dưới dạng a × 10ⁿ, với 1 ≤ a < 10 và n là số nguyên: 0,00052 = 5,2 × 10⁻⁴.
+  ex: In scientific notation the width of the view is written 1 × 10⁴ m.
+  note: British schools also call it "standard form"; American books say "scientific notation".
+  pic: d01.sci-notation
+order of magnitude|n phr|bậc độ lớn|The nearest power of ten to a quantity: a person (1.7 m) is of the order of 10⁰ m, a mountain of 10⁴ m.|ˈɔːdər əv ˈmæɡnɪtjuːd
+  id: order-of-magnitude
+  vi: Lũy thừa của 10 gần nhất với giá trị của đại lượng: người (1,7 m) có bậc 10⁰ m, ngọn núi có bậc 10⁴ m.
+  ex: The scale bar shows the order of magnitude of the view: 10⁴ m, the size of a mountain.
+  us: ˈɔːrdər əv ˈmæɡnɪtuːd
+  pic: d01.scale-bar
+smallest division|n phr|độ chia nhỏ nhất (ĐCNN)|The gap between two neighbouring marks on a scale: 1 mm on a school ruler.|ˈsmɔːlɪst dɪˈvɪʒn
+  id: smallest-division
+  vi: Khoảng cách giữa hai vạch chia liên tiếp trên thước: 1 mm với thước học sinh.
+  ex: In the magnifier the bracket shows the smallest division of the ruler: 1 mm.
+  pic: d02.smallest-division
+zero mark|n phr|vạch số 0|The mark for 0 on a scale. A reading that does not start there must have the start reading taken away.|ˈzɪərəʊ mɑːk
+  id: zero-mark
+  vi: Vạch ứng với số 0 trên thước. Nếu vật không đặt từ vạch 0 thì phải lấy số chỉ cuối trừ số chỉ đầu.
+  ex: The left end of the rod lines up with the zero mark of the ruler.
+  us: ˈzɪroʊ mɑːrk
+  pic: d02.zero-mark
+absolute error|n phr|sai số tuyệt đối|How far a measured value may be from the true value, in the unit of the quantity: the ΔA in A = Ā ± ΔA.|ˈæbsəluːt ˈerə
+  id: absolute-error
+  vi: Độ lệch có thể có giữa giá trị đo và giá trị thật, cùng đơn vị với đại lượng: ΔA trong A = Ā ± ΔA.
+  ex: The shaded band is the absolute error of the reading: ± 0.5 mm either side.
+  us: ˈæbsəluːt ˈerər
+  sym: ΔA
+  pic: d02.uncertainty
+relative error|n phr|sai số tương đối|The absolute error as a fraction of the mean value, usually in per cent: δA = ΔA ÷ Ā × 100%. The smaller it is, the better the measurement.|ˈrelətɪv ˈerə
+  id: relative-error
+  vi: Tỉ số giữa sai số tuyệt đối và giá trị trung bình, thường tính theo phần trăm: δA = ΔA/Ā × 100%. Sai số tương đối càng nhỏ thì phép đo càng chính xác.
+  ex: The box in the corner gives the relative error of this measurement: about 1 per cent.
+  us: ˈrelətɪv ˈerər
+  note: British English writes "per cent" (two words); American English writes "percent".
+  sym: δA
+  unit: %
+  pic: d02.relative-error
+systematic error|n phr|sai số hệ thống|An error that shifts every reading the same way, for example a scale that does not start at zero. Repeating does not remove it.|ˌsɪstəˈmætɪk ˈerə
+  id: systematic-error
+  vi: Sai số làm mọi lần đo lệch về cùng một phía, ví dụ do dụng cụ bị lệch vạch 0. Đo lặp lại không loại bỏ được.
+  ex: A worn end on a ruler causes a systematic error: every reading is too long by the same amount.
+  us: ˌsɪstəˈmætɪk ˈerər
+random error|n phr|sai số ngẫu nhiên|An error that makes readings scatter above and below the true value. Taking the mean of many readings reduces it.|ˈrændəm ˈerə
+  id: random-error
+  vi: Sai số làm kết quả các lần đo phân tán quanh giá trị thật. Lấy trung bình nhiều lần đo sẽ làm giảm sai số này.
+  ex: Starting the stopwatch a little early or late each time is a random error.
+  us: ˈrændəm ˈerər
+significant figures|n phr|chữ số có nghĩa|The digits of a number that carry meaning, counted from the first non-zero digit: 0.0450 has three.|sɪɡˈnɪfɪkənt ˈfɪɡəz
+  id: significant-figures
+  vi: Các chữ số có ý nghĩa của một số, tính từ chữ số khác 0 đầu tiên bên trái: 0,0450 có ba chữ số có nghĩa.
+  ex: The result 43.5 mm, written in the box below the ruler, has three significant figures.
+  us: sɪɡˈnɪfɪkənt ˈfɪɡjərz
+  note: Often shortened to "sig figs" or "s.f.": "give your answer to 3 s.f."
+  pic: d02.sig-figs
+scalar|n|đại lượng vô hướng|A quantity with a size but no direction, such as mass, time, distance or energy.|ˈskeɪlə
+  id: scalar
+  vi: Đại lượng chỉ có độ lớn, không có hướng, như khối lượng, thời gian, quãng đường, năng lượng.
+  ex: Distance is a scalar, so it is drawn as a plain length with no arrowhead.
+  us: ˈskeɪlər
+  family: scalar (noun) · scalar (adjective): a scalar quantity
+  pic: d04.distance
+vector|n|đại lượng vectơ|A quantity with a size and a direction, such as displacement, velocity or force. It is drawn as an arrow.|ˈvektə
+  id: vector
+  vi: Đại lượng có cả độ lớn và hướng, như độ dịch chuyển, vận tốc, lực. Được biểu diễn bằng mũi tên.
+  ex: Vector a is drawn as an arrow from the origin: its length is its size.
+  us: ˈvektər
+  family: vector (noun) · vector (adjective): a vector quantity
+  pic: d03.vector-a
+resultant|n|vectơ tổng (vectơ tổng hợp)|The single vector that has the same effect as two or more vectors together: R = a + b.|rɪˈzʌltənt
+  id: resultant-vector
+  vi: Vectơ duy nhất có tác dụng giống như tác dụng đồng thời của hai hay nhiều vectơ: R = a + b.
+  ex: The dashed resultant R runs from the tail of a to the head of b.
+  family: result (noun) · resultant (noun, adjective)
+  pic: d03.resultant
+component|n|thành phần (hình chiếu) của vectơ|The part of a vector along one axis: Rx = R cos θ along x, Ry = R sin θ along y.|kəmˈpəʊnənt
+  id: component
+  vi: Phần của vectơ theo một trục: Rx = R cos θ theo trục x, Ry = R sin θ theo trục y.
+  ex: The x-component Rx is the shadow of R on the x-axis.
+  us: kəmˈpoʊnənt
+  pic: d03.x-component
+physical quantity|n phr|đại lượng vật lí|A property that can be measured and written as a number with a unit, such as length, mass or time.|ˈfɪzɪkl ˈkwɒntəti
+  id: physical-quantity
+  vi: Tính chất của vật hay hiện tượng có thể đo được và biểu diễn bằng một số kèm đơn vị, như chiều dài, khối lượng, thời gian.
+  ex: Length is a physical quantity: the rod's length is a number and a unit, 43.5 mm.
+  us: ˈfɪzɪkl ˈkwɑːntəti
+  pic: d02.object
+metre|n|mét (m)|The SI base unit of length, symbol m.|ˈmiːtə
+  id: metre
+  vi: Đơn vị cơ bản của chiều dài trong hệ SI, kí hiệu m.
+  ex: The scale is marked 1 m where things are about a metre across, like a person.
+  us: ˈmiːtər
+  note: British "metre", American "meter". A "meter" in British English is a measuring instrument (an electricity meter).
+  pic: d01.metre
+measuring instrument|n phr|dụng cụ đo|A tool used to measure a quantity, such as a ruler, a stopwatch or a thermometer.|ˈmeʒərɪŋ ˈɪnstrəmənt
+  id: measuring-instrument
+  vi: Dụng cụ dùng để đo một đại lượng, như thước, đồng hồ bấm giây, nhiệt kế.
+  ex: The ruler under the rod is the measuring instrument in this picture.
+  pic: d02.ruler
+reading|n|số chỉ (kết quả đọc trên dụng cụ)|The value you read off the scale of an instrument.|ˈriːdɪŋ
+  id: reading
+  vi: Giá trị đọc được trên thang đo của dụng cụ đo.
+  ex: The blue pointer gives the reading at the end of the rod: 43.5 mm.
+  pic: d02.reading
+direct measurement|n phr|phép đo trực tiếp|A measurement read straight from an instrument, such as a length from a ruler.|daɪˈrekt ˈmeʒəmənt
+  id: direct-measurement
+  vi: Phép đo mà giá trị của đại lượng được đọc trực tiếp trên dụng cụ đo, ví dụ đo chiều dài bằng thước.
+  ex: Measuring the rod against the ruler is a direct measurement.
+  us: dəˈrekt ˈmeʒərmənt
+  family: direct (adjective) · directly (adverb)
+  pic: d02.ruler
+indirect measurement|n phr|phép đo gián tiếp|A value worked out with a formula from quantities measured directly, such as speed from distance and time.|ˌɪndəˈrekt ˈmeʒəmənt
+  id: indirect-measurement
+  vi: Phép đo mà giá trị của đại lượng được tính qua công thức từ các đại lượng đo trực tiếp, ví dụ tính tốc độ từ quãng đường và thời gian.
+  ex: Finding a speed from a distance and a time is an indirect measurement.
+  us: ˌɪndəˈrekt ˈmeʒərmənt
+mean value|n phr|giá trị trung bình|The sum of several readings divided by the number of readings: Ā = (A₁ + A₂ + A₃) ÷ 3.|ˈmiːn ˈvæljuː
+  id: mean
+  vi: Tổng các giá trị đo được chia cho số lần đo: Ā = (A₁ + A₂ + A₃)/3.
+  ex: The mean value of 2.1 s, 2.3 s and 2.2 s is 2.2 s.
+  note: In physics "mean" and "average" mean the same thing here.
+  sym: Ā
+instrument error|n phr|sai số dụng cụ|The error that comes from the instrument itself, usually taken as half the smallest division.|ˈɪnstrəmənt ˈerə
+  id: instrument-error-term
+  vi: Sai số do chính dụng cụ đo gây ra, thường lấy bằng một nửa độ chia nhỏ nhất.
+  ex: For a ruler marked in millimetres the instrument error is ± 0.5 mm, the shaded band.
+  us: ˈɪnstrəmənt ˈerər
+  sym: ΔA_dc
+  pic: d02.uncertainty
+power of ten|n phr|lũy thừa của 10|A number such as 10³ = 1000 or 10⁻² = 0.01. Each step along the scale is one power of ten.|ˈpaʊər əv ˈten
+  id: power-of-ten
+  vi: Số có dạng 10ⁿ, như 10³ = 1000 hay 10⁻² = 0,01. Mỗi vạch trên thang là một lũy thừa của 10.
+  ex: Each tick on the strip is one power of ten: moving one tick right makes things ten times bigger.
+  pic: d01.power-scale
+magnitude|n|độ lớn|The size of a quantity without its direction: the length of a vector arrow.|ˈmæɡnɪtjuːd
+  id: magnitude
+  vi: Giá trị của đại lượng không kể đến hướng: độ dài của mũi tên vectơ.
+  ex: The magnitude of the resultant R is the length of the dashed arrow.
+  us: ˈmæɡnɪtuːd
+  note: The magnitude of R is written |R| or just R.
+  pic: d03.resultant
+axis|n|trục (tọa độ)|A reference line with a scale, used to give positions and directions: the x-axis and the y-axis.|ˈæksɪs
+  id: axis
+  vi: Đường thẳng có chia độ dùng làm mốc để xác định vị trí và hướng: trục x và trục y.
+  ex: The horizontal arrow at the bottom is the x-axis, marked in metres.
+  note: The plural is "axes" /ˈæksiːz/, not "axises".
+  pic: d03.x-axis
+origin|n|gốc tọa độ|The point where the axes cross, where x = 0 and y = 0. It is marked O.|ˈɒrɪdʒɪn
+  id: origin
+  vi: Giao điểm của các trục tọa độ, tại đó x = 0 và y = 0, kí hiệu O.
+  ex: Vector a starts at the origin O, where the two axes cross.
+  us: ˈɔːrɪdʒɪn
+  pic: d03.origin
+## Verbs
+measure|v|đo|To find the size of a quantity with an instrument.|ˈmeʒə
+  id: measure
+  vi: Xác định giá trị của một đại lượng bằng dụng cụ đo.
+  ex: We measure the rod by laying it along the ruler from the zero mark.
+  us: ˈmeʒər
+  family: measure (verb) · measurement (noun) · measurable (adjective)
+  pic: d02.ruler
+read|v|đọc (số chỉ)|To take a value from the scale of an instrument.|riːd
+  id: read
+  vi: Lấy giá trị trên thang đo của dụng cụ.
+  ex: Read the scale with your eye straight above the end of the rod, as the pointer shows.
+  note: Past tense and past participle: read /red/. "I read /red/ the scale twice."
+  family: read (verb) · reading (noun)
+  pic: d02.reading
+record|v|ghi lại|To write down a measurement or a result.|rɪˈkɔːd
+  id: record
+  vi: Ghi chép số liệu đo hoặc kết quả.
+  ex: Record each reading in the table before you take the next one.
+  us: rɪˈkɔːrd
+  note: Stress moves: the verb is re-CORD /rɪˈkɔːd/, the noun is REC-ord /ˈrekɔːd/.
+repeat|v|lặp lại|To do a measurement again, usually several times, to reduce random error.|rɪˈpiːt
+  id: repeat
+  vi: Thực hiện lại phép đo, thường nhiều lần, để giảm sai số ngẫu nhiên.
+  ex: Repeat the timing three times and take the mean.
+  family: repeat (verb) · repetition (noun) · repeated (adjective)
+calculate|v|tính, tính toán|To work out a value with numbers and a formula.|ˈkælkjuleɪt
+  id: calculate
+  vi: Tìm ra một giá trị bằng phép tính và công thức.
+  ex: Calculate the relative error from the absolute error and the mean.
+  family: calculate (verb) · calculation (noun) · calculator (noun)
+round|v|làm tròn|To shorten a number to fewer digits, to the nearest value at that place: 4.36 rounded to 2 s.f. is 4.4.|raʊnd
+  id: round
+  vi: Rút gọn một số về ít chữ số hơn, lấy giá trị gần nhất ở hàng đó: 4,36 làm tròn đến 2 chữ số có nghĩa là 4,4.
+  ex: The result in the box is rounded to the nearest half millimetre.
+  note: "Round up" and "round down" say which way it went: 4.36 → 4.4 is rounding up.
+  pic: d02.sig-figs
+convert|v|đổi (đơn vị)|To change a value from one unit to another: 72 km/h converts to 20 m/s.|kənˈvɜːt
+  id: convert
+  vi: Chuyển một giá trị từ đơn vị này sang đơn vị khác: 72 km/h đổi ra 20 m/s.
+  ex: The box converts 1 × 10⁴ m into 10 km.
+  us: kənˈvɜːrt
+  family: convert (verb) · conversion (noun)
+  note: Stress moves: the verb is con-VERT, the noun (a person who changes belief) is CON-vert.
+  pic: d01.sci-notation
+estimate|v|ước lượng|To give a rough value without measuring exactly.|ˈestɪmeɪt
+  id: estimate
+  vi: Đưa ra giá trị gần đúng mà không cần đo chính xác.
+  ex: Use the scale bar to estimate how wide the mountain is.
+  note: The verb ends /-meɪt/; the noun "an estimate" ends /-mət/.
+  family: estimate (verb, noun) · estimation (noun)
+  pic: d01.scale-bar
+add|v|cộng (vectơ)|To combine vectors into one: put them head to tail and join the start to the end.|æd
+  id: add
+  vi: Tổng hợp các vectơ thành một vectơ: đặt nối đuôi nhau rồi nối điểm đầu với điểm cuối.
+  ex: To add a and b, put the tail of b on the head of a, as in the circle.
+  family: add (verb) · addition (noun)
+  pic: d03.head-to-tail
+resolve|v|phân tích (vectơ thành các thành phần)|To split one vector into two components at right angles, usually along x and y.|rɪˈzɒlv
+  id: resolve
+  vi: Phân tích một vectơ thành hai thành phần vuông góc với nhau, thường theo trục x và trục y.
+  ex: We resolve R into Rx along the x-axis and Ry along the y-axis.
+  us: rɪˈzɑːlv
+  family: resolve (verb) · resolution (noun)
+  note: In physics "resolve" means split; in everyday English it means settle a problem.
+  pic: d03.x-component
+## Describing words
+accurate|adj|chính xác (gần giá trị thật)|Close to the true value.|ˈækjərət
+  id: accurate
+  vi: Gần với giá trị thật.
+  ex: A ruler that starts at its zero mark gives an accurate length.
+  family: accurate (adjective) · accuracy (noun) · accurately (adverb)
+  note: Accurate = close to the true value; precise = readings close to each other. Readings can be precise but not accurate.
+precise|adj|chính xác cao (ít phân tán)|Giving readings that are very close to each other, or given to many digits.|prɪˈsaɪs
+  id: precise
+  vi: Cho các kết quả đo rất gần nhau, hoặc được ghi với nhiều chữ số.
+  ex: A millimetre scale gives a more precise reading than a centimetre scale.
+  family: precise (adjective) · precision (noun) · precisely (adverb)
+approximate|adj|gần đúng|Close to the right value but not exact.|əˈprɒksɪmət
+  id: approximate
+  vi: Gần với giá trị đúng nhưng không chính xác tuyệt đối.
+  ex: The approximate height of a person is 2 m, of the order of 10⁰ m.
+  us: əˈprɑːksɪmət
+  family: approximate (adjective, verb) · approximately (adverb) · approximation (noun)
+  note: The sign ≈ is read "is approximately equal to". The verb ends /-meɪt/.
+perpendicular|adj|vuông góc|At right angles (90°) to a line or surface.|ˌpɜːpənˈdɪkjələ
+  id: perpendicular
+  vi: Hợp với một đường thẳng hay một mặt một góc vuông (90°).
+  ex: The x-axis is perpendicular to the y-axis, so Rx and Ry are at right angles.
+  us: ˌpɜːrpənˈdɪkjələr
+  pic: d03.x-axis
+parallel|adj|song song|Going in the same direction and always the same distance apart.|ˈpærəlel
+  id: parallel
+  vi: Cùng phương và luôn cách nhau một khoảng không đổi.
+  ex: The x-component Rx is parallel to the x-axis.
+  note: Spelt with double l in the middle and single l at the end: p-a-r-a-l-l-e-l.
+  pic: d03.x-component
+opposite|adj|ngược (chiều)|Pointing the other way along the same line.|ˈɒpəzɪt
+  id: opposite
+  vi: Có chiều ngược lại trên cùng một phương.
+  ex: Two forces in opposite directions are subtracted, not added.
+  us: ˈɑːpəzɪt
+  family: oppose (verb) · opposite (adjective, noun) · opposition (noun)
+## Problem phrases
+to 2 significant figures|prep phr|làm tròn đến 2 chữ số có nghĩa|Round the final answer so that it has two significant figures.|tə ˈtuː sɪɡˈnɪfɪkənt ˈfɪɡəz
+  id: to-2-sf
+  vi: Làm tròn kết quả cuối cùng sao cho còn hai chữ số có nghĩa.
+  ex: Give your answer to 2 significant figures: 0.04567 m becomes 0.046 m.
+  means: round the answer to 2 s.f. (0.04567 → 0.046)
+  note: Round only at the end; keep more digits in the working.
+to the nearest millimetre|prep phr|làm tròn đến milimét|Round the value to a whole number of millimetres.|tə ðə ˈnɪərɪst ˈmɪlɪmiːtə
+  id: to-nearest-mm
+  vi: Làm tròn giá trị đến số nguyên milimét.
+  ex: To the nearest millimetre, the rod is 43 mm long.
+  means: round to a whole number of mm (43.4 mm → 43 mm)
+in SI units|prep phr|theo đơn vị SI|Change every value to m, kg, s, K… before you put it into a formula.|ɪn ˌes ˈaɪ ˈjuːnɪts
+  id: in-si-units
+  vi: Đổi mọi giá trị ra m, kg, s, K… trước khi thay vào công thức.
+  ex: Express your answer in SI units: 54 km/h is 15 m/s.
+  means: convert to m, kg, s first (km → m, g → kg, min → s)
+in standard form|prep phr|dưới dạng a × 10ⁿ|Write the number as a × 10ⁿ with 1 ≤ a < 10.|ɪn ˈstændəd ˈfɔːm
+  id: in-standard-form
+  vi: Viết số dưới dạng a × 10ⁿ với 1 ≤ a < 10.
+  ex: In standard form, 0.00052 m is 5.2 × 10⁻⁴ m.
+  means: write a × 10ⁿ with 1 ≤ a < 10
+  note: "Standard form" is the British school name; American books say "scientific notation".
+  pic: d01.sci-notation
+the mean of three readings|n phr|giá trị trung bình của ba lần đo|Add the three readings and divide by three.|ðə ˈmiːn əv ˈθriː ˈriːdɪŋz
+  id: mean-of-readings
+  vi: Cộng ba số đo rồi chia cho ba.
+  ex: Find the mean of three readings: 2.1 s, 2.3 s and 2.2 s.
+  means: Ā = (A₁ + A₂ + A₃) ÷ 3
+the smallest division is 1 mm|phr|độ chia nhỏ nhất là 1 mm|Half of it is the instrument error.|ðə ˈsmɔːlɪst dɪˈvɪʒn ɪz wʌn ˈmɪlɪmiːtə
+  id: smallest-division-is
+  vi: Một nửa độ chia nhỏ nhất là sai số dụng cụ.
+  ex: The smallest division is 1 mm, so write the length as (43.5 ± 0.5) mm.
+  means: ΔA_dc = ½ × 1 mm = 0.5 mm
+  pic: d02.smallest-division
+at right angles|prep phr|vuông góc với nhau|The two directions make 90°.|ət ˈraɪt ˈæŋɡlz
+  id: at-right-angles
+  vi: Hai hướng hợp với nhau một góc 90°.
+  ex: Two displacements of 3 m and 4 m at right angles give a resultant of 5 m.
+  means: θ = 90°: R = √(a² + b²)
+the magnitude of|n phr|độ lớn của|Give only the size, a positive number with a unit, without the direction.|ðə ˈmæɡnɪtjuːd əv
+  id: the-magnitude-of
+  vi: Chỉ cho độ lớn, một số dương kèm đơn vị, không kèm hướng.
+  ex: Find the magnitude of the resultant displacement.
+  means: give |R| only, no direction
+in the same direction|prep phr|cùng chiều|The vectors point the same way along one line.|ɪn ðə ˈseɪm dəˈrekʃn
+  id: in-the-same-direction
+  vi: Các vectơ cùng phương, cùng chiều.
+  ex: Two forces of 3 N and 4 N in the same direction give 7 N.
+  means: add the sizes: R = a + b
+in opposite directions|prep phr|ngược chiều|The vectors point opposite ways along one line.|ɪn ˈɒpəzɪt dəˈrekʃnz
+  id: in-opposite-directions
+  vi: Các vectơ cùng phương, ngược chiều.
+  ex: Two forces of 3 N and 4 N in opposite directions give 1 N.
+  means: subtract the sizes: R = |a − b|, in the direction of the larger

@@ -14,7 +14,8 @@ export const demo = {
     { id: 'lowest-point', en: 'lowest point (reference level)' },
     { id: 'velocity', en: 'velocity' },
     { id: 'ke-bar', en: 'kinetic energy' },
-    { id: 'pe-bar', en: 'gravitational potential energy' }
+    { id: 'pe-bar', en: 'gravitational potential energy' },
+    { id: 'equilibrium-position', en: 'equilibrium position (the string hangs straight down)' }
   ],
   mount(st) {
     const s = Object.assign({ a0: 40, m: 0.5, air: false }, st.setup);
@@ -37,7 +38,7 @@ export const demo = {
       const rg = part(el(fg, 'g'), 'release-angle');
       line(rg, PIV[0], PIV[1], rx, ry, C.ax, { dash: '4 4', w: 1 });
       circle(rg, rx, ry, 10, { stroke: C.m, w: 1, fill: 'none' });
-      line(fg, PIV[0], PIV[1], lx, ly + 14, C.ax, { dash: '2 4', w: 1, opacity: 0.6 });
+      line(part(el(fg, 'g'), 'equilibrium-position'), PIV[0], PIV[1], lx, ly + 14, C.ax, { dash: '2 4', w: 1.2, opacity: 0.7 });
       const arc = [];
       for (let i = 0; i <= 14; i++) { const t = a0 * i / 14; arc.push([PIV[0] + 34 * Math.sin(t), PIV[1] + 34 * Math.cos(t)]); }
       path(rg, arc, C.ax, { w: 1.5 });

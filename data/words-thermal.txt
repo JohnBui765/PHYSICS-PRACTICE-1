@@ -1,0 +1,370 @@
+# 5. Thermal physics · Vật lí nhiệt
+## Key terms
+molecule|n|phân tử|A tiny particle of a substance, made of atoms joined together.|ˈmɒlɪkjuːl
+  id: molecule
+  vi: Hạt rất nhỏ cấu tạo nên chất, gồm các nguyên tử liên kết với nhau.
+  ex: Each brown dot is one molecule; in the solid they vibrate about fixed places.
+  family: molecule (noun) · molecular (adjective)
+  us: ˈmɑːlɪkjuːl
+  pic: d13.particle
+solid|n|chất rắn|A state of matter with a fixed shape and volume; its particles vibrate about fixed places.|ˈsɒlɪd
+  id: solid-state
+  vi: Thể của chất có hình dạng và thể tích riêng; các phân tử dao động quanh vị trí cân bằng cố định.
+  ex: In the solid, the particles sit in neat rows and only vibrate.
+  family: solid (noun, adjective) · solidify (verb)
+  us: ˈsɑːlɪd
+  pic: d13.solid
+liquid|n|chất lỏng|A state of matter with a fixed volume but no fixed shape; its particles are close but move past each other.|ˈlɪkwɪd
+  id: liquid-state
+  vi: Thể của chất có thể tích riêng nhưng không có hình dạng riêng; các phân tử ở gần nhau nhưng có thể di chuyển.
+  ex: In the liquid, the particles stay close together but slide past each other.
+  family: liquid (noun, adjective) · liquefy (verb)
+  pic: d13.liquid
+gas|n|chất khí|A state of matter that fills its container; its particles are far apart and move fast and randomly.|ɡæs
+  id: gas-state
+  vi: Thể của chất chiếm toàn bộ bình chứa; các phân tử ở xa nhau, chuyển động hỗn loạn và nhanh.
+  ex: In the gas, the particles are far apart and fly about quickly.
+  family: gas (noun) · gases (plural) · gaseous (adjective)
+  note: The plural is gases. In British English gas is never short for petrol (US gas = xăng).
+  pic: d13.gas
+distance between particles|n phr|khoảng cách giữa các phân tử|How far apart the particles are: very small in solids and liquids, large in gases.|ˈdɪstəns bɪˈtwiːn ˈpɑːtɪklz
+  id: particle-spacing
+  vi: Độ xa giữa các phân tử: rất nhỏ ở chất rắn và chất lỏng, lớn ở chất khí.
+  ex: The short blue bar shows the distance between particles in the solid: very small.
+  us: ˈdɪstəns bɪˈtwiːn ˈpɑːrtɪklz
+  pic: d13.spacing
+temperature|n|nhiệt độ|How hot or cold something is; it shows how fast its particles move on average.|ˈtemprətʃə
+  id: temperature
+  vi: Đại lượng cho biết mức độ nóng, lạnh của vật; nó thể hiện mức độ chuyển động nhanh hay chậm của các phân tử.
+  ex: The red column shows the temperature: the higher it is, the faster the particles move.
+  us: ˈtemprətʃər
+  note: Temperature is how hot; heat is energy that flows. Not "the heat is 30 degrees".
+  sym: T
+  unit: K
+  pic: d13.thermometer
+thermometer|n|nhiệt kế|An instrument for measuring temperature.|θəˈmɒmɪtə
+  id: thermometer
+  vi: Dụng cụ dùng để đo nhiệt độ.
+  ex: The thermometer lies under the boxes; its red column grows as the particles speed up.
+  family: thermo- (heat) · -meter (measure)
+  us: θərˈmɑːmɪtər
+  pic: d13.thermometer
+Celsius scale|n phr|thang nhiệt độ Celsius|A temperature scale on which ice melts at 0 °C and water boils at 100 °C (at normal pressure).|ˈselsiəs skeɪl
+  id: celsius-scale
+  vi: Thang nhiệt độ lấy nhiệt độ nóng chảy của nước đá là 0 °C và nhiệt độ sôi của nước là 100 °C (ở áp suất tiêu chuẩn).
+  ex: Below the thermometer is the Celsius scale: 0 °C sits exactly under 273 K.
+  note: Celsius always has a capital C: "twenty degrees Celsius".
+  sym: t
+  unit: °C
+  pic: d13.celsius-scale
+Kelvin scale|n phr|thang nhiệt độ Kelvin|The absolute temperature scale, starting at absolute zero: T (K) = t (°C) + 273.|ˈkelvɪn skeɪl
+  id: kelvin-scale
+  vi: Thang nhiệt độ tuyệt đối, bắt đầu từ độ không tuyệt đối: T (K) = t (°C) + 273.
+  ex: Above the thermometer is the Kelvin scale; each mark is 273 more than the Celsius mark below.
+  note: The scale has a capital K, the unit a small k: 300 K is "three hundred kelvin", never "degrees kelvin".
+  sym: T
+  unit: K
+  pic: d13.kelvin-scale
+absolute zero|n phr|độ không tuyệt đối|The lowest possible temperature: 0 K, about −273 °C.|ˌæbsəluːt ˈzɪərəʊ
+  id: absolute-zero
+  vi: Nhiệt độ thấp nhất có thể có: 0 K, khoảng −273 °C.
+  ex: Follow the V–T line back and it meets the axis at absolute zero, 0 K.
+  us: ˌæbsəluːt ˈzɪroʊ
+  pic: d17.absolute-zero
+internal energy|n phr|nội năng|The total kinetic and potential energy of all the particles in an object.|ɪnˌtɜːnl ˈenədʒi
+  id: internal-energy
+  vi: Tổng động năng và thế năng của các phân tử cấu tạo nên vật.
+  ex: The green bar shows the internal energy: the kinetic plus potential energy of all the particles.
+  us: ɪnˌtɜːrnl ˈenərdʒi
+  sym: U
+  unit: J
+  pic: d13.internal-energy
+heat (quantity of heat)|n|nhiệt lượng|The energy that passes from a hotter object to a colder one because of the difference in temperature.|hiːt
+  id: heat-q
+  vi: Phần năng lượng mà vật nhận thêm hay mất bớt trong quá trình truyền nhiệt.
+  ex: Heat Q flows up from the hot plate into the gas, so Q > 0.
+  family: heat (noun, verb) · heater (noun) · heating (noun)
+  note: As a noun, heat is uncountable: "a lot of heat", never "heats".
+  sym: Q
+  unit: J
+  pic: d16.heat
+change in internal energy|n phr|độ biến thiên nội năng|How much the internal energy goes up (ΔU > 0) or down (ΔU < 0).|tʃeɪndʒ ɪn ɪnˌtɜːnl ˈenədʒi
+  id: change-in-internal-energy
+  vi: Lượng nội năng tăng thêm (ΔU > 0) hoặc giảm đi (ΔU < 0).
+  ex: The bar on the right shows the change in internal energy, ΔU = A + Q.
+  us: tʃeɪndʒ ɪn ɪnˌtɜːrnl ˈenərdʒi
+  sym: ΔU
+  unit: J
+  pic: d16.delta-u
+heat transfer|n phr|truyền nhiệt|The passing of energy from a hotter object to a colder one, with no work done.|ˈhiːt ˌtrænsfɜː
+  id: heat-transfer
+  vi: Quá trình truyền năng lượng từ vật nóng hơn sang vật lạnh hơn mà không thực hiện công.
+  ex: The arrow shows heat transfer from the hot water to the cold water.
+  us: ˈhiːt ˌtrænsfɜːr
+  pic: d15.heat-flow
+thermal equilibrium|n phr|cân bằng nhiệt|The state reached when objects in contact have the same temperature, so no more heat flows between them.|ˌθɜːml ˌiːkwɪˈlɪbriəm
+  id: thermal-equilibrium
+  vi: Trạng thái các vật tiếp xúc có cùng nhiệt độ, nên không còn truyền nhiệt cho nhau.
+  ex: The mark on the thermometer shows the temperature at thermal equilibrium.
+  us: ˌθɜːrml ˌiːkwɪˈlɪbriəm
+  pic: d15.final-temp
+specific heat capacity|n phr|nhiệt dung riêng|The heat needed to raise the temperature of 1 kg of a substance by 1 K.|spəˌsɪfɪk ˈhiːt kəˌpæsəti
+  id: specific-heat-capacity
+  vi: Nhiệt lượng cần truyền cho 1 kg chất đó để nhiệt độ tăng thêm 1 K (1 °C).
+  ex: Water has a high specific heat capacity, so this sloping part of the curve takes a long time.
+  note: A specific heat capacity is high or low, not big or small.
+  sym: c
+  unit: J/(kg·K)
+  pic: d14.water-warming
+specific latent heat of fusion|n phr|nhiệt nóng chảy riêng|The heat needed to melt 1 kg of a solid at its melting point, with no change in temperature.|spəˌsɪfɪk ˌleɪtnt hiːt əv ˈfjuːʒn
+  id: latent-heat-fusion
+  vi: Nhiệt lượng cần truyền cho 1 kg chất rắn để nó nóng chảy hoàn toàn ở nhiệt độ nóng chảy.
+  ex: On this flat part the ice melts; the heat needed is m times the specific latent heat of fusion.
+  note: Fusion here means melting (nóng chảy), not nuclear fusion.
+  sym: λ
+  unit: J/kg
+  pic: d14.melting
+specific latent heat of vaporisation|n phr|nhiệt hoá hơi riêng|The heat needed to turn 1 kg of a liquid into vapour at its boiling point, with no change in temperature.|spəˌsɪfɪk ˌleɪtnt hiːt əv ˌveɪpəraɪˈzeɪʃn
+  id: latent-heat-vaporisation
+  vi: Nhiệt lượng cần truyền cho 1 kg chất lỏng để nó hoá hơi hoàn toàn ở nhiệt độ sôi.
+  ex: Boiling, the long flat part, needs m times the specific latent heat of vaporisation.
+  us: spəˌsɪfɪk ˌleɪtnt hiːt əv ˌveɪpərəˈzeɪʃn
+  note: US and Oxford spelling: vaporization; vapour is vapor in the US.
+  also: specific latent heat of vaporization
+  sym: L
+  unit: J/kg
+  pic: d14.boiling
+melting point|n phr|nhiệt độ nóng chảy|The temperature at which a solid melts; for ice it is 0 °C.|ˈmeltɪŋ pɔɪnt
+  id: melting-point
+  vi: Nhiệt độ tại đó chất rắn nóng chảy; của nước đá là 0 °C.
+  ex: The lower dashed line marks the melting point of ice, 0 °C.
+  pic: d14.melting-point
+boiling point|n phr|nhiệt độ sôi|The temperature at which a liquid boils; for water at normal pressure it is 100 °C.|ˈbɔɪlɪŋ pɔɪnt
+  id: boiling-point
+  vi: Nhiệt độ tại đó chất lỏng sôi; của nước ở áp suất tiêu chuẩn là 100 °C.
+  ex: The upper dashed line marks the boiling point of water, 100 °C at normal pressure.
+  pic: d14.boiling-point
+heater|n|thiết bị đun nóng (bếp điện)|A device that turns electrical energy into heat; its power P is the heat it gives out each second.|ˈhiːtə
+  id: heater
+  vi: Thiết bị biến điện năng thành nhiệt; công suất P là nhiệt lượng nó toả ra trong mỗi giây.
+  ex: The heater under the beaker supplies heat at a steady rate: Q = P t.
+  us: ˈhiːtər
+  pic: d14.heater
+calorimeter|n|nhiệt lượng kế|An insulated container for measuring the heat exchanged, for example when hot and cold water mix.|ˌkæləˈrɪmɪtə
+  id: calorimeter
+  vi: Bình cách nhiệt dùng để đo nhiệt lượng trao đổi, ví dụ khi trộn nước nóng với nước lạnh.
+  ex: Mixing in a calorimeter means that almost no heat escapes to the room.
+  us: ˌkæləˈrɪmɪtər
+  pic: d15.insulation
+thermal insulator|n phr|vật cách nhiệt|A material that lets heat through only very slowly, such as foam, wool or air.|ˌθɜːml ˈɪnsjuleɪtə
+  id: thermal-insulator
+  vi: Vật liệu dẫn nhiệt rất kém, như xốp, len, không khí.
+  ex: The grey jacket is a thermal insulator, so no heat is lost to the surroundings.
+  family: insulate (verb) · insulation (noun) · insulator (noun) · insulated (adjective)
+  us: ˌθɜːrml ˈɪnsəleɪtər
+  pic: d15.insulation
+steam|n|hơi nước|Water as a gas; at normal pressure it is at 100 °C or above.|stiːm
+  id: steam
+  vi: Nước ở thể khí; ở áp suất tiêu chuẩn có nhiệt độ từ 100 °C trở lên.
+  ex: The last sloping part shows steam warming up above 100 °C.
+  note: Steam itself is invisible; the white cloud above a kettle is tiny drops of water that have condensed.
+  pic: d14.steam-warming
+change of state|n phr|sự chuyển thể|A change between solid, liquid and gas, such as melting or boiling; the temperature stays the same while it happens.|ˌtʃeɪndʒ əv ˈsteɪt
+  id: change-of-state
+  vi: Sự chuyển giữa các thể rắn, lỏng, khí (như nóng chảy, sôi); trong khi chuyển thể, nhiệt độ không đổi.
+  ex: The flat part at 0 °C is a change of state: ice turning into water.
+  pic: d14.melting
+mixture|n|hỗn hợp|What you get when substances are put together, such as hot and cold water.|ˈmɪkstʃə
+  id: mixture
+  vi: Các chất được trộn lẫn với nhau, ví dụ nước nóng và nước lạnh.
+  ex: The mixture in the lower beaker ends warmer than the cold water but cooler than the hot.
+  family: mix (verb) · mixture (noun) · mixing (noun)
+  us: ˈmɪkstʃər
+  pic: d15.mixture
+degree Celsius|n phr|độ C (độ Celsius)|The unit of the Celsius scale, symbol °C; a change of 1 °C is the same as a change of 1 K.|dɪˌɡriː ˈselsiəs
+  id: degree-celsius
+  vi: Đơn vị của thang nhiệt độ Celsius, kí hiệu °C; độ biến thiên 1 °C bằng độ biến thiên 1 K.
+  ex: The marks below the thermometer are in degrees Celsius: 0 °C and 200 °C.
+  note: Plural: twenty degrees Celsius. °C already means "degrees Celsius", so don't add "degrees".
+  unit: °C
+  pic: d13.celsius-scale
+kelvin|n|kenvin|The SI unit of temperature, symbol K; 0 K is absolute zero.|ˈkelvɪn
+  id: kelvin-unit
+  vi: Đơn vị nhiệt độ trong hệ SI, kí hiệu K; 0 K là độ không tuyệt đối.
+  ex: The marks above the thermometer are in kelvin: 273 K and 473 K.
+  note: Say "three hundred kelvin", never "degrees kelvin", and write 300 K with no ° sign.
+  unit: K
+  pic: d13.kelvin-scale
+kinetic model of matter|n phr|mô hình động học phân tử|The idea that matter is made of tiny particles that are always moving and pull or push on each other.|kɪˌnetɪk ˌmɒdl əv ˈmætə
+  id: kinetic-model
+  vi: Mô hình cho rằng vật chất được cấu tạo từ các phân tử chuyển động không ngừng, giữa chúng có lực hút và lực đẩy.
+  ex: The kinetic model of matter explains solids, liquids and gases with moving particles.
+  us: kɪˌnetɪk ˌmɑːdl əv ˈmætər
+  pic: d13.particle
+## Verbs
+heat|v|đun nóng, làm nóng|To make something hotter by giving it energy.|hiːt
+  id: heat-th
+  vi: Làm cho vật nóng lên bằng cách truyền năng lượng cho nó.
+  ex: The heater heats the ice from −20 °C until it becomes steam.
+  family: heat (verb, noun) · heated (adjective) · heating (noun)
+  pic: d14.heater
+cool|v|làm nguội, nguội đi|To become colder, or to make something colder.|kuːl
+  id: cool-th
+  vi: Trở nên lạnh hơn, hoặc làm cho vật lạnh đi.
+  ex: The hot water cools from 80 °C as it gives heat to the cold water.
+  family: cool (verb, adjective) · cooling (noun)
+  pic: d15.hot-beaker
+take in|v phr|thu vào, nhận (nhiệt)|To receive energy, such as heat, from something else.|ˌteɪk ˈɪn
+  id: take-in-heat
+  vi: Nhận năng lượng (nhiệt lượng) từ vật khác.
+  ex: The cold water takes in heat until it reaches the final temperature.
+  note: Also: absorb (formal), gain. Opposite: give out.
+  pic: d15.cold-beaker
+give out|v phr|toả ra (nhiệt)|To send energy, such as heat, out to something else.|ˌɡɪv ˈaʊt
+  id: give-out-heat
+  vi: Truyền năng lượng (nhiệt lượng) ra cho vật khác.
+  ex: The hot water gives out heat, so its temperature falls.
+  note: Also: release, lose. Opposite: take in.
+  pic: d15.hot-beaker
+melt|v|nóng chảy|To change from solid to liquid.|melt
+  id: melt-th
+  vi: Chuyển từ thể rắn sang thể lỏng.
+  ex: On the first flat part, the ice melts at 0 °C.
+  family: melt (verb) · melting (noun) · molten (adjective, for metal and rock)
+  pic: d14.melting
+freeze|v|đông đặc|To change from liquid to solid.|friːz
+  id: freeze-th
+  vi: Chuyển từ thể lỏng sang thể rắn.
+  ex: Water freezes at 0 °C, the same temperature at which ice melts.
+  family: freeze – froze – frozen · freezing point (noun)
+  note: Formal: solidify (đông đặc).
+boil|v|sôi|To change from liquid to gas with bubbles of vapour forming all through the liquid, at the boiling point.|bɔɪl
+  id: boil-th
+  vi: Chuyển từ thể lỏng sang thể khí, có bọt hơi hình thành trong lòng chất lỏng, ở nhiệt độ sôi.
+  ex: On the long flat part, the water boils at 100 °C.
+  family: boil (verb) · boiling (noun, adjective) · boiler (noun)
+  pic: d14.boiling
+evaporate|v|bay hơi|To change slowly from liquid to gas at the surface, at any temperature.|ɪˈvæpəreɪt
+  id: evaporate-th
+  vi: Chuyển dần từ thể lỏng sang thể khí ở mặt thoáng, xảy ra ở mọi nhiệt độ.
+  ex: A puddle evaporates on a sunny day without ever boiling.
+  family: evaporate (verb) · evaporation (noun)
+  note: Boiling happens all through the liquid at one temperature; evaporation only at the surface, at any temperature.
+condense|v|ngưng tụ|To change from gas to liquid.|kənˈdens
+  id: condense-th
+  vi: Chuyển từ thể khí sang thể lỏng.
+  ex: Steam condenses into drops of water on a cold window.
+  family: condense (verb) · condensation (noun)
+vibrate|v|dao động|To move quickly to and fro about one place.|vaɪˈbreɪt
+  id: vibrate-th
+  vi: Chuyển động qua lại rất nhanh quanh một vị trí.
+  ex: In the solid, each particle vibrates about a fixed place.
+  family: vibrate (verb) · vibration (noun)
+  us: ˈvaɪbreɪt
+  pic: d13.solid
+mix|v|trộn|To put substances together so that they combine.|mɪks
+  id: mix-th
+  vi: Cho các chất vào với nhau để chúng hoà lẫn.
+  ex: When hot and cold water mix, they end at one common temperature.
+  family: mix (verb) · mixture (noun) · mixer (noun)
+  pic: d15.mixture
+supply|v|cung cấp|To give something that is needed, such as heat.|səˈplaɪ
+  id: supply-heat
+  vi: Đưa đến cho vật thứ nó cần, ví dụ nhiệt lượng.
+  ex: The box at the top shows how much heat has been supplied so far.
+  family: supply (verb, noun) · supplied (adjective)
+  note: "Heat is supplied to the water" = nước được cung cấp nhiệt lượng.
+  pic: d14.q-counter
+## Describing words
+thermal|adj|nhiệt|To do with heat or temperature.|ˈθɜːml
+  id: thermal-adj
+  vi: Liên quan đến nhiệt hoặc nhiệt độ.
+  ex: Thermal energy is the energy of particles moving at random.
+  family: thermal (adjective) · thermally (adverb) · thermo- (prefix)
+  us: ˈθɜːrml
+specific|adj|riêng|For one unit of mass: specific heat capacity is for one kilogram.|spəˈsɪfɪk
+  id: specific-adj
+  vi: Tính cho một đơn vị khối lượng: nhiệt dung riêng tính cho 1 kg chất.
+  ex: Specific here means "per kilogram", so c is the heat needed for 1 kg.
+  note: In everyday English specific means "particular" (cụ thể); in physics it means "per unit mass" (riêng).
+latent|adj|ẩn|Hidden: latent heat changes the state without changing the temperature.|ˈleɪtnt
+  id: latent-adj
+  vi: Ẩn, không thể hiện ra: nhiệt "ẩn" làm chất chuyển thể mà không làm thay đổi nhiệt độ.
+  ex: Latent heat goes into melting the ice, so the thermometer reading does not change.
+  pic: d14.melting
+insulated|adj|được cách nhiệt|Wrapped in a material that stops heat getting in or out.|ˈɪnsjuleɪtɪd
+  id: insulated-adj
+  vi: Được bọc bằng vật liệu ngăn nhiệt truyền vào hoặc ra.
+  ex: The mixing beaker is insulated, so all the heat stays inside.
+  us: ˈɪnsəleɪtɪd
+  pic: d15.insulation
+absolute|adj|tuyệt đối|Measured from absolute zero, the true zero of temperature.|ˈæbsəluːt
+  id: absolute-adj
+  vi: Được tính từ độ không tuyệt đối, điểm 0 thực sự của nhiệt độ.
+  ex: Absolute temperature is measured in kelvin, starting from 0 K.
+random|adj|hỗn loạn, ngẫu nhiên|With no pattern: each particle moves its own way and keeps changing direction.|ˈrændəm
+  id: random-adj
+  vi: Không theo quy luật nào: mỗi hạt chuyển động theo hướng riêng và liên tục đổi hướng.
+  ex: The gas particles move in random directions, bouncing off the walls.
+  family: random (adjective) · randomly (adverb)
+  pic: d13.gas
+## Problem phrases
+thermally insulated|adj phr|được cách nhiệt|Wrapped so that no heat passes between it and the surroundings.|ˌθɜːməli ˈɪnsjuleɪtɪd
+  id: thermally-insulated
+  vi: Được bọc kín để không có nhiệt truyền giữa vật và môi trường.
+  ex: The water is kept in a thermally insulated flask.
+  us: ˌθɜːrməli ˈɪnsəleɪtɪd
+  means: no heat in or out: Q = 0 with the surroundings
+  pic: d15.insulation
+no heat is lost to the surroundings|phr|bỏ qua sự truyền nhiệt ra môi trường|All the heat stays among the objects in the problem.|ˌnəʊ ˈhiːt ɪz ˈlɒst tə ðə səˈraʊndɪŋz
+  id: no-heat-lost
+  vi: Toàn bộ nhiệt lượng chỉ trao đổi giữa các vật trong bài.
+  ex: Assume that no heat is lost to the surroundings and find the final temperature.
+  us: ˌnoʊ ˈhiːt ɪz ˈlɔːst tə ðə səˈraʊndɪŋz
+  means: heat given out = heat taken in (Q toả = Q thu)
+at room temperature|prep phr|ở nhiệt độ phòng|At the normal temperature of a room.|ət ˈruːm ˌtemprətʃə
+  id: at-room-temperature
+  vi: Ở nhiệt độ bình thường của căn phòng.
+  ex: A copper block at room temperature is dropped into boiling water.
+  us: ət ˈruːm ˌtemprətʃər
+  means: about 20–25 °C (use the value the problem gives)
+brought to the boil|v phr|được đun sôi|Heated until it starts to boil.|ˌbrɔːt tə ðə ˈbɔɪl
+  id: brought-to-the-boil
+  vi: Được đun nóng cho đến khi bắt đầu sôi.
+  ex: Two litres of water at 25 °C are brought to the boil in a kettle.
+  note: US: brought to a boil.
+  means: heated up to the boiling point: t₂ = 100 °C for water at normal pressure; none of it has boiled away
+just melts|v phr|vừa tan hết|All the solid melts, but the liquid does not warm up.|ˌdʒʌst ˈmelts
+  id: just-melts
+  vi: Toàn bộ chất rắn nóng chảy hết nhưng chất lỏng chưa nóng lên.
+  ex: Find the heat needed so that the ice just melts.
+  means: the whole mass melts and ends at the melting point (0 °C for ice): Q = mλ, nothing more
+the final temperature|n phr|nhiệt độ cuối (nhiệt độ cân bằng)|The temperature that everything reaches at the end.|ðə ˌfaɪnl ˈtemprətʃə
+  id: the-final-temperature
+  vi: Nhiệt độ chung mà các vật đạt được khi kết thúc quá trình.
+  ex: The final temperature of the mixture is 44 °C.
+  us: ðə ˌfaɪnl ˈtemprətʃər
+  means: the common temperature t after mixing (thermal equilibrium)
+  pic: d15.final-temp
+boils away completely|v phr|hoá hơi hoàn toàn|All the liquid turns into vapour.|ˌbɔɪlz əˌweɪ kəmˈpliːtli
+  id: boils-away-completely
+  vi: Toàn bộ chất lỏng chuyển thành hơi.
+  ex: How much heat is needed before the water boils away completely?
+  means: Q = mL for the whole mass, at the boiling point
+ice at its melting point|n phr|nước đá ở nhiệt độ nóng chảy|Ice that is already at 0 °C.|ˌaɪs ət ɪts ˈmeltɪŋ pɔɪnt
+  id: ice-at-melting-point
+  vi: Nước đá đang ở đúng 0 °C.
+  ex: 200 g of ice at its melting point is put into a glass of warm water.
+  means: no warming first: only Q = mλ to melt it
+neglect the heat taken in by the container|v phr|bỏ qua nhiệt lượng bình chứa thu vào|Treat the container as if it takes in no heat.|nɪˌɡlekt ðə ˈhiːt ˌteɪkən ˈɪn baɪ ðə kənˈteɪnə
+  id: neglect-container-heat
+  vi: Coi như bình chứa không thu nhiệt.
+  ex: Neglect the heat taken in by the container and the thermometer.
+  us: nɪˌɡlekt ðə ˈhiːt ˌteɪkən ˈɪn baɪ ðə kənˈteɪnər
+  means: only the water and the object exchange heat: leave the container out of Q toả = Q thu
+a rise in temperature|n phr|độ tăng nhiệt độ|How much hotter something gets.|ə ˈraɪz ɪn ˈtemprətʃə
+  id: rise-in-temperature
+  vi: Lượng nhiệt độ tăng thêm của vật.
+  ex: A rise in temperature of 15 °C takes 63 000 J for 1 kg of water.
+  us: ə ˈraɪz ɪn ˈtemprətʃər
+  means: ΔT = t₂ − t₁, a change (the same number in K and in °C), not the final temperature

@@ -1,273 +1,988 @@
 {
-  "id": "energy", "name": "Energy, work and power", "vi": "Năng lượng, công, công suất", "tint": 3,
-  "idea": "A force that moves something does work and transfers energy; energy changes form but its total never changes.",
-  "lessons": [
-    { "id": "work-done-lesson", "name": "Work", "vi": "Công cơ học",
-      "demo": "d11", "setup": { "F": 30, "a": 30, "v": 1 },
-      "idea": "A force does work when it moves an object. Only the part of the force along the motion counts: A = F s cos α.",
-      "points": ["Find the angle α between the force and the displacement.", "Work is the area under the F–s graph.", "α < 90°: A > 0; α = 90°: A = 0; α > 90°: A < 0 (work against the motion)."],
-      "try": "Press Play, then set α to 90° and watch the shaded area: no work is done.",
-      "terms": ["work-done", "joule", "force-component", "fs-graph", "resistive-work"], "formulas": ["work-formula"], "rules": ["work-sign"] },
-    { "id": "power-lesson", "name": "Power", "vi": "Công suất",
-      "demo": "d11", "setup": { "F": 30, "a": 0, "v": 2 },
-      "idea": "Power tells you how fast work is done: P = A ÷ t. Doing the same work in less time needs more power.",
-      "points": ["Power is work done per second; 1 W = 1 J/s.", "For a steady speed along the force, P = F v.", "1 kW = 1000 W."],
-      "try": "Keep F and α the same and double the speed: the work for 10 m is the same, but the power doubles.",
-      "terms": ["power", "watt"], "formulas": ["power-formula", "power-force-speed"], "rules": [] },
-    { "id": "kinetic-potential-lesson", "name": "Kinetic and potential energy", "vi": "Động năng và thế năng",
-      "demo": "d10", "setup": { "m": 1, "h0": 3.6, "friction": false },
-      "idea": "A moving object has kinetic energy, Wđ = ½mv². An object above the reference level has gravitational potential energy, Wt = mgh.",
-      "points": ["Wđ depends on the speed squared: double v and Wđ is four times bigger.", "Wt depends on the height above the reference level (h = 0).", "Choose the reference level first; Wt can be negative below it."],
-      "try": "Press Play and watch the Wđ and Wt bars swap as the ball goes down and up.",
-      "terms": ["kinetic-energy", "gravitational-potential-energy", "reference-level", "height-h"], "formulas": ["kinetic-energy-formula", "potential-energy-formula"], "rules": [] },
-    { "id": "mech-energy-lesson", "name": "Conservation of mechanical energy", "vi": "Bảo toàn cơ năng",
-      "demo": "d12", "setup": { "a0": 40, "air": false },
-      "idea": "Mechanical energy is Wđ + Wt. When only gravity does work, it stays the same: what one bar loses, the other gains.",
-      "points": ["At the ends of the swing v = 0: all the energy is Wt.", "At the lowest point h = 0: all the energy is Wđ.", "From a height h, the speed at the bottom is v = √(2gh)."],
-      "try": "Press Play and compare the bars at the end of a swing and at the lowest point.",
-      "terms": ["mechanical-energy", "pendulum", "release-angle"], "formulas": ["mechanical-energy-formula", "speed-from-height"], "rules": ["mech-energy-conservation"] },
-    { "id": "efficiency-lesson", "name": "Friction and efficiency", "vi": "Hiệu suất",
-      "demo": "d10", "setup": { "m": 1, "h0": 4, "friction": true },
-      "idea": "Friction turns part of the mechanical energy into thermal energy. The total energy is still the same, but less is useful.",
-      "points": ["The total energy bar never changes.", "Efficiency H = useful energy ÷ total energy × 100%.", "H is always less than 100% in real machines."],
-      "try": "Turn friction on, press Play and watch the thermal bar Q grow while the total stays the same.",
-      "terms": ["thermal-energy", "total-energy", "efficiency"], "formulas": ["efficiency-formula"], "rules": ["energy-conservation"] }
-  ],
-  "terms": [
-    { "id": "work-done", "en": "work", "pos": "n", "ipa": "/wɜːk/",
-      "def": "The energy transferred when a force moves an object: A = F s cos α.",
-      "vi": "công", "viDef": "Đại lượng đo phần năng lượng được truyền khi lực làm vật dịch chuyển: A = F.s.cos α.",
-      "symbol": "A", "unit": "J", "demo": "d11", "part": "area-work" },
-    { "id": "joule", "en": "joule", "pos": "n", "ipa": "/dʒuːl/",
-      "def": "The SI unit of work and energy: 1 J is the work done by a force of 1 N moving an object 1 m along the force.",
-      "vi": "jun", "viDef": "Đơn vị của công và năng lượng trong hệ SI: 1 J là công của lực 1 N làm vật dịch chuyển 1 m theo hướng của lực." },
-    { "id": "force-component", "en": "component of a force", "pos": "n phr", "ipa": "/kəmˈpəʊnənt əv ə fɔːs/",
-      "def": "The part of a force in one direction; along the motion it is F cos α.",
-      "vi": "thành phần của lực", "viDef": "Phần của lực theo một phương; theo phương chuyển động, thành phần đó là F.cos α.",
-      "demo": "d11", "part": "force-component" },
-    { "id": "fs-graph", "en": "force–displacement graph", "pos": "n phr", "ipa": "/ˈfɔːs dɪsˈpleɪsmənt ɡrɑːf/",
-      "def": "A graph of force against displacement; the area under it is the work done.",
-      "vi": "đồ thị lực – độ dịch chuyển", "viDef": "Đồ thị biểu diễn lực theo độ dịch chuyển; diện tích dưới đồ thị bằng công của lực.",
-      "demo": "d11", "part": "fs-graph" },
-    { "id": "resistive-work", "en": "resistive work", "pos": "n phr", "ipa": "/rɪˈzɪstɪv wɜːk/",
-      "def": "Negative work, done by a force that acts against the motion (90° < α ≤ 180°), such as friction.",
-      "vi": "công cản", "viDef": "Công âm, do lực có thành phần ngược chiều chuyển động sinh ra (90° < α ≤ 180°), ví dụ lực ma sát.",
-      "symbol": "A", "unit": "J" },
-    { "id": "power", "en": "power", "pos": "n", "ipa": "/ˈpaʊə/",
-      "def": "The rate of doing work: the work done per unit time, P = A ÷ t.",
-      "vi": "công suất", "viDef": "Đại lượng đặc trưng cho tốc độ thực hiện công, bằng công thực hiện trong một đơn vị thời gian: P = A/t.",
-      "symbol": "P", "unit": "W" },
-    { "id": "watt", "en": "watt", "pos": "n", "ipa": "/wɒt/",
-      "def": "The SI unit of power: 1 W = 1 J/s.",
-      "vi": "oát", "viDef": "Đơn vị của công suất trong hệ SI: 1 W = 1 J/s." },
-    { "id": "kinetic-energy", "en": "kinetic energy", "pos": "n phr", "ipa": "/kɪˌnetɪk ˈenədʒi/",
-      "def": "The energy an object has because it is moving: Wđ = ½mv².",
-      "vi": "động năng", "viDef": "Năng lượng mà vật có được do chuyển động: Wđ = ½mv².",
-      "symbol": "Wđ", "unit": "J", "demo": "d10", "part": "ke-bar" },
-    { "id": "gravitational-potential-energy", "en": "gravitational potential energy", "pos": "n phr", "ipa": "/ˌɡrævɪˌteɪʃənl pəˌtenʃl ˈenədʒi/",
-      "def": "The energy an object has because of its height above the reference level: Wt = mgh.",
-      "vi": "thế năng trọng trường", "viDef": "Năng lượng mà vật có được do vị trí của vật so với mốc thế năng: Wt = mgh.",
-      "symbol": "Wt", "unit": "J", "demo": "d10", "part": "pe-bar" },
-    { "id": "reference-level", "en": "reference level", "pos": "n phr", "ipa": "/ˈrefrəns ˌlevl/",
-      "def": "The height chosen as zero for potential energy (h = 0).",
-      "vi": "mốc thế năng", "viDef": "Vị trí được chọn làm gốc, tại đó thế năng bằng 0 (h = 0).",
-      "demo": "d12", "part": "lowest-point" },
-    { "id": "height-h", "en": "height", "pos": "n", "ipa": "/haɪt/",
-      "def": "How far an object is above the reference level.",
-      "vi": "độ cao", "viDef": "Khoảng cách từ vật đến mốc thế năng theo phương thẳng đứng.",
-      "symbol": "h", "unit": "m", "demo": "d10", "part": "height" },
-    { "id": "mechanical-energy", "en": "mechanical energy", "pos": "n phr", "ipa": "/mɪˌkænɪkl ˈenədʒi/",
-      "def": "The sum of the kinetic and potential energy of an object: W = Wđ + Wt.",
-      "vi": "cơ năng", "viDef": "Tổng động năng và thế năng của vật: W = Wđ + Wt.",
-      "symbol": "W", "unit": "J" },
-    { "id": "pendulum", "en": "simple pendulum", "pos": "n phr", "ipa": "/ˌsɪmpl ˈpendjələm/",
-      "def": "A small heavy object (the bob) hanging on a light string that swings to and fro.",
-      "vi": "con lắc đơn", "viDef": "Vật nhỏ, nặng treo vào đầu một sợi dây nhẹ, dao động qua lại quanh vị trí cân bằng.",
-      "demo": "d12", "part": "bob" },
-    { "id": "release-angle", "en": "release angle", "pos": "n phr", "ipa": "/rɪˈliːs ˌæŋɡl/",
-      "def": "The angle between the string and the vertical when the pendulum is let go; the largest angle of the swing.",
-      "vi": "góc lệch cực đại", "viDef": "Góc giữa dây treo và phương thẳng đứng khi thả con lắc; đó là góc lệch lớn nhất.",
-      "symbol": "α₀", "unit": "°", "demo": "d12", "part": "release-angle" },
-    { "id": "thermal-energy", "en": "thermal energy", "pos": "n phr", "ipa": "/ˌθɜːml ˈenədʒi/",
-      "def": "Energy of the random motion of particles; friction turns mechanical energy into thermal energy.",
-      "vi": "nhiệt năng", "viDef": "Năng lượng gắn với chuyển động hỗn loạn của các hạt; lực ma sát làm một phần cơ năng chuyển hoá thành nhiệt năng.",
-      "symbol": "Q", "unit": "J", "demo": "d10", "part": "thermal-bar" },
-    { "id": "total-energy", "en": "total energy", "pos": "n phr", "ipa": "/ˌtəʊtl ˈenədʒi/",
-      "def": "All the energy of a closed system added together; it never changes.",
-      "vi": "năng lượng toàn phần", "viDef": "Tổng tất cả các dạng năng lượng của một hệ kín; nó không thay đổi.",
-      "unit": "J", "demo": "d10", "part": "total" },
-    { "id": "efficiency", "en": "efficiency", "pos": "n", "ipa": "/ɪˈfɪʃnsi/",
-      "def": "The useful energy (or work) as a percentage of the total energy put in: H = A_useful ÷ A_total × 100%.",
-      "vi": "hiệu suất", "viDef": "Tỉ số giữa năng lượng (công) có ích và năng lượng toàn phần, tính theo phần trăm: H = A_ci/A_tp.100%.",
-      "symbol": "H", "unit": "%" }
-  ],
-  "formulas": [
-    { "id": "work-formula", "name": "Work done by a force", "vi": "Công của lực",
-      "show": "A = F s cos α", "lhs": "A", "rhs": "F*s*cos(a)",
-      "vars": {
-        "A": { "sym": "A", "en": "work", "vi": "công", "unit": "J", "range": [1, 50000] },
-        "F": { "sym": "F", "en": "force", "vi": "lực", "unit": "N", "range": [1, 500] },
-        "s": { "sym": "s", "en": "displacement", "vi": "độ dịch chuyển", "unit": "m", "range": [0.1, 100] },
-        "a": { "sym": "α", "en": "angle between force and displacement", "vi": "góc giữa lực và độ dịch chuyển", "unit": "°", "range": [0, 80] } },
-      "solve": { "F": "A/(s*cos(a))", "s": "A/(F*cos(a))", "a": "acos(A/(F*s))" },
-      "demo": "d11", "parts": ["force", "displacement", "angle", "area-work"] },
-    { "id": "power-formula", "name": "Power", "vi": "Công suất",
-      "show": "P = A ÷ t", "lhs": "P", "rhs": "A/t",
-      "vars": {
-        "P": { "sym": "P", "en": "power", "vi": "công suất", "unit": "W", "range": [1, 10000] },
-        "A": { "sym": "A", "en": "work", "vi": "công", "unit": "J", "range": [1, 100000] },
-        "t": { "sym": "t", "en": "time", "vi": "thời gian", "unit": "s", "range": [0.5, 600] } },
-      "solve": { "A": "P*t", "t": "A/P" } },
-    { "id": "power-force-speed", "name": "Power and speed", "vi": "Công suất và tốc độ",
-      "show": "P = F v", "lhs": "P", "rhs": "F*v",
-      "vars": {
-        "P": { "sym": "P", "en": "power", "vi": "công suất", "unit": "W", "range": [1, 100000] },
-        "F": { "sym": "F", "en": "force along the motion", "vi": "lực kéo cùng hướng chuyển động", "unit": "N", "range": [1, 5000] },
-        "v": { "sym": "v", "en": "speed", "vi": "tốc độ", "unit": "m/s", "range": [0.1, 40] } },
-      "solve": { "F": "P/v", "v": "P/F" } },
-    { "id": "kinetic-energy-formula", "name": "Kinetic energy", "vi": "Động năng",
-      "show": "Wđ = ½ m v²", "lhs": "Wd", "rhs": "0.5*m*v^2",
-      "vars": {
-        "Wd": { "sym": "Wđ", "en": "kinetic energy", "vi": "động năng", "unit": "J", "range": [0.1, 100000] },
-        "m": { "sym": "m", "en": "mass", "vi": "khối lượng", "unit": "kg", "range": [0.01, 2000] },
-        "v": { "sym": "v", "en": "speed", "vi": "tốc độ", "unit": "m/s", "range": [0.1, 50] } },
-      "solve": { "m": "2*Wd/v^2", "v": "sqrt(2*Wd/m)" },
-      "demo": "d10", "parts": ["ke-bar", "velocity", "ball"] },
-    { "id": "potential-energy-formula", "name": "Gravitational potential energy", "vi": "Thế năng trọng trường",
-      "show": "Wt = m g h", "lhs": "Wt", "rhs": "m*g*h",
-      "vars": {
-        "Wt": { "sym": "Wt", "en": "gravitational potential energy", "vi": "thế năng trọng trường", "unit": "J", "range": [0.1, 100000] },
-        "m": { "sym": "m", "en": "mass", "vi": "khối lượng", "unit": "kg", "range": [0.01, 1000] },
-        "g": { "sym": "g", "en": "acceleration due to gravity", "vi": "gia tốc rơi tự do", "unit": "m/s²", "range": [9.7, 9.9] },
-        "h": { "sym": "h", "en": "height above the reference level", "vi": "độ cao so với mốc thế năng", "unit": "m", "range": [0.1, 100] } },
-      "solve": { "m": "Wt/(g*h)", "h": "Wt/(m*g)", "g": "Wt/(m*h)" },
-      "demo": "d10", "parts": ["pe-bar", "height", "ball"] },
-    { "id": "mechanical-energy-formula", "name": "Mechanical energy", "vi": "Cơ năng",
-      "show": "W = Wđ + Wt", "lhs": "W", "rhs": "Wd+Wt",
-      "vars": {
-        "W": { "sym": "W", "en": "mechanical energy", "vi": "cơ năng", "unit": "J", "range": [0, 2000] },
-        "Wd": { "sym": "Wđ", "en": "kinetic energy", "vi": "động năng", "unit": "J", "range": [0, 1000] },
-        "Wt": { "sym": "Wt", "en": "potential energy", "vi": "thế năng", "unit": "J", "range": [0, 1000] } },
-      "solve": { "Wd": "W-Wt", "Wt": "W-Wd" },
-      "demo": "d12", "parts": ["ke-bar", "pe-bar"] },
-    { "id": "speed-from-height", "name": "Speed after falling a height h", "vi": "Tốc độ khi vật đi xuống độ cao h",
-      "show": "v = √(2 g h)", "lhs": "v", "rhs": "sqrt(2*g*h)",
-      "vars": {
-        "v": { "sym": "v", "en": "speed at the bottom", "vi": "tốc độ ở vị trí thấp nhất", "unit": "m/s", "range": [0.1, 50] },
-        "g": { "sym": "g", "en": "acceleration due to gravity", "vi": "gia tốc rơi tự do", "unit": "m/s²", "range": [9.7, 9.9] },
-        "h": { "sym": "h", "en": "height fallen", "vi": "độ cao giảm đi", "unit": "m", "range": [0.1, 100] } },
-      "solve": { "h": "v^2/(2*g)", "g": "v^2/(2*h)" } },
-    { "id": "efficiency-formula", "name": "Efficiency", "vi": "Hiệu suất",
-      "show": "H = A_ci ÷ A_tp × 100%", "lhs": "H", "rhs": "100*Aci/Atp",
-      "vars": {
-        "H": { "sym": "H", "en": "efficiency", "vi": "hiệu suất", "unit": "%", "range": [1, 100] },
-        "Aci": { "sym": "A_ci", "en": "useful work (or energy)", "vi": "công có ích", "unit": "J", "range": [1, 10000] },
-        "Atp": { "sym": "A_tp", "en": "total work (or energy) put in", "vi": "công toàn phần", "unit": "J", "range": [1, 10000] } },
-      "solve": { "Aci": "H*Atp/100", "Atp": "100*Aci/H" } }
-  ],
-  "rules": [
-    { "id": "work-sign", "name": "The sign of work", "vi": "Dấu của công",
-      "statement": "Work is positive when the force has a component along the motion (α < 90°), zero when the force is at right angles to the motion (α = 90°), and negative when it has a component against the motion (90° < α ≤ 180°).",
-      "viStatement": "Khi 0 ≤ α < 90°, A > 0: công phát động. Khi α = 90°, A = 0: lực không sinh công. Khi 90° < α ≤ 180°, A < 0: công cản.",
-      "when": "For a constant force on an object moving in a straight line.",
-      "traps": ["Using the angle with the vertical instead of the angle with the displacement.", "Thinking a force does work just because it acts on a moving object."],
-      "tf": [
-        { "s": "A force at 90° to the displacement does no work.", "a": true, "why": "cos 90° = 0, so A = F s cos 90° = 0." },
-        { "s": "Friction on a sliding box does positive work.", "a": false, "why": "Friction acts against the motion (α = 180°), so its work is negative." },
-        { "s": "Pulling a box with a rope at 60° to the floor does less work than pulling it with the same force along the floor over the same distance.", "a": true, "why": "cos 60° = 0.5 < cos 0° = 1." },
-        { "s": "The weight of a car moving along a flat road does work on it.", "a": false, "why": "Weight is vertical, the motion is horizontal: α = 90°, so A = 0." },
-        { "s": "Work is a vector, so it has a direction.", "a": false, "why": "Work is a scalar; it can be positive or negative but has no direction." },
-        { "s": "On an F–s graph, the work done is the area under the graph.", "a": true, "why": "A = F s for a constant force is the area of the rectangle under the line." },
-        { "s": "If the force is doubled and the displacement is halved, the work stays the same.", "a": true, "why": "A = F s cos α: 2F × s/2 = F s." }
-      ] },
-    { "id": "mech-energy-conservation", "name": "Conservation of mechanical energy", "vi": "Định luật bảo toàn cơ năng",
-      "statement": "When an object moves under gravity alone, its mechanical energy (kinetic plus potential energy) stays the same.",
-      "viStatement": "Khi một vật chỉ chịu tác dụng của trọng lực, cơ năng của vật được bảo toàn: W = Wđ + Wt = hằng số.",
-      "when": "When there is no friction or air resistance, or they are small enough to ignore.",
-      "traps": ["Forgetting that it fails when friction or air resistance does work.", "Mixing up 'Wđ is constant' with 'Wđ + Wt is constant'."],
-      "tf": [
-        { "s": "Without air resistance, a falling ball gains as much kinetic energy as it loses potential energy.", "a": true, "why": "Wđ + Wt stays the same, so the gain in Wđ equals the loss in Wt." },
-        { "s": "At the highest point of a pendulum's swing, its kinetic energy is greatest.", "a": false, "why": "At the ends of the swing v = 0, so Wđ = 0; Wt is greatest there." },
-        { "s": "Mechanical energy is conserved for a box sliding on a rough floor.", "a": false, "why": "Friction does work, turning mechanical energy into thermal energy." },
-        { "s": "A ball released from rest at height h on a smooth track reaches speed √(2gh) at the bottom, whatever the shape of the track.", "a": true, "why": "mgh = ½mv² gives v = √(2gh); the shape does not matter without friction." },
-        { "s": "A heavier ball dropped from the same height reaches the ground with a greater speed.", "a": false, "why": "v = √(2gh) does not depend on the mass." },
-        { "s": "On a smooth track, a ball released from rest can never rise above its starting height.", "a": true, "why": "Its Wt can never exceed the mechanical energy it started with." },
-        { "s": "The value of Wt depends on where you choose the reference level, but changes in Wt do not.", "a": true, "why": "Moving the zero shifts every Wt by the same amount." }
-      ] },
-    { "id": "energy-conservation", "name": "Conservation of energy", "vi": "Định luật bảo toàn năng lượng",
-      "statement": "Energy cannot be created or destroyed. It only changes from one form to another or passes from one object to another.",
-      "viStatement": "Năng lượng không tự sinh ra cũng không tự mất đi mà chỉ chuyển hoá từ dạng này sang dạng khác hoặc truyền từ vật này sang vật khác.",
-      "when": "Always, for an isolated system.",
-      "traps": ["Saying friction 'destroys' energy: it turns it into thermal energy.", "Thinking a machine can have an efficiency of 100% or more."],
-      "tf": [
-        { "s": "Friction turns mechanical energy into thermal energy.", "a": true, "why": "The surfaces and the air warm up; the total energy is unchanged." },
-        { "s": "A swinging pendulum slowly stops, so its energy is destroyed.", "a": false, "why": "The energy becomes thermal energy of the air and the pivot; it is not destroyed." },
-        { "s": "A well-made machine can have an efficiency greater than 100%.", "a": false, "why": "Useful energy out can never be more than the energy put in." },
-        { "s": "In an electric kettle, electrical energy changes into thermal energy.", "a": true, "why": "Energy changes form; the total is conserved." },
-        { "s": "The efficiency of a real motor is less than 100% because some energy is wasted as heat.", "a": true, "why": "Some energy always goes to thermal energy through friction and resistance." },
-        { "s": "When a ball on a rough track stops, its total energy is zero.", "a": false, "why": "Its energy has become thermal energy and some potential energy may remain; the total is the same as at the start." }
-      ] }
-  ],
-  "problems": [
-    { "id": "work-pull", "lesson": "work-done-lesson",
-      "text": "A box is pulled {s} m along the floor by a force of {F} N at {a}° to the horizontal. Find the work done by the force, to 3 significant figures.",
-      "vars": { "s": [2, 20, 1], "F": [10, 100, 5], "a": { "pick": [0, 30, 45, 60] } },
-      "answer": "F*s*cos(a)", "unit": "J", "sf": 3,
-      "solution": "A = F s cos α = {F} × {s} × cos {a}° = {ans} J" },
-    { "id": "work-friction", "lesson": "work-done-lesson",
-      "text": "A crate slides {s} m across the floor. The friction force on it is {f} N. Find the work done by friction (it is negative).",
-      "vars": { "s": [2, 15, 1], "f": [5, 60, 5] },
-      "answer": "-f*s", "unit": "J",
-      "solution": "Friction is opposite to the motion, α = 180°: A = f s cos 180° = −{f} × {s} = {ans} J" },
-    { "id": "power-crane", "lesson": "power-lesson",
-      "text": "A crane lifts a {m} kg load up {h} m at a steady speed in {t} s. Find its power (g = 9.8 m/s²), to 3 significant figures.",
-      "vars": { "m": [100, 800, 50], "h": [5, 30, 1], "t": [10, 60, 5] },
-      "answer": "m*9.8*h/t", "unit": "W", "sf": 3,
-      "solution": "A = m g h = {m} × 9.8 × {h} J; P = A ÷ t = {ans} W" },
-    { "id": "power-car", "lesson": "power-lesson",
-      "text": "A car's engine gives a forward force of {F} N while the car moves at a steady {v} m/s. Find the engine's power, to 3 significant figures.",
-      "vars": { "F": [500, 3000, 100], "v": [10, 30, 1] },
-      "answer": "F*v", "unit": "W", "sf": 3,
-      "solution": "P = F v = {F} × {v} = {ans} W" },
-    { "id": "ke-ball", "lesson": "kinetic-potential-lesson",
-      "text": "A {m} kg ball moves at {v} m/s. Find its kinetic energy, to 3 significant figures.",
-      "vars": { "m": [0.1, 2, 0.1], "v": [2, 30, 1] },
-      "answer": "0.5*m*v^2", "unit": "J", "sf": 3,
-      "solution": "Wđ = ½ m v² = 0.5 × {m} × {v}² = {ans} J" },
-    { "id": "pe-shelf", "lesson": "kinetic-potential-lesson",
-      "text": "A {m} kg book is on a shelf {h} m above the floor. Taking the floor as the reference level, find its gravitational potential energy (g = 9.8 m/s²), to 3 significant figures.",
-      "vars": { "m": [0.2, 3, 0.1], "h": [0.5, 2.5, 0.1] },
-      "answer": "m*9.8*h", "unit": "J", "sf": 3,
-      "solution": "Wt = m g h = {m} × 9.8 × {h} = {ans} J" },
-    { "id": "drop-speed-energy", "lesson": "mech-energy-lesson",
-      "text": "A ball is dropped from rest {h} m above the ground. Ignoring air resistance, find its speed just before it hits the ground (g = 9.8 m/s²), to 3 significant figures.",
-      "vars": { "h": [1, 45, 1] },
-      "answer": "sqrt(2*9.8*h)", "unit": "m/s", "sf": 3,
-      "solution": "mgh = ½mv², so v = √(2gh) = √(2 × 9.8 × {h}) = {ans} m/s" },
-    { "id": "track-speed", "lesson": "mech-energy-lesson",
-      "text": "A ball is released from rest {h1} m above the ground on a smooth track. Find its speed when it is {h2} m above the ground (g = 9.8 m/s²), to 3 significant figures.",
-      "vars": { "h1": [3, 6, 0.5], "h2": [0.5, 2.5, 0.5] },
-      "answer": "sqrt(2*9.8*(h1-h2))", "unit": "m/s", "sf": 3,
-      "solution": "Wt lost = Wđ gained: v = √(2g(h₁ − h₂)) = √(2 × 9.8 × ({h1} − {h2})) = {ans} m/s" },
-    { "id": "pendulum-speed", "lesson": "mech-energy-lesson",
-      "text": "A pendulum of length {l} m is released from rest with its string at {a}° to the vertical. Ignoring air resistance, find the speed of the bob at the lowest point (g = 9.8 m/s²), to 3 significant figures.",
-      "vars": { "l": [0.5, 2, 0.1], "a": { "pick": [20, 30, 40, 45, 60] } },
-      "answer": "sqrt(2*9.8*l*(1-cos(a)))", "unit": "m/s", "sf": 3,
-      "solution": "h = l(1 − cos α₀) = {l} × (1 − cos {a}°); v = √(2gh) = {ans} m/s" },
-    { "id": "stone-mech", "lesson": "mech-energy-lesson",
-      "text": "A {m} kg stone is thrown at {v} m/s from {h} m above the ground. Taking the ground as the reference level, find its mechanical energy (g = 9.8 m/s²), to 3 significant figures.",
-      "vars": { "m": [0.1, 1, 0.1], "v": [5, 20, 1], "h": [2, 20, 1] },
-      "answer": "0.5*m*v^2+m*9.8*h", "unit": "J", "sf": 3,
-      "solution": "W = ½mv² + mgh = 0.5 × {m} × {v}² + {m} × 9.8 × {h} = {ans} J" },
-    { "id": "motor-efficiency", "lesson": "efficiency-lesson",
-      "text": "A motor uses {E} J of electrical energy to lift a {m} kg load up {h} m. Find its efficiency in per cent (g = 9.8 m/s²), to 3 significant figures.",
-      "vars": { "E": [2000, 5000, 500], "m": [10, 20, 2], "h": [5, 10, 1] },
-      "answer": "100*m*9.8*h/E", "unit": "%", "sf": 3,
-      "solution": "Useful work A_ci = mgh = {m} × 9.8 × {h} J; H = A_ci ÷ A_tp × 100% = {ans} %" },
-    { "id": "sledge-heat", "lesson": "efficiency-lesson",
-      "text": "A {m} kg sledge slides from rest down a slope {h} m high and reaches the bottom at {v} m/s. How much mechanical energy was turned into thermal energy (g = 9.8 m/s²)? Give 3 significant figures.",
-      "vars": { "m": [5, 40, 5], "h": [5, 10, 1], "v": [3, 8, 1] },
-      "answer": "m*9.8*h-0.5*m*v^2", "unit": "J", "sf": 3,
-      "solution": "Q = mgh − ½mv² = {m} × 9.8 × {h} − 0.5 × {m} × {v}² = {ans} J" }
-  ]
+ "id": "energy",
+ "name": "Energy, work and power",
+ "vi": "Năng lượng, công, công suất",
+ "tint": 3,
+ "idea": "A force that moves something does work and transfers energy; energy changes form but its total never changes.",
+ "lessons": [
+  {
+   "id": "work-done-lesson",
+   "name": "Work",
+   "vi": "Công cơ học",
+   "demo": "d11",
+   "setup": {
+    "F": 30,
+    "a": 30,
+    "v": 1
+   },
+   "idea": "A force does work when it moves an object. Only the part of the force along the motion counts: A = F s cos α.",
+   "points": [
+    "Find the angle α between the force and the displacement.",
+    "Work is the area under the F–s graph.",
+    "α < 90°: A > 0; α = 90°: A = 0; α > 90°: A < 0 (work against the motion)."
+   ],
+   "try": "Press Play, then set α to 90° and watch the shaded area: no work is done.",
+   "terms": [
+    "work-done",
+    "joule",
+    "force-component",
+    "fs-graph",
+    "resistive-work"
+   ],
+   "formulas": [
+    "work-formula"
+   ],
+   "rules": [
+    "work-sign"
+   ]
+  },
+  {
+   "id": "power-lesson",
+   "name": "Power",
+   "vi": "Công suất",
+   "demo": "d11",
+   "setup": {
+    "F": 30,
+    "a": 0,
+    "v": 2
+   },
+   "idea": "Power tells you how fast work is done: P = A ÷ t. Doing the same work in less time needs more power.",
+   "points": [
+    "Power is work done per second; 1 W = 1 J/s.",
+    "For a steady speed along the force, P = F v.",
+    "1 kW = 1000 W."
+   ],
+   "try": "Keep F and α the same and double the speed: the work for 10 m is the same, but the power doubles.",
+   "terms": [
+    "power",
+    "watt"
+   ],
+   "formulas": [
+    "power-formula",
+    "power-force-speed"
+   ],
+   "rules": []
+  },
+  {
+   "id": "kinetic-potential-lesson",
+   "name": "Kinetic and potential energy",
+   "vi": "Động năng và thế năng",
+   "demo": "d10",
+   "setup": {
+    "m": 1,
+    "h0": 3.6,
+    "friction": false
+   },
+   "idea": "A moving object has kinetic energy, Wđ = ½mv². An object above the reference level has gravitational potential energy, Wt = mgh.",
+   "points": [
+    "Wđ depends on the speed squared: double v and Wđ is four times bigger.",
+    "Wt depends on the height above the reference level (h = 0).",
+    "Choose the reference level first; Wt can be negative below it."
+   ],
+   "try": "Press Play and watch the Wđ and Wt bars swap as the ball goes down and up.",
+   "terms": [
+    "kinetic-energy",
+    "gravitational-potential-energy",
+    "reference-level",
+    "height-h"
+   ],
+   "formulas": [
+    "kinetic-energy-formula",
+    "potential-energy-formula"
+   ],
+   "rules": []
+  },
+  {
+   "id": "mech-energy-lesson",
+   "name": "Conservation of mechanical energy",
+   "vi": "Bảo toàn cơ năng",
+   "demo": "d12",
+   "setup": {
+    "a0": 40,
+    "air": false
+   },
+   "idea": "Mechanical energy is Wđ + Wt. When only gravity does work, it stays the same: what one bar loses, the other gains.",
+   "points": [
+    "At the ends of the swing v = 0: all the energy is Wt.",
+    "At the lowest point h = 0: all the energy is Wđ.",
+    "From a height h, the speed at the bottom is v = √(2gh)."
+   ],
+   "try": "Press Play and compare the bars at the end of a swing and at the lowest point.",
+   "terms": [
+    "mechanical-energy",
+    "pendulum",
+    "release-angle"
+   ],
+   "formulas": [
+    "mechanical-energy-formula",
+    "speed-from-height"
+   ],
+   "rules": [
+    "mech-energy-conservation"
+   ]
+  },
+  {
+   "id": "efficiency-lesson",
+   "name": "Friction and efficiency",
+   "vi": "Hiệu suất",
+   "demo": "d10",
+   "setup": {
+    "m": 1,
+    "h0": 4,
+    "friction": true
+   },
+   "idea": "Friction turns part of the mechanical energy into thermal energy. The total energy is still the same, but less is useful.",
+   "points": [
+    "The total energy bar never changes.",
+    "Efficiency H = useful energy ÷ total energy × 100%.",
+    "H is always less than 100% in real machines."
+   ],
+   "try": "Turn friction on, press Play and watch the thermal bar Q grow while the total stays the same.",
+   "terms": [
+    "thermal-energy",
+    "total-energy",
+    "efficiency"
+   ],
+   "formulas": [
+    "efficiency-formula"
+   ],
+   "rules": [
+    "energy-conservation"
+   ]
+  }
+ ],
+ "formulas": [
+  {
+   "id": "work-formula",
+   "name": "Work done by a force",
+   "vi": "Công của lực",
+   "show": "A = F s cos α",
+   "say": "A equals F s cos alpha",
+   "lhs": "A",
+   "rhs": "F*s*cos(a)",
+   "vars": {
+    "A": {
+     "sym": "A",
+     "en": "work",
+     "vi": "công",
+     "unit": "J",
+     "range": [
+      1,
+      50000
+     ]
+    },
+    "F": {
+     "sym": "F",
+     "en": "force",
+     "vi": "lực",
+     "unit": "N",
+     "range": [
+      1,
+      500
+     ]
+    },
+    "s": {
+     "sym": "s",
+     "en": "displacement",
+     "vi": "độ dịch chuyển",
+     "unit": "m",
+     "range": [
+      0.1,
+      100
+     ]
+    },
+    "a": {
+     "sym": "α",
+     "en": "angle between force and displacement",
+     "vi": "góc giữa lực và độ dịch chuyển",
+     "unit": "°",
+     "range": [
+      0,
+      80
+     ]
+    }
+   },
+   "solve": {
+    "F": "A/(s*cos(a))",
+    "s": "A/(F*cos(a))",
+    "a": "acos(A/(F*s))"
+   },
+   "demo": "d11",
+   "parts": [
+    "force",
+    "displacement",
+    "angle",
+    "area-work"
+   ]
+  },
+  {
+   "id": "power-formula",
+   "name": "Power",
+   "vi": "Công suất",
+   "show": "P = A ÷ t",
+   "say": "P equals A over t",
+   "lhs": "P",
+   "rhs": "A/t",
+   "vars": {
+    "P": {
+     "sym": "P",
+     "en": "power",
+     "vi": "công suất",
+     "unit": "W",
+     "range": [
+      1,
+      10000
+     ]
+    },
+    "A": {
+     "sym": "A",
+     "en": "work",
+     "vi": "công",
+     "unit": "J",
+     "range": [
+      1,
+      100000
+     ]
+    },
+    "t": {
+     "sym": "t",
+     "en": "time",
+     "vi": "thời gian",
+     "unit": "s",
+     "range": [
+      0.5,
+      600
+     ]
+    }
+   },
+   "solve": {
+    "A": "P*t",
+    "t": "A/P"
+   }
+  },
+  {
+   "id": "power-force-speed",
+   "name": "Power and speed",
+   "vi": "Công suất và tốc độ",
+   "show": "P = F v",
+   "say": "P equals F v",
+   "lhs": "P",
+   "rhs": "F*v",
+   "vars": {
+    "P": {
+     "sym": "P",
+     "en": "power",
+     "vi": "công suất",
+     "unit": "W",
+     "range": [
+      1,
+      100000
+     ]
+    },
+    "F": {
+     "sym": "F",
+     "en": "force along the motion",
+     "vi": "lực kéo cùng hướng chuyển động",
+     "unit": "N",
+     "range": [
+      1,
+      5000
+     ]
+    },
+    "v": {
+     "sym": "v",
+     "en": "speed",
+     "vi": "tốc độ",
+     "unit": "m/s",
+     "range": [
+      0.1,
+      40
+     ]
+    }
+   },
+   "solve": {
+    "F": "P/v",
+    "v": "P/F"
+   }
+  },
+  {
+   "id": "kinetic-energy-formula",
+   "name": "Kinetic energy",
+   "vi": "Động năng",
+   "show": "Wđ = ½ m v²",
+   "say": "W d equals a half m v squared",
+   "sayUS": "W d equals one half m v squared",
+   "lhs": "Wd",
+   "rhs": "0.5*m*v^2",
+   "vars": {
+    "Wd": {
+     "sym": "Wđ",
+     "en": "kinetic energy",
+     "vi": "động năng",
+     "unit": "J",
+     "range": [
+      0.1,
+      100000
+     ]
+    },
+    "m": {
+     "sym": "m",
+     "en": "mass",
+     "vi": "khối lượng",
+     "unit": "kg",
+     "range": [
+      0.01,
+      2000
+     ]
+    },
+    "v": {
+     "sym": "v",
+     "en": "speed",
+     "vi": "tốc độ",
+     "unit": "m/s",
+     "range": [
+      0.1,
+      50
+     ]
+    }
+   },
+   "solve": {
+    "m": "2*Wd/v^2",
+    "v": "sqrt(2*Wd/m)"
+   },
+   "demo": "d10",
+   "parts": [
+    "ke-bar",
+    "velocity",
+    "ball"
+   ]
+  },
+  {
+   "id": "potential-energy-formula",
+   "name": "Gravitational potential energy",
+   "vi": "Thế năng trọng trường",
+   "show": "Wt = m g h",
+   "say": "W t equals m g h",
+   "lhs": "Wt",
+   "rhs": "m*g*h",
+   "vars": {
+    "Wt": {
+     "sym": "Wt",
+     "en": "gravitational potential energy",
+     "vi": "thế năng trọng trường",
+     "unit": "J",
+     "range": [
+      0.1,
+      100000
+     ]
+    },
+    "m": {
+     "sym": "m",
+     "en": "mass",
+     "vi": "khối lượng",
+     "unit": "kg",
+     "range": [
+      0.01,
+      1000
+     ]
+    },
+    "g": {
+     "sym": "g",
+     "en": "acceleration due to gravity",
+     "vi": "gia tốc rơi tự do",
+     "unit": "m/s²",
+     "range": [
+      9.7,
+      9.9
+     ]
+    },
+    "h": {
+     "sym": "h",
+     "en": "height above the reference level",
+     "vi": "độ cao so với mốc thế năng",
+     "unit": "m",
+     "range": [
+      0.1,
+      100
+     ]
+    }
+   },
+   "solve": {
+    "m": "Wt/(g*h)",
+    "h": "Wt/(m*g)",
+    "g": "Wt/(m*h)"
+   },
+   "demo": "d10",
+   "parts": [
+    "pe-bar",
+    "height",
+    "ball"
+   ]
+  },
+  {
+   "id": "mechanical-energy-formula",
+   "name": "Mechanical energy",
+   "vi": "Cơ năng",
+   "show": "W = Wđ + Wt",
+   "say": "W equals W d plus W t",
+   "lhs": "W",
+   "rhs": "Wd+Wt",
+   "vars": {
+    "W": {
+     "sym": "W",
+     "en": "mechanical energy",
+     "vi": "cơ năng",
+     "unit": "J",
+     "range": [
+      0,
+      2000
+     ]
+    },
+    "Wd": {
+     "sym": "Wđ",
+     "en": "kinetic energy",
+     "vi": "động năng",
+     "unit": "J",
+     "range": [
+      0,
+      1000
+     ]
+    },
+    "Wt": {
+     "sym": "Wt",
+     "en": "potential energy",
+     "vi": "thế năng",
+     "unit": "J",
+     "range": [
+      0,
+      1000
+     ]
+    }
+   },
+   "solve": {
+    "Wd": "W-Wt",
+    "Wt": "W-Wd"
+   },
+   "demo": "d12",
+   "parts": [
+    "ke-bar",
+    "pe-bar"
+   ]
+  },
+  {
+   "id": "speed-from-height",
+   "name": "Speed after falling a height h",
+   "vi": "Tốc độ khi vật đi xuống độ cao h",
+   "show": "v = √(2 g h)",
+   "say": "v equals the square root of two g h",
+   "lhs": "v",
+   "rhs": "sqrt(2*g*h)",
+   "vars": {
+    "v": {
+     "sym": "v",
+     "en": "speed at the bottom",
+     "vi": "tốc độ ở vị trí thấp nhất",
+     "unit": "m/s",
+     "range": [
+      0.1,
+      50
+     ]
+    },
+    "g": {
+     "sym": "g",
+     "en": "acceleration due to gravity",
+     "vi": "gia tốc rơi tự do",
+     "unit": "m/s²",
+     "range": [
+      9.7,
+      9.9
+     ]
+    },
+    "h": {
+     "sym": "h",
+     "en": "height fallen",
+     "vi": "độ cao giảm đi",
+     "unit": "m",
+     "range": [
+      0.1,
+      100
+     ]
+    }
+   },
+   "solve": {
+    "h": "v^2/(2*g)",
+    "g": "v^2/(2*h)"
+   }
+  },
+  {
+   "id": "efficiency-formula",
+   "name": "Efficiency",
+   "vi": "Hiệu suất",
+   "show": "H = A_ci ÷ A_tp × 100%",
+   "say": "H equals A useful over A total, times a hundred per cent",
+   "sayUS": "H equals A useful over A total, times one hundred percent",
+   "lhs": "H",
+   "rhs": "100*Aci/Atp",
+   "vars": {
+    "H": {
+     "sym": "H",
+     "en": "efficiency",
+     "vi": "hiệu suất",
+     "unit": "%",
+     "range": [
+      1,
+      100
+     ]
+    },
+    "Aci": {
+     "sym": "A_ci",
+     "en": "useful work (or energy)",
+     "vi": "công có ích",
+     "unit": "J",
+     "range": [
+      1,
+      10000
+     ]
+    },
+    "Atp": {
+     "sym": "A_tp",
+     "en": "total work (or energy) put in",
+     "vi": "công toàn phần",
+     "unit": "J",
+     "range": [
+      1,
+      10000
+     ]
+    }
+   },
+   "solve": {
+    "Aci": "H*Atp/100",
+    "Atp": "100*Aci/H"
+   }
+  }
+ ],
+ "rules": [
+  {
+   "id": "work-sign",
+   "name": "The sign of work",
+   "vi": "Dấu của công",
+   "statement": "Work is positive when the force has a component along the motion (α < 90°), zero when the force is at right angles to the motion (α = 90°), and negative when it has a component against the motion (90° < α ≤ 180°).",
+   "viStatement": "Khi 0 ≤ α < 90°, A > 0: công phát động. Khi α = 90°, A = 0: lực không sinh công. Khi 90° < α ≤ 180°, A < 0: công cản.",
+   "when": "For a constant force on an object moving in a straight line.",
+   "traps": [
+    "Using the angle with the vertical instead of the angle with the displacement.",
+    "Thinking a force does work just because it acts on a moving object."
+   ],
+   "tf": [
+    {
+     "s": "A force at 90° to the displacement does no work.",
+     "a": true,
+     "why": "cos 90° = 0, so A = F s cos 90° = 0."
+    },
+    {
+     "s": "Friction on a sliding box does positive work.",
+     "a": false,
+     "why": "Friction acts against the motion (α = 180°), so its work is negative."
+    },
+    {
+     "s": "Pulling a box with a rope at 60° to the floor does less work than pulling it with the same force along the floor over the same distance.",
+     "a": true,
+     "why": "cos 60° = 0.5 < cos 0° = 1."
+    },
+    {
+     "s": "The weight of a car moving along a flat road does work on it.",
+     "a": false,
+     "why": "Weight is vertical, the motion is horizontal: α = 90°, so A = 0."
+    },
+    {
+     "s": "Work is a vector, so it has a direction.",
+     "a": false,
+     "why": "Work is a scalar; it can be positive or negative but has no direction."
+    },
+    {
+     "s": "On an F–s graph, the work done is the area under the graph.",
+     "a": true,
+     "why": "A = F s for a constant force is the area of the rectangle under the line."
+    },
+    {
+     "s": "If the force is doubled and the displacement is halved, the work stays the same.",
+     "a": true,
+     "why": "A = F s cos α: 2F × s/2 = F s."
+    }
+   ]
+  },
+  {
+   "id": "mech-energy-conservation",
+   "name": "Conservation of mechanical energy",
+   "vi": "Định luật bảo toàn cơ năng",
+   "statement": "When an object moves under gravity alone, its mechanical energy (kinetic plus potential energy) stays the same.",
+   "viStatement": "Khi một vật chỉ chịu tác dụng của trọng lực, cơ năng của vật được bảo toàn: W = Wđ + Wt = hằng số.",
+   "when": "When there is no friction or air resistance, or they are small enough to ignore.",
+   "traps": [
+    "Forgetting that it fails when friction or air resistance does work.",
+    "Mixing up 'Wđ is constant' with 'Wđ + Wt is constant'."
+   ],
+   "tf": [
+    {
+     "s": "Without air resistance, a falling ball gains as much kinetic energy as it loses potential energy.",
+     "a": true,
+     "why": "Wđ + Wt stays the same, so the gain in Wđ equals the loss in Wt."
+    },
+    {
+     "s": "At the highest point of a pendulum's swing, its kinetic energy is greatest.",
+     "a": false,
+     "why": "At the ends of the swing v = 0, so Wđ = 0; Wt is greatest there."
+    },
+    {
+     "s": "Mechanical energy is conserved for a box sliding on a rough floor.",
+     "a": false,
+     "why": "Friction does work, turning mechanical energy into thermal energy."
+    },
+    {
+     "s": "A ball released from rest at height h on a smooth track reaches speed √(2gh) at the bottom, whatever the shape of the track.",
+     "a": true,
+     "why": "mgh = ½mv² gives v = √(2gh); the shape does not matter without friction."
+    },
+    {
+     "s": "A heavier ball dropped from the same height reaches the ground with a greater speed.",
+     "a": false,
+     "why": "v = √(2gh) does not depend on the mass."
+    },
+    {
+     "s": "On a smooth track, a ball released from rest can never rise above its starting height.",
+     "a": true,
+     "why": "Its Wt can never exceed the mechanical energy it started with."
+    },
+    {
+     "s": "The value of Wt depends on where you choose the reference level, but changes in Wt do not.",
+     "a": true,
+     "why": "Moving the zero shifts every Wt by the same amount."
+    }
+   ]
+  },
+  {
+   "id": "energy-conservation",
+   "name": "Conservation of energy",
+   "vi": "Định luật bảo toàn năng lượng",
+   "statement": "Energy cannot be created or destroyed. It only changes from one form to another or passes from one object to another.",
+   "viStatement": "Năng lượng không tự sinh ra cũng không tự mất đi mà chỉ chuyển hoá từ dạng này sang dạng khác hoặc truyền từ vật này sang vật khác.",
+   "when": "Always, for an isolated system.",
+   "traps": [
+    "Saying friction 'destroys' energy: it turns it into thermal energy.",
+    "Thinking a machine can have an efficiency of 100% or more."
+   ],
+   "tf": [
+    {
+     "s": "Friction turns mechanical energy into thermal energy.",
+     "a": true,
+     "why": "The surfaces and the air warm up; the total energy is unchanged."
+    },
+    {
+     "s": "A swinging pendulum slowly stops, so its energy is destroyed.",
+     "a": false,
+     "why": "The energy becomes thermal energy of the air and the pivot; it is not destroyed."
+    },
+    {
+     "s": "A well-made machine can have an efficiency greater than 100%.",
+     "a": false,
+     "why": "Useful energy out can never be more than the energy put in."
+    },
+    {
+     "s": "In an electric kettle, electrical energy changes into thermal energy.",
+     "a": true,
+     "why": "Energy changes form; the total is conserved."
+    },
+    {
+     "s": "The efficiency of a real motor is less than 100% because some energy is wasted as heat.",
+     "a": true,
+     "why": "Some energy always goes to thermal energy through friction and resistance."
+    },
+    {
+     "s": "When a ball on a rough track stops, its total energy is zero.",
+     "a": false,
+     "why": "Its energy has become thermal energy and some potential energy may remain; the total is the same as at the start."
+    }
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "work-pull",
+   "lesson": "work-done-lesson",
+   "text": "A box is pulled {s} m along the floor by a force of {F} N at {a}° to the horizontal. Find the work done by the force, to 3 significant figures.",
+   "vars": {
+    "s": [
+     2,
+     20,
+     1
+    ],
+    "F": [
+     10,
+     100,
+     5
+    ],
+    "a": {
+     "pick": [
+      0,
+      30,
+      45,
+      60
+     ]
+    }
+   },
+   "answer": "F*s*cos(a)",
+   "unit": "J",
+   "sf": 3,
+   "solution": "A = F s cos α = {F} × {s} × cos {a}° = {ans} J"
+  },
+  {
+   "id": "work-friction",
+   "lesson": "work-done-lesson",
+   "text": "A crate slides {s} m across the floor. The friction force on it is {f} N. Find the work done by friction (it is negative).",
+   "vars": {
+    "s": [
+     2,
+     15,
+     1
+    ],
+    "f": [
+     5,
+     60,
+     5
+    ]
+   },
+   "answer": "-f*s",
+   "unit": "J",
+   "solution": "Friction is opposite to the motion, α = 180°: A = f s cos 180° = −{f} × {s} = {ans} J"
+  },
+  {
+   "id": "power-crane",
+   "lesson": "power-lesson",
+   "text": "A crane lifts a {m} kg load up {h} m at a steady speed in {t} s. Find its power (g = 9.8 m/s²), to 3 significant figures.",
+   "vars": {
+    "m": [
+     100,
+     800,
+     50
+    ],
+    "h": [
+     5,
+     30,
+     1
+    ],
+    "t": [
+     10,
+     60,
+     5
+    ]
+   },
+   "answer": "m*9.8*h/t",
+   "unit": "W",
+   "sf": 3,
+   "solution": "A = m g h = {m} × 9.8 × {h} J; P = A ÷ t = {ans} W"
+  },
+  {
+   "id": "power-car",
+   "lesson": "power-lesson",
+   "text": "A car's engine gives a forward force of {F} N while the car moves at a steady {v} m/s. Find the engine's power, to 3 significant figures.",
+   "vars": {
+    "F": [
+     500,
+     3000,
+     100
+    ],
+    "v": [
+     10,
+     30,
+     1
+    ]
+   },
+   "answer": "F*v",
+   "unit": "W",
+   "sf": 3,
+   "solution": "P = F v = {F} × {v} = {ans} W"
+  },
+  {
+   "id": "ke-ball",
+   "lesson": "kinetic-potential-lesson",
+   "text": "A {m} kg ball moves at {v} m/s. Find its kinetic energy, to 3 significant figures.",
+   "vars": {
+    "m": [
+     0.1,
+     2,
+     0.1
+    ],
+    "v": [
+     2,
+     30,
+     1
+    ]
+   },
+   "answer": "0.5*m*v^2",
+   "unit": "J",
+   "sf": 3,
+   "solution": "Wđ = ½ m v² = 0.5 × {m} × {v}² = {ans} J"
+  },
+  {
+   "id": "pe-shelf",
+   "lesson": "kinetic-potential-lesson",
+   "text": "A {m} kg book is on a shelf {h} m above the floor. Taking the floor as the reference level, find its gravitational potential energy (g = 9.8 m/s²), to 3 significant figures.",
+   "vars": {
+    "m": [
+     0.2,
+     3,
+     0.1
+    ],
+    "h": [
+     0.5,
+     2.5,
+     0.1
+    ]
+   },
+   "answer": "m*9.8*h",
+   "unit": "J",
+   "sf": 3,
+   "solution": "Wt = m g h = {m} × 9.8 × {h} = {ans} J"
+  },
+  {
+   "id": "drop-speed-energy",
+   "lesson": "mech-energy-lesson",
+   "text": "A ball is dropped from rest {h} m above the ground. Ignoring air resistance, find its speed just before it hits the ground (g = 9.8 m/s²), to 3 significant figures.",
+   "vars": {
+    "h": [
+     1,
+     45,
+     1
+    ]
+   },
+   "answer": "sqrt(2*9.8*h)",
+   "unit": "m/s",
+   "sf": 3,
+   "solution": "mgh = ½mv², so v = √(2gh) = √(2 × 9.8 × {h}) = {ans} m/s"
+  },
+  {
+   "id": "track-speed",
+   "lesson": "mech-energy-lesson",
+   "text": "A ball is released from rest {h1} m above the ground on a smooth track. Find its speed when it is {h2} m above the ground (g = 9.8 m/s²), to 3 significant figures.",
+   "vars": {
+    "h1": [
+     3,
+     6,
+     0.5
+    ],
+    "h2": [
+     0.5,
+     2.5,
+     0.5
+    ]
+   },
+   "answer": "sqrt(2*9.8*(h1-h2))",
+   "unit": "m/s",
+   "sf": 3,
+   "solution": "Wt lost = Wđ gained: v = √(2g(h₁ − h₂)) = √(2 × 9.8 × ({h1} − {h2})) = {ans} m/s"
+  },
+  {
+   "id": "pendulum-speed",
+   "lesson": "mech-energy-lesson",
+   "text": "A pendulum of length {l} m is released from rest with its string at {a}° to the vertical. Ignoring air resistance, find the speed of the bob at the lowest point (g = 9.8 m/s²), to 3 significant figures.",
+   "vars": {
+    "l": [
+     0.5,
+     2,
+     0.1
+    ],
+    "a": {
+     "pick": [
+      20,
+      30,
+      40,
+      45,
+      60
+     ]
+    }
+   },
+   "answer": "sqrt(2*9.8*l*(1-cos(a)))",
+   "unit": "m/s",
+   "sf": 3,
+   "solution": "h = l(1 − cos α₀) = {l} × (1 − cos {a}°); v = √(2gh) = {ans} m/s"
+  },
+  {
+   "id": "stone-mech",
+   "lesson": "mech-energy-lesson",
+   "text": "A {m} kg stone is thrown at {v} m/s from {h} m above the ground. Taking the ground as the reference level, find its mechanical energy (g = 9.8 m/s²), to 3 significant figures.",
+   "vars": {
+    "m": [
+     0.1,
+     1,
+     0.1
+    ],
+    "v": [
+     5,
+     20,
+     1
+    ],
+    "h": [
+     2,
+     20,
+     1
+    ]
+   },
+   "answer": "0.5*m*v^2+m*9.8*h",
+   "unit": "J",
+   "sf": 3,
+   "solution": "W = ½mv² + mgh = 0.5 × {m} × {v}² + {m} × 9.8 × {h} = {ans} J"
+  },
+  {
+   "id": "motor-efficiency",
+   "lesson": "efficiency-lesson",
+   "text": "A motor uses {E} J of electrical energy to lift a {m} kg load up {h} m. Find its efficiency in per cent (g = 9.8 m/s²), to 3 significant figures.",
+   "vars": {
+    "E": [
+     2000,
+     5000,
+     500
+    ],
+    "m": [
+     10,
+     20,
+     2
+    ],
+    "h": [
+     5,
+     10,
+     1
+    ]
+   },
+   "answer": "100*m*9.8*h/E",
+   "unit": "%",
+   "sf": 3,
+   "solution": "Useful work A_ci = mgh = {m} × 9.8 × {h} J; H = A_ci ÷ A_tp × 100% = {ans} %"
+  },
+  {
+   "id": "sledge-heat",
+   "lesson": "efficiency-lesson",
+   "text": "A {m} kg sledge slides from rest down a slope {h} m high and reaches the bottom at {v} m/s. How much mechanical energy was turned into thermal energy (g = 9.8 m/s²)? Give 3 significant figures.",
+   "vars": {
+    "m": [
+     5,
+     40,
+     5
+    ],
+    "h": [
+     5,
+     10,
+     1
+    ],
+    "v": [
+     3,
+     8,
+     1
+    ]
+   },
+   "answer": "m*9.8*h-0.5*m*v^2",
+   "unit": "J",
+   "sf": 3,
+   "solution": "Q = mgh − ½mv² = {m} × 9.8 × {h} − 0.5 × {m} × {v}² = {ans} J"
+  }
+ ]
 }

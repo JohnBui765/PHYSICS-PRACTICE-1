@@ -30,7 +30,11 @@ g = 9.8 m/s² unless a problem says otherwise. First law of thermodynamics in th
 ```
 `setup` is passed to the demonstration's `mount` as `st.setup` (only keys the demo reads).
 
-## terms (every key word; 12–20 per zone)
+## terms: now in data/words-<zone>.txt (since kelvin-v2)
+The words are no longer in the JSON files. Each zone's word list is `data/words-<zone>.txt`; its format is the header comment
+of `js/engine/words.js`. The fields below are what each entry becomes inside the app.
+
+## terms (release 1's form)
 ```json
 { "id": "normal-force", "en": "normal force", "pos": "n", "ipa": "/ˈnɔːml fɔːs/",
   "def": "The push of a surface on an object, at right angles to the surface.",
@@ -47,6 +51,7 @@ g = 9.8 m/s² unless a problem says otherwise. First law of thermodynamics in th
 ## formulas (5–8 per zone)
 ```json
 { "id": "newton-2", "name": "Newton's second law", "vi": "Định luật II Newton",
+  "say": "a equals the resultant force divided by m", "sayUS": "(only where Americans say it differently)",
   "show": "a = ΣF ÷ m", "lhs": "a", "rhs": "F/m",
   "vars": {
     "a": { "sym": "a", "en": "acceleration", "vi": "gia tốc", "unit": "m/s²", "range": [0.1, 20] },

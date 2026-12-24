@@ -9,6 +9,7 @@ import { compile, sameValue, parse } from '../js/engine/expr.js';
 import { deal, judge, readTyped, fmt } from '../js/engine/check.js';
 import { DEMO_FILES } from '../js/ui/stage.js';
 import { ZONE_IDS } from '../js/engine/content.js';
+import { parseWords, parseSay, CLASS, GROUPS } from '../js/engine/words.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const want = process.argv.slice(2).length ? process.argv.slice(2) : ZONE_IDS;
@@ -41,6 +42,15 @@ for (const z of want) {
   if (!existsSync(f)) { warn(`zone-${z}.json not written yet`); continue; }
   let d; try { d = JSON.parse(readFileSync(f, 'utf8')); } catch (e) { err(`zone-${z}.json: not valid JSON (${e.message})`); continue; }
   if (d.id !== z) err(`zone-${z}.json: id should be '${z}'`);
+  if (d.terms) err(`zone-${z}.json: terms now live in data/words-${z}.txt`);
+  const wf = join(root, 'data', 'words-' + z + '.txt');
+  if (!existsSync(wf)) err(`words-${z}.txt missing`);
+  else {
+    const w = parseWords(readFileSync(wf, 'utf8'), z);
+    w.errors.forEach(e => err(`words-${z}.txt ${e}`));
+    if (w.n !== ZONE_IDS.indexOf(z) + 1) err(`words-${z}.txt: the heading should be "# ${ZONE_IDS.indexOf(z) + 1}. …"`);
+    d.terms = w.terms; d.wordEntries = w.entries;
+  }
   ['name', 'vi', 'idea'].forEach(k => { if (!d[k]) err(`${z}: zone ${k} missing`); });
   zones.push(d);
 }
@@ -56,16 +66,30 @@ zones.forEach(d => {
 let nProblems = 0, nRearr = 0, nPictured = 0;
 zones.forEach(d => {
   const Z = d.id;
+  const byGroup = {};
   (d.terms || []).forEach(t => {
-    ['en', 'pos', 'ipa', 'def', 'vi', 'viDef'].forEach(k => { if (!t[k]) err(`${Z} term ${t.id}: ${k} missing`); });
-    if (t.ipa && !/^\/.+\/$/.test(t.ipa)) err(`${Z} term ${t.id}: ipa should be in slashes`);
+    const where = `words-${Z}.txt line ${t.line} (${t.en})`;
+    byGroup[t.group] = (byGroup[t.group] || 0) + 1;
+    ['en', 'pos', 'ipa', 'def', 'vi', 'viDef', 'ex'].forEach(k => { if (!t[k] || t[k] === '//') err(`${where}: ${k === 'viDef' ? 'vi: (Vietnamese definition)' : k === 'ex' ? 'ex: (example sentence)' : k} missing`); });
+    if (!CLASS[t.pos]) err(`${where}: class '${t.pos}' unknown (use ${Object.keys(CLASS).join(', ')})`);
+    if (/[\/\[\]]/.test(t.ipa.slice(1, -1))) err(`${where}: write the IPA without slashes`);
+    if (t.group === 'Problem phrases' && !t.means) err(`${where}: a problem phrase needs means:`);
+    if (t.ex && t.en && t.group !== 'Problem phrases') {
+      const stem = t.en.toLowerCase().split(/[ (]/)[0].slice(0, Math.max(4, Math.min(6, t.en.length - 2)));
+      if (t.ex.toLowerCase().indexOf(stem) < 0) warn(`${where}: the example doesn't seem to use the word`);
+    }
     if (t.demo || t.part) {
       if (!parts[t.demo]) err(`${Z} term ${t.id}: demo ${t.demo} not found`);
       else if (!parts[t.demo].has(t.part)) err(`${Z} term ${t.id}: part '${t.part}' is not in ${t.demo}'s parts`);
       else nPictured++;
     }
   });
+  if (process.env.KELVIN_V1 !== '1') {
+    const minimum = { 'Key terms': 20, 'Verbs': 6, 'Describing words': 4, 'Problem phrases': 8 };
+    Object.keys(minimum).forEach(g => { if ((byGroup[g] || 0) < minimum[g]) warn(`${Z}: ${g} has ${byGroup[g] || 0} entries (aim: at least ${minimum[g]})`); });
+  }
   (d.formulas || []).forEach(f => {
+    if (!f.say) warn(`${Z} formula ${f.id}: say (how it is read aloud) missing`);
     ['name', 'vi', 'show', 'lhs', 'rhs', 'vars'].forEach(k => { if (!f[k]) err(`${Z} formula ${f.id}: ${k} missing`); });
     if (!f.vars) return;
     const ranges = {};
@@ -133,7 +157,16 @@ zones.forEach(d => {
     }
   });
 });
-console.log(`zones ${zones.length} · lessons ${Object.keys(all.lesson).length} · terms ${Object.keys(all.term).length} (${nPictured} with a picture) · formulas ${Object.keys(all.formula).length} (${nRearr} rearrangements) · rules ${Object.keys(all.rule).length} · problems ${nProblems} · demos ${Object.keys(parts).length}`);
+for (const [file, need] of [['say-units.txt', { Units: 4, Symbols: 3, Numbers: 3 }], ['say-mistakes.txt', { Mistakes: 4, 'Ways to say it': 3 }]]) {
+  const f = join(root, 'data', file);
+  if (!existsSync(f)) { err(file + ' missing'); continue; }
+  const g = parseSay(readFileSync(f, 'utf8'));
+  Object.keys(g).forEach(k => { if (!need[k]) err(`${file}: unknown group ## ${k}`); });
+  Object.keys(need).forEach(k => { if (!g[k]) warn(`${file}: ## ${k} not written yet`); });
+  const width = { Units: 4, Symbols: 4, Numbers: 4, Mistakes: 4, 'Ways to say it': 3 };
+  Object.keys(g).forEach(k => g[k].forEach((row, i) => { if (width[k] && row.length !== width[k]) err(`${file} ## ${k} row ${i + 1}: needs ${width[k]} fields (has ${row.length}): ${row.join('|').slice(0, 60)}`); if (row.some((x, j) => !x && j < 3)) err(`${file} ## ${k} row ${i + 1}: an empty field`); }));
+}
+console.log(`zones ${zones.length} · lessons ${Object.keys(all.lesson).length} · words ${Object.keys(all.term).length} (${nPictured} with a picture) · formulas ${Object.keys(all.formula).length} (${nRearr} rearrangements) · rules ${Object.keys(all.rule).length} · problems ${nProblems} · demos ${Object.keys(parts).length}`);
 warns.forEach(w => console.log('warning: ' + w));
 errors.forEach(e => console.log('ERROR: ' + e));
 console.log(errors.length ? `${errors.length} errors` : 'no errors');

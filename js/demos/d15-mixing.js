@@ -1,7 +1,7 @@
 /* Demonstration 15: Mixing hot and cold water. Before (top): two beakers. After pouring (bottom): heat
    flows from the hot water to the cold water until both reach the same temperature t.
    With no losses, heat given out = heat taken in: m₁c(t₁ − t) = m₂c(t − t₂). */
-import { C, SKY, el, layer, part, label, line, rect, path, arrow, slider, readout, note, loop, fmt } from './kit.js';
+import { C, SKY, GROUND, el, layer, part, label, line, rect, path, arrow, slider, readout, note, loop, fmt } from './kit.js';
 
 const CW = 4200, HOT = '#f3b9d6';
 const mixHex = (a, b, f) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - f) + parseInt(b.substr(i, 2), 16) * f).toString(16).padStart(2, '0')).join('');
@@ -21,7 +21,9 @@ export const demo = {
     { id: 'cold-beaker', en: 'cold water (takes in heat)' },
     { id: 'heat-flow', en: 'heat flow from hot to cold' },
     { id: 'final-temp', en: 'final (equilibrium) temperature' },
-    { id: 'thermometer', en: 'thermometer' }
+    { id: 'thermometer', en: 'thermometer' },
+    { id: 'mixture', en: 'the mixture' },
+    { id: 'insulation', en: 'insulating jacket (no heat lost to the surroundings)' }
   ],
   mount(st) {
     const s = Object.assign({ m1: 0.2, t1: 80, m2: 0.3, t2: 20 }, st.setup);
@@ -50,18 +52,21 @@ export const demo = {
       mix.replaceChildren();
       const t = tf(), e = Math.exp(-tau), th = t + (s.t1 - t) * e, tc = t - (t - s.t2) * e;
       const X = 130, Y = 158, Wd = 100, H = 100, lvl = 14 + (s.m1 + s.m2) * 55, f = s.m1 / (s.m1 + s.m2);
-      label(mix, X - 6, Y + 24, 'After', { size: 11, colour: C.muted, anchor: 'end' });
-      label(mix, X - 6, Y + 38, 'pouring', { size: 11, colour: C.muted, anchor: 'end' });
+      label(mix, X - 12, Y + 24, 'After', { size: 11, colour: C.muted, anchor: 'end' });
+      label(mix, X - 12, Y + 38, 'pouring', { size: 11, colour: C.muted, anchor: 'end' });
       /* hot part and cold part of the mixture, their colours meeting as they reach t */
-      const mid = mixHex(HOT, SKY, 1 - f);
-      rect(mix, X + 2, Y + H - lvl, (Wd - 4) * f, lvl, { fill: mixHex(mid, HOT, e) });
-      rect(mix, X + 2 + (Wd - 4) * f, Y + H - lvl, (Wd - 4) * (1 - f), lvl, { fill: mixHex(mid, SKY, e) });
+      const ins = part(el(mix, 'g'), 'insulation');
+      path(ins, [[X - 4, Y + 8], [X - 4, Y + H + 4], [X + Wd + 4, Y + H + 4], [X + Wd + 4, Y + 8]], GROUND, { w: 7 });
+      label(ins, X + Wd + 10, Y + H - 4, 'insulated', { size: 9, weight: 500, anchor: 'start', colour: C.muted });
+      const mid = mixHex(HOT, SKY, 1 - f), mx = part(el(mix, 'g'), 'mixture');
+      rect(mx, X + 2, Y + H - lvl, (Wd - 4) * f, lvl, { fill: mixHex(mid, HOT, e) });
+      rect(mx, X + 2 + (Wd - 4) * f, Y + H - lvl, (Wd - 4) * (1 - f), lvl, { fill: mixHex(mid, SKY, e) });
       path(mix, [[X, Y], [X, Y + H], [X + Wd, Y + H], [X + Wd, Y]], C.ax, { w: 2 });
       /* heat flows hot → cold; the arrow thins as the temperatures meet */
       const hx = X + (Wd - 4) * f, ay = Y + H - lvl / 2, d = (th - tc) / Math.max(1, s.t1 - s.t2);
       arrow(mix, hx - 26, ay, hx + 26, ay, C.Q, { part: 'heat-flow', label: 'Q', w: 1.2 + 3.5 * d, side: -1 });
-      label(mix, X + 18, Y + H + 12, fmt(th, 3) + ' °C', { size: 10, colour: C.Q });
-      label(mix, X + Wd - 26, Y + H + 12, fmt(tc, 3) + ' °C', { size: 10, colour: C.cold });
+      label(mix, X + 18, Y + H + 15, fmt(th, 3) + ' °C', { size: 10, colour: C.Q });
+      label(mix, X + Wd - 26, Y + H + 15, fmt(tc, 3) + ' °C', { size: 10, colour: C.cold });
       /* a thermometer in the cold part: it rises to the final temperature t, marked on its scale */
       const tg = part(el(mix, 'g'), 'thermometer'), TX = X + Wd - 12, TB = Y + H - 12, TL = 112;
       thermometer(tg, TX, TB, TL, tc);

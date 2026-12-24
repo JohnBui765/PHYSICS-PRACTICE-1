@@ -67,7 +67,8 @@ export const demo = {
     { id: 'prefix-micro', en: 'micro (µ, 10⁻⁶)' }, { id: 'prefix-nano', en: 'nano (n, 10⁻⁹)' },
     { id: 'obj-galaxy', en: 'a galaxy' }, { id: 'obj-earth', en: 'the Earth' }, { id: 'obj-mountain', en: 'a mountain' },
     { id: 'obj-person', en: 'a person' }, { id: 'obj-ant', en: 'an ant' }, { id: 'obj-cell', en: 'a cell' },
-    { id: 'obj-virus', en: 'a virus' }, { id: 'obj-atom', en: 'an atom' }
+    { id: 'obj-virus', en: 'a virus' }, { id: 'obj-atom', en: 'an atom' },
+    { id: 'power-scale', en: 'a scale in powers of ten' }, { id: 'metre', en: '1 metre, the SI base unit of length' }
   ],
   mount(st) {
     const s = Object.assign({ n: st.mode === 'practice' ? 4 : 0.3 }, st.setup);
@@ -82,9 +83,14 @@ export const demo = {
 
     /* overview strip: decades, objects, prefixes */
     const Y = 240;
-    line(strip, sx(LO), Y, sx(HI), Y, C.ax, { w: 1.5 });
-    for (let e = LO; e <= HI; e++) line(strip, sx(e), Y - (e % 3 ? 2 : 4), sx(e), Y + (e % 3 ? 2 : 4), C.ax, { w: 1 });
-    for (let e = -9; e <= HI; e += 3) label(strip, sx(e), Y + 13, e === 0 ? '1 m' : String(e).replace('-', '−'), { size: 9, weight: 400, colour: C.muted, cls: 'tick' });
+    const ps = part(el(strip, 'g'), 'power-scale');
+    rect(ps, sx(LO), Y - 6, sx(HI) - sx(LO), 12, { fill: 'transparent' });
+    line(ps, sx(LO), Y, sx(HI), Y, C.ax, { w: 1.5 });
+    for (let e = LO; e <= HI; e++) line(ps, sx(e), Y - (e % 3 ? 2 : 4), sx(e), Y + (e % 3 ? 2 : 4), C.ax, { w: 1 });
+    for (let e = -9; e <= HI; e += 3) if (e) label(ps, sx(e), Y + 13, String(e).replace('-', '−'), { size: 9, weight: 400, colour: C.muted, cls: 'tick' });
+    const mg = part(el(strip, 'g'), 'metre');
+    rect(mg, sx(0) - 10, Y + 6, 20, 14, { fill: 'transparent' });
+    label(mg, sx(0), Y + 13, '1 m', { size: 9, weight: 700, colour: C.ax, cls: 'tick' });
     OBJ.forEach(o => {
       const g = part(el(strip, 'g'), o.id), x = sx(o.e);
       line(g, x, Y - 4, x, Y - 12, C.m, { w: 1 });

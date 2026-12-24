@@ -13,7 +13,10 @@ export const demo = {
     { id: 'force-component', en: 'component of the force along the motion (F cos α)' },
     { id: 'displacement', en: 'displacement s' },
     { id: 'fs-graph', en: 'force–displacement graph' },
-    { id: 'area-work', en: 'area under the graph = work done' }
+    { id: 'area-work', en: 'area under the graph = work done' },
+    { id: 'work-value', en: 'the work done A, in joules' },
+    { id: 'power', en: 'power P = A ÷ t, in watts' },
+    { id: 'friction', en: 'friction (does resistive work)' }
   ],
   mount(st) {
     const s = Object.assign({ F: 30, a: 30, v: 1 }, st.setup);
@@ -39,6 +42,10 @@ export const demo = {
       arrow(fg, ox, oy, ox + L * Math.cos(rad), oy, C.F, { part: 'force-component', dash: '5 3', w: 2 });
       label(fg, ox + L * Math.cos(rad) / 2 + 4, oy + 10, 'F cos α', { size: 10, colour: C.F, italic: true });
       if (s.a > 0) line(fg, fx, fy, fx, oy, C.F, { w: 1, dash: '2 3', opacity: 0.6 });
+      /* friction: the box moves at a steady speed, so friction balances F cos α and does resistive work */
+      const fl = s.F * Math.cos(rad) * k, fry = FLOOR - 4;
+      arrow(fg, bx - BOXW / 2, fry, bx - BOXW / 2 - fl, fry, C.F, { part: 'friction', w: 2 });
+      if (fl > 4) label(fg, bx - BOXW / 2 - fl / 2, fry - 10, 'Fms', { size: 10, colour: C.F, italic: true });
       /* the angle α */
       const ag = part(el(fg, 'g'), 'angle'), r = 22, ar = [];
       for (let i = 0; i <= 12; i++) { const t = rad * i / 12; ar.push([ox + r * Math.cos(t), oy - r * Math.sin(t)]); }
@@ -55,7 +62,11 @@ export const demo = {
       if (d > 0.8 && Fc > 6) label(area, (gr.px(0) + gr.px(d)) / 2, (gr.py(Fc) + gr.py(0)) / 2, 'A', { size: 13, italic: true, colour: C.E });
       gr.plot([[0, Fc], [SMAX, Fc]], C.F, { w: 2 });
       line(gl, gr.px(d), gr.py(0), gr.px(d), gr.py(Fc), C.s, { w: 1.5, dash: '3 3' });
-      label(gl, 346, 160, 'A = ' + fmt(A, 3) + ' J', { size: 11, colour: C.E, anchor: 'end' });
+      const wv = part(el(gl, 'g'), 'work-value'), pw = part(el(gl, 'g'), 'power');
+      rect(wv, 266, 149, 86, 22, { fill: '#fff', stroke: C.E, w: 1.5, r: 11 });
+      label(wv, 309, 160, 'A = ' + fmt(A, 3) + ' J', { size: 11, colour: C.E });
+      rect(pw, 172, 149, 86, 22, { fill: '#fff', stroke: C.E, w: 1.5, r: 11 });
+      label(pw, 215, 160, 'P = ' + fmt(Fc * s.v, 3) + ' W', { size: 11, colour: C.E });
       ro.set('fc', fmt(Fc, 3) + ' N'); ro.set('A', fmt(A, 3) + ' J'); ro.set('t', fmt(t, 3) + ' s'); ro.set('P', fmt(Fc * s.v, 3) + ' W');   /* P = A ÷ t = F v cos α at a steady speed */
     }
 

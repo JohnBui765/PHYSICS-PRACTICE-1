@@ -6,18 +6,21 @@ It takes Drill's engine (Arithmetic-Training-1: storage, offline cache, update b
 Map Learning's look (MAP-LEARNING: warm paper, Atlat pastels, frosted cards, chips, Be Vietnam Pro, Ping/Glow highlights).
 
 ## Files
-- `index.html` — the markup of every screen (Learn, Lesson, Practice, Session, Formulas, Progress); loads `css/app.css`, `js/main.js`
+- `index.html` — the markup of every screen (Learn, Lesson, Words, Tour, Practice, Session, Formulas, Progress); loads `css/app.css`, `js/main.js`
 - `css/app.css` — all the styles, including the print styles for A4 sheets
 - `js/main.js` — start-up: core, `Store.open()`, state, every screen's `init()`, content, service worker, update bar, test hooks (`window.__kelvin`)
 - `js/engine/` — no DOM: `core.js` (VERSION, seeded random numbers, dates, `Store`, state `S`), `srs.js` (Drill's boxes),
   `expr.js` (the only expression parser; trigonometry in degrees), `check.js` (number formatting, keypad reading,
   judging with tolerance and significant figures, dealing Compute problems), `content.js` (loads `data/zone-*.json`),
-  `mastery.js` (item keys, progress per lesson)
+  `mastery.js` (item keys, progress per lesson), `words.js` (reads the word lists and How to say it)
 - `js/ui/` — `ui.js` (screens, sheet, toast, haptics, term card, `esc`, `mx`), `stage.js` (mounts a demonstration,
-  parts, highlights), `learn.js`, `practice.js`, `reference.js` (Formulas tab and printed sheets), `progress.js`
+  parts, highlights), `learn.js`, `practice.js`, `reference.js` (Formulas tab and printed sheets), `progress.js`,
+  `wordlist.js` (Words tab, search, word tours, How to say it), `speech.js` (Drill's voice ranking, the speakers)
 - `js/demos/` — `kit.js` (colours, SVG helpers, controls, loop: its header is the contract for a demonstration) and
   `d01-zoom.js` … `d18-pressure.js`, loaded when first needed (`DEMO_FILES` in `stage.js`)
-- `data/zone-*.json` — the six zones' lessons, terms, formulas, rules and problems. Schema: `CONTENT.md`
+- `data/zone-*.json` — the six zones' lessons, formulas, rules and problems. Schema: `CONTENT.md`
+- `data/words-*.txt` — the six word lists, in Drill's text format (header of `js/engine/words.js`); `data/say-units.txt`,
+  `data/say-mistakes.txt` — How to say it
 - `fonts/` — Be Vietnam Pro (Latin and Vietnamese subsets, 400/600/700) and its OFL licence
 - `sw.js` — the offline cache; `manifest.json`, `icon-*.png`, `apple-touch-icon.png`
 - `tests/` — `validate.mjs` (content and parts, Node only), `e2e.mjs` (headless Chrome), `demo-lab.html` (one demo alone)

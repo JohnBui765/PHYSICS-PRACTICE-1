@@ -17,7 +17,9 @@ export const demo = {
     { id: 'normal-pair', en: 'push of the block on the slope N′ (pair of N)' },
     { id: 'friction', en: 'friction Fms' },
     { id: 'acceleration', en: 'acceleration down the slope' },
-    { id: 'angle', en: 'angle of the slope θ' }
+    { id: 'angle', en: 'angle of the slope θ' },
+    { id: 'inclined-plane', en: 'the inclined plane (the slope)' },
+    { id: 'ground', en: 'the horizontal ground' }
   ],
   mount(st) {
     const s = Object.assign({ ang: 30, mu: 0.3, m: 2 }, st.setup);
@@ -38,8 +40,8 @@ export const demo = {
       const TL = [BX - L * c, GY - L * sn], d = [c, sn], n = [sn, -c];
       const at = (o, a, b) => [o[0] + a * d[0] + b * n[0], o[1] + a * d[1] + b * n[1]];
       /* ground and wedge */
-      path(bg, [[0, GY], [360, GY], [360, 300], [0, 300]], C.ax, { fill: GROUND, close: true });
-      path(bg, [TL, [BX, GY], [TL[0], GY]], C.ax, { fill: ATLAS[2], stroke: true, close: true, w: 1.4 });
+      path(bg, [[0, GY], [360, GY], [360, 300], [0, 300]], C.ax, { fill: GROUND, close: true, part: 'ground' });
+      path(bg, [TL, [BX, GY], [TL[0], GY]], C.ax, { fill: ATLAS[2], stroke: true, close: true, w: 1.4, part: 'inclined-plane' });
       /* angle at the foot */
       const ag = part(el(bg, 'g'), 'angle'), arc = [];
       for (let i = 0; i <= 12; i++) { const u = f.t * i / 12; arc.push([BX - 34 * Math.cos(u), GY - 34 * Math.sin(u)]); }

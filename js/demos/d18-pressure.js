@@ -17,7 +17,8 @@ export const demo = {
     { id: 'pressure', en: 'pressure' },
     { id: 'temperature', en: 'temperature (thermometer)' },
     { id: 'histogram', en: 'spread of molecular speeds (histogram)' },
-    { id: 'mean-speed', en: 'mean speed of the molecules' }
+    { id: 'mean-speed', en: 'mean speed of the molecules' },
+    { id: 'rms-speed', en: 'root-mean-square (rms) speed' }
   ],
   mount(st) {
     const s = Object.assign({ T: 300 }, st.setup);
@@ -79,6 +80,9 @@ export const demo = {
       const mean = samples.reduce((a, b) => a + b, 0) / samples.length, mg = part(el(hg, 'g'), 'mean-speed');
       line(mg, gr.px(mean), gr.py(0), gr.px(mean), gr.py(top * 1.1), C.v, { w: 2, dash: '4 3' });
       label(mg, gr.px(mean) + 4, gr.py(top * 1.1) + 2, 'mean ' + fmt(mean, 3) + ' m/s', { size: 10, anchor: 'start', colour: C.v });
+      const rms = Math.sqrt(samples.reduce((a, b) => a + b * b, 0) / samples.length), rg = part(el(hg, 'g'), 'rms-speed');
+      line(rg, gr.px(rms), gr.py(0), gr.px(rms), gr.py(top * 0.8), C.v, { w: 2 });
+      label(rg, gr.px(rms) + 4, gr.py(top * 0.62), 'rms ' + fmt(rms, 3) + ' m/s', { size: 10, anchor: 'start', colour: C.v });
       ro.set('mean', fmt(mean, 3) + ' m/s');
     }
     function place() { P.forEach(p => { p.c.setAttribute('cx', p.x.toFixed(1)); p.c.setAttribute('cy', p.y.toFixed(1)); }); }

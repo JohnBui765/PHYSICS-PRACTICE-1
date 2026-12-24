@@ -18,7 +18,11 @@ export const demo = {
     { id: 'weight', en: 'weight P on the person' },
     { id: 'normal', en: 'normal force N from the scales' },
     { id: 'lift-acceleration', en: 'acceleration of the lift' },
-    { id: 'lift-velocity', en: 'velocity of the lift' }
+    { id: 'lift-velocity', en: 'velocity of the lift' },
+    { id: 'tension', en: 'tension T in the cable' },
+    { id: 'scales', en: 'the bathroom scales' },
+    { id: 'lift-car', en: 'the lift car' },
+    { id: 'free-body-diagram', en: 'free-body diagram of the person' }
   ],
   mount(st) {
     const s = Object.assign({ m: 60 }, st.setup);
@@ -36,9 +40,12 @@ export const demo = {
       const off = ((pos * PXM) % FL + FL) % FL;
       for (let y = off - FL; y < 262; y += FL) { rect(shaft, 30, y, 14, 4, { fill: '#a99d87' }); rect(shaft, 196, y, 14, 4, { fill: '#a99d87' }); }
       /* the car */
-      rect(fg, CAR.x, CAR.y, CAR.w, CAR.h, { fill: SKY, stroke: C.ax, w: 1.6, r: 4 });
+      rect(fg, CAR.x, CAR.y, CAR.w, CAR.h, { fill: SKY, stroke: C.ax, w: 1.6, r: 4, part: 'lift-car' });
       const sy = CAR.y + CAR.h - 12;
-      rect(fg, 92, sy, 56, 10, { fill: '#f2f2f0', stroke: C.ax, w: 1.2, r: 3 });
+      rect(fg, 92, sy, 56, 10, { fill: '#f2f2f0', stroke: C.ax, w: 1.2, r: 3, part: 'scales' });
+      /* the cable pulls the car up: tension T (longer when the lift accelerates upwards) */
+      const cx = CAR.x + CAR.w / 2, tl = Math.max(14, Math.min(44, 34 * (G + a) / G));
+      arrow(fg, cx, CAR.y, cx, CAR.y - tl, C.F, { w: 2.4, part: 'tension', label: 'T', side: -1, labelAt: 0.6 });
       /* the person */
       const pg = part(el(fg, 'g'), 'person'), px = 120;
       circle(pg, px, sy - 92, 11, { fill: ATLAS[3], stroke: C.m, w: 1.2 });
@@ -59,8 +66,9 @@ export const demo = {
       const ag = arrow(fg, 188, my, 188, my - a * 18, C.a, { part: 'lift-acceleration', w: 2.6 });
       sym(ag, 202, my + (a >= 0 ? 8 : -8), a === 0 ? 'a = 0' : 'a', C.a, { anchor: 'start' });
       /* free-body diagram of the person */
-      const k = 60 / P;
-      circle(fg, FX, FY, 5, { fill: ATLAS[3], stroke: C.m, w: 1.2 });
+      const k = 60 / P, fb = part(el(fg, 'g'), 'free-body-diagram');
+      rect(fb, FX - 44, 30, 88, 196, { fill: 'transparent' });
+      circle(fb, FX, FY, 5, { fill: ATLAS[3], stroke: C.m, w: 1.2 });
       arrow(fg, FX, FY, FX, FY + P * k, C.F, { part: 'weight', label: 'P', side: -1, w: 2.6 });
       arrow(fg, FX, FY, FX, FY - N * k, C.F, { part: 'normal', label: 'N', side: -1, w: 2.6 });
       line(fg, FX + 18, FY - P * k, FX + 34, FY - P * k, C.F, { w: 1, dash: '2 2' });

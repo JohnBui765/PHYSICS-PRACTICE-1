@@ -16,7 +16,9 @@ export const demo = {
     { id: 'gas', en: 'gas' },
     { id: 'spacing', en: 'distance between particles' },
     { id: 'thermometer', en: 'thermometer (temperature)' },
-    { id: 'internal-energy', en: 'internal energy' }
+    { id: 'internal-energy', en: 'internal energy' },
+    { id: 'kelvin-scale', en: 'Kelvin scale (above the thermometer)' },
+    { id: 'celsius-scale', en: 'Celsius scale (below the thermometer)' }
   ],
   mount(st) {
     const s = Object.assign({ T: 300 }, st.setup);
@@ -50,7 +52,15 @@ export const demo = {
     rect(thermo, TX, TY - 5, TL, 10, { fill: '#fff', stroke: C.ax, w: 1.2, r: 5 });
     circle(thermo, TX - 2, TY, 9, { fill: C.Q, stroke: C.ax, w: 1.2 });
     const merc = rect(thermo, TX, TY - 2.5, 10, 5, { fill: C.Q, r: 2 });
-    const tLab = label(bg, TX + TL / 2, TY + 18, '', { size: 10, colour: C.Q });
+    const tLab = label(bg, TX + TL / 2, TY + 36, '', { size: 10, colour: C.Q });
+    /* a double scale: kelvin above, Celsius below; the same marks, 273 apart */
+    const tx = T => TX + 8 + (T - TMIN) / (TMAX - TMIN) * (TL - 10);
+    const ks = part(el(bg, 'g'), 'kelvin-scale'), cs = part(el(bg, 'g'), 'celsius-scale');
+    [173, 273, 373, 473, 573].forEach((T, i) => {
+      line(ks, tx(T), TY - 5, tx(T), TY - 10, C.ax, { w: 1 });
+      line(cs, tx(T), TY + 5, tx(T), TY + 10, C.ax, { w: 1 });
+      if (i % 2) { label(ks, tx(T), TY - 17, T + ' K', { size: 9, weight: 500, colour: C.ax }); label(cs, tx(T), TY + 17, (T - 273) + ' °C', { size: 9, weight: 500, colour: C.ax }); }
+    });
     /* internal energy bar: kinetic part (grows with T) + potential part */
     const ue = part(el(bg, 'g'), 'internal-energy'), UX = 200, UL = 140;
     rect(ue, UX, TY - 7, UL, 14, { fill: '#fff', stroke: C.ax, w: 1.2, r: 3 });

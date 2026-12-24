@@ -82,7 +82,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
           const cs = getComputedStyle(x);
           return cs.display !== 'none' && ((cs.fill && cs.fill !== 'none' && cs.fill !== 'transparent' && cs.fill !== 'rgba(0, 0, 0, 0)') || (cs.stroke && cs.stroke !== 'none' && cs.stroke !== 'transparent'));
         }));
-        if (!vis) out.textOnly.push(t.id + '@' + d + '.' + t.part);
+        if (!vis && t.group === 'Key terms') out.textOnly.push(t.id + '@' + d + '.' + t.part);
       }
       st.destroy();
     }
@@ -119,8 +119,8 @@ async function answerAll(p, mode, right) {
           /* tap tiles in the order of the stored answer */
           const { tiles } = await import('./js/engine/expr.js');
           const sym = n => (c.f.vars[n] ? c.f.vars[n].sym : n);
-          for (const t of tiles(want, sym)) { const b = [...document.querySelectorAll('#pool .tile')].find(x => x.textContent === t.show); click(b); }
-        } else click(document.querySelector('#pool .tile'));
+          for (const t of tiles(want, sym)) { const b = [...document.querySelectorAll('#pool .tile')].find(x => x.textContent === t.show.replace(/_/g, '')); click(b); }
+        } else click(document.querySelector('#pool .tile.op') || document.querySelector('#pool .tile'));
         click($('#tGo'));
       } else if (q.kind === 'tf') {
         const c = __kelvin.practice.current();
@@ -129,6 +129,16 @@ async function answerAll(p, mode, right) {
       } else if (q.kind === 'tf1') {
         const c = __kelvin.practice.current();
         click(document.querySelector('[data-a="' + ((c.s.a === right) ? '1' : '0') + '"]'));
+      } else if (q.kind === 'meaning' || q.kind === 'decode' || q.kind === 'listen') {
+        const c = __kelvin.practice.current();
+        const want = q.kind === 'decode' ? c.t.means : q.kind === 'listen' || !c.toVi ? c.t.en : c.t.vi;
+        const btns = [...document.querySelectorAll('#choices button')];
+        const norm = x => x.replace(/\s+/g, ' ').trim();
+        const hit = btns.find(b => norm(b.textContent) === norm(want.replace(/_([A-Za-z0-9]+)/g, '$1')));
+        click(right ? hit : btns.find(b => b !== hit));
+      } else if (q.kind === 'spell') {
+        const c = __kelvin.practice.current();
+        $('#spellIn').value = right ? c.t.en.toUpperCase() : 'zzz'; click($('#spellGo'));
       } else if (q.kind === 'compute') {
         const pad = __kelvin.practice.pad();
         const txt = right ? pad.d.ansText.replace(/[\u2009 ]/g, '') : '123456';
@@ -149,13 +159,13 @@ async function answerAll(p, mode, right) {
 }
 {
   const p = await page();
-  for (const mode of ['find', 'name', 'label', 'tiles', 'tf', 'compute', 'review']) {
+  for (const mode of ['find', 'name', 'label', 'tiles', 'tf', 'compute', 'meaning', 'spell', 'decode', 'listen', 'review']) {
     const r = await answerAll(p, mode, true);
     const right = /(\d+) of (\d+) right|All (\d+) parts in \d+ s, 0 wrong/.exec(r.text);
     const perfect = right && (right[3] || right[1] === right[2]);
     check(`${mode}: answered right, every answer is judged right`, r.done && !!perfect, r.text);
   }
-  for (const mode of ['find', 'name', 'tiles', 'tf', 'compute']) {
+  for (const mode of ['find', 'name', 'tiles', 'tf', 'compute', 'meaning', 'spell', 'decode']) {
     const r = await answerAll(p, mode, false);
     check(`${mode}: answered wrong, judged wrong`, r.done && /^Done0 of/.test(r.text), r.text);
   }
@@ -181,16 +191,56 @@ async function answerAll(p, mode, right) {
   await p.close();
 }
 
+/* ---------- 3b. Words: list, search, tours, How to say it, speakers ---------- */
+{
+  const p = await page(BASE, { width: 320, height: 640 });
+  await p.evaluate(() => __kelvin.show('words'));
+  const n = await p.evaluate(() => ({ rows: document.querySelectorAll('#wordsBody .wentry').length, terms: __kelvin.C.terms.length }));
+  check('Words lists every word (' + n.terms + ')', n.rows === n.terms && n.terms >= 300, JSON.stringify(n));
+  const groups = await p.evaluate(() => __kelvin.C.zones.map(z => ['Key terms', 'Verbs', 'Describing words', 'Problem phrases'].map(g => __kelvin.C.terms.filter(t => t.zone === z.id && t.group === g).length)));
+  check('every topic has all four groups', groups.every(g => g.every(x => x > 0)), JSON.stringify(groups));
+  const s1 = await p.evaluate(() => { const i = document.getElementById('wordSearch'); i.value = 'noi nang'; i.dispatchEvent(new Event('input')); return [...document.querySelectorAll('#wordsBody .wentry .w')].map(e => e.textContent); });
+  check('search ignores Vietnamese accents ("noi nang")', s1.includes('internal energy'), s1.join(', '));
+  const s2 = await p.evaluate(() => __kelvin.words.search('acc').slice(0, 3).map(t => t.en));
+  check('search puts words that start with it first', s2.length && s2.every(w => w.toLowerCase().startsWith('acc')), s2.join(', '));
+  await p.evaluate(() => { document.getElementById('wordSearchClear').click(); document.querySelector('#wordsBody .wentry').click(); });
+  await wait(200);
+  check('a word opens its card with IPA and Vietnamese', await p.evaluate(() => document.getElementById('sheet').classList.contains('open') && /\//.test(document.getElementById('sheetBody').textContent)));
+  const before = await p.evaluate(() => __kelvin.spoken());
+  await p.evaluate(() => document.querySelector('#sheetBody .spk').click());
+  check('the speaker reads the word', (await p.evaluate(() => __kelvin.spoken())) === before + 1);
+  /* every word with a picture: its tour step shows the part */
+  const tours = await p.evaluate(async () => {
+    const bad = [], demos = [...new Set(__kelvin.C.terms.filter(t => t.demo).map(t => t.demo))];
+    for (const d of demos) {
+      const first = __kelvin.C.terms.find(t => t.demo === d);
+      await __kelvin.openTour(first.id);
+      await new Promise(r => setTimeout(r, 120));
+      const list = __kelvin.words.tour().list;
+      for (let i = 0; i < list.length; i++) {
+        if (!document.querySelector('#tourStage [data-part="' + list[i].part + '"]')) bad.push(list[i].id);
+        document.getElementById('tourNext').click();
+        await new Promise(r => setTimeout(r, 30));
+      }
+    }
+    return { bad, n: __kelvin.C.terms.filter(t => t.demo).length };
+  });
+  check('every word tour step shows its part (' + tours.n + ' words)', !tours.bad.length, tours.bad.join(', '));
+  await p.evaluate(() => { __kelvin.show('words'); document.querySelector('#wordsSeg [data-k="say"]').click(); });
+  const sayN = await p.evaluate(() => ({ f: document.querySelectorAll('#wordsBody .sayrow.f').length, all: __kelvin.C.formulas.length, m: document.querySelectorAll('#wordsBody .mist').length }));
+  check('How to say it reads every formula and lists the mistakes', sayN.f === sayN.all && sayN.m >= 20, JSON.stringify(sayN));
+  const wide = await p.evaluate(() => [...document.querySelectorAll('.screen.on *')].filter(e => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest('.chips')).map(e => e.tagName + '.' + e.className).slice(0, 5));
+  check('nothing sticks out at 320 px (How to say it)', !wide.length, wide.join(', '));
+  check('no page errors in Words', !p.errs.length, p.errs.slice(0, 3).join(' | '));
+  await p.close();
+}
+
 /* ---------- 4. reference, printing, progress, backup, small screen ---------- */
 {
   const p = await page(BASE, { width: 320, height: 640 });
   await p.evaluate(() => __kelvin.show('ref'));
   const rows = await p.evaluate(() => document.querySelectorAll('#refBody tr.rowlink').length);
   check('Formulas tab lists every formula', rows === (await p.evaluate(() => __kelvin.C.formulas.length)), String(rows));
-  await p.evaluate(() => document.querySelector('#refSeg [data-k="terms"]').click());
-  await p.evaluate(() => { const i = document.getElementById('termSearch'); i.value = 'nội năng'; i.dispatchEvent(new Event('input')); });
-  const found = await p.evaluate(() => document.querySelectorAll('#refBody .term-row').length);
-  check('Terms search finds Vietnamese terms', found >= 1, String(found));
   await p.evaluate(() => document.querySelector('#refSeg [data-k="rules"]').click());
   check('Rules tab lists rules', (await p.evaluate(() => document.querySelectorAll('#refBody .card').length)) === (await p.evaluate(() => __kelvin.C.rules.length)));
   const sheets = await p.evaluate(() => ['formulas', 'terms', 'rules', 'problems'].map(k => __kelvin.sheetHtml(k, 42).length));
@@ -234,9 +284,9 @@ async function answerAll(p, mode, right) {
   await p.waitForFunction('navigator.serviceWorker.controller || navigator.serviceWorker.ready.then(() => true)', { timeout: 15000 });
   await p.reload({ waitUntil: 'networkidle0' });
   const keys = await p.evaluate(() => caches.keys());
-  check('the cache is physics-practice-1-kelvin-v1', keys.includes('physics-practice-1-kelvin-v1'), keys.join(','));
+  check('the cache is physics-practice-1-kelvin-v2', keys.includes('physics-practice-1-kelvin-v2'), keys.join(','));
   const sw = readFileSync(join(ROOT, 'sw.js'), 'utf8');
-  const shellOk = await p.evaluate(async () => { const c = await caches.open('physics-practice-1-kelvin-v1'); return (await c.keys()).length; });
+  const shellOk = await p.evaluate(async () => { const c = await caches.open('physics-practice-1-kelvin-v2'); return (await c.keys()).length; });
   check('every SHELL file is cached', shellOk >= (sw.match(/^  '\.\//gm) || []).length, String(shellOk));
   /* offline */
   await p.setOfflineMode(true);
@@ -249,8 +299,8 @@ async function answerAll(p, mode, right) {
   await p.setOfflineMode(false);
   /* a new version waits for Update, then the old cache goes and the other app's stays */
   const f = join(dir, 'PHYSICS-PRACTICE-1');
-  writeFileSync(join(f, 'sw.js'), readFileSync(join(f, 'sw.js'), 'utf8').replace("'kelvin-v1'", "'kelvin-v1-test'"));
-  writeFileSync(join(f, 'js/engine/core.js'), readFileSync(join(f, 'js/engine/core.js'), 'utf8').replace("'kelvin-v1'", "'kelvin-v1-test'"));
+  writeFileSync(join(f, 'sw.js'), readFileSync(join(f, 'sw.js'), 'utf8').replace("'kelvin-v2'", "'kelvin-v2-test'"));
+  writeFileSync(join(f, 'js/engine/core.js'), readFileSync(join(f, 'js/engine/core.js'), 'utf8').replace("'kelvin-v2'", "'kelvin-v2-test'"));
   await p.reload({ waitUntil: 'networkidle0' });
   await p.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update()));
   await p.waitForFunction('!document.getElementById("update").hidden', { timeout: 20000 }).catch(() => {});
@@ -261,11 +311,11 @@ async function answerAll(p, mode, right) {
     await p.waitForFunction('window.__kelvin', { timeout: 15000 }).catch(() => {});
     const v = await p.evaluate(() => window.__kelvin && __kelvin.version);
     const k2 = await p.evaluate(() => caches.keys());
-    check('Update switches to the new version', v === 'kelvin-v1-test', String(v));
-    check('the old Kelvin cache is gone, the other app\'s cache is kept', !k2.includes('physics-practice-1-kelvin-v1') && k2.includes('arithmetic-training-1-drill-v25') && k2.includes('physics-practice-1-kelvin-v1-test'), k2.join(','));
+    check('Update switches to the new version', v === 'kelvin-v2-test', String(v));
+    check('the old Kelvin cache is gone, the other app\'s cache is kept', !k2.includes('physics-practice-1-kelvin-v2') && k2.includes('arithmetic-training-1-drill-v25') && k2.includes('physics-practice-1-kelvin-v2-test'), k2.join(','));
   }
   check('manifest id is /PHYSICS-PRACTICE-1/', JSON.parse(readFileSync(join(ROOT, 'manifest.json'), 'utf8')).id === '/PHYSICS-PRACTICE-1/');
-  check('VERSION matches in sw.js and core.js', /const VERSION = 'kelvin-v1'/.test(sw) && /VERSION = 'kelvin-v1'/.test(readFileSync(join(ROOT, 'js/engine/core.js'), 'utf8')));
+  check('VERSION matches in sw.js and core.js', /const VERSION = 'kelvin-v2'/.test(sw) && /VERSION = 'kelvin-v2'/.test(readFileSync(join(ROOT, 'js/engine/core.js'), 'utf8')));
   await ctx.close();
   srv.kill();
 }
