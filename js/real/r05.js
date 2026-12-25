@@ -1,5 +1,5 @@
 /* In real life 05: Newton's first law (inertia) and the seat belt in a sudden stop. */
-import { K, frame, text, zoneBox, hatch, arrow, pipe, stage, num, glow, lawTag } from './rkit.js';
+import { K, frame, text, zoneBox, hatch, arrow, pipe, stage, num, glow, lawTag, mover, mark } from './rkit.js';
 
 /* a car seen from the side, driving to the right, its wheels on the road at (x, y); lean moves the passenger forward;
    crumple squashes the bonnet; belt: 'slack' or 'tight' */
@@ -53,23 +53,23 @@ export default {
     const vl = { size: 10.5, fill: K.vel, weight: 700 }, lab = { size: 10.5, weight: 600, lh: 12 };
     const body = '<g transform="translate(0 -26)">' +
       stage(1, zoneBox(8, 40, 162, 202, K.sun, '', '', 0.4) + road(14, 186, 150) + car(22, 186) +
-        arrow('M104 90 H144', 'vel') + text(148, 94, 'v', vl) +
+        arrow('M104 90 H144', 'vel') + mover('M104 90 H140', mark('vel'), { k: 2, dur: 1 }) + text(148, 94, 'v', vl) +
         pipe('M136 114 L128 126', 'greyLine', 1.2) + text(132, 112, 'windscreen', { size: 10, fill: K.muted, anchor: 'end' }) +
         text(40, 60, 'car and passenger\nmove at a steady v', lab) +
         text(16, 212, 'the belt is loose', { size: 10.5, fill: K.muted }) + num(1, 22, 58)) +
-      arrow('M172 140 H188', 'ink') +
+      arrow('M172 140 H188', 'ink', { flow: true, n: 1, at: 0.8, len: 1 }) +
       stage(2, zoneBox(192, 40, 162, 202, K.rose, '', '', 0.4) + road(196, 186, 130) + hatch(334, 102, 14, 84) + car(210, 186, { crumple: 8 }) +
         `<path d="M334 152 l-5 6 l5 6 l-5 6" fill="none" stroke="${K.hot}" stroke-width="2"/>` +
         text(224, 60, 'the car hits an\nobstacle and stops', lab) +
         text(326, 212, 'bonnet crushed;\nthe car: v = 0', { ...lab, anchor: 'end' }) + num(2, 206, 58)) +
-      arrow('M272 246 V268', 'ink') +
+      arrow('M272 246 V268', 'ink', { flow: true, n: 2, at: 0.8, len: 1 }) +
       stage(3, zoneBox(192, 274, 162, 202, K.rose, '', '', 0.4) + glow(272, 372, 80, 70) + road(196, 420, 130) + hatch(334, 336, 14, 84) + car(210, 420, { crumple: 8, lean: 16 }) +
-        arrow('M290 344 H320', 'vel') + text(286, 348, 'v', { ...vl, anchor: 'end' }) +
+        arrow('M290 344 H320', 'vel') + mover('M290 344 H316', mark('vel'), { k: 3, dur: 0.9 }) + text(286, 348, 'v', { ...vl, anchor: 'end' }) +
         text(224, 294, 'the passenger keeps\nmoving forward', lab) +
         lawTag(212, 442, 'ΣF = 0 ⇒ v constant') + num(3, 206, 292, true)) +
-      arrow('M188 376 H172', 'ink') +
+      arrow('M188 376 H172', 'ink', { flow: true, n: 3, at: 0.8, len: 1 }) +
       stage(4, zoneBox(8, 274, 162, 202, K.lilac, '', '', 0.5) + road(14, 420, 130) + hatch(150, 336, 14, 84) + car(26, 420, { crumple: 8, lean: 6, belt: 'tight' }) +
-        arrow('M102 354 H76', 'force') + text(72, 358, 'F (belt)', { size: 10.5, fill: K.force, weight: 700, anchor: 'end' }) +
+        arrow('M102 354 H76', 'force') + mover('M102 354 H80', mark('force'), { k: 2, dur: 0.9, ease: 'out' }) + text(72, 358, 'F (belt)', { size: 10.5, fill: K.force, weight: 700, anchor: 'end' }) +
         text(40, 294, 'the seat belt pulls\nback and stops the\npassenger', lab) +
         text(16, 446, 'no hitting the dashboard\nor the windscreen', { size: 10.5, fill: K.muted, lh: 12 }) + num(4, 22, 292)) + '</g>';
     return frame({ h: 460, label: 'Process diagram: how a seat belt protects a passenger in a crash, in four stages', body });

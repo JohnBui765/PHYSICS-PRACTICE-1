@@ -97,7 +97,8 @@
    "demo": "d07",
    "setup": {
     "ang": 20,
-    "mu": 0.5
+    "mu": 0.5,
+    "pair": true
    },
    "idea": "Forces come in pairs. When A pushes on B, B pushes back on A with a force of the same size in the opposite direction. The two forces act on different objects.",
    "points": [

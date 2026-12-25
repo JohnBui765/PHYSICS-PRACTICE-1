@@ -1,5 +1,5 @@
 /* In real life 14: the temperature during a change of state in an electric rice cooker (four stages, with its heating curve). */
-import { K, frame, text, zoneBox, arrow, pipe, wavy, stage, num, glow, lawTag } from './rkit.js';
+import { K, frame, text, zoneBox, arrow, pipe, wavy, stage, num, glow, lawTag, mover, mark, ring } from './rkit.js';
 
 const tY = t => 470 - (t - 20) * 1.5;            /* the graph's temperature scale */
 const lead = (x1, y1, x2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y1}" stroke="${K.muted}" stroke-width="1"/>`;
@@ -56,20 +56,21 @@ export default {
       stage(1, `<rect x="46" y="218" width="128" height="9" rx="3" fill="${K.hot}"/>` + wavy(70, 214, 30, 'up', 'hot') + wavy(150, 214, 30, 'up', 'hot') +
         lead(176, 222, 204) + text(208, 226, 'heating plate', { size: 10.5, weight: 700, fill: K.hot }) +
         `<circle cx="220" cy="262" r="6" fill="${K.hot}"/>` +
-        pipe(`M58 ${tY(30)} L128 ${tY(100)}`, 'hot', 3.5) + num(1, 76, 380)) +
+        pipe(`M58 ${tY(30)} L128 ${tY(100)}`, 'hot', 3.5) + mover(`M58 ${tY(30)} L128 ${tY(100)}`, mark('hot'), { dur: 1.6 }) + num(1, 76, 380)) +
       stage(2, glow(184, tY(100), 74, 26) + wavy(110, 68, 34, 'up', 'cold') + text(124, 46, 'steam', { size: 10.5, weight: 700, fill: K.cold }) +
         lead(130, 76, 204) + text(208, 80, 'steam vent', { size: 10.5, weight: 700 }) +
         [[80, 172], [118, 168], [150, 176]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="none" stroke="${K.cold}" stroke-width="1.5"/>`).join('') +
+        [[80, 0], [118, 0.35], [150, 0.7]].map(([x, at]) => mover(`M${x} 206 V166`, ring('cold', 3), { at, dur: 0.9 })).join('') +
         lead(174, 170, 204) + text(208, 166, 'water boils', { size: 10.5, weight: 700, fill: K.cold }) + text(208, 179, 'rice soaks it up', { size: 10, fill: K.muted }) +
-        pipe(`M128 ${tY(100)} H240`, 'warm', 3.5) + text(184, tY(100) + 20, 'flat: t stays at 100 °C', { size: 10.5, weight: 700, anchor: 'middle' }) +
+        pipe(`M128 ${tY(100)} H240`, 'warm', 3.5) + mover(`M128 ${tY(100)} H240`, mark('warm'), { dur: 1.6 }) + text(184, tY(100) + 20, 'flat: t stays at 100 °C', { size: 10.5, weight: 700, anchor: 'middle' }) +
         lawTag(142, 320, 'Q = m L, ΔT = 0') + num(2, 124, 330, true)) +
       stage(3, `<rect x="100" y="228" width="20" height="10" rx="2" fill="${K.white}" stroke="${K.ink}" stroke-width="1.5"/>` +
         `<path d="M110 238 l-5 3 l10 3 l-10 3 l10 3 l-5 2" fill="none" stroke="${K.ink}" stroke-width="1.5"/>` +
         lead(122, 240, 204) + text(208, 244, 'thermostat', { size: 10.5, weight: 700 }) +
-        pipe(`M240 ${tY(100)} L262 ${tY(110)}`, 'hot', 3.5) + text(268, tY(110) - 6, 'above 100 °C', { size: 10.5, weight: 700, fill: K.hot }) +
+        pipe(`M240 ${tY(100)} L262 ${tY(110)}`, 'hot', 3.5) + mover(`M240 ${tY(100)} L262 ${tY(110)}`, mark('hot'), { dur: 1.2 }) + text(268, tY(110) - 6, 'above 100 °C', { size: 10.5, weight: 700, fill: K.hot }) +
         num(3, 296, 354)) +
       stage(4, `<circle cx="290" cy="262" r="6" fill="${K.warm}"/>` +
-        pipe(`M262 ${tY(110)} L288 ${tY(65)} H344`, 'cold', 3.5) + text(344, tY(65) + 20, 'keep warm, about 65 °C', { size: 10.5, weight: 700, fill: K.cold, anchor: 'end' }) +
+        pipe(`M262 ${tY(110)} L288 ${tY(65)} H344`, 'cold', 3.5) + mover(`M262 ${tY(110)} L288 ${tY(65)} H344`, mark('cold'), { dur: 1.6 }) + text(344, tY(65) + 20, 'keep warm, about 65 °C', { size: 10.5, weight: 700, fill: K.cold, anchor: 'end' }) +
         num(4, 324, 384));
     return frame({ h: 500, label: 'Process diagram: how an electric rice cooker cooks rice and switches to Keep warm, in four stages, with the temperature of its pan', body });
   }

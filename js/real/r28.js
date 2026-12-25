@@ -1,7 +1,7 @@
 /* In real life 28: Faraday's law in an induction hob (bếp từ): an alternating current in a flat coil under the glass makes
    a changing magnetic field; the changing flux through the base of an iron or steel pan induces eddy currents in it, and
    they heat the pan, which heats the food. Four stages, and a magnet test for cookware. */
-import { K, frame, text, zoneBox, arrow, pipe, wavy, stage, num, glow, lawTag, box } from './rkit.js';
+import { K, frame, text, zoneBox, arrow, pipe, wavy, stage, num, glow, lawTag, box, march, mover, mark } from './rkit.js';
 
 /* kit.js colours: electric current, field lines */
 const CUR = '#c0631b', FIELD = '#4c5fd5';
@@ -62,13 +62,15 @@ export default {
       stage(1, box(132, 268, 96, 34, { r: 8 }) + text(180, 284, 'electronics', { size: 10, weight: 700, anchor: 'middle' }) +
         text(180, 296, 'fast AC', { size: 10, fill: K.muted, anchor: 'middle' }) +
         pipe('M132 285 H104 V214 M228 285 H256 V214', 'axis', 2) +
+        /* the alternating current: back and forth in the leads */
+        mover('M132 285 H104 V222 H104 V285 H132', mark(CUR, 3), { dur: 1.4, k: 2, gap: 0.2 }) + mover('M228 285 H256 V222 H256 V285 H228', mark(CUR, 3), { dur: 1.4, k: 2, gap: 0.2 }) +
         `<rect x="104" y="204" width="152" height="20" rx="4" fill="#efe0c8" stroke="${K.matter}" stroke-width="1.2"/>` +
         [116, 136, 156].map(x => dotOut(x, 214)).join('') + [204, 224, 244].map(x => dotIn(x, 214)).join('') +
         text(268, 218, 'copper coil', { size: 10, weight: 700, fill: K.matter }) +
         text(30, 312, 'I changes direction\nmany times a second', { ...lab, fill: CUR }) + num(1, 132, 268)) +
       /* 2: the changing magnetic field, up through the middle and back down round the outside */
-      stage(2, `<path d="M180 226 C180 136 52 136 52 196 C52 238 160 240 180 226" fill="none" stroke="${FIELD}" stroke-width="1.6" stroke-dasharray="5 3"/>` +
-        `<path d="M180 226 C180 136 308 136 308 196 C308 238 200 240 180 226" fill="none" stroke="${FIELD}" stroke-width="1.6" stroke-dasharray="5 3"/>` +
+      stage(2, march('M180 226 C180 136 52 136 52 196 C52 238 160 240 180 226', FIELD, '5 3', 1.6, { speed: 22 }) +
+        march('M180 226 C180 136 308 136 308 196 C308 238 200 240 180 226', FIELD, '5 3', 1.6, { speed: 22 }) +
         `<path d="M180 196 v-16" stroke="${FIELD}" stroke-width="2"/><path d="M180 174 l-4.5 8 h9 z M180 232 l-4.5 -8 h9 z" fill="${FIELD}"/>` +
         text(312, 248, 'B keeps\nchanging\ndirection', { ...lab, fill: FIELD, anchor: 'end' }) + num(2, 36, 226)) +
       /* 3: eddy currents in the pan's base */
@@ -76,6 +78,8 @@ export default {
         `<rect x="94" y="154" width="172" height="12" rx="2" fill="${K.axis}"/>` +
         `<ellipse cx="180" cy="160" rx="66" ry="3.6" fill="none" stroke="${CUR}" stroke-width="2"/>` + chead(146, 156.4, 'left') + chead(214, 163.6, 'right') +
         `<ellipse cx="180" cy="160" rx="32" ry="2.2" fill="none" stroke="${CUR}" stroke-width="1.6"/>` +
+        /* eddy currents going round in the base */
+        mover('M114 160 a66 3.6 0 1 0 132 0 a66 3.6 0 1 0 -132 0', mark(CUR, 3), { k: 3, dur: 1.5, gap: 0.05 }) +
         lawTag(236, 44, 'e = −N ΔΦ ÷ Δt') + text(16, 146, 'eddy currents\nin the base', { ...lab, fill: CUR }) + num(3, 280, 160, true)) +
       /* 4: the base heats the food */
       stage(4, wavy(130, 150, 34, 'up', 'hot') + wavy(180, 150, 34, 'up', 'hot') + wavy(230, 150, 34, 'up', 'hot') +

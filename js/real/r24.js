@@ -1,6 +1,6 @@
 /* In real life 24: Ohm's law for the whole circuit when a battery starts a motorbike: the starter motor draws a very large
    current, so the terminal voltage U = ℰ − Ir drops and the headlight dims for a moment. Four stages and a voltage graph. */
-import { K, frame, text, name, zoneBox, arrow, pipe, stage, num, glow, lawTag } from './rkit.js';
+import { K, frame, text, name, zoneBox, arrow, pipe, stage, num, glow, lawTag, flow, mover, mark, spin, during } from './rkit.js';
 
 const CUR = '#c0631b';      /* electric current, as in the demonstrations' colour key (kit.js C.I) */
 const head = (x, y, dir, s = 1) => {
@@ -44,6 +44,7 @@ export default {
     const lab = { size: 10.5, weight: 600, lh: 12 };
     /* the voltage graph */
     const gx = 44, gy = 380, gw = 290, base = 392;
+    const cd = deep => `M${gx} ${base} H${gx + 70} C${gx + 76} ${base} ${gx + 78} ${base + deep} ${gx + 86} ${base + deep} H${gx + 150} C${gx + 160} ${base + deep} ${gx + 164} ${base - 6} ${gx + 176} ${base - 8} H${gx + gw - 6}`;
     const curve = (deep, c, w, dash) => `<path d="M${gx} ${base} H${gx + 70} C${gx + 76} ${base} ${gx + 78} ${base + deep} ${gx + 86} ${base + deep} H${gx + 150} C${gx + 160} ${base + deep} ${gx + 164} ${base - 6} ${gx + 176} ${base - 8} H${gx + gw - 6}" fill="none" stroke="${c}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''} stroke-linejoin="round"/>`;
     const body =
       zoneBox(8, 34, 344, 300, K.lilac, 'On the motorbike', '#6b4fa0', 0.35) +
@@ -56,7 +57,7 @@ export default {
       text(170, 168, 'frame (−)', { size: 9.5, fill: K.muted, anchor: 'end' }) +
       /* 1: the start button on the handlebar */
       stage(1, `<rect x="18" y="86" width="104" height="22" rx="11" fill="${K.axis}"/><rect x="84" y="70" width="30" height="20" rx="5" fill="#fff" stroke="${K.axis}" stroke-width="1.5"/>` +
-        `<circle cx="99" cy="80" r="6" fill="${K.hot}"/>` + arrow('M99 52 V66', 'ink', { w: 2 }) + text(108, 58, 'press', { size: 10.5, weight: 700 }) +
+        `<circle cx="99" cy="80" r="6" fill="${K.hot}"/>` + arrow('M99 52 V66', 'ink', { w: 2, flow: true }) + text(108, 58, 'press', { size: 10.5, weight: 700 }) +
         name(54, 128, 'start button') + num(1, 30, 62)) +
       /* 2: the battery, with ℰ and r inside */
       stage(2, glow(100, 246, 92, 52) +
@@ -68,17 +69,22 @@ export default {
         `<rect x="100" y="235" width="26" height="12" fill="#fff" stroke="${K.ink}" stroke-width="1.6"/>` +
         text(72, 270, 'ℰ', { size: 11, weight: 700, italic: true, anchor: 'middle' }) + text(113, 270, 'r', { size: 11, weight: 700, italic: true, anchor: 'middle' }) +
         text(140, 280, 'battery', { size: 10, weight: 700, anchor: 'middle' }) +
-        lawTag(28, 294, 'U = ℰ − Ir') + text(122, 308, 'big I: U drops', { size: 10.5, weight: 700, fill: CUR }) + num(2, 28, 196, true)) +
+        lawTag(28, 294, 'U = ℰ − Ir') +
+        /* a very large current to the starter motor, a small one to the headlight */
+        mover('M58 198 V150 H96 V114 M122 96 H232 V196', mark(CUR, 3.4), { k: 5, dur: 0.8, gap: 0.16 }) +
+        mover(cd(24), mark(CUR, 3.6), { dur: 2.6 }) + text(122, 308, 'big I: U drops', { size: 10.5, weight: 700, fill: CUR }) + num(2, 28, 196, true)) +
       /* 3: the headlight */
       stage(3, `<path d="M270 86 L310 72 V122 L270 108 Z" fill="${K.grey}" stroke="${K.axis}" stroke-width="1.5"/>` +
         `<ellipse cx="310" cy="97" rx="7" ry="25" fill="#fffbe0" stroke="${K.axis}" stroke-width="1.5"/>` +
         `<path d="M320 84 L348 74 M321 97 L350 97 M320 110 L348 120" stroke="${K.sun}" stroke-width="4" opacity=".8" stroke-linecap="round"/>` +
+        during(`<path d="M320 84 L348 74 M321 97 L350 97 M320 110 L348 120" stroke="${K.white}" stroke-width="5" opacity=".75" stroke-linecap="round"/><ellipse cx="310" cy="97" rx="7" ry="25" fill="${K.grey}" opacity=".6"/>`, { at: 0.1, len: 1.4 }) +
+        mover('M232 150 H282 V118', mark(CUR, 2.8), { k: 2, dur: 1.3, gap: 0.5 }) +
         text(262, 60, 'headlight dims', { ...lab, anchor: 'end' }) + num(3, 286, 54)) +
       /* 4: the starter motor turns the engine */
       stage(4, `<rect x="206" y="196" width="52" height="48" rx="8" fill="#fff" stroke="${K.axis}" stroke-width="1.8"/>` + text(232, 224, 'M', { size: 13, weight: 700, anchor: 'middle' }) +
         pipe('M258 220 H276', 'axis', 5) +
-        `<circle cx="306" cy="220" r="30" fill="${K.grey}" stroke="${K.axis}" stroke-width="1.8" stroke-dasharray="6 3"/><circle cx="306" cy="220" r="8" fill="${K.axis}"/>` +
-        `<path d="M322 184 A40 40 0 0 1 342 222" fill="none" stroke="${K.ink}" stroke-width="2" marker-end="url(#{u}-ah-ink)"/>` +
+        spin(`<circle cx="306" cy="220" r="30" fill="${K.grey}" stroke="${K.axis}" stroke-width="1.8" stroke-dasharray="6 3"/>`, 306, 220, { turns: 2 }) + `<circle cx="306" cy="220" r="8" fill="${K.axis}"/>` +
+        `<path d="M322 184 A40 40 0 0 1 342 222" fill="none" stroke="${K.ink}" stroke-width="2" marker-end="url(#{u}-ah-ink)"/>` + flow('M322 184 A40 40 0 0 1 342 222', 'ink', { w: 2, head: true }) +
         name(232, 262, 'starter motor') + text(306, 296, 'engine turns\nand starts', { ...lab, anchor: 'middle' }) + num(4, 258, 192)) +
       /* the voltage between the terminals over time */
       text(gx - 8, gy - 14, 'Terminal voltage U of the battery', { size: 10.5, weight: 700 }) +

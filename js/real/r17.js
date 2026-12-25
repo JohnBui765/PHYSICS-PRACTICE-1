@@ -1,5 +1,5 @@
 /* In real life 17: Boyle's law when a syringe draws up a liquid medicine (four stages, one syringe per stage). */
-import { K, frame, text, name, zoneBox, arrow, stage, num, glow, lawTag } from './rkit.js';
+import { K, frame, text, name, zoneBox, arrow, stage, num, glow, lawTag, mover, mark, ring } from './rkit.js';
 
 const MED = '#cdb6ea';
 const mol = (x, y) => `<circle cx="${x}" cy="${y}" r="2.6" fill="${K.matter}"/>`;
@@ -53,17 +53,20 @@ export default {
         name(C[0], 386, 'needle in', 'plunger in') + num(1, C[0] - 28, 118)) +
       stage(2, glow(C[1], 200, 50, 80) + syringe(C[1], 192) +
         [[-6, 206], [5, 216], [-4, 228], [6, 238], [-5, 245]].map(([d, y]) => mol(C[1] + d, y)).join('') +
-        arrow(`M${C[1] + 22} 120 V84`, 'force') + text(C[1] + 26, 104, 'pull', { size: 10.5, weight: 700, fill: K.force }) +
+        arrow(`M${C[1] + 22} 120 V84`, 'force') + mover(`M${C[1] + 22} 120 V88`, mark('force'), { k: 2, dur: 0.9 }) +
+        mover(`M${C[1]} 318 V206`, mark('matter', 2.8), { at: 0.3, k: 3, dur: 1, gap: 0.3 }) + text(C[1] + 26, 104, 'pull', { size: 10.5, weight: 700, fill: K.force }) +
         text(C[1] + 20, 210, 'V ↑', { size: 11, weight: 700, fill: K.matter }) + text(C[1] + 20, 226, 'p ↓', { size: 11, weight: 700, fill: K.force }) + cup(C[1]) +
         name(C[1], 386, 'pulled back', 'same T: V ↑, p ↓') + lawTag(C[1] - 43, 406, 'p₁V₁ = p₂V₂') + num(2, C[1] - 28, 118, true)) +
       stage(3, syringe(C[2], 182, 198) + mol(C[2] - 4, 191) + mol(C[2] + 4, 194) + cup(C[2], 312) +
-        [C[2] - 22, C[2] + 22].map(x => arrow(`M${x} 274 V304`, 'force')).join('') +
+        [C[2] - 22, C[2] + 22].map(x => arrow(`M${x} 274 V304`, 'force') + mover(`M${x} 274 V300`, mark('force'), { k: 2, dur: 0.9 })).join('') +
+        mover(`M${C[2]} 318 V200`, mark('matter', 2.8), { at: 0.3, k: 3, dur: 1, gap: 0.3 }) +
         text(C[2] - 34, 270, 'p₀', { size: 11.5, weight: 700, fill: K.force, anchor: 'end' }) +
         arrow(`M${C[2] + 22} 244 V206`, 'matter') +
         name(C[2], 386, 'liquid pushed in', 'p₀ > p inside') + num(3, C[2] - 28, 118)) +
       stage(4, `<g transform="rotate(180 ${C[3]} 195)">${syringe(C[3], 204, 212)}</g>` +
         [[-3, 148], [4, 158], [-2, 168]].map(([d, y]) => `<circle cx="${C[3] + d}" cy="${y}" r="3.2" fill="${K.white}" stroke="${K.axis}" stroke-width="1"/>`).join('') +
-        arrow(`M${C[3] - 32} 156 h14`, 'ink') + arrow(`M${C[3] - 32} 172 h14`, 'ink') + text(C[3] - 26, 148, 'tap', { size: 10.5, weight: 700, anchor: 'middle' }) +
+        arrow(`M${C[3] - 32} 156 h14`, 'ink', { flow: true }) + arrow(`M${C[3] - 32} 172 h14`, 'ink', { flow: true }) +
+        mover(`M${C[3]} 170 V82`, ring('axis', 3), { at: 0.3, k: 3, dur: 1, gap: 0.3 }) + text(C[3] - 26, 148, 'tap', { size: 10.5, weight: 700, anchor: 'middle' }) +
         name(C[3], 386, 'bubbles out', 'needle up') + num(4, C[3] - 28, 228));
     return frame({ h: 440, label: 'Process diagram: how a syringe draws up a liquid medicine, in four stages', body });
   }

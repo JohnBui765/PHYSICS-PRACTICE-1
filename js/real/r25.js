@@ -1,6 +1,6 @@
 /* In real life 25: Joule's law in an electric kettle: the element heats the water (Q = I²Rt), a thermostat switches it off
    at boiling, and the fuse melts if the current is ever too large. Four stages. */
-import { K, frame, text, name, zoneBox, arrow, pipe, wavy, stage, num, glow, lawTag } from './rkit.js';
+import { K, frame, text, name, zoneBox, arrow, pipe, wavy, stage, num, glow, lawTag, march, mover, mark, during } from './rkit.js';
 
 const CUR = '#c0631b';      /* electric current, as in the demonstrations' colour key (kit.js C.I) */
 const head = (x, y, dir) => {
@@ -45,6 +45,7 @@ export default {
       zoneBox(8, 34, 128, 296, K.grey, 'Plug and socket', K.muted, 0.7) + zoneBox(146, 34, 206, 296, K.sea, 'Kettle', K.cold, 0.5) +
       /* the cable from the plug to the kettle's base */
       pipe('M60 228 V306 H168', 'axis', 4) + head(60, 262, 'down') + head(120, 306, 'right') +
+      mover('M60 228 V306 H168', mark(CUR, 3), { n: 1, at: 0.4, k: 4, dur: 1, gap: 0.3 }) + mover('M60 228 V306 H168', mark(CUR, 3), { n: 2, at: 0.2, k: 4, dur: 1, gap: 0.3 }) +
       text(104, 296, 'I', { size: 12, weight: 700, italic: true, fill: CUR }) +
       text(16, 322, 'cable: tiny R, stays cool', { size: 9.5, fill: K.muted }) +
       /* the socket on the wall */
@@ -55,6 +56,9 @@ export default {
       stage(4, `<rect x="26" y="144" width="68" height="84" rx="10" fill="#fff" stroke="${K.axis}" stroke-width="1.8"/>` +
         `<rect x="38" y="178" width="44" height="16" rx="8" fill="${K.grey}" stroke="${K.axis}" stroke-width="1.5"/>` +
         `<path d="M42 186 H78" stroke="${K.hot}" stroke-width="1.4"/>` +
+        /* too large a current: the fuse wire melts and the circuit is broken */
+        during(`<rect x="54" y="182" width="12" height="8" fill="${K.grey}"/><circle cx="54" cy="186" r="1.6" fill="${K.hot}"/><circle cx="66" cy="186" r="1.6" fill="${K.hot}"/>`, { at: 0.6, len: 1 }) +
+        mover('M60 120 V184', mark(CUR, 3.4), { k: 4, dur: 0.6, gap: 0.12 }) +
         text(60, 172, 'fuse', { size: 10.5, weight: 700, anchor: 'middle' }) +
         text(60, 212, 'plug', { size: 10, fill: K.muted, anchor: 'middle' }) +
         text(68, 246, 'too large I:\nthe fuse\nwire melts', { ...lab, fill: K.hot }) + num(4, 26, 144)) +
@@ -69,12 +73,12 @@ export default {
       stage(1, `<rect x="308" y="226" width="24" height="16" rx="4" fill="#fff" stroke="${K.ink}" stroke-width="1.6"/><rect x="320" y="229" width="9" height="10" rx="2" fill="${K.vel}"/>` +
         text(344, 262, 'switched\non', { ...lab, anchor: 'end' }) + num(1, 334, 212)) +
       /* 2: the element heats the water */
-      stage(2, glow(236, 262, 64, 26) + pipe(zig, 'hot', 3) + wavy(206, 252, 40, 'up', 'hot') + wavy(266, 252, 40, 'up', 'hot') +
+      stage(2, glow(236, 262, 64, 26) + pipe(zig, 'hot', 3) + mover(zig, mark(CUR, 2.8), { at: 0.2, k: 3, dur: 1, gap: 0.3 }) + wavy(206, 252, 40, 'up', 'hot') + wavy(266, 252, 40, 'up', 'hot') +
         text(236, 244, 'element', { size: 10.5, weight: 700, fill: K.hot, anchor: 'middle' }) +
         lawTag(196, 298, 'Q = I²Rt') + num(2, 168, 250, true)) +
       /* 3: steam reaches the thermostat */
       stage(3, wavy(222, 156, 40, 'up', 'cold') + wavy(246, 156, 40, 'up', 'cold') +
-        `<path d="M260 110 Q276 110 300 116" fill="none" stroke="${K.cold}" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#{u}-ah-cold)"/>` +
+        march('M260 110 Q276 110 300 116', 'cold', '4 3', 2, { marker: true }) +
         `<rect x="300" y="108" width="22" height="16" rx="3" fill="#fff" stroke="${K.axis}" stroke-width="1.5"/>` +
         text(232, 66, 'steam reaches the\nthermostat: switch off', { ...lab, anchor: 'middle' }) + num(3, 314, 92)) +
       /* choosing the fuse */

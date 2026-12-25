@@ -32,7 +32,11 @@ Map Learning's look (MAP-LEARNING: warm paper, Atlat pastels, frosted cards, chi
 2. Never use `eval`, `new Function`, or `innerHTML` with data or user text unless it went through `esc()` (or `mx()` for formulas).
    `expr.js` is the only way text becomes maths.
 3. The look follows Map Learning: paper `#fffdf8`, ink `#1f2b33`, Atlat pastels for zones and fills, frosted cards,
-   round chips, 44-px targets, a layout that works at 320 px, light theme only, Reduce Motion and Reduce Transparency respected.
+   44-px targets, a layout that works at 320 px, light theme only, Reduce Motion and Reduce Transparency respected.
+   Since kelvin-v6: controls are grey and ink only; topic colour (the equal-lightness tints in ui.js TINTS) appears only on
+   the topic badge, a small dot and inside the pictures. Topics are picked from the Topics sheet (ui.js topicButton), never a
+   sideways chip row. Every picture plays by itself on screen (stage.js) and replays with kit.js rest(); In real life maps
+   animate with SVG inside rkit.js frame(), hidden under Reduce Motion.
    The physics colour key (kit.js `C`) has one meaning per colour: blue position/displacement/volume, green velocity,
    orange acceleration, purple force, pink-red heat, teal work/energy, brown matter, slate axes; yellow is for highlights only.
    Every arrow and curve carries its symbol, so colour is never the only clue.

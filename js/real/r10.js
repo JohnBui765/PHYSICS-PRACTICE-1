@@ -1,5 +1,5 @@
 /* In real life 10: conservation of mechanical energy on a roller coaster (five stages along the track). */
-import { K, frame, text, name, zoneBox, hatch, arrow, pipe, stage, num, glow, lawTag } from './rkit.js';
+import { K, frame, text, name, zoneBox, hatch, arrow, pipe, stage, num, glow, lawTag, march, mover, mark } from './rkit.js';
 
 /* one car of the train at (x, y), turned by a degrees */
 const car = (x, y, a) => `<g transform="rotate(${a} ${x} ${y})"><rect x="${x - 11}" y="${y - 13}" width="22" height="11" rx="3" fill="${K.hot}" stroke="${K.ink}" stroke-width="1.2"/>` +
@@ -46,7 +46,7 @@ export default {
       `<line x1="134" y1="88" x2="352" y2="88" stroke="${K.muted}" stroke-width="1.2" stroke-dasharray="5 4"/>` +
       text(352, 82, 'starting height', { size: 10, fill: K.muted, anchor: 'end' }) +
       pipe(track, 'axis', 4) +
-      stage(1, `<path d="M42 426 L120 112" stroke="${K.work}" stroke-width="2" stroke-dasharray="3 4" fill="none"/>` +
+      stage(1, march('M42 426 L120 112', 'work', '3 4', 2, { speed: 16 }) + mover('M40 432 L122 104', mark('vel', 4.6), { dur: 1.6 }) +
         `<rect x="6" y="404" width="36" height="20" rx="4" fill="${K.white}" stroke="${K.work}" stroke-width="1.5"/>` + text(24, 418, 'motor', { size: 9.5, weight: 600, fill: K.work, anchor: 'middle' }) +
         car(72, 304, -76) + car(80, 272, -76) +
         name(100, 334, 'chain lift', 'work A in', 'start') + text(100, 364, 'Wt grows', { size: 10.5, weight: 700, fill: K.work }) + num(1, 114, 304)) +
@@ -54,12 +54,12 @@ export default {
         arrow('M184 196 L190 246', 'vel') + text(194, 238, 'v', { size: 11.5, weight: 700, fill: K.vel }) +
         text(134, 66, 'crest: Wt greatest, v ≈ 0', { size: 10.5, weight: 700, fill: K.work, anchor: 'middle' }) +
         text(196, 152, 'Wt → Wđ', { size: 11.5, weight: 700, fill: K.vel }) +
-        lawTag(190, 112, 'W = Wđ + Wt') + num(2, 140, 132, true)) +
-      stage(3, car(212, 414, 0) + text(212, 438, 'Wđ greatest, fastest', { size: 10.5, weight: 700, fill: K.vel, anchor: 'middle' }) +
+        lawTag(190, 112, 'W = Wđ + Wt') + mover('M122 104 Q134 84 148 104 C168 140 176 418 212 418', mark('vel', 4.6), { dur: 1.5, ease: 'in' }) + num(2, 140, 132, true)) +
+      stage(3, car(212, 414, 0) + mover('M212 418 C240 418 250 236 272 236', mark('vel', 4.6), { at: 0.3, dur: 1.3, ease: 'out' }) + text(212, 438, 'Wđ greatest, fastest', { size: 10.5, weight: 700, fill: K.vel, anchor: 'middle' }) +
         num(3, 212, 384)) +
-      stage(4, car(272, 232, 0) + name(272, 172, 'next hill', 'lower than the first') + text(246, 272, 'Wđ → Wt', { size: 10.5, weight: 700, fill: K.work, anchor: 'end' }) +
+      stage(4, car(272, 232, 0) + mover('M272 236 C292 236 300 404 322 404', mark('vel', 4.6), { at: 0.3, dur: 1.3, ease: 'in' }) + name(272, 172, 'next hill', 'lower than the first') + text(246, 272, 'Wđ → Wt', { size: 10.5, weight: 700, fill: K.work, anchor: 'end' }) +
         num(4, 236, 200)) +
-      stage(5, [320, 334, 348].map(x => `<rect x="${x - 4}" y="407" width="8" height="10" rx="1.5" fill="${K.force}"/>`).join('') +
+      stage(5, mover('M322 404 H350', mark('vel', 4.6), { dur: 1.2, ease: 'out' }) + [320, 334, 348].map(x => `<rect x="${x - 4}" y="407" width="8" height="10" rx="1.5" fill="${K.force}"/>`).join('') +
         text(334, 429, 'brakes', { size: 11.5, weight: 700, anchor: 'middle' }) + text(334, 441, 'Wđ → heat', { size: 10, fill: K.muted, anchor: 'middle' }) + num(5, 338, 376));
     return frame({ h: 460, label: 'Process diagram: how a roller coaster train runs on the energy from its first lift, in five stages', body });
   }

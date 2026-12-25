@@ -1,6 +1,6 @@
 /* Demonstration 10: Track. A ball rolls on a valley-and-hill track. The bars show kinetic energy Wđ,
    potential energy Wt and thermal energy Q (made by friction); their sum, the total, never changes. */
-import { C, GROUND, el, layer, part, label, line, rect, circle, arrow, path, slider, toggle, readout, note, loop, fmt } from './kit.js';
+import { C, GROUND, el, layer, part, label, line, rect, circle, arrow, path, slider, toggle, readout, note, loop, rest, fmt } from './kit.js';
 
 const G = 9.8, MU = 0.04;
 const KEYS = [[0, 4], [3, 0.3], [5.5, 2.4], [7.5, 0.8], [10, 4]];   /* (x m, h m), joined by cosine curves */
@@ -105,6 +105,9 @@ export const demo = {
     const ro = readout(st.panel, [{ key: 'ke', label: 'Kinetic Wđ', colour: C.E }, { key: 'pe', label: 'Potential Wt', colour: C.E }, { key: 'q', label: 'Thermal Q', colour: C.Q }, { key: 'w', label: 'Total', colour: C.ax }]);
     note(st.panel, 'Without friction Wđ + Wt (the mechanical energy) stays the same. With friction some of it becomes thermal energy, but the total is still the same.');
 
+    /* with friction the cart comes to rest at the bottom: after a moment it starts again from the top */
+    const wait = rest(st, 1.4);
+    let still = 0;
     function step(dt) {
       for (let i = 0; i < 8; i++) {
         const d = dt / 8, v = Math.max(0.05, speed());
@@ -114,6 +117,8 @@ export const demo = {
         x = nxp;
         if (E0 - Q < s.m * G * h(x)) Q = E0 - s.m * G * h(x);   /* came to rest: keep the sum exact */
       }
+      still = s.friction && mech() - s.m * G * h(x) < 0.01 * E0 ? still + dt : 0;
+      if (still > 0.8 && wait(dt)) { still = 0; reset(); }
       draw();
     }
     const run = loop(st, step);

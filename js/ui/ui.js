@@ -1,6 +1,7 @@
 /* Screens, the bottom sheet, the toast, sounds and haptics, and the term card shared by every screen */
 import { S } from '../engine/core.js';
 import { C } from '../engine/content.js';
+import { lessonMastery, level } from '../engine/mastery.js';
 
 export const $ = s => document.querySelector(s);
 export const $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
@@ -8,9 +9,40 @@ export const $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
 export const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 /* a formula or symbol for HTML: escaped, with A_ci written as A<sub>ci</sub> */
 export const mx = s => esc(s).replace(/_([A-Za-z0-9]+)/g, '<sub>$1</sub>');
-/* zone tints: Atlat pastels, sky, then periwinkle (electric field), peach (circuits) and aqua-mint (magnetism, next release) */
-export const TINTS = ['#f6e98f', '#f3b9d6', '#bfe3b4', '#f7c98b', '#d8c4ee', '#cfe6f0', '#cdd5f6', '#f8cdb6', '#c4e8df'];
+/* zone tints (kelvin-v6): the Atlat hues (yellow, pink, green, sand, lilac, sky) then periwinkle, peach and aqua-mint, all at
+   equal lightness and strength (OKLCH L ≈ 0.91, C ≈ 0.045; yellow a little lighter so it doesn't turn khaki).
+   Colour for topics appears only on the topic badge, a small dot and inside the pictures; every control is grey and ink. */
+export const TINTS = ['#f3ebb9', '#f9d6e7', '#d3e9cc', '#f4dec1', '#e9daf9', '#c3e8f8', '#d8e0ff', '#fbd9c7', '#c2ece2'];
 export const tintOf = zoneId => TINTS[(C.zone[zoneId] && C.zone[zoneId].tint) || 0];
+
+/* ---------- the topic button and the Topics sheet (kelvin-v6, Map Learning's Country list) ----------
+   One choice for every tab: S.cfg.scope ('all' or a zone id). Learn has no 'all', so it shows the last zone it showed. */
+const GRADE = { foundations: 10, kinematics: 10, forces: 10, energy: 10, thermal: 12, gas: 12, electric: 11, circuits: 11, magnetism: 12 };
+const CHEV = '<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const TICK = '<svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+export const topicNow = () => S.cfg.scope || 'all';
+function zoneFacts(z) {
+  const ls = C.lessons.filter(l => l.zone === z.id), done = ls.filter(l => level(lessonMastery(l)) === 4).length;
+  return ls.length + ' lessons · Vật lí ' + (GRADE[z.id] || '') + ' · ' + done + ' mastered';
+}
+/* host: an element in the screen's top bar. cur: the zone id shown ('all' allowed only when o.all). o.onPick(id) */
+export function topicButton(host, cur, o = {}) {
+  const z = C.zone[cur], i = C.zones.indexOf(z);
+  host.innerHTML = `<button class="topicbtn" type="button" aria-haspopup="dialog" aria-label="Topic: ${esc(z ? z.name : 'All topics')}. Change topic">
+    <span class="tb-badge">${z ? i + 1 : 'All'}</span><span class="grow"><span class="t">${esc(z ? z.name : 'All topics')}</span>
+    <span class="s">${esc(z ? z.vi : C.zones.length + ' topics · ' + C.lessons.length + ' lessons')}</span></span>${CHEV}</button>`;
+  host.querySelector('button').onclick = () => openTopics(cur, o);
+}
+export function openTopics(cur, o = {}) {
+  const row = (id, badge, bg, name, vi, sub) => `<button class="trow" type="button" data-topic="${esc(id)}" aria-current="${id === cur}">
+    <span class="tb-badge"${id === cur ? '' : ` style="background:${bg}"`}>${badge}</span>
+    <span class="grow"><span class="t">${esc(name)}${vi ? ` <span class="vi">${esc(vi)}</span>` : ''}</span><span class="s">${esc(sub)}</span></span>${id === cur ? TICK : ''}</button>`;
+  openSheet(`<div class="row"><div class="grow"><h2>Topics</h2><p class="small" style="margin:2px 0 6px">Pick a topic. Learn, Words, Practice and Formulas all follow it.</p></div>${closeBtn()}</div>
+    <div class="tlist">${o.all ? row('all', 'All', 'var(--fill)', 'All topics', '', C.zones.length + ' topics · ' + C.lessons.length + ' lessons') : ''}
+    ${C.zones.map((z, i) => row(z.id, i + 1, tintOf(z.id), z.name, z.vi, zoneFacts(z))).join('')}</div>`, body => {
+    body.querySelectorAll('[data-topic]').forEach(b => b.onclick = () => { const id = b.dataset.topic; closeSheet(); if (o.onPick) o.onPick(id); });
+  });
+}
 
 /* ---------- screens and tabs ---------- */
 const painters = {};

@@ -224,7 +224,12 @@ export const note = (panel, text) => { const p = hel(panel, 'p', 'ctl-note', tex
 /* ---------- time ----------
    loop(st, step) calls step(dt, t) every frame (dt in seconds, capped at 0.05) while running.
    Returns { play(), pause(), toggle(), running, button(panel) } — button() adds a Play/Pause button.
-   It starts paused when st.reduced is true or st.mode is 'practice'. */
+   It starts paused when st.reduced is true or st.mode is 'practice'.
+   Since kelvin-v6 the stage plays a picture by itself: when st.autoplay is true (Learn, and Reduce Motion is off), every
+   loop that has a Play button, or was made with { auto: true }, plays while the picture is on screen and pauses when it
+   scrolls away or the app is hidden. A person's own Pause holds until they press Play again.
+   A picture that runs once (a throw, a heating) should replay by itself when st.autoplay is true: at its end, wait with
+   rest(st) and then start again (see rest below), instead of pausing for good. */
 export function loop(st, step, o = {}) {
   let raf = 0, last = 0, t = 0, on = false, btn = null;
   const frame = now => {
@@ -238,11 +243,21 @@ export function loop(st, step, o = {}) {
     pause() { on = false; cancelAnimationFrame(raf); if (btn) btn.textContent = o.playLabel || 'Play'; },
     toggle() { if (on) api.pause(); else api.play(); },
     reset() { t = 0; },
+    main: !!o.auto, held: false,
     button(panel, extra) {
-      const r = buttons(panel, [{ label: o.playLabel || 'Play', onClick: () => api.toggle(), id: 'play' }].concat(extra || []));
+      api.main = true;
+      const r = buttons(panel, [{ label: o.playLabel || 'Play', onClick: () => { api.toggle(); api.held = !on; }, id: 'play' }].concat(extra || []));
       btn = r.btn('play'); btn.textContent = on ? 'Pause' : (o.playLabel || 'Play'); return r;
     }
   };
+  (st.loops || (st.loops = [])).push(api);
   if (o.auto && !st.reduced && st.mode !== 'practice') api.play();
   return api;
+}
+/* rest(st, seconds) -> wait(dt): a pause at the end of a run before it starts again. Call wait(dt) every frame once the
+   run is over; it returns true once, when the rest is over (then reset and carry on). It always returns false when
+   st.autoplay is false, so with Reduce Motion a run still stops at its end and waits for Play. No timers. */
+export function rest(st, seconds = 1.4) {
+  let w = 0;
+  return dt => { if (!st.autoplay) return false; w += dt; if (w >= seconds) { w = 0; return true; } return false; };
 }

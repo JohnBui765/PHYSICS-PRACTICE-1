@@ -1,5 +1,5 @@
 /* In real life 04: the independence of the horizontal and vertical motions in a garden sprinkler's jet. */
-import { K, frame, text, zoneBox, arrow, pipe, stage, num, glow, lawTag } from './rkit.js';
+import { K, frame, text, zoneBox, arrow, pipe, stage, num, glow, lawTag, flow, march, mover, mark } from './rkit.js';
 
 /* a pop-up sprinkler head standing on the lawn at (x, y) */
 const head = (x, y) => `<rect x="${x - 6}" y="${y - 12}" width="12" height="12" rx="2" fill="#fff" stroke="${K.axis}" stroke-width="1.5"/><rect x="${x - 3}" y="${y - 17}" width="6" height="6" rx="1.5" fill="${K.axis}"/>`;
@@ -42,13 +42,13 @@ export default {
       pipe('M6 280 H354', 'axis', 2) +
       text(196, 404, 'LAWN', { size: 11, weight: 700, fill: '#3f7a35', anchor: 'middle' }).replace('<text ', '<text letter-spacing=".08em" ') +
       stage(1, `<rect x="14" y="312" width="18" height="34" rx="3" fill="${K.grey}" stroke="${K.axis}" stroke-width="1.5"/>` +
-        pipe('M32 338 H60 V286', 'cold', 5) + arrow('M36 352 H54', 'cold', { w: 2 }) +
+        pipe('M32 338 H60 V286', 'cold', 5) + flow('M32 338 H60 V286', 'cold', { w: 5 }) + arrow('M36 352 H54', 'cold', { w: 2 }) +
         text(14, 370, 'tap: water under\npressure', { size: 10.5, weight: 600, lh: 12 }) + num(1, 23, 298)) +
-      stage(2, head(60, 280) + arrow('M66 268 L94 228', 'vel', { w: 2.6 }) + text(76, 236, 'v₀', { ...vl, anchor: 'end' }) +
+      stage(2, head(60, 280) + arrow('M66 268 L94 228', 'vel', { w: 2.6 }) + mover('M62 270 L92 230', mark('cold'), { k: 2, dur: 0.9 }) + text(76, 236, 'v₀', { ...vl, anchor: 'end' }) +
         pipe('M66 268 H88', 'greyLine', 1.2) + `<path d="M84 268 A18 18 0 0 0 76 254" fill="none" stroke="${K.ink}" stroke-width="1.2"/>` + text(92, 262, 'α', { size: 11, italic: true }) +
         text(76, 300, 'nozzle: the jet leaves\nat speed v₀, angle α', { size: 10.5, weight: 600, lh: 12 }) + num(2, 36, 246)) +
       stage(3, glow(188, 190, 116, 66) +
-        `<path d="M66 272 Q188 98 310 272" fill="none" stroke="${K.cold}" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/>` +
+        march('M66 272 Q188 98 310 272', 'cold', '1 7', 3, { cap: true, len: 1.8 }) + mover('M66 272 Q188 98 310 272', mark('cold'), { k: 3, dur: 1.5, gap: 0.3 }) +
         /* velocity components at three points: vx the same, vy up, zero, down */
         arrow('M127 207 H157', 'vel') + arrow('M127 207 V185', 'vel') + text(122, 182, 'vy', { ...vl, anchor: 'end' }) + text(160, 222, 'vx', vl) +
         arrow('M188 185 H218', 'vel') + text(222, 182, 'vx', vl) + text(188, 174, 'vy = 0', { ...vl, anchor: 'middle' }) +
@@ -56,7 +56,7 @@ export default {
         arrow('M188 194 V222', 'warm') + text(194, 218, 'g', { size: 11.5, weight: 700, fill: K.acc, italic: true }) +
         text(188, 62, 'in flight: vx stays the same,\nvy changes by g every second', { size: 10.5, weight: 600, anchor: 'middle', lh: 12 }) +
         lawTag(118, 90, 'L = v₀² sin 2α ÷ g') + num(3, 188, 136, true)) +
-      stage(4, head(316, 280) + [296, 306, 318, 326].map((x, i) => `<circle cx="${x}" cy="${268 - (i % 2) * 6}" r="2.6" fill="${K.cold}"/>`).join('') +
+      stage(4, head(316, 280) + mover('M292 246 Q300 252 304 268', mark('cold', 2.8), { k: 3, dur: 0.6, gap: 0.3 }) + [296, 306, 318, 326].map((x, i) => `<circle cx="${x}" cy="${268 - (i % 2) * 6}" r="2.6" fill="${K.cold}"/>`).join('') +
         pipe('M66 324 V332 H310 V324', 'axis', 1.4) + text(188, 348, 'range L', { size: 10.5, weight: 700, anchor: 'middle' }) +
         text(344, 372, 'droplets land near\nthe next head', { size: 10.5, weight: 600, anchor: 'end', lh: 12 }) + num(4, 330, 214));
     return frame({ h: 420, label: 'Process diagram: how a garden sprinkler waters a lawn, in four stages', body });

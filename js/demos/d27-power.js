@@ -3,7 +3,7 @@
    it boils and the kettle switches itself off. The meter counts the energy in kWh, and the cost is worked out at an
    example price per kWh. Time runs fast (× 30 for the kettle, × 3600 for the lamp). Mains is alternating current;
    220 V and the current shown are its effective (rms) values, so P = UI still holds for a heater. */
-import { C, SKY, ATLAS, el, layer, part, label, sym, line, rect, circle, path, arrow, slider, toggle, readout, note, loop, fmt } from './kit.js';
+import { C, SKY, ATLAS, el, layer, part, label, sym, line, rect, circle, path, arrow, slider, toggle, readout, note, loop, rest, fmt } from './kit.js';
 import { wire, current } from './ckit.js';
 
 const U = 220, MASS = 1.5, CW = 4200, T0 = 25;
@@ -110,7 +110,10 @@ export const demo = {
     slider(st.panel, { label: 'Example price', min: 1500, max: 4000, step: 100, value: s.price, unit: 'đ/kWh', sf: 4, onInput: v => { s.price = v; draw(); } });
     const ro = readout(st.panel, [{ key: 'I', label: 'I = P ÷ U', colour: C.I }, { key: 'R', label: 'R = U² ÷ P' }, { key: 'Q', label: 'Q = I²Rt', colour: C.Q }, { key: 'kWh', label: 'Energy A = UIt', colour: C.E }]);
     note(st.panel, 'Time runs fast: × 30 for the kettle, × 3600 for the lamp. 1 kWh = 3.6 × 10⁶ J. The kettle is taken to lose no heat; real kettles lose some, so they take a little longer.');
+    /* once the kettle has boiled and switched off, rest a moment and boil it again (autoplay only) */
+    const wait = rest(st, 2);
     const lp = loop(st, dt => {
+      if (!s.lamp && !on && wait(dt)) { reset(); return; }
       const k = s.lamp ? 3600 : 30, ds = dt * k, P = power();
       t += ds; kWh += P * ds / 3.6e6;
       if (!s.lamp && on) { temp += P * ds / (MASS * CW); if (temp >= 100) { temp = 100; on = false; } }

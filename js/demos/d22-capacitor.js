@@ -4,7 +4,7 @@
    rises towards U₀ and the current falls towards zero. Q = CU and the energy stored is W = ½CU². Press Discharge:
    K₁ opens, K₂ closes and the capacitor empties through the lamp in a short flash. The circuit symbols are drawn
    here, inside this module. */
-import { C, NPOLE, SPOLE, el, layer, part, label, sym, line, rect, circle, path, arrow, graph, slider, buttons, readout, note, loop, fmt } from './kit.js';
+import { C, NPOLE, SPOLE, el, layer, part, label, sym, line, rect, circle, path, arrow, graph, slider, buttons, readout, note, loop, rest, fmt } from './kit.js';
 
 const RL = 200;                 /* the lamp's resistance (Ω): much less than R, so discharging is quick */
 const YT = 30, YB = 168;        /* top and bottom wires */
@@ -130,7 +130,7 @@ export const demo = {
       const Q = Cf() * U;
       ro.set('U', fmt(U, 3) + ' V'); ro.set('Q', fmt(Q * 1e6, 3) + ' μC'); ro.set('W', fmt(0.5 * Cf() * U * U * 1000, 3) + ' mJ'); ro.set('I', fmt(I() * 1000, 3) + ' mA');
     }
-    function start(m) { mode = m; t = 0; U1 = U; hist = [[0, U, I()]]; run.play(); draw(); tip(); }
+    function start(m) { over = false; mode = m; t = 0; U1 = U; hist = [[0, U, I()]]; run.play(); draw(); tip(); }
 
     const ro = readout(st.panel, [{ key: 'U', label: 'U across C', colour: C.E }, { key: 'I', label: 'Current I', colour: C.I }, { key: 'Q', label: 'Charge Q = CU', colour: C.pos }, { key: 'W', label: 'Energy W = ½CU²', colour: C.E }]);
     buttons(st.panel, [
@@ -147,15 +147,20 @@ export const demo = {
       : mode === 'charge' ? 'Charge flows on to the plates; U rises towards U₀ while I falls to zero. Q = CU and W = ½CU².'
         : 'Close K₁ to charge the capacitor. Charge cannot cross the insulator: it piles up on the plates.');
 
+    /* when a charge or a discharge is over: stop (Reduce Motion, or no autoplay), or rest and do the other one,
+       so the capacitor charges through R and empties through the lamp by itself, again and again */
+    const wait = rest(st, 1.6);
+    let over = false;
     const run = loop(st, dt => {
       if (mode === 'open') { start('charge'); return; }
+      if (over) { if (wait(dt)) { over = false; start(mode === 'charge' ? 'discharge' : 'charge'); } return; }
       if (!dt) return;
       t += dt;
       const T = tau(), target = mode === 'charge' ? s.U0 : 0;
       U = target + (U - target) * Math.exp(-dt / T);
       hist.push([t, U, I()]);
       if (hist.length > 600) hist = hist.filter((h, i) => i % 2 === 0);
-      if (t > 5 * T && Math.abs(U - target) < 0.01 * s.U0) { U = target; hist.push([t, U, I()]); run.pause(); }
+      if (t > 5 * T && Math.abs(U - target) < 0.01 * s.U0) { U = target; hist.push([t, U, I()]); if (st.autoplay) over = true; else run.pause(); }
       draw();
     });
     run.button(st.panel);

@@ -1,5 +1,5 @@
 /* In real life 03: free fall on a drop-tower ride at a theme park. */
-import { K, frame, text, zoneBox, hatch, arrow, pipe, stage, num, glow, lawTag } from './rkit.js';
+import { K, frame, text, zoneBox, hatch, arrow, pipe, stage, num, glow, lawTag, mover, mark } from './rkit.js';
 
 /* the gondola: a seat box at (x, y) with two riders' heads; o = opacity for the "photo" positions in free fall */
 const car = (x, y, o = 1) => `<g opacity="${o}"><circle cx="${x + 10}" cy="${y - 6}" r="5" fill="${K.ink}"/><circle cx="${x + 24}" cy="${y - 6}" r="5" fill="${K.ink}"/>` +
@@ -43,7 +43,7 @@ export default {
       /* the tower, its top and the ground */
       `<rect x="140" y="52" width="20" height="440" fill="${K.grey}" stroke="${K.axis}" stroke-width="1.5"/><rect x="132" y="42" width="36" height="12" rx="3" fill="${K.axis}"/>` +
       hatch(6, 492, 348, 16) + `<rect x="196" y="482" width="70" height="10" fill="${K.grey}" stroke="${K.axis}" stroke-width="1"/>` +
-      stage(1, car(102, 430) + arrow('M92 414 V160', 'vel') +
+      stage(1, car(102, 430) + arrow('M92 414 V160', 'vel') + mover('M92 414 V166', mark('vel'), { dur: 1.6 }) +
         text(86, 286, 'lifted\nslowly\nat a\nsteady\nspeed', { size: 10.5, weight: 600, anchor: 'end', lh: 12 }) + num(1, 76, 440)) +
       stage(2, car(162, 64) + num(2, 120, 76) +
         text(216, 54, 'gondola held at the top,\nthen released: v₀ = 0', { size: 10.5, weight: 600, lh: 12 })) +
@@ -55,9 +55,9 @@ export default {
         text(216, 332, 't = 3 s: fallen 44.1 m\nv = 29.4 m/s', { ...vl, lh: 12 }) +
         arrow('M178 136 V160', 'warm') + text(172, 154, 'g', { size: 11.5, weight: 700, fill: K.acc, anchor: 'end', italic: true }) +
         text(216, 138, 'free fall: riders\nfeel weightless', { size: 10.5, weight: 600, lh: 12 }) +
-        lawTag(212, 262, 'v = gt, h = ½gt²') + num(3, 120, 220, true)) +
+        lawTag(212, 262, 'v = gt, h = ½gt²') + mover('M150 82 V366', mark('vel', 4), { at: 0.1, dur: 1.5, ease: 'in' }) + num(3, 120, 220, true)) +
       stage(4, [372, 392, 412, 432].map(y => `<rect x="148" y="${y}" width="10" height="12" rx="2" fill="${K.axis}"/>`).join('') +
-        car(162, 392) + arrow('M180 446 V418', 'force') + text(174, 440, 'F', { size: 11.5, weight: 700, fill: K.force, anchor: 'end' }) +
+        car(162, 392) + arrow('M180 446 V418', 'force') + text(174, 440, 'F', { size: 11.5, weight: 700, fill: K.force, anchor: 'end' }) + mover('M150 366 V452', mark('vel', 4), { dur: 1.5, ease: 'out' }) +
         text(216, 392, 'magnetic brakes:\nmetal fins pass the\nmagnets; eddy\ncurrents slow them', { size: 10.5, weight: 600, lh: 12 }) + num(4, 120, 396)) +
       stage(5, car(162, 462) + num(5, 250, 460) +
         text(268, 456, 'stops; riders\nget off', { size: 10.5, weight: 600, lh: 12 }));

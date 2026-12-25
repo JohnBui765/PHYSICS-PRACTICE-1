@@ -1,5 +1,5 @@
 /* In real life 23: Ohm's law in a simple (rheostat) dimmer: more resistance, less current, a dimmer lamp. Four stages. */
-import { K, frame, text, name, zoneBox, arrow, pipe, wavy, stage, num, glow, lawTag } from './rkit.js';
+import { K, frame, text, name, zoneBox, arrow, pipe, wavy, stage, num, glow, lawTag, flow, march, mover, mark, spin, during } from './rkit.js';
 
 const CUR = '#c0631b';      /* electric current, as in the demonstrations' colour key (kit.js C.I) */
 /* a current arrowhead on a wire at (x, y) pointing in direction dir */
@@ -56,24 +56,26 @@ export default {
       /* the series loop: mains → coil → lamp → mains */
       pipe('M130 346 H24 V227 H40', 'axis', 3) + pipe('M170 227 H250 V188 H272 V166', 'axis', 3) + pipe('M286 166 V188 H330 V346 H230', 'axis', 3) +
       head(24, 290, 'up') + head(214, 227, 'right') + head(330, 270, 'down') +
+      /* the current going round the loop, all the time */
+      mover('M130 346 H24 V227 H250 V188 H272 V166 H286 V188 H330 V346 H130', mark(CUR, 3), { k: 8, loop: 6 }) +
       text(206, 220, 'I', { size: 12, weight: 700, fill: CUR, italic: true }) +
       `<rect x="130" y="330" width="100" height="32" rx="8" fill="#fff" stroke="${K.axis}" stroke-width="1.5"/>` +
       text(180, 344, 'mains', { size: 10.5, weight: 700, anchor: 'middle' }) + text(180, 357, 'U = 220 V', { size: 10, fill: K.muted, anchor: 'middle' }) +
       /* 1: the knob */
       stage(1, `<circle cx="70" cy="98" r="28" fill="#fff" stroke="${K.axis}" stroke-width="2"/><circle cx="70" cy="98" r="18" fill="${K.grey}" stroke="${K.axis}" stroke-width="1.2"/>` +
-        `<line x1="70" y1="98" x2="84" y2="86" stroke="${K.ink}" stroke-width="3" stroke-linecap="round"/>` +
-        `<path d="M104 80 A38 38 0 0 1 106 118" fill="none" stroke="${K.ink}" stroke-width="2" marker-end="url(#{u}-ah-ink)"/>` +
+        spin(`<line x1="70" y1="98" x2="84" y2="86" stroke="${K.ink}" stroke-width="3" stroke-linecap="round"/>`, 70, 98, { from: -80, len: 1.3 }) +
+        `<path d="M104 80 A38 38 0 0 1 106 118" fill="none" stroke="${K.ink}" stroke-width="2" marker-end="url(#{u}-ah-ink)"/>` + flow('M104 80 A38 38 0 0 1 106 118', 'ink', { w: 2, head: true }) +
         text(112, 104, 'turn', { size: 10.5, weight: 700 }) + name(70, 146, 'knob') + num(1, 30, 62)) +
       /* 2: the coil, with the sliding contact moved by the shaft */
       stage(2, glow(104, 228, 84, 34) +
         `<rect x="36" y="214" width="138" height="26" rx="5" fill="${K.grey}" stroke="${K.axis}" stroke-width="1.5"/>` +
         pipe(zig(44, 166, 227, 9), 'matter', 2) +
-        `<path d="M70 128 V176 H118 V206" fill="none" stroke="${K.muted}" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#{u}-ah-axis)"/>` +
+        march('M70 128 V176 H118 V206', K.muted, '4 3', 1.6, { marker: true }).replace(/url\(#\{u\}-ah-ink\)/g, 'url(#{u}-ah-axis)') +
         text(112, 192, 'sliding\ncontact', { size: 10, fill: K.muted, weight: 600, lh: 11, anchor: 'end' }) +
         text(105, 256, 'resistance wire', { size: 10, fill: K.matter, weight: 700, anchor: 'middle' }) +
         lawTag(36, 266, 'I = U ÷ R') + text(116, 280, 'R up, I down', { size: 10.5, weight: 700, fill: CUR }) + num(2, 30, 206, true)) +
       /* 3: the lamp glows less brightly */
-      stage(3, `<circle cx="279" cy="112" r="44" fill="${K.sun}" opacity=".5"/>` +
+      stage(3, `<circle cx="279" cy="112" r="44" fill="${K.sun}" opacity=".5"/>` + during(`<circle cx="279" cy="112" r="44" fill="${K.white}" opacity=".7"/>`, { at: 0.2, len: 1.4 }) +
         `<circle cx="279" cy="112" r="28" fill="#fffbe0" stroke="${K.axis}" stroke-width="1.8"/>` +
         `<path d="M272 140 V122 l3 -8 l4 8 l4 -8 l3 8 V140" fill="none" stroke="${K.hot}" stroke-width="1.8"/>` +
         `<rect x="267" y="140" width="24" height="26" rx="3" fill="${K.grey}" stroke="${K.axis}" stroke-width="1.5"/>` +

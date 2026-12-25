@@ -1,7 +1,7 @@
 /* In real life 26: the right-hand grip rule in an electromagnetic door lock (a "mag lock"): the current in the coil makes
    a magnetic field, the iron core becomes an electromagnet and holds the steel armature plate on the door; cutting the
    current releases the door (it fails safe). Four stages, with a cross-section of the lock. */
-import { K, frame, text, zoneBox, arrow, pipe, stage, num, glow, lawTag, box } from './rkit.js';
+import { K, frame, text, zoneBox, arrow, pipe, stage, num, glow, lawTag, box, march, mover, mark } from './rkit.js';
 
 /* kit.js colours: electric current, field lines (E and B) */
 const CUR = '#c0631b', FIELD = '#4c5fd5';
@@ -62,6 +62,7 @@ export default {
       stage(1, box(22, 360, 104, 52, { r: 10 }) + text(74, 381, 'DC supply +', { size: 10.5, weight: 700, anchor: 'middle' }) +
         text(74, 396, 'controller', { size: 10.5, weight: 700, anchor: 'middle' }) +
         pipe('M40 360 V322 H14 V71 H36 M108 360 V322 H134 V71 H112', 'axis', 2) +
+        mover('M40 360 V322 H14 V71 H36', mark(CUR, 3), { at: 0.2, k: 3, dur: 1.2, gap: 0.3 }) + mover('M112 71 H134 V322 H108 V360', mark(CUR, 3), { at: 0.2, k: 3, dur: 1.2, gap: 0.3 }) +
         `<path d="M14 214 V204" stroke="${CUR}" stroke-width="2.4"/><path d="M14 196 L9.5 205 L18.5 205 Z" fill="${CUR}"/>` +
         text(20, 228, 'I', { size: 12, weight: 700, italic: true, fill: CUR }) +
         text(18, 432, 'door shut: the\ncurrent is switched on', { ...lab, fill: CUR }) + num(1, 22, 360)) +
@@ -73,8 +74,7 @@ export default {
         `<rect x="270" y="92" width="34" height="78" rx="4" fill="#efe0c8" stroke="${K.matter}" stroke-width="1.5"/>` +
         [104, 122, 140, 158].map(y => dotOut(225, y) + dotIn(287, y)).join('') +
         /* field lines in the iron: up the middle limb, out along the top, down the outer limbs, back through the plate */
-        `<path d="M256 186 V70 H192 V190 H256" fill="none" stroke="${FIELD}" stroke-width="1.8" stroke-dasharray="5 3"/>` +
-        `<path d="M256 186 V70 H320 V190 H256" fill="none" stroke="${FIELD}" stroke-width="1.8" stroke-dasharray="5 3"/>` +
+        march('M256 186 V70 H192 V190 H256', FIELD, '5 3', 1.8, { speed: 18 }) + march('M256 186 V70 H320 V190 H256', FIELD, '5 3', 1.8, { speed: 18 }) +
         fhead(256, 128, 'up') + fhead(192, 128, 'down') + fhead(320, 128, 'down') + fhead(224, 70, 'left') + fhead(288, 70, 'right') +
         text(262, 150, 'B', { size: 12, weight: 700, italic: true, fill: FIELD }) +
         text(166, 150, 'coil', { size: 10, weight: 700, anchor: 'middle', fill: K.matter }) + `<path d="M176 146 H208" stroke="${K.matter}" stroke-width="1"/>` +
@@ -84,13 +84,13 @@ export default {
       stage(3, `<rect x="40" y="80" width="68" height="8" rx="1" fill="${K.axis}"/>` +
         `<rect x="178" y="182" width="156" height="14" rx="2" fill="${K.axis}"/>` +
         text(250, 210, 'steel armature plate', { size: 10, weight: 700, anchor: 'middle' }) +
-        arrow('M340 222 V202', 'force', { w: 2.6 }) + text(344, 236, 'F', { size: 12, weight: 700, italic: true, fill: K.force, anchor: 'end' }) +
+        arrow('M340 222 V202', 'force', { w: 2.6 }) + mover('M340 222 V206', mark('force'), { k: 2, dur: 0.8 }) + text(344, 236, 'F', { size: 12, weight: 700, italic: true, fill: K.force, anchor: 'end' }) +
         text(30, 116, 'held\nshut', { ...lab, fill: K.force }) + num(3, 128, 110)) +
       /* 4: release */
       stage(4, box(158, 356, 86, 26, { r: 8 }) + text(201, 373, 'card reader', { size: 10, weight: 700, anchor: 'middle' }) +
         box(158, 388, 86, 26, { r: 8 }) + text(201, 405, 'exit button', { size: 10, weight: 700, anchor: 'middle' }) +
         box(158, 420, 86, 26, { r: 8 }) + text(201, 437, 'fire alarm', { size: 10, weight: 700, anchor: 'middle' }) +
-        arrow('M156 400 H132', 'ink', { w: 2 }) +
+        arrow('M156 400 H132', 'ink', { w: 2, flow: true }) +
         text(256, 372, 'current off:', { ...lab, weight: 700 }) + text(256, 388, 'I = 0, so B = 0', { ...lab }) +
         text(256, 404, 'the plate is free', { ...lab }) + text(256, 420, 'and the door', { ...lab }) + text(256, 436, 'opens (fail-safe)', { ...lab }) +
         num(4, 158, 352));

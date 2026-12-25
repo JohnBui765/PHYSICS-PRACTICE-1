@@ -1,5 +1,5 @@
 /* In real life 12: the molecular kinetic model of matter in clothes drying on a balcony (five stages). */
-import { K, frame, text, name, zoneBox, hatch, arrow, wavy, stage, num, glow, lawTag } from './rkit.js';
+import { K, frame, text, name, zoneBox, hatch, arrow, wavy, stage, num, glow, lawTag, mover, mark, ring, wavyD } from './rkit.js';
 
 /* a T-shirt hanging from the line at y = top, with two pegs */
 function shirt(cx, top, fill, op = 1) {
@@ -51,7 +51,7 @@ export default {
       zoneBox(4, 310, 352, 172, K.sea, 'The cloth\u2019s surface, magnified', K.cold, 0.45) +
       stage(1, shirt(64, 104, K.cold, 0.55) +
         [52, 66, 80].map((x, i) => `<path d="M${x} ${176 + i * 4} q-3 5 0 7 q3 -2 0 -7z" fill="${K.cold}"/>`).join('') +
-        name(64, 208, 'wet clothes', 'hung on a line') + num(1, 22, 142)) +
+        name(64, 208, 'wet clothes', 'hung on a line') + mover('M66 186 V196', mark('cold', 2.6), { k: 2, dur: 0.7, gap: 0.5 }) + num(1, 22, 142)) +
       stage(2, `<circle cx="318" cy="58" r="15" fill="${K.sun}" stroke="#c9a400" stroke-width="1.5"/>` +
         [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<line transform="rotate(${a} 318 58)" x1="318" y1="36" x2="318" y2="30" stroke="#c9a400" stroke-width="2"/>`).join('') +
         arrow('M298 70 L222 104', 'hot') + arrow('M302 80 L252 126', 'hot') +
@@ -63,11 +63,13 @@ export default {
         `<circle cx="186" cy="396" r="70" fill="none" stroke="${K.ink}" stroke-width="2"/>` +
         water.filter(([x, y]) => Math.hypot(x - 186, y - 396) < 64).map(([x, y]) => dot(x, y)).join('') +
         dot(160, 370) + arrow('M160 364 L148 338', 'vel') + dot(206, 352) + arrow('M206 346 L210 334', 'vel') + dot(222, 380) + arrow('M226 375 L244 356', 'vel') +
+        /* the fastest molecules leave the surface */
+        mover('M160 370 L146 336', mark('cold'), { at: 0.1, dur: 1 }) + mover('M206 352 L211 330', mark('cold'), { at: 0.4, dur: 0.9 }) + mover('M222 380 L246 354', mark('cold'), { at: 0.7, dur: 0.9 }) +
         arrow('M168 410 l3 -8', 'vel') + arrow('M204 410 l-4 -7', 'vel') +
         text(262, 346, 'the fastest\nmolecules escape', { size: 10.5, weight: 700, fill: K.vel, lh: 12 }) +
         text(110, 444, 'slower ones\nstay behind', { size: 10.5, weight: 600, fill: K.cold, anchor: 'end', lh: 12 }) +
         lawTag(96, 470, 'hotter → faster molecules') + num(3, 120, 340, true)) +
-      stage(4, wavy(150, 230, 48, 'right', 'axis') + wavy(214, 230, 48, 'right', 'axis') + wavy(278, 230, 48, 'right', 'axis') +
+      stage(4, [150, 214, 278].map(x => wavy(x, 230, 48, 'right', 'axis', { flow: true }) + mover(wavyD(x, 230, 44, 'right'), ring('cold'), { dur: 1.2, at: (x - 150) / 200 })).join('') +
         text(228, 218, 'a breeze carries the vapour away', { size: 10.5, weight: 700, fill: K.axis, anchor: 'middle' }) + num(4, 128, 232)) +
       stage(5, shirt(290, 104, K.white) + name(296, 190, 'dry clothes') + num(5, 244, 186));
     return frame({ h: 500, label: 'Process diagram: how wet clothes dry on a balcony, in five stages', body });

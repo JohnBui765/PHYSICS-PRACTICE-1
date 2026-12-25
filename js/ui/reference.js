@@ -3,7 +3,7 @@ import { S, save, withSeed, rng } from '../engine/core.js';
 import { C, lessonOf } from '../engine/content.js';
 import { deal } from '../engine/check.js';
 import { GROUPS, listDef } from '../engine/words.js';
-import { $, esc, mx, onShow, openSheet, closeSheet, tintOf, show } from './ui.js';
+import { $, esc, mx, onShow, openSheet, closeSheet, tintOf, show, topicButton, topicNow } from './ui.js';
 import { openLesson, openFormula, prettyExpr } from './learn.js';
 import { R, loadReal, listHtml } from './reallife.js';
 import { NO_REAL } from '../real/index.js';
@@ -16,9 +16,8 @@ const zonesIn = () => C.zones.filter(z => zone === 'all' || z.id === zone);
 export function setRefSeg(k) { seg = k; }
 function paintRef() {
   document.querySelectorAll('#refSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === seg)));
-  $('#refChips').innerHTML = `<button class="chip" type="button" data-z="all" aria-pressed="${zone === 'all'}">All</button>` +
-    C.zones.map(z => `<button class="chip" type="button" data-z="${esc(z.id)}" aria-pressed="${zone === z.id}"><span class="zone-dot" style="display:inline-block;vertical-align:-2px;margin-right:6px;background:${tintOf(z.id)}"></span>${esc(z.name)}</button>`).join('');
-  $('#refChips').querySelectorAll('[data-z]').forEach(b => b.onclick = () => { zone = b.dataset.z; paintRef(); });
+  zone = topicNow() !== 'all' && C.zone[topicNow()] ? topicNow() : 'all';
+  topicButton($('#refChips'), zone, { all: true, onPick: id => { zone = id; S.cfg.scope = id; save('cfg'); paintRef(); } });
   const body = $('#refBody');
   if (seg === 'formulas') {
     body.innerHTML = zonesIn().map(z => `<h3>${esc(z.name)} · ${esc(z.vi)}</h3><table class="ftab">${C.formulas.filter(f => f.zone === z.id).map(f =>

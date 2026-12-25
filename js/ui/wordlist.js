@@ -4,7 +4,7 @@
 import { S, save } from '../engine/core.js';
 import { C } from '../engine/content.js';
 import { GROUPS, fold, listDef } from '../engine/words.js';
-import { $, esc, mx, show, onShow, onLeave, openSheet, closeSheet, termHtml, tintOf, speakBtn, screen } from './ui.js';
+import { $, esc, mx, show, onShow, onLeave, openSheet, closeSheet, termHtml, tintOf, speakBtn, screen, topicButton, topicNow } from './ui.js';
 import { mountDemo } from './stage.js';
 import { say, SPEECH } from './speech.js';
 import { sheetHtml } from './reference.js';
@@ -12,9 +12,7 @@ import { sheetHtml } from './reference.js';
 let seg = 'list', zone = 'all', query = '', scrollAt = 0;
 
 function chips() {
-  $('#wordChips').innerHTML = `<button class="chip" type="button" data-z="all" aria-pressed="${zone === 'all'}">All</button>` +
-    C.zones.map((z, i) => `<button class="chip rc" type="button" data-z="${esc(z.id)}" aria-pressed="${zone === z.id}"><span class="num" style="background:${tintOf(z.id)}">${i + 1}</span><span>${esc(z.name)}</span></button>`).join('');
-  $('#wordChips').querySelectorAll('[data-z]').forEach(b => b.onclick = () => { zone = b.dataset.z; scrollAt = 0; paint(); });
+  topicButton($('#wordChips'), zone, { all: true, onPick: id => { zone = id; S.cfg.scope = id; save('cfg'); scrollAt = 0; paint(); } });
 }
 /* one entry, exactly as the person's own vocabulary lists read:
    19. word (class) /IPA/: short English definition | Vietnamese
@@ -79,6 +77,7 @@ function paintSay() {
 }
 
 function paint() {
+  if (zone !== topicNow()) { zone = topicNow(); scrollAt = 0; }
   document.querySelectorAll('#wordsSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === seg)));
   $('#wordSearchRow').hidden = seg !== 'list';
   $('#wordSearchClear').hidden = !query;

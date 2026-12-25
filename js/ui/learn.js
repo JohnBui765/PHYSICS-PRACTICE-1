@@ -1,10 +1,11 @@
-/* Learn: the zones as chips (Map Learning's region chips), each zone's lessons, and a lesson built
+/* Learn: the topic button and Topics sheet (Map Learning's Country list), each zone's lessons, and a lesson built
    around its live picture. Tapping a part of the picture opens its term card. */
 import { NO_REAL } from '../real/index.js';
 import { S, save, today } from '../engine/core.js';
 import { C } from '../engine/content.js';
 import { lessonMastery } from '../engine/mastery.js';
-import { $, esc, mx, show, onShow, onLeave, openSheet, closeSheet, termHtml, partHtml, tintOf } from './ui.js';
+import { $, esc, mx, show, onShow, onLeave, openSheet, closeSheet, termHtml, partHtml, tintOf, topicButton, topicNow } from './ui.js';
+import { level } from '../engine/mastery.js';
 import { mountDemo } from './stage.js';
 import { pretty } from '../engine/expr.js';
 import { startSession } from './practice.js';
@@ -12,24 +13,26 @@ import { startSession } from './practice.js';
 export let zoneNow = 'foundations';
 let stage = null, lessonNow = null, mountId = 0;
 
+/* the topic button (kelvin-v6): one full-width button opens the Topics sheet, in place of the old chip row */
+const RING = f => `<svg class="ring" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8.5"/><circle class="on" cx="11" cy="11" r="8.5" stroke-dasharray="${(53.4 * f).toFixed(1)} 99" transform="rotate(-90 11 11)"/></svg>`;
 function chips() {
-  $('#zoneChips').innerHTML = C.zones.map((z, i) => `<button class="chip rc" type="button" data-z="${esc(z.id)}" aria-pressed="${z.id === zoneNow}">
-    <span class="num" style="background:${tintOf(z.id)}">${i + 1}</span><span>${esc(z.name)}<span class="sub">${esc(z.vi)}</span></span></button>`).join('');
-  $('#zoneChips').querySelectorAll('[data-z]').forEach(b => b.onclick = () => { zoneNow = b.dataset.z; paintLearn(); });
-  const on = $('#zoneChips [aria-pressed="true"]'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  topicButton($('#zoneChips'), zoneNow, { onPick: id => { zoneNow = id; S.cfg.scope = id; save('cfg'); paintLearn(); } });
 }
+function showLearn() { const sc = topicNow(); if (sc !== 'all' && C.zone[sc]) zoneNow = sc; paintLearn(); }
 export function paintLearn() {
   chips();
   const z = C.zone[zoneNow];
   const lessons = C.lessons.filter(l => l.zone === zoneNow);
-  $('#learnBody').innerHTML = `<div class="zone-head"><span class="zone-dot" style="background:${tintOf(z.id)}"></span><div><b>${esc(z.name)}</b> <span class="vi">· ${esc(z.vi)}</span></div></div>
-    <p class="small">${esc(z.idea)}</p>
-    ${lessons.map((l, i) => {
-      const m = lessonMastery(l);
-      return `<button class="lrow" type="button" data-l="${esc(l.id)}"><span class="num" style="background:${tintOf(z.id)}">${i + 1}</span>
-        <span class="grow"><span class="t">${esc(l.name)}</span><span class="s">${esc(l.vi)}${S.seen[l.id] ? '' : ' · new'}</span></span>
-        <span class="meter" aria-label="${Math.round(m * 100)}% mastered"><i style="width:${Math.round(m * 100)}%"></i></span></button>`;
-    }).join('')}`;
+  const done = lessons.filter(l => level(lessonMastery(l)) === 4).length;
+  $('#learnBody').innerHTML = `<div class="zone-head lhead"><span class="zone-dot" style="background:${tintOf(z.id)}"></span><div>${lessons.length} lessons · ${done} mastered</div></div>
+    <p class="small zone-idea">${esc(z.idea)}</p>
+    <div class="lgroup">${lessons.map((l, i) => {
+      const m = lessonMastery(l), full = level(m) === 4;
+      const right = full ? '' : !S.seen[l.id] ? '<span class="newtag">new</span>' : m > 0 ? RING(m) : '';
+      return `<button class="lrow" type="button" data-l="${esc(l.id)}"><span class="num${full ? ' done' : ''}">${full ? '✓' : i + 1}</span>
+        <span class="grow"><span class="t">${esc(l.name)}</span><span class="s">${esc(l.vi)}</span></span>
+        <span class="lr-end" aria-label="${Math.round(m * 100)}% mastered">${right}<span class="go" aria-hidden="true">›</span></span></button>`;
+    }).join('')}</div>`;
   $('#learnBody').querySelectorAll('[data-l]').forEach(b => b.onclick = () => openLesson(b.dataset.l));
 }
 
@@ -98,7 +101,7 @@ const closeBtn2 = () => '<button class="x" type="button" data-close aria-label="
 export const prettyExpr = (src, f) => pretty(src, n => (f.vars[n] ? f.vars[n].sym : n));
 
 export function init() {
-  onShow('learn', paintLearn);
+  onShow('learn', showLearn);
   /* coming back to a lesson (from a word tour): open it again, so its picture is mounted */
   onShow('lesson', a => { if (!(a && a.opening) && lessonNow) openLesson(lessonNow.id); });
   onLeave('lesson', () => { if (stage) { stage.destroy(); stage = null; } closeSheet(); });

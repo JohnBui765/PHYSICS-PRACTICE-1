@@ -5,7 +5,7 @@
    A new version installs quietly, then waits: the page shows "A new version of Kelvin is ready" and the new
    worker takes over only when the owner taps Update (the page posts 'skipWaiting'). */
 const PREFIX = 'physics-practice-1-';
-const VERSION = 'kelvin-v5';
+const VERSION = 'kelvin-v6';
 const CACHE = PREFIX + VERSION;
 const SHELL = [
   './',

@@ -1,5 +1,5 @@
 /* In real life 15: heat balance in a shower mixer (four stages: hot in, cold in, mixing, warm out). */
-import { K, frame, text, name, zoneBox, hatch, arrow, pipe, wavy, stage, num, glow, lawTag, box } from './rkit.js';
+import { K, frame, text, name, zoneBox, hatch, arrow, pipe, wavy, stage, num, glow, lawTag, box, flow, march, mover, mark } from './rkit.js';
 
 export default {
   id: 'r15', rule: 'heat-balance-rule', zone: 'thermal',
@@ -37,21 +37,24 @@ export default {
       stage(1, `<rect x="26" y="58" width="64" height="108" rx="22" fill="${K.rose}" stroke="${K.axis}" stroke-width="1.5"/>` +
         wavy(46, 146, 52, 'up', 'hot') + wavy(70, 146, 52, 'up', 'hot') +
         name(98, 94, 'water heater', '', 'start') + text(98, 110, 'hot, t₁ ≈ 60 °C', { size: 10.5, weight: 700, fill: K.hot }) +
-        pipe('M58 166 V290 H150', 'hot', 6) + arrow('M58 200 V246', 'hot') + arrow('M86 290 H128', 'hot') + num(1, 26, 58)) +
-      stage(2, pipe('M6 386 H100 V318 H150', 'cold', 6) + arrow('M24 386 H70', 'cold') + arrow('M100 366 V334', 'cold') +
+        pipe('M58 166 V290 H150', 'hot', 6) + flow('M58 166 V290 H150', 'hot', { w: 6 }) + arrow('M58 200 V246', 'hot') + arrow('M86 290 H128', 'hot') + num(1, 26, 58)) +
+      stage(2, pipe('M6 386 H100 V318 H150', 'cold', 6) + flow('M6 386 H100 V318 H150', 'cold', { w: 6 }) + arrow('M24 386 H70', 'cold') + arrow('M100 366 V334', 'cold') +
         text(20, 408, 'cold mains water, t₂', { size: 10.5, weight: 700, fill: K.cold }) + num(2, 22, 360)) +
       stage(3, glow(188, 304, 70, 54) + box(150, 270, 76, 64, { r: 10 }) +
         `<path d="M162 292 q14 -12 28 0 t24 0" fill="none" stroke="${K.hot}" stroke-width="3" stroke-linecap="round"/>` +
         `<path d="M162 316 q14 -12 28 0 t24 0" fill="none" stroke="${K.cold}" stroke-width="3" stroke-linecap="round"/>` +
+        /* hot and cold meet: the hot water gives heat, the cold takes it, and warm water leaves */
+        mover('M150 292 H162 q14 -12 28 0 t24 0', mark('hot'), { k: 2, dur: 1 }) + mover('M150 316 H162 q14 -12 28 0 t24 0', mark('cold'), { k: 2, dur: 1 }) +
+        mover('M214 304 H232', mark('warm'), { at: 1, k: 2, dur: 0.5, gap: 0.25 }) +
         arrow('M206 296 V310', 'hot', { w: 2 }) +
         `<circle cx="188" cy="262" r="8" fill="${K.white}" stroke="${K.axis}" stroke-width="1.5"/>` +
         text(188, 352, 'm₁c(t₁ − t) = m₂c(t − t₂)', { size: 11, weight: 700, anchor: 'middle' }) +
         text(188, 366, 'in each second', { size: 10, fill: K.muted, anchor: 'middle' }) +
         text(142, 252, 'mixing\nvalve', { size: 10.5, weight: 700, anchor: 'end', lh: 12 }) +
         lawTag(126, 220, 'Q toả = Q thu') + num(3, 230, 262, true)) +
-      stage(4, pipe('M226 318 H252 V82 H300', 'warm', 6) + arrow('M252 240 V196', 'warm') +
+      stage(4, pipe('M226 318 H252 V82 H300', 'warm', 6) + flow('M226 318 H252 V82 H300', 'warm', { w: 6 }) + arrow('M252 240 V196', 'warm', { flow: true }) +
         `<path d="M298 74 H342 L336 92 H304 Z" fill="${K.white}" stroke="${K.axis}" stroke-width="1.5"/>` +
-        [306, 314, 322, 330, 338].map((x, i) => `<line x1="${x}" y1="98" x2="${x + (i - 2) * 6}" y2="230" stroke="${K.warm}" stroke-width="1.6" stroke-dasharray="5 6"/>`).join('') +
+        [306, 314, 322, 330, 338].map((x, i) => march(`M${x} 98 L${x + (i - 2) * 6} 230`, 'warm', '5 6', 1.6, { speed: 30 })).join('') +
         text(320, 62, 'shower head', { size: 10.5, weight: 700, anchor: 'middle' }) +
         text(350, 254, 'warm water,', { size: 10.5, weight: 700, fill: K.warm, anchor: 'end' }) + text(350, 267, 't ≈ 40 °C', { size: 10.5, weight: 700, fill: K.warm, anchor: 'end' }) +
         num(4, 276, 116));

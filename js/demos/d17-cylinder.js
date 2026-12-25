@@ -1,6 +1,9 @@
 /* Demonstration 17: Gas in a cylinder. Change the volume V (piston), the temperature T and the amount n;
    pV = nRT gives the pressure. The state is a dot on p–V, p–T and V–T graphs. Lock T, p or V and the dot
-   traces an isotherm (Boyle), an isobar (Charles) or an isochore (p/T = constant). */
+   traces an isotherm (Boyle), an isobar (Charles) or an isochore (p/T = constant).
+   Play (kelvin-v6) also changes the free quantity slowly to and fro, so the dot traces the lesson's law by itself:
+   T locked: the piston moves (V); p or V locked: the gas is heated and cooled (T); nothing locked: V and T both.
+   Moving a slider stops this; choosing a lock starts it again from where the gas is. */
 import { C, SKY, el, layer, part, label, line, rect, circle, path, graph, slider, readout, note, loop, fmt } from './kit.js';
 
 const R = 8.31, CY0 = 40, CY1 = 120, CXL = 12, PMAX = 600, VMAX = 4;
@@ -120,7 +123,7 @@ export const demo = {
     const segBtns = {};
     [['', 'None'], ['T', 'Lock T'], ['p', 'Lock p'], ['V', 'Lock V']].forEach(([k, t]) => {
       const b = document.createElement('button'); b.type = 'button'; b.textContent = t;
-      b.onclick = () => { s.lock = k; trace = []; sync(); all(); };
+      b.onclick = () => { s.lock = k; trace = []; sweep = st.mode === 'learn'; V0 = s.V; T0 = s.T; ph = 0; sync(); all(); };
       segRow.appendChild(b); segBtns[k] = b;
     });
     st.panel.appendChild(segRow);
@@ -137,9 +140,9 @@ export const demo = {
       else if (s.lock) { if (!trace.length) trace.push(old); trace.push({ V: s.V, T: s.T, n: s.n }); if (trace.length > 400) trace.shift(); }
       sync(); all();
     };
-    const sv = slider(st.panel, { label: 'Volume V', min: 0.5, max: 4, step: 0.1, value: s.V, unit: 'L', colour: C.s, onInput: v => tryChange('V', v) });
-    const stt = slider(st.panel, { label: 'Temperature T', min: 100, max: 600, step: 10, value: s.T, unit: 'K', colour: C.Q, onInput: v => tryChange('T', v) });
-    const sn = slider(st.panel, { label: 'Amount n', min: 0.05, max: 0.2, step: 0.01, value: s.n, unit: 'mol', colour: C.m, onInput: v => tryChange('n', v) });
+    const sv = slider(st.panel, { label: 'Volume V', min: 0.5, max: 4, step: 0.1, value: s.V, unit: 'L', colour: C.s, onInput: v => { sweep = false; tryChange('V', v); } });
+    const stt = slider(st.panel, { label: 'Temperature T', min: 100, max: 600, step: 10, value: s.T, unit: 'K', colour: C.Q, onInput: v => { sweep = false; tryChange('T', v); } });
+    const sn = slider(st.panel, { label: 'Amount n', min: 0.05, max: 0.2, step: 0.01, value: s.n, unit: 'mol', colour: C.m, onInput: v => { sweep = false; tryChange('n', v); } });
     const ro = readout(st.panel, [{ key: 'p', label: 'Pressure p', colour: C.F }, { key: 'pv', label: 'pV', colour: C.ax }, { key: 'n', label: 'Amount n', colour: C.m }]);
     const nt = note(st.panel, '');
     function sync() {
@@ -149,7 +152,17 @@ export const demo = {
       stt.el.querySelector('input').disabled = s.lock === 'T';
       nt.set(NOTES[s.lock]);
     }
-    const run = loop(st, dt => placeDots(dt));
+    /* the slow to-and-fro of the free quantity: one swing every 8 s about where the gas started */
+    let sweep = st.mode === 'learn', V0 = s.V, T0 = s.T, ph = 0;
+    const run = loop(st, dt => {
+      if (sweep && dt) {
+        ph += dt; const w = ph * Math.PI * 2 / 8, r2 = x => Math.round(x * 100) / 100;
+        if (s.lock === 'T') tryChange('V', r2(V0 * (1 + 0.45 * Math.sin(w))));
+        else if (s.lock === 'p' || s.lock === 'V') tryChange('T', Math.round(T0 * (1 + 0.33 * Math.sin(w))));
+        else { tryChange('T', Math.round(T0 * (1 + 0.3 * Math.sin(w)))); tryChange('V', r2(V0 * (1 + 0.3 * Math.sin(w + 1.3)))); }
+      }
+      placeDots(dt);
+    });
     run.button(st.panel);
     sync(); all();
     if (!st.reduced) run.play();

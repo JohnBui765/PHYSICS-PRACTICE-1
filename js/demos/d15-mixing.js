@@ -1,7 +1,7 @@
 /* Demonstration 15: Mixing hot and cold water. Before (top): two beakers. After pouring (bottom): heat
    flows from the hot water to the cold water until both reach the same temperature t.
    With no losses, heat given out = heat taken in: m₁c(t₁ − t) = m₂c(t − t₂). */
-import { C, SKY, GROUND, el, layer, part, label, line, rect, path, arrow, slider, readout, note, loop, fmt } from './kit.js';
+import { C, SKY, GROUND, el, layer, part, label, line, rect, path, arrow, slider, readout, note, loop, rest, fmt } from './kit.js';
 
 const CW = 4200, HOT = '#f3b9d6';
 const mixHex = (a, b, f) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - f) + parseInt(b.substr(i, 2), 16) * f).toString(16).padStart(2, '0')).join('');
@@ -83,7 +83,12 @@ export const demo = {
     slider(st.panel, { label: 'Cold water t₂', min: 0, max: 40, step: 5, value: s.t2, unit: '°C', colour: C.cold, onInput: v => { s.t2 = v; tau = 0; redo(); } });
     const ro = readout(st.panel, [{ key: 't', label: 'Final t', colour: C.ax }, { key: 'qg', label: 'Heat given out', colour: C.Q }, { key: 'qr', label: 'Heat taken in', colour: C.cold }]);
     note(st.panel, 'Q given out = Q taken in: m₁c(t₁ − t) = m₂c(t − t₂), so t = (m₁t₁ + m₂t₂) ÷ (m₁ + m₂) when both are water. No heat is lost.');
-    const run = loop(st, dt => { tau += dt * 0.8; if (tau > 7) { tau = 7; run.pause(); } draw(); }, { playLabel: 'Mix' });
+    /* at the end: stop (Reduce Motion, or no autoplay), or rest a moment and mix again */
+    const wait = rest(st, 1.8);
+    const run = loop(st, dt => {
+      if (tau >= 7) { if (!st.autoplay || wait(dt)) { tau = 0; draw(); } return; }
+      tau += dt * 0.8; if (tau >= 7) { tau = 7; if (!st.autoplay) run.pause(); } draw();
+    }, { playLabel: 'Mix' });
     run.button(st.panel, [{ label: 'Reset', onClick: () => { run.pause(); tau = 0; draw(); } }]);
     redo();
     return { destroy() { run.pause(); } };

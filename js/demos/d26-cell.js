@@ -2,11 +2,19 @@
    rheostat R, an ammeter in series and a voltmeter across the terminals. I = ℰ ÷ (R + r) and the terminal voltage
    U = ℰ − Ir: the reading is a point on the U–I line, which meets the U axis at ℰ and has slope −r. With setup
    { practical: true } it is the practical of Bài 26: a protective resistor R₀ in series, ℰ and r hidden, and
-   "Take a reading" puts each (I, U) on the graph; the best-fit line then gives ℰ and r. */
-import { C, el, layer, part, label, sym, line, rect, circle, graph, slider, toggle, buttons, readout, note, fmt } from './kit.js';
+   "Take a reading" puts each (I, U) on the graph; the best-fit line then gives ℰ and r.
+   Play (kelvin-v6): dots of charge flow round with the current. One charge (+) is followed: the cell's emf lifts it
+   from the − terminal to ℰ, it loses Ir across r inside the cell and leaves the + terminal at U = ℰ − Ir, then loses
+   IR = U in the rheostat; a level bar beside the graph shows its potential (0 at the − terminal), on the graph's
+   U scale. In the practical the rheostat slides down step by step, each (I, U) reading is plotted, and at the end the
+   best-fit line is carried on to I = 0, where it meets the U axis at ℰ; then it starts again. */
+import { C, el, layer, part, label, sym, line, rect, circle, graph, slider, toggle, buttons, readout, note, loop, rest, fmt } from './kit.js';
 import { wire, dot, cell, resistor, rheostat, meter, current } from './ckit.js';
 
 const L = 30, R = 330, T = 44, B = 150, VY = 100, JA = 74, JB = 286, BX0 = 104, BX1 = 256;
+const XR = 143, XE = 213;         /* centres of r (next to +) and of the emf (next to −) inside the cell */
+/* the practical's readings, after the two it starts with: the rheostat steps down through these (Ω) */
+const STEPS = [5, 3, 2, 1.2, 0.5];
 function rng(seed) { let x = seed; return () => { x = (x * 1103515245 + 12345) % 2147483648; return x / 2147483648; }; }
 /* a "nice" axis top and step: 1, 2 or 5 × 10ⁿ, about 4 steps */
 function nice(max) {
@@ -44,6 +52,7 @@ export const demo = {
     const pr = !!(st.setup && st.setup.practical);
     const s = Object.assign(pr ? { emf: 1.5, r: 1.2, R: 6, R0: 1 } : { emf: 6, r: 1, R: 5, R0: 0 }, st.setup);
     let pts = [], truth = false;
+    let reach = 1, pop = 0;   /* practical: how far the line is carried towards I = 0 (0–1); a newly plotted point grows, then shrinks */
     const rnd = rng(26);
     const calc = (Rx = s.R) => { const I = s.emf / (Rx + s.R0 + s.r); return { I, U: s.emf - I * s.r }; };
     /* a reading as the meters show it: U to 0.01 V and I to 0.01 A, with a little scatter */
@@ -51,6 +60,42 @@ export const demo = {
     if (pr) { const keep = s.R; (st.mode === 'practice' ? [20, 10, 6, 3, 1.5, 0.5] : [20, 8]).forEach(x => { s.R = x; pts.push(reading()); }); s.R = st.mode === 'practice' ? 3 : keep; }
 
     const circ = layer(st.svg), gr = layer(st.svg);
+    /* the flow: the dots' travel (px) and the followed charge's distance along the loop */
+    let travel = 0, follow = 0;
+    /* the loop, from the − terminal through the cell to +, then round the outside back to −, with what each stretch does
+       to the potential: 'emf' lifts by ℰ, 'r' drops by Ir, 'R' drops by IR (R₀ and R together), anything else: no change */
+    const LOOP = [[[BX1 + 14, T], [XE + 20, T], null], [[XE + 20, T], [XE - 20, T], 'emf'], [[XE - 20, T], [XR + 16, T], null], [[XR + 16, T], [XR - 16, T], 'r'],
+      [[XR - 16, T], [L, T], null], [[L, T], [L, B], null], [[L, B], [172, B], null], [[172, B], [208, B], 'R'], [[208, B], [R, B], null], [[R, B], [R, T], null], [[R, T], [BX1 + 14, T], null]];
+    const seg = q => Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]);
+    const LEN = LOOP.reduce((a, q) => a + seg(q), 0);
+    follow = LOOP.slice(0, 5).reduce((a, q) => a + seg(q), 0) - 8;   /* still picture: just out of the + terminal, at U */
+    /* where a distance d along the loop is, and the potential there (0 at the − terminal) */
+    function along(d) {
+      const { I, U } = calc();
+      let V = 0, acc = 0; d = ((d % LEN) + LEN) % LEN;
+      for (const [a, b, k] of LOOP) {
+        const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        const dV = k === 'emf' ? s.emf : k === 'r' ? -I * s.r : k === 'R' ? -U : 0;
+        if (d <= acc + l) { const f = (d - acc) / l; return { x: a[0] + (b[0] - a[0]) * f, y: a[1] + (b[1] - a[1]) * f, V: V + dV * f, k }; }
+        V += dV; acc += l;
+      }
+      return { x: LOOP[0][0][0], y: T, V: 0, k: null };
+    }
+    /* dots are not drawn inside a symbol: r and the emf on the top wire, the ammeter and the rheostat on the bottom one */
+    const hidden = (x, y) => (Math.abs(y - T) < 4 && (Math.abs(x - XE) < 11 || Math.abs(x - XR) < 15))
+      || (Math.abs(y - B) < 4 && (Math.abs(x - 76) < 12 || Math.abs(x - 190) < 19))
+      || (pr && Math.abs(x - R) < 4 && Math.abs(y - 127) < 16);
+    function drawFlow() {
+      if (st.mode === 'practice') return;
+      const { I } = calc(), GAP = 20, off = travel % GAP;
+      for (let d = off; d < LEN; d += GAP) { const q = along(d); if (!hidden(q.x, q.y)) circle(circ, q.x, q.y, 2.3, { fill: C.I, opacity: 0.8 }); }
+      if (!pr) {
+        const q = along(follow);
+        circle(circ, q.x, q.y, 6.5, { fill: C.pos, stroke: C.ink, w: 0.9 });
+        label(circ, q.x, q.y + 0.4, '+', { size: 10, weight: 700, colour: '#fff', cls: 'sign' }).setAttribute('style', 'stroke:none');
+      }
+      void I;
+    }
     function drawCircuit() {
       circ.replaceChildren();
       const { I, U } = calc(), short = !pr && s.R < 0.5;
@@ -61,8 +106,8 @@ export const demo = {
       const cg = part(el(circ, 'g'), 'cell');
       el(cg, 'rect', { x: BX0, y: T - 26, width: BX1 - BX0, height: 58, rx: 8, fill: '#f4f1ea', stroke: C.ax, 'stroke-width': 1.3, 'stroke-dasharray': '5 4' });
       line(cg, BX0 - 14, T, BX0 + 6, T, C.ink, { w: 2 });
-      cell(part(el(cg, 'g'), 'emf'), BX0 + 6, T, 186, T, { text: 'ℰ = ' + (pr && !truth ? '?' : fmt(s.emf, 3) + ' V'), size: 10, side: -1, signs: false });
-      resistor(part(el(cg, 'g'), 'internal-resistance'), 186, T, BX1 - 6, T, { len: 26, text: 'r = ' + (pr && !truth ? '?' : fmt(s.r, 2) + ' Ω'), side: 1, size: 10 });
+      resistor(part(el(cg, 'g'), 'internal-resistance'), BX0 + 6, T, 176, T, { len: 26, text: 'r = ' + (pr && !truth ? '?' : fmt(s.r, 2) + ' Ω'), side: 1, size: 10 });
+      cell(part(el(cg, 'g'), 'emf'), 176, T, BX1 - 6, T, { text: 'ℰ = ' + (pr && !truth ? '?' : fmt(s.emf, 3) + ' V'), size: 10, side: -1, signs: false });
       line(cg, BX1 - 6, T, BX1 + 14, T, C.ink, { w: 2 });
       const tg = part(el(circ, 'g'), 'terminals');
       circle(tg, BX0 - 14, T, 3.6, { fill: '#fff', stroke: C.ink, w: 1.6 }); circle(tg, BX1 + 14, T, 3.6, { fill: '#fff', stroke: C.ink, w: 1.6 });
@@ -76,6 +121,7 @@ export const demo = {
       current(ig, L, 88, L, 106, { label: 'I', side: -1 });
       current(ig, 278, B, 298, B, {});
       current(ig, R, 80, R, 62, {});
+      drawFlow();
       if (short) {
         rect(circ, 92, B + 30, 176, 22, { fill: '#fbe9e7', stroke: C.bad, r: 6, w: 1.2 });
         label(circ, 180, B + 41, 'Short circuit! I = ℰ ÷ r = ' + fmt(s.emf / s.r, 3) + ' A', { size: 10.5, colour: C.bad, weight: 700 });
@@ -90,20 +136,39 @@ export const demo = {
       const f = fit(pts), useFit = pr && !truth && f;
       const E0 = useFit ? f.a : s.emf, r0 = useFit ? -f.b : s.r;
       const lg = part(el(gr, 'g'), 'ui-line'), iEnd = Math.min(E0 / r0, ia.top * 1.12);
-      g.plot([[0, E0], [iEnd, E0 - iEnd * r0]], useFit ? C.I : C.ax, { w: 2, into: lg, dash: useFit ? '6 4' : null });
+      /* while the practical takes its readings the line runs only through them; then it is carried on to I = 0 */
+      const iLo = useFit && reach < 1 ? Math.min(...pts.map(p => p.I)) * (1 - reach) : 0;
+      const iHi = useFit && reach < 1 ? Math.max(...pts.map(p => p.I)) + (iEnd - Math.max(...pts.map(p => p.I))) * reach : iEnd;
+      g.plot([[iLo, E0 - iLo * r0], [iHi, E0 - iHi * r0]], useFit ? C.I : C.ax, { w: 2, into: lg, dash: useFit ? '6 4' : null });
       /* ℰ at the intercept */
       const ig = part(el(gr, 'g'), 'intercept');
-      circle(ig, g.px(0), g.py(E0), 4.5, { fill: '#fff', stroke: C.ax, w: 2 });
+      circle(ig, g.px(0), g.py(E0), 4.5 + (reach >= 1 && pr ? 2 * pop : 0), { fill: '#fff', stroke: C.ax, w: 2 });
+      if (pr && reach < 1) ig.setAttribute('opacity', 0.25);
       sym(ig, g.px(0) + 14, g.py(E0) - 10, 'ℰ', C.ax, { anchor: 'start' });
       /* the slope triangle */
       const sg = part(el(gr, 'g'), 'slope');
-      const i1 = iEnd * 0.55, i2 = iEnd * 0.8, u1 = E0 - i1 * r0, u2 = E0 - i2 * r0;
+      const i1 = iLo + (iHi - iLo) * 0.55, i2 = iLo + (iHi - iLo) * 0.8, u1 = E0 - i1 * r0, u2 = E0 - i2 * r0;
       line(sg, g.px(i1), g.py(u1), g.px(i2), g.py(u1), C.muted, { w: 1.2, dash: '3 3' });
       line(sg, g.px(i2), g.py(u1), g.px(i2), g.py(u2), C.muted, { w: 1.2, dash: '3 3' });
       label(sg, g.px(i2) + 5, g.py((u1 + u2) / 2), 'slope −r', { size: 9.5, anchor: 'start', colour: C.muted, weight: 600 });
       /* readings and their best-fit line (practical) */
-      pts.forEach(p => circle(gr, g.px(p.I), g.py(p.U), 3.4, { fill: C.I }));
+      pts.forEach((p, i) => circle(gr, g.px(p.I), g.py(p.U), 3.4 + (i === pts.length - 1 ? 3 * pop : 0), { fill: C.I }));
       if (pr && truth && f) { const xe = Math.min(ia.top * 1.12, f.a / -f.b || ia.top); g.plot([[0, f.a], [xe, f.a + f.b * xe]], C.I, { w: 1.6, dash: '6 4', opacity: 0.8 }); }
+      /* the potential of the followed charge, on the U scale: a level bar to the right of the graph */
+      if (!pr && st.mode === 'learn') {
+        const { I: i0, U: u0 } = calc(), q = along(follow), bx = 324, Vq = Math.max(0, q.V);
+        line(gr, bx, g.py(0), bx, g.py(s.emf), C.hair, { w: 8 });
+        rect(gr, bx - 4, g.py(Vq), 8, g.py(0) - g.py(Vq), { fill: C.E, opacity: 0.55 });
+        line(gr, bx - 7, g.py(Vq), bx + 7, g.py(Vq), C.E, { w: 2 });
+        label(gr, bx, g.py(s.emf) - 12, 'V', { size: 10, italic: true, colour: C.E, cls: 'axis' });
+        const br = (v1, v2, txt, on) => {
+          line(gr, bx + 10, g.py(v1), bx + 10, g.py(v2), on ? C.E : C.muted, { w: on ? 2 : 1.2 });
+          label(gr, bx + 14, (g.py(v1) + g.py(v2)) / 2, txt, { size: 9.5, anchor: 'start', colour: on ? C.E : C.muted, italic: true });
+        };
+        if (i0 * s.r > 0.05) br(s.emf, u0, 'Ir', q.k === 'r');
+        br(u0, 0, 'IR', q.k === 'R');
+        line(gr, bx - 8, g.py(s.emf), bx + 8, g.py(s.emf), q.k === 'emf' ? C.E : C.muted, { w: 1.2, dash: '2 2' });
+      }
       /* the present reading */
       const { I, U } = calc(), rp = part(el(gr, 'g'), 'reading-point');
       line(rp, g.px(I), g.py(U), g.px(I), g.py(0), C.I, { w: 1, dash: '2 3', opacity: 0.7 });
@@ -137,8 +202,39 @@ export const demo = {
       buttons(st.panel, [{ label: 'Take a reading', onClick: () => { pts.push(reading()); draw(); } }, { label: 'Clear', onClick: () => { pts = []; draw(); } }]);
       toggle(st.panel, { label: 'Show the true ℰ and r', value: false, onChange: on => { truth = on; draw(); } });
     }
+    /* Play. Electric circuit: the dots flow, the + charge goes round once every few seconds. Practical: a cycle of readings. */
+    const wait = rest(st, 1.6);
+    let k = 0, ph = 0, Rfrom = s.R, manual = false;
+    const begin = () => { pts = []; [20, 8].forEach(x => { s.R = x; pts.push(reading()); }); k = 0; ph = 0; Rfrom = s.R; reach = 0; pop = 0; sR.set(s.R); };
+    const run = loop(st, dt => {
+      const { I } = calc();
+      /* speed in proportion to I: 120 px/s for the current with R = 5 Ω */
+      const v = Math.min(200, 90 * I / (s.emf / (s.r + s.R0 + 5)));
+      travel += dt * v;
+      if (!pr) { follow = (follow + dt * v) % LEN; draw(); return; }
+      pop = Math.max(0, pop - dt * 2.5);
+      if (manual) { draw(); return; }
+      ph += dt;
+      if (k < STEPS.length) {
+        /* the rheostat slides to the next value, then a reading is taken */
+        const f = Math.min(1, ph / 0.9); s.R = Rfrom + (STEPS[k] - Rfrom) * (f * f * (3 - 2 * f)); sR.set(Math.round(s.R * 2) / 2);
+        if (ph >= 1.3) { s.R = STEPS[k]; pts.push(reading()); pop = 1; k++; ph = 0; Rfrom = s.R; }
+      } else if (reach < 1) { reach = Math.min(1, reach + dt / 1.2); if (reach >= 1) pop = 1; }
+      else if (!st.autoplay) { run.pause(); }
+      else if (wait(dt)) begin();
+      draw();
+    });
+    run.button(st.panel);
+    if (pr) {
+      /* a reading taken by hand, or Clear, stops the automatic readings (Play then starts them again) */
+      st.panel.querySelectorAll('.ctl-row button').forEach(b => { if (!/Play|Pause/.test(b.textContent)) b.addEventListener('click', () => { manual = true; reach = 1; }); });
+      sR.el.querySelector('input').addEventListener('input', () => { manual = true; reach = 1; });
+      const play0 = run.play;
+      run.play = () => { if (manual || k >= STEPS.length) { manual = false; begin(); } else if (k === 0) reach = 0; play0(); };
+      if (st.autoplay) begin();
+    }
     draw();
     void sR;
-    return { destroy() {} };
+    return { destroy() { run.pause(); } };
   }
 };

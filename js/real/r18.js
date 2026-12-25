@@ -1,5 +1,5 @@
 /* In real life 18: Charles's law in a sky lantern (four stages, from lighting to rising and falling). */
-import { K, frame, text, zoneBox, hatch, arrow, stage, num, glow, lawTag } from './rkit.js';
+import { K, frame, text, zoneBox, hatch, arrow, stage, num, glow, lawTag, mover, mark, ring } from './rkit.js';
 
 /* a paper lantern: centre cx, top y, height h; open at the bottom, with a small flame under it */
 function lantern(cx, y, h, flame = true) {
@@ -46,23 +46,26 @@ export default {
       zoneBox(4, 34, 352, 444, K.lilac, 'Festival night', K.force, 0.45) + hatch(4, 478, 352, 8) +
       stage(1, lantern(58, 366, 46) + `<circle cx="100" cy="404" r="7" fill="${K.ink}"/>` +
         `<path d="M100 411 V446 M100 446 L92 476 M100 446 L108 476 M100 420 L72 410" fill="none" stroke="${K.ink}" stroke-width="3" stroke-linecap="round"/>` +
-        text(50, 444, 'fuel cell lit', { size: 11.5, weight: 700, anchor: 'middle' }) + text(50, 458, 'held upright', { size: 10, fill: K.muted, anchor: 'middle' }) +
+        mover('M58 404 V384', mark('hot', 2.8), { k: 3, dur: 0.8, gap: 0.3 }) + text(50, 444, 'fuel cell lit', { size: 11.5, weight: 700, anchor: 'middle' }) + text(50, 458, 'held upright', { size: 10, fill: K.muted, anchor: 'middle' }) +
         num(1, 22, 352)) +
       stage(2, glow(132, 262, 74, 84) + lantern(132, 196, 126) +
         inside.map(([x, y]) => mol(x, y)).join('') +
         arrow('M110 230 l-8 -10', 'vel', { w: 2 }) + arrow('M158 236 l9 -8', 'vel', { w: 2 }) + arrow('M146 256 l10 8', 'vel', { w: 2 }) + arrow('M118 262 l-10 6', 'vel', { w: 2 }) +
         arrow('M112 326 l-14 16', 'hot') + arrow('M152 326 l14 16', 'hot') +
+        /* hot air rises from the flame; the molecules inside move faster */
+        mover('M132 300 V226', mark('hot'), { k: 3, dur: 1.1, gap: 0.3 }) +
+        [['M110 230 l-10 -12', 0], ['M158 236 l11 -10', 0.3], ['M146 256 l12 10', 0.6], ['M118 262 l-12 7', 0.9]].map(([d, at]) => mover(d, mark('vel', 3), { at, dur: 0.5, k: 2, gap: 0.5 })).join('') +
         text(188, 282, 'air heated: T ↑', { size: 10.5, weight: 700, fill: K.hot }) +
         text(188, 296, 'it expands: V ↑', { size: 10.5, weight: 700, fill: K.matter }) +
         text(188, 310, 'p stays the same', { size: 10.5, weight: 700, fill: K.muted }) +
         text(132, 358, 'some warm air pushed out', { size: 10.5, weight: 700, fill: K.hot, anchor: 'middle' }) +
         lawTag(184, 320, 'V₁ ÷ T₁ = V₂ ÷ T₂') + num(2, 46, 214, true)) +
       stage(3, lantern(250, 150, 78) +
-        arrow('M250 146 V104', 'force') + text(244, 120, 'upthrust', { size: 10.5, weight: 700, fill: K.force, anchor: 'end' }) +
+        arrow('M250 146 V104', 'force') + mover('M250 146 V108', mark('force'), { k: 2, dur: 1, ease: 'in' }) + text(244, 120, 'upthrust', { size: 10.5, weight: 700, fill: K.force, anchor: 'end' }) +
         arrow('M250 232 V258', 'force') + text(258, 254, 'P', { size: 11.5, weight: 700, fill: K.force }) +
         text(214, 164, 'less dense than', { size: 10.5, weight: 700, anchor: 'end' }) + text(214, 177, 'the air outside', { size: 10.5, weight: 700, anchor: 'end' }) +
         num(3, 296, 176)) +
-      stage(4, lantern(322, 56, 36) + arrow('M276 140 Q290 112 306 98', 'ink', { dash: '4 4' }) +
+      stage(4, lantern(322, 56, 36) + arrow('M276 140 Q290 112 306 98', 'ink', { dash: '4 4', flow: true }) + mover('M276 140 Q290 112 306 98', ring('ink', 3), { dur: 1 }) +
         text(300, 58, 'rises, drifts', { size: 10.5, weight: 700, anchor: 'end' }) +
         arrow('M334 100 C352 200 354 380 340 464', 'hot', { dash: '5 5' }) +
         text(336, 392, 'fuel burns out:', { size: 10.5, weight: 700, fill: K.hot, anchor: 'end' }) + text(336, 405, 'it falls, maybe', { size: 10.5, weight: 700, fill: K.hot, anchor: 'end' }) +

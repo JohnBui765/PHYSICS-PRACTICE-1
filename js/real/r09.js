@@ -1,5 +1,5 @@
 /* In real life 9: the sign of work in an electric scooter that speeds up, cruises and brakes with its motor (four stages). */
-import { K, frame, text, name, zoneBox, hatch, arrow, wavy, stage, num, glow, lawTag } from './rkit.js';
+import { K, frame, text, name, zoneBox, hatch, arrow, wavy, stage, num, glow, lawTag, mover, mark } from './rkit.js';
 
 /* a scooter and its rider, standing on the ground line gy; x is the rear wheel's centre */
 function scooter(x, gy, motor = true) {
@@ -58,17 +58,18 @@ export default {
     const L = 6, R = 190, T = 50, B = 278;
     const body =
       zoneBox(4, 40, 352, 196, K.leaf, 'Motor drives the wheel', K.vel, 0.5) + zoneBox(4, 268, 352, 200, K.lilac, 'Slowing down', K.force, 0.5) +
-      arrow('M172 110 H186', 'ink') + arrow('M300 238 V264', 'ink') + arrow('M188 360 H174', 'ink') +
-      stage(1, road(L, T, 44, 'v grows') +
+      arrow('M172 110 H186', 'ink', { flow: true, n: 1, at: 0.8, len: 1 }) + arrow('M300 238 V264', 'ink', { flow: true, n: 2, at: 0.8, len: 1 }) + arrow('M188 360 H174', 'ink', { flow: true, n: 3, at: 0.8, len: 1 }) +
+      stage(1, road(L, T, 44, 'v grows') + mover(`M${L + 40} ${T + 22} h40`, mark('vel'), { k: 2, dur: 1.1, ease: 'in' }) +
         arrow(`M${L + 118} ${T + 104} h36`, 'force') + text(L + 136, T + 96, 'F', { size: 11.5, weight: 700, fill: K.force, anchor: 'middle' }) +
         text(L + 136, T + 80, 'α = 0°', { size: 10.5, fill: K.force, anchor: 'middle' }) +
         text(L + 8, T + 82, 'hub\nmotor', { size: 10, weight: 700, fill: K.work, lh: 11 }) + `<line x1="${L + 22}" y1="${T + 98}" x2="${L + 40}" y2="${T + 114}" stroke="${K.work}" stroke-width="1.2"/>` +
         name(L + 84, T + 152, 'speeding up', 'A > 0: battery → motion') + num(1, L + 14, T + 2)) +
-      stage(2, road(R, T, 60, 'v steady') +
+      stage(2, road(R, T, 60, 'v steady') + mover(`M${R + 40} ${T + 22} h56`, mark('vel'), { k: 2, dur: 1.1 }) +
         arrow(`M${R + 118} ${T + 104} h34`, 'force') + text(R + 135, T + 96, 'F', { size: 11.5, weight: 700, fill: K.force, anchor: 'middle' }) +
         arrow(`M${R + 34} ${T + 104} h-30`, 'force') + text(R + 4, T + 96, 'Fms + air', { size: 10.5, weight: 700, fill: K.force }) +
         name(R + 84, T + 152, 'cruising', 'positive work = negative work') + num(2, R + 14, T + 2)) +
-      stage(3, glow(R + 80, B + 82, 86, 60) + road(R, B, 52, 'v') +
+      stage(3, glow(R + 80, B + 82, 86, 60) + road(R, B, 52, 'v') + mover(`M${R + 40} ${B + 22} h48`, mark('vel'), { k: 2, dur: 1.1, ease: 'out' }) +
+        mover(`M${R + 34} ${B + 104} h-26`, mark('force'), { k: 2, dur: 0.9 }) +
         arrow(`M${R + 34} ${B + 104} h-30`, 'force') + text(R + 18, B + 96, 'F', { size: 11.5, weight: 700, fill: K.force, anchor: 'middle' }) +
         text(R + 108, B + 50, 'α = 180°', { size: 10.5, weight: 700, fill: K.force }) +
         `<rect x="${R + 8}" y="${B + 46}" width="28" height="15" rx="3" fill="${K.white}" stroke="${K.work}" stroke-width="2"/><rect x="${R + 36}" y="${B + 50}" width="4" height="7" fill="${K.work}"/>` +
@@ -76,7 +77,7 @@ export default {
         arrow(`M${R + 44} ${B + 108} C${R + 46} ${B + 90} ${R + 32} ${B + 84} ${R + 26} ${B + 66}`, 'work', { dash: '4 3' }) +
         text(R + 84, B + 150, 'motor as a generator', { size: 11.5, weight: 700, anchor: 'middle' }) +
         lawTag(R + 22, B + 160, 'A = F s cos α < 0') + num(3, R + 14, B + 2, true)) +
-      stage(4, road(L, B, 20, 'v → 0') +
+      stage(4, road(L, B, 20, 'v → 0') + mover(`M${L + 40} ${B + 22} h16`, mark('vel'), { dur: 1, ease: 'out' }) +
         arrow(`M${L + 34} ${B + 104} h-26`, 'force') + text(L + 6, B + 96, 'Fms', { size: 11.5, weight: 700, fill: K.force }) +
         `<rect x="${L + 113}" y="${B + 112}" width="6" height="10" rx="2" fill="${K.matter}"/>` +
         wavy(L + 122, B + 108, 34, 'up', 'hot') + text(L + 130, B + 74, 'heat', { size: 10.5, weight: 700, fill: K.hot }) +

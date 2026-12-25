@@ -1,5 +1,5 @@
 /* In real life 21: the electric field in electrostatic spray painting of a motorbike part (five stages). */
-import { K, frame, text, zoneBox, arrow, pipe, wavy, stage, num, glow, lawTag, box } from './rkit.js';
+import { K, frame, text, zoneBox, arrow, pipe, wavy, stage, num, glow, lawTag, box, mover, mark } from './rkit.js';
 
 /* kit.js colours for electricity: field lines (C.field) and negative charge (C.neg, always with a − sign) */
 const FIELD = '#4c5fd5', NEG = '#2d6a93';
@@ -50,6 +50,9 @@ export default {
       [[318, 120], [330, 60], [200, 52], [tx, ty - 6]], [[318, 176], [334, 236], [200, 236], [tx, ty + 6]]
     ];
     const lines = L.map(([a, b, c, d]) => `M${a[0]} ${a[1]} C${b[0]} ${b[1]} ${c[0]} ${c[1]} ${d[0]} ${d[1]}`);
+    /* the same lines from the gun to the part: the way the − droplets go (against E) */
+    const back = L.map(([a, b, c, d]) => `M${d[0]} ${d[1]} C${c[0]} ${c[1]} ${b[0]} ${b[1]} ${a[0]} ${a[1]}`);
+    const flyer = `<circle r="4.5" fill="${NEG}" opacity=".9"/>`;
     /* an arrowhead half-way along each line, pointing the way E points (from the part to the gun) */
     const mid = ([a, b, c, d], t = 0.5) => {
       const u = 1 - t, P = i => u * u * u * a[i] + 3 * u * u * t * b[i] + 3 * u * t * t * c[i] + t * t * t * d[i];
@@ -70,10 +73,12 @@ export default {
       text(56, 139, 'spray gun', { size: 10, weight: 700, anchor: 'middle' }) +
       stage(1, `<path d="M100 127 L110 130 L110 138 L100 141 Z" fill="${K.axis}"/>` +
         [[124, 120], [128, 150], [134, 112], [138, 158]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2" fill="${K.muted}"/>`).join('') +
+        ['M112 132 L136 114', 'M112 136 L140 156', 'M112 134 L142 134'].map((d, i) => mover(d, mark('axis', 2.2), { at: i * 0.2, dur: 0.7, k: 2, gap: 0.5 })).join('') +
         text(68, 108, 'fine mist', { size: 10.5, weight: 700, anchor: 'middle' }) + num(1, 22, 106)) +
       stage(2, `<line x1="110" y1="134" x2="${tx}" y2="${ty}" stroke="${K.ink}" stroke-width="2"/>` +
         text(70, 214, 'high-voltage', { size: 10, weight: 700, anchor: 'start' }) + text(70, 227, 'electrode (−)', { size: 10, weight: 700, fill: NEG, anchor: 'start' }) +
-        `<line x1="104" y1="206" x2="${tx}" y2="${ty + 10}" stroke="${K.muted}" stroke-width="1"/>` + num(2, 92, 250)) +
+        `<line x1="104" y1="206" x2="${tx}" y2="${ty + 10}" stroke="${K.muted}" stroke-width="1"/>` +
+        mover(`M${tx} ${ty} L${tx + 30} ${ty - 2}`, `<g>${drop(0, 0)}</g>`, { k: 2, dur: 0.8, gap: 0.5 }) + num(2, 92, 250)) +
       /* the part: a fuel-tank shape */
       `<path d="M236 104 Q238 90 262 90 L300 90 Q318 92 318 120 L318 176 Q316 200 290 200 L250 200 Q236 198 236 180 Z" fill="${K.lilac}" stroke="${K.axis}" stroke-width="1.5"/>` +
       text(277, 146, 'metal', { size: 10.5, weight: 700, anchor: 'middle' }) + text(277, 159, 'part', { size: 10.5, weight: 700, anchor: 'middle' }) +
@@ -81,10 +86,11 @@ export default {
         L.slice(0, 5).map(l => mid(l, 0.35)).join('') +
         drop(156, 126) + drop(176, 141) + drop(162, 163) + drop(210, 118) +
         arrow('M176 141 H204', 'force', { w: 2.2 }) + arrow('M210 118 H232', 'force', { w: 2.2 }) +
+        back.slice(0, 5).map((d, i) => mover(d, flyer, { at: i * 0.15, dur: 1, k: 2, gap: 0.5 })).join('') +
         text(190, 132, 'F', { size: 12, weight: 700, fill: K.force, italic: true, anchor: 'middle' }) +
         text(150, 186, 'E', { size: 12, weight: 700, fill: FIELD, italic: true, anchor: 'middle' }) +
         lawTag(150, 254, 'F = |q|E') + num(3, 178, 82, true)) +
-      stage(4, lines.slice(5).map(fline).join('') + L.slice(5).map(l => mid(l)).join('') +
+      stage(4, lines.slice(5).map(fline).join('') + L.slice(5).map(l => mid(l)).join('') + back.slice(5).map((d, i) => mover(d, flyer, { at: i * 0.3, dur: 1.2, k: 2, gap: 0.4 })).join('') +
         drop(326, 92) + drop(330, 206) + `<path d="M318 120 L318 176" stroke="${NEG}" stroke-width="4"/>` +
         text(323, 152, 'back', { size: 10, weight: 700, fill: NEG }) + text(323, 165, 'coated', { size: 10, weight: 700, fill: NEG }) +
         num(4, 338, 128)) +

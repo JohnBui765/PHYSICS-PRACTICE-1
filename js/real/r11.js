@@ -1,5 +1,5 @@
 /* In real life 11: conservation of energy in a hydroelectric dam (four stages, from reservoir to power lines). */
-import { K, frame, text, name, zoneBox, hatch, arrow, pipe, wavy, stage, num, glow, lawTag, box } from './rkit.js';
+import { K, frame, text, name, zoneBox, hatch, arrow, pipe, wavy, stage, num, glow, lawTag, box, flow, mover, mark, spin } from './rkit.js';
 
 /* a turbine wheel seen from the side */
 const wheel = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${K.white}" stroke="${K.ink}" stroke-width="2"/>` +
@@ -47,20 +47,21 @@ export default {
         `<path d="M10 140 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t16 0" fill="none" stroke="${K.cold}" stroke-width="1.5"/>` +
         name(80, 196, 'reservoir', 'water stored high up') + text(80, 236, 'Wt greatest', { size: 11, weight: 700, fill: K.work, anchor: 'middle' }) +
         `<line x1="14" y1="146" x2="14" y2="464" stroke="${K.ink}" stroke-width="1.2" marker-end="url(#{u}-ah-ink)" marker-start="url(#{u}-ah-ink)"/>` +
-        text(20, 300, 'h', { size: 11.5, weight: 700, italic: true }) + num(1, 22, 116)) +
-      stage(2, pipe('M118 360 L150 368 L222 414 H254', 'cold', 9) +
+        text(20, 300, 'h', { size: 11.5, weight: 700, italic: true }) + mover('M64 316 Q92 344 116 358', mark('cold'), { k: 3, dur: 0.9, gap: 0.3 }) + num(1, 22, 116)) +
+      stage(2, pipe('M118 360 L150 368 L222 414 H254', 'cold', 9) + flow('M118 360 L150 368 L222 414 H254', 'cold', { w: 9, dash: '4 10' }) +
+        mover('M118 360 L150 368 L222 414 H254', mark('cold'), { k: 3, dur: 1, gap: 0.3, ease: 'in' }) +
         `<rect x="104" y="350" width="16" height="18" fill="${K.white}" stroke="${K.axis}" stroke-width="1.2"/>` +
         arrow('M160 392 L198 418', 'vel') + text(178, 350, 'penstock', { size: 11.5, weight: 700, anchor: 'middle' }) +
         text(112, 410, 'Wt → Wđ', { size: 10.5, weight: 700, fill: K.vel, anchor: 'end' }) + num(2, 96, 330)) +
       stage(3, glow(290, 386, 66, 62) + box(236, 330, 114, 110, { fill: '#fbfaf6' }) +
         box(248, 344, 40, 30, { r: 6 }) + text(268, 364, 'G', { size: 12, weight: 700, anchor: 'middle' }) +
-        `<line x1="268" y1="374" x2="268" y2="400" stroke="${K.ink}" stroke-width="3"/>` + wheel(268, 414, 14) +
+        `<line x1="268" y1="374" x2="268" y2="400" stroke="${K.ink}" stroke-width="3"/>` + spin(wheel(268, 414, 14), 268, 414) +
         text(294, 363, 'generator', { size: 10.5, weight: 700 }) + text(290, 410, 'turbine', { size: 10.5, weight: 700 }) +
         arrow('M284 426 H354', 'cold') +
         wavy(332, 326, 30, 'up', 'hot') + text(352, 272, 'heat and\nsound', { size: 10.5, weight: 700, fill: K.hot, anchor: 'end', lh: 12 }) +
         lawTag(220, 446, 'in = useful + lost') + num(3, 236, 330, true)) +
       stage(4, `<path d="M300 122 L312 60 L324 122 M304 100 H320 M306 82 H318 M300 72 H324" fill="none" stroke="${K.axis}" stroke-width="2"/>` +
-        pipe('M268 344 V202 M268 176 V122 H300', 'work', 2.5) + `<rect x="258" y="176" width="20" height="26" rx="3" fill="${K.white}" stroke="${K.work}" stroke-width="1.5"/>` +
+        pipe('M268 344 V202 M268 176 V122 H300', 'work', 2.5) + flow('M268 344 V202 M268 176 V122 H300', 'work', { w: 2.5 }) + `<rect x="258" y="176" width="20" height="26" rx="3" fill="${K.white}" stroke="${K.work}" stroke-width="1.5"/>` +
         text(284, 193, 'transformer', { size: 10, weight: 600, fill: K.work }) +
         pipe('M300 72 C318 82 338 82 354 76', 'axis', 1.5) + pipe('M324 72 C336 78 346 78 354 76', 'axis', 1.5) +
         arrow('M280 266 V228', 'work') + text(286, 252, 'electricity', { size: 10.5, weight: 700, fill: K.work }) +

@@ -171,16 +171,19 @@ export const demo = {
       slider(st.panel, { label: 'Field B', min: 0.05, max: 1, step: 0.05, value: s.B, unit: 'T', colour: C.field, onInput: v => { s.B = v; draw(); } });
       const ts = slider(st.panel, { label: 'Angle θ', min: 0, max: 90, step: 5, value: s.theta, unit: '°', onInput: v => { s.theta = v; draw(); } });
       note(st.panel, 'Left-hand rule: hold your left hand so the field lines go into the palm and the fingers point along the current; the thumb, at 90°, gives the force. F = BIl sin θ is largest when the wire is at right angles to B and zero when it lies along B. l = 10 cm, m = 50 g, tan φ = F ÷ mg.');
+      /* in Learn the current reverses by itself every 5 s, so the wire swings out one way, then the other (left-hand rule) */
+      let flip = 0;
       const lp = loop(st, dt => {
         if (!dt) return;
+        if (st.autoplay) { flip += dt; if (flip > 5) { flip = 0; s.revI = !s.revI; draw(); } }
         /* a damped pendulum pushed sideways by F */
         const F = fSign() * force(), acc = -(G / LP) * Math.sin(phi) + F / (M * LP) * Math.cos(phi) - 2.2 * om;
         om += acc * dt; phi += om * dt;
         drawSide(); ro.set('phi', fmt(Math.abs(phi) * 180 / Math.PI, 2) + '°');
       });
       lp.button(st.panel, [
-        { label: 'Reverse I', onClick: () => { s.revI = !s.revI; draw(); } },
-        { label: 'Reverse B', onClick: () => { s.revB = !s.revB; draw(); } }
+        { label: 'Reverse I', onClick: () => { flip = 0; s.revI = !s.revI; draw(); } },
+        { label: 'Reverse B', onClick: () => { flip = 0; s.revB = !s.revB; draw(); } }
       ]);
       /* drag the upper end of the wire to set θ */
       const th0 = s.theta * Math.PI / 180;

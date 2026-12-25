@@ -1,7 +1,7 @@
 /* In real life 29: the AC generator in a wind turbine: the wind turns the rotor, a gearbox speeds the shaft up, the
    generator's copper windings turn through a magnetic field and give an alternating emf e = E₀ sin ωt, and a step-up
    transformer raises the voltage for the grid. Four stages, with the nacelle cut away. */
-import { K, frame, text, zoneBox, arrow, pipe, stage, num, glow, lawTag, box } from './rkit.js';
+import { K, frame, text, zoneBox, arrow, pipe, stage, num, glow, lawTag, box, flow, march, mover, mark, ring, spin } from './rkit.js';
 
 /* kit.js colours: electric current; pastels for the magnet's poles (N rose, S sky) */
 const CUR = '#c0631b', NPOLE = '#f3b9d6', SPOLE = '#cfe6f0';
@@ -51,16 +51,17 @@ export default {
       `<rect x="72" y="86" width="196" height="48" rx="10" fill="#fff" stroke="${K.axis}" stroke-width="1.8"/>` +
       text(196, 156, 'nacelle', { size: 10, weight: 700, fill: K.muted }) +
       /* 1: the wind and the rotor */
-      stage(1, arrow('M14 66 H42', 'vel', { w: 2.4 }) + arrow('M14 110 H40', 'vel', { w: 2.4 }) + arrow('M14 154 H42', 'vel', { w: 2.4 }) +
+      stage(1, arrow('M14 66 H42', 'vel', { w: 2.4, flow: true }) + arrow('M14 110 H40', 'vel', { w: 2.4, flow: true }) + arrow('M14 154 H42', 'vel', { w: 2.4, flow: true }) +
+        [66, 110, 154].map((y, i) => mover(`M10 ${y} H${y === 110 ? 40 : 46}`, ring('vel', 3), { at: i * 0.2, k: 2, dur: 0.8, gap: 0.5 })).join('') +
         text(14, 58, 'wind', { size: 10.5, weight: 700, fill: K.vel }) +
         `<ellipse cx="60" cy="74" rx="6" ry="32" fill="#fff" stroke="${K.axis}" stroke-width="1.5"/>` +
         `<ellipse cx="60" cy="146" rx="6" ry="32" fill="#fff" stroke="${K.axis}" stroke-width="1.5"/>` +
         `<circle cx="64" cy="110" r="10" fill="${K.grey}" stroke="${K.axis}" stroke-width="1.5"/>` +
-        `<path d="M78 52 A18 30 0 0 1 80 82" fill="none" stroke="${K.ink}" stroke-width="1.8" marker-end="url(#{u}-ah-ink)"/>` +
+        `<path d="M78 52 A18 30 0 0 1 80 82" fill="none" stroke="${K.ink}" stroke-width="1.8" marker-end="url(#{u}-ah-ink)"/>` + flow('M78 52 A18 30 0 0 1 80 82', 'ink', { w: 1.8, head: true }) +
         text(16, 196, 'rotor: about', { ...lab }) + text(16, 209, '8–20 turns a', { ...lab }) + text(16, 222, 'minute', { ...lab }) +
         text(16, 250, '(rotor blades', { size: 10, fill: K.muted }) + text(16, 263, 'and hub)', { size: 10, fill: K.muted }) + num(1, 30, 176)) +
       /* 2: the gearbox between the slow and the fast shafts */
-      stage(2, pipe('M74 110 H104', 'axis', 6) + box(104, 94, 52, 32, { r: 6 }) + gear(120, 110, 10) + gear(142, 110, 6) +
+      stage(2, pipe('M74 110 H104', 'axis', 6) + box(104, 94, 52, 32, { r: 6 }) + spin(gear(120, 110, 10), 120, 110, { turns: 1 }) + spin(gear(142, 110, 6), 142, 110, { turns: -3 }) +
         pipe('M156 110 H190', 'axis', 3) +
         text(130, 150, 'gearbox', { size: 10.5, weight: 700, anchor: 'middle' }) +
         text(78, 170, 'slow shaft →', { size: 10, weight: 600 }) + text(78, 183, 'fast shaft', { size: 10, weight: 600 }) + num(2, 112, 76)) +
@@ -69,18 +70,19 @@ export default {
         `<rect x="196" y="98" width="14" height="24" rx="2" fill="${NPOLE}" stroke="${K.axis}" stroke-width="1"/>` +
         `<rect x="236" y="98" width="14" height="24" rx="2" fill="${SPOLE}" stroke="${K.axis}" stroke-width="1"/>` +
         text(203, 114, 'N', { size: 10, weight: 700, anchor: 'middle' }) + text(243, 114, 'S', { size: 10, weight: 700, anchor: 'middle' }) +
-        `<rect x="215" y="102" width="16" height="16" fill="none" stroke="${K.matter}" stroke-width="2.4" transform="rotate(25 223 110)"/>` +
+        spin(`<rect x="215" y="102" width="16" height="16" fill="none" stroke="${K.matter}" stroke-width="2.4" transform="rotate(25 223 110)"/>`, 223, 110, { turns: 2 }) +
         lawTag(158, 44, 'e = E₀ sin ωt') + num(3, 270, 76, true) +
-        pipe(sine(276, 112, 66, 12, 2), CUR, 2.4) + text(309, 140, 'alternating', { size: 10, weight: 700, fill: CUR, anchor: 'middle' }) +
+        pipe(sine(276, 112, 66, 12, 2), CUR, 2.4) + mover(sine(276, 112, 66, 12, 2), mark(CUR, 3), { dur: 1.6 }) + text(309, 140, 'alternating', { size: 10, weight: 700, fill: CUR, anchor: 'middle' }) +
         text(309, 152, 'emf', { size: 10, weight: 700, fill: CUR, anchor: 'middle' }) + text(223, 82, 'generator', { size: 10, weight: 700, anchor: 'middle' })) +
       /* the cable down the tower */
-      `<path d="M224 128 V140 H160 V330" fill="none" stroke="${CUR}" stroke-width="2" stroke-dasharray="5 3"/>` +
+      march('M224 128 V140 H160 V330', CUR, '5 3', 2, { n: 3, at: 0.8, len: 1.4, speed: 40 }) +
       /* 4: the transformer, the lines and the substation */
       stage(4, box(126, 372, 70, 48, { r: 8 }) +
         `<rect x="140" y="380" width="42" height="32" fill="none" stroke="${K.axis}" stroke-width="3"/>` +
         `<path d="M136 384 l10 -4 M136 392 l10 -4 M136 400 l10 -4 M136 408 l10 -4" stroke="${K.matter}" stroke-width="2"/>` +
         `<path d="M176 382 l10 -4 M176 386 l10 -4 M176 390 l10 -4 M176 394 l10 -4 M176 398 l10 -4 M176 402 l10 -4 M176 406 l10 -4 M176 410 l10 -4" stroke="${K.matter}" stroke-width="1.6"/>` +
-        pipe('M160 330 V372', CUR, 2) +
+        pipe('M160 330 V372', CUR, 2) + mover('M160 330 V372', mark(CUR, 3), { k: 2, dur: 0.6, gap: 0.3 }) +
+        mover('M196 380 Q222 386 244 376 M272 376 Q296 386 316 380', mark(CUR, 3), { at: 0.5, k: 3, dur: 1, gap: 0.25 }) +
         text(161, 436, 'step-up', { size: 10.5, weight: 700, anchor: 'middle' }) + text(161, 449, 'transformer', { size: 10.5, weight: 700, anchor: 'middle' }) +
         text(161, 464, 'low U → high U', { size: 10, fill: K.muted, anchor: 'middle' }) +
         /* a pylon and the lines */

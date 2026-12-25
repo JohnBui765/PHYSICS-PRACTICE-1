@@ -1,5 +1,5 @@
 /* In real life 16: the molecular kinetic model of a gas when a bicycle tyre is pumped up (four stages). */
-import { K, frame, text, name, zoneBox, arrow, pipe, stage, num, glow, lawTag } from './rkit.js';
+import { K, frame, text, name, zoneBox, arrow, pipe, stage, num, glow, lawTag, flow, mover, mark, spin } from './rkit.js';
 
 const mol = (x, y) => `<circle cx="${x}" cy="${y}" r="3.6" fill="${K.matter}"/>`;
 
@@ -47,10 +47,11 @@ export default {
       name(53, 412, 'floor pump') +
       stage(1, `<line x1="53" y1="118" x2="53" y2="186" stroke="${K.axis}" stroke-width="4"/><rect x="28" y="112" width="50" height="9" rx="4" fill="${K.ink}"/>` +
         `<rect x="38" y="186" width="30" height="8" rx="2" fill="${K.axis}"/>` +
-        arrow('M53 70 V104', 'force') + text(62, 90, 'F', { size: 11.5, weight: 700, fill: K.force }) +
+        arrow('M53 70 V104', 'force') + mover('M53 70 V100', mark('force'), { k: 2, dur: 0.9 }) + text(62, 90, 'F', { size: 11.5, weight: 700, fill: K.force }) +
         [[46, 220], [60, 236], [48, 262], [62, 284], [46, 306], [58, 330]].map(([x, y]) => mol(x, y)).join('') +
-        arrow('M53 210 V250', 'matter') + text(53, 426, 'handle pushed down', { size: 10, fill: K.muted, anchor: 'middle' }) + num(1, 22, 86)) +
-      stage(2, pipe('M70 372 H200 Q236 372 236 336 V302', 'axis', 5) + `<rect x="231" y="276" width="10" height="26" rx="2" fill="${K.white}" stroke="${K.ink}" stroke-width="1.5"/>` +
+        arrow('M53 210 V250', 'matter') + mover('M53 214 V368', mark('matter'), { k: 3, dur: 1, gap: 0.3, ease: 'in' }) + text(53, 426, 'handle pushed down', { size: 10, fill: K.muted, anchor: 'middle' }) + num(1, 22, 86)) +
+      stage(2, pipe('M70 372 H200 Q236 372 236 336 V302', 'axis', 5) + flow('M70 372 H200 Q236 372 236 336 V302', 'axis', { w: 5 }) +
+        mover('M70 372 H200 Q236 372 236 336 V290', mark('matter'), { k: 3, dur: 1.1, gap: 0.3 }) + `<rect x="231" y="276" width="10" height="26" rx="2" fill="${K.white}" stroke="${K.ink}" stroke-width="1.5"/>` +
         arrow('M110 360 H170', 'matter') + text(140, 392, 'air in', { size: 10.5, weight: 700, fill: K.matter, anchor: 'middle' }) +
         text(226, 316, 'valve: air in,\nnot out', { size: 10.5, weight: 700, anchor: 'end', lh: 12 }) + num(2, 256, 316)) +
       stage(3, glow(296, 428, 72, 66) +
@@ -60,12 +61,14 @@ export default {
         `<circle cx="296" cy="428" r="58" fill="none" stroke="${K.ink}" stroke-width="2"/>` +
         arrow('M284 396 l-2 -6', 'vel', { w: 2 }) + arrow('M306 410 l2 -18', 'vel', { w: 2 }) + arrow('M326 400 l4 -10', 'vel', { w: 2 }) + arrow('M262 404 l-4 -14', 'vel', { w: 2 }) +
         arrow('M270 430 l-14 6', 'vel', { w: 2 }) + arrow('M318 440 l14 8', 'vel', { w: 2 }) +
+        /* molecules fly up and hit the wall, again and again */
+        [['M284 410 L280 390', 0], ['M306 424 L308 390', 0.25], ['M326 414 L330 390', 0.5], ['M262 418 L258 390', 0.75]].map(([d, at]) => mover(d, mark('vel', 3), { at, dur: 0.5, k: 2, gap: 0.45 })).join('') +
         text(296, 382, 'tyre wall', { size: 10, weight: 700, fill: K.white, anchor: 'middle' }) +
         text(228, 412, 'more molecules (μ ↑)', { size: 10.5, weight: 700, fill: K.matter, anchor: 'end' }) +
         text(228, 426, 'more hits on the wall', { size: 10.5, weight: 700, fill: K.vel, anchor: 'end' }) +
         text(228, 440, 'every second, so p ↑', { size: 10.5, weight: 700, fill: K.vel, anchor: 'end' }) +
         lawTag(120, 452, 'p = ⅓ μ m v²') + num(3, 246, 372, true)) +
-      stage(4, `<circle cx="104" cy="340" r="13" fill="${K.white}" stroke="${K.axis}" stroke-width="1.5"/><line x1="104" y1="340" x2="113" y2="332" stroke="${K.hot}" stroke-width="2"/>` +
+      stage(4, `<circle cx="104" cy="340" r="13" fill="${K.white}" stroke="${K.axis}" stroke-width="1.5"/>` + spin(`<line x1="104" y1="340" x2="113" y2="332" stroke="${K.hot}" stroke-width="2"/>`, 104, 340, { from: -110, len: 1.4 }) +
         text(122, 344, 'gauge', { size: 10.5, weight: 700 }) +
         name(cx, 62, 'firm tyre', 'pressure reaches the target') + num(4, 330, 70));
     return frame({ h: 500, label: 'Process diagram: how a floor pump makes a bicycle tyre firm, in four stages', body });

@@ -1,6 +1,32 @@
 # Kelvin — notes
 
-Current release: **kelvin-v5** (`VERSION` in `sw.js` and `js/engine/core.js`; the cache is `physics-practice-1-kelvin-v5`).
+Current release: **kelvin-v6** (`VERSION` in `sw.js` and `js/engine/core.js`; the cache is `physics-practice-1-kelvin-v6`).
+
+## What's in kelvin-v6: phone layout, calmer colour, pictures that move
+Why: the owner found the phone screen messy (`physics-app-assessment/ui-assessment.md`, approved with "Do both at once").
+
+**Acceptance list**
+- [x] The sideways topic chip rows in Learn, Words, Practice and Formulas are gone. Each tab has one topic button that opens
+  the Topics sheet: a vertical list of the nine topics (Map Learning's Country list), with "N lessons · Vật lí 1x · N mastered"
+  and a tick on the current one; Words, Practice and Formulas add All topics. One choice (`S.cfg.scope`) for every tab.
+- [x] Learn's lessons sit in one card with hairlines: grey numbers, ✓ when mastered, "new", or a green progress ring.
+- [x] Colour: the nine topic tints at equal lightness (OKLCH L ≈ 0.91, C ≈ 0.045) in `ui.js` TINTS and `--z0…--z8`; controls grey
+  and ink; no shadows on cards, chips or pictures (sheets keep one).
+- [x] Every lesson picture plays by itself while on screen and pauses off screen or when the app is hidden (`stage.js`,
+  `kit.js` loop registry, `rest()` for replays). A person's Pause holds. Reduce Motion and Practice: unchanged (wait for Play).
+- [x] New motion: d02 ruler (rod slides in, parallax, five readings and ±), d03 vectors (tip to tail, resultant, components),
+  d07 slope (tilts until it slips at tan θ = μ; the third-law pair pulses), d25 series/parallel (current dots and meters),
+  d26 cell (charge lifted by ℰ, Ir and IR drops; readings plot until the line meets ℰ); strobe trails in d04–d06; d22 charges
+  and discharges in a cycle; d08, d17 and d29 show their law by themselves.
+- [x] All 29 In real life maps move: arrows flow stage by stage, marks travel along the paths, the law stage pulses
+  (SVG SMIL inside each map; still with Reduce Motion, in Practice and in print).
+- [x] Lessons, words, rules, formulas and saved progress unchanged (one setup gained `"pair": true`).
+
+## Test results (kelvin-v6)
+- `node tests/validate.mjs`: no errors.
+- `node tests/e2e.mjs`: 81 of 81 in headless Chrome (new: every lesson picture moves by itself, topic sheet, one topic for
+  every tab, In real life motion, Reduce Motion stays still). Not tested on a real phone.
+
 
 ## What's in kelvin-v5: electricity, part 2 (Vật lí 12)
 Why: part 2 of the approved electricity plan (`physics-app-assessment/electricity-assessment.md`); the owner said "Start part 2".

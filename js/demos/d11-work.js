@@ -1,6 +1,6 @@
 /* Demonstration 11: Work and the F–s graph. A box is pulled steadily by a force F at an angle α. Only the
    part along the motion, F cos α, does work: A = F s cos α, the shaded area under the graph. P = A ÷ t. */
-import { C, ATLAS, GROUND, el, layer, part, label, sym, line, rect, path, arrow, graph, slider, readout, note, loop, fmt } from './kit.js';
+import { C, ATLAS, GROUND, el, layer, part, label, sym, line, rect, path, arrow, graph, slider, readout, note, loop, rest, fmt } from './kit.js';
 
 const FLOOR = 112, X0 = 22, PX = 22, SMAX = 10, BOXW = 36, BOXH = 28;
 
@@ -76,7 +76,12 @@ export const demo = {
     const ro = readout(st.panel, [{ key: 'fc', label: 'F cos α', colour: C.F }, { key: 'A', label: 'Work A', colour: C.E }, { key: 't', label: 'Time t', colour: C.ax }, { key: 'P', label: 'Power P', colour: C.E }]);
     note(st.panel, 'A = F s cos α. At α = 90° the force does no work. Power P = A ÷ t: the same work done faster means more power.');
 
-    const run = loop(st, dt => { if (d >= SMAX) d = 0; else { d = Math.min(SMAX, d + s.v * dt); if (d >= SMAX) run.pause(); } draw(); });
+    /* at the end: stop (Reduce Motion, or no autoplay), or rest a moment and pull again */
+    const wait = rest(st, 1.6);
+    const run = loop(st, dt => {
+      if (d >= SMAX) { if (!st.autoplay) { d = 0; draw(); } else if (wait(dt)) { d = 0; draw(); } return; }
+      d = Math.min(SMAX, d + s.v * dt); if (d >= SMAX && !st.autoplay) run.pause(); draw();
+    });
     run.button(st.panel, [{ label: 'Reset', onClick: () => { run.pause(); d = 0; draw(); } }]);
     draw();
     return { destroy() { run.pause(); } };

@@ -1,7 +1,7 @@
 /* In real life 27: the force on a current-carrying wire in an electric fan's motor. The motor is drawn as the simple DC
    motor of the textbook (a coil between N and S, F = BIl on its two sides, a commutator), with a note that a household
    fan usually has an AC induction motor working on the same principle. Four stages. */
-import { K, frame, text, zoneBox, arrow, pipe, stage, num, glow, lawTag, box, fan } from './rkit.js';
+import { K, frame, text, zoneBox, arrow, pipe, stage, num, glow, lawTag, box, fan, flow, march, mover, mark, spin } from './rkit.js';
 
 /* kit.js colours: electric current, field lines; pastels for the magnet's poles (N rose, S sky) */
 const CUR = '#c0631b', FIELD = '#4c5fd5', NPOLE = '#f3b9d6', SPOLE = '#cfe6f0';
@@ -49,13 +49,15 @@ export default {
       `<rect x="18" y="74" width="34" height="124" rx="4" fill="${NPOLE}" stroke="${K.axis}" stroke-width="1.5"/>` +
       `<rect x="192" y="74" width="34" height="124" rx="4" fill="${SPOLE}" stroke="${K.axis}" stroke-width="1.5"/>` +
       text(35, 142, 'N', { size: 16, weight: 700, anchor: 'middle' }) + text(209, 142, 'S', { size: 16, weight: 700, anchor: 'middle' }) +
-      [88, 112, 160, 184].map(y => `<line x1="56" y1="${y}" x2="188" y2="${y}" stroke="${FIELD}" stroke-width="1.4" stroke-dasharray="5 4" opacity=".7"/>` + fhead(176, y)).join('') +
+      [88, 112, 160, 184].map(y => march(`M56 ${y} H188`, FIELD, '5 4', 1.4, { speed: 12, opacity: '.7', still: `<line x1="56" y1="${y}" x2="188" y2="${y}" stroke="${FIELD}" stroke-width="1.4" stroke-dasharray="5 4" opacity=".7"/>` }) + fhead(176, y)).join('') +
       text(178, 72, 'B', { size: 12, weight: 700, italic: true, fill: FIELD }) +
       /* 2: the force on each side of the coil */
       stage(2, glow(cx, cy, 64, 58) +
         `<line x1="${cx - 44}" y1="${cy}" x2="${cx + 44}" y2="${cy}" stroke="${K.matter}" stroke-width="4" stroke-linecap="round"/>` +
         dotOut(cx - 44, cy) + dotIn(cx + 44, cy) +
         arrow(`M${cx - 44} ${cy - 12} V${cy - 46}`, 'force', { w: 2.8 }) + arrow(`M${cx + 44} ${cy + 12} V${cy + 46}`, 'force', { w: 2.8 }) +
+        /* equal and opposite forces on the two sides: a turning effect */
+        mover(`M${cx - 44} ${cy - 12} V${cy - 42}`, mark('force'), { k: 2, dur: 0.9 }) + mover(`M${cx + 44} ${cy + 12} V${cy + 42}`, mark('force'), { k: 2, dur: 0.9 }) +
         text(cx - 54, cy - 32, 'F', { size: 12, weight: 700, italic: true, fill: K.force, anchor: 'end' }) +
         text(cx + 54, cy + 40, 'F', { size: 12, weight: 700, italic: true, fill: K.force }) +
         text(cx, cy + 22, 'coil', { size: 10, weight: 700, anchor: 'middle', fill: K.matter }) +
@@ -63,15 +65,16 @@ export default {
       /* 3: the coil (seen end-on) turns; the commutator */
       stage(3, `<path d="M${cx - 50} ${cy + 26} A56 56 0 0 1 ${cx - 30} ${cy - 46}" fill="none" stroke="${K.ink}" stroke-width="2" marker-end="url(#{u}-ah-ink)"/>` +
         `<path d="M${cx + 50} ${cy - 26} A56 56 0 0 1 ${cx + 30} ${cy + 46}" fill="none" stroke="${K.ink}" stroke-width="2" marker-end="url(#{u}-ah-ink)"/>` +
+        flow(`M${cx - 50} ${cy + 26} A56 56 0 0 1 ${cx - 30} ${cy - 46}`, 'ink', { w: 2, head: true }) + flow(`M${cx + 50} ${cy - 26} A56 56 0 0 1 ${cx + 30} ${cy + 46}`, 'ink', { w: 2, head: true }) +
         /* the commutator: a split ring and two brushes */
-        `<path d="M98 254 A20 20 0 0 1 118 234 V274 A20 20 0 0 1 98 254 Z" fill="#e7c99a" stroke="${K.matter}" stroke-width="1.5"/>` +
-        `<path d="M146 254 A20 20 0 0 1 126 274 V234 A20 20 0 0 1 146 254 Z" fill="#e7c99a" stroke="${K.matter}" stroke-width="1.5"/>` +
+        spin(`<path d="M98 254 A20 20 0 0 1 118 234 V274 A20 20 0 0 1 98 254 Z" fill="#e7c99a" stroke="${K.matter}" stroke-width="1.5"/>` +
+        `<path d="M146 254 A20 20 0 0 1 126 274 V234 A20 20 0 0 1 146 254 Z" fill="#e7c99a" stroke="${K.matter}" stroke-width="1.5"/>`, 122, 254) +
         `<rect x="80" y="248" width="16" height="12" rx="2" fill="${K.axis}"/><rect x="148" y="248" width="16" height="12" rx="2" fill="${K.axis}"/>` +
         text(122, 292, 'commutator: reverses I', { size: 10, weight: 700, anchor: 'middle' }) + text(122, 305, 'every half turn', { size: 10, fill: K.muted, anchor: 'middle' }) +
         text(28, 230, 'brush', { size: 10, fill: K.muted }) + num(3, 202, 236)) +
       text(18, 324, '⊙ I out of the page   ⊗ I into it', { size: 9.5, fill: CUR }) +
       /* 4: the fan's blades and the breeze */
-      stage(4, fan(298, 120, 36) + `<circle cx="298" cy="120" r="7" fill="${K.axis}"/>` +
+      stage(4, spin(fan(298, 120, 36), 298, 120, { turns: 3 }) + `<circle cx="298" cy="120" r="7" fill="${K.axis}"/>` +
         `<rect x="292" y="158" width="12" height="104" fill="${K.greyLine}"/><rect x="270" y="262" width="56" height="12" rx="6" fill="${K.axis}"/>` +
         text(298, 70, 'blades', { size: 10.5, weight: 700, anchor: 'middle' }) +
         text(298, 290, 'air pushed\nforwards,\ntowards you', { ...lab, anchor: 'middle', fill: K.vel }) + num(4, 338, 186)) +
@@ -80,7 +83,7 @@ export default {
         `<circle cx="42" cy="407" r="4" fill="${K.ink}"/><circle cx="60" cy="407" r="4" fill="${K.ink}"/>` +
         text(51, 446, 'socket, 220 V ~', { size: 10, fill: K.muted, anchor: 'middle' }) +
         pipe('M80 407 H116', 'axis', 3) + box(116, 390, 72, 34, { r: 8 }) + text(152, 411, 'speed switch', { size: 9.5, weight: 700, anchor: 'middle' }) +
-        pipe('M152 390 V330', 'axis', 3) +
+        pipe('M152 390 V330', 'axis', 3) + mover('M80 407 H116 M152 390 V330', mark(CUR, 3), { at: 0.2, k: 3, dur: 1.1, gap: 0.3 }) +
         `<path d="M152 378 V368" stroke="${CUR}" stroke-width="2.4"/><path d="M152 360 L147.5 369 L156.5 369 Z" fill="${CUR}"/>` +
         text(144, 374, 'I', { size: 12, weight: 700, italic: true, fill: CUR, anchor: 'end' }) + num(1, 22, 384)) +
       text(196, 392, 'A household fan usually has', { size: 9.5, fill: K.muted }) +

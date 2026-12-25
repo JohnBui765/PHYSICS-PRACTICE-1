@@ -5,7 +5,7 @@ import { C } from '../engine/content.js';
 import { sameValue, tiles as toTiles } from '../engine/expr.js';
 import { deal, judge, readTyped, fmt } from '../engine/check.js';
 import { record, isDue, tried, bumpStreak, boxOf } from '../engine/mastery.js';
-import { $, esc, mx, show, onShow, onLeave, feedback, tintOf, speakBtn } from './ui.js';
+import { $, esc, mx, show, onShow, onLeave, feedback, tintOf, speakBtn, topicButton } from './ui.js';
 import { say, SPEECH } from './speech.js';
 import { mountDemo } from './stage.js';
 import { R, paraHtml } from './reallife.js';
@@ -699,9 +699,7 @@ function askWay(q) {
 /* ---------- the Practice screen ---------- */
 export function paintPractice() {
   const cur = S.cfg.scope || 'all';
-  $('#scopeChips').innerHTML = `<button class="chip rc all" type="button" data-s="all" aria-pressed="${cur === 'all'}">All topics</button>` +
-    C.zones.map((z, i) => `<button class="chip rc" type="button" data-s="${esc(z.id)}" aria-pressed="${cur === z.id}"><span class="num" style="background:${tintOf(z.id)}">${i + 1}</span><span>${esc(z.name)}</span></button>`).join('');
-  $('#scopeChips').querySelectorAll('[data-s]').forEach(b => b.onclick = () => { S.cfg.scope = b.dataset.s; save('cfg'); paintPractice(); });
+  topicButton($('#scopeChips'), C.zone[cur] ? cur : 'all', { all: true, onPick: id => { S.cfg.scope = id; save('cfg'); paintPractice(); } });
   $('#streak').textContent = S.streak.n ? S.streak.n + '-day streak' : '';
   const due = build('review', {}).length;
   $('#modeList').innerHTML = MODES.filter(m => !m.speech || SPEECH).map(m => `<button class="mode" type="button" data-m="${m.id}"><span class="ico" style="background:var(--fill)">${esc(m.ico)}</span>

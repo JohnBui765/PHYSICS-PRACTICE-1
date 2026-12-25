@@ -23,8 +23,13 @@ export const demo = {
   ],
   mount(st) {
     const s = Object.assign({ F: 12, m: 2, mu: 0.1, friction: true }, st.setup);
-    let x = 0, v = 0, dots = [0], since = 0;
-    if (st.mode === 'practice') { v = 2.4; x = 4.2; dots = [0, 0.3, 1.1, 2.4, 4.2]; }   /* a still frame mid-run */
+    /* with no pull (the first-law lesson) the cart has already been pushed: it glides on at a steady 1.5 m/s */
+    const v0 = st.setup.v0 != null ? st.setup.v0 : (s.F === 0 ? 1.5 : 0);
+    let x = 0, v = v0, dots = [0], since = 0;
+    if (st.mode === 'practice') {   /* a still frame mid-run */
+      if (v0 > 0 && s.F === 0 && !s.friction) { v = v0; x = 4 * 0.5 * v0; dots = [0, 1, 2, 3, 4].map(i => i * 0.5 * v0); }
+      else { v = 2.4; x = 4.2; dots = [0, 0.3, 1.1, 2.4, 4.2]; }
+    }
 
     const bg = layer(st.svg), trail = layer(st.svg), fg = layer(st.svg);
     /* the track and a scale in metres */
@@ -38,7 +43,8 @@ export const demo = {
 
     /* friction: static (as large as needed, up to μmg) while the cart is at rest, sliding (μmg) once it moves */
     const fs = () => (!s.friction ? 0 : v > 0 ? s.mu * s.m * G : Math.min(s.F, s.mu * s.m * G));
-    const acc = () => Math.max(0, (s.F - fs()) / s.m);   /* the cart starts at rest: friction can't pull it backwards */
+    /* at rest, friction can't pull the cart backwards; moving, sliding friction slows it (it stops at v = 0) */
+    const acc = () => (v > 0 ? (s.F - fs()) / s.m : Math.max(0, (s.F - fs()) / s.m));
 
     function draw() {
       trail.replaceChildren(); fg.replaceChildren();
@@ -59,8 +65,8 @@ export const demo = {
       arrow(fg, mx, my, mx, my + Math.min(42, P * 1.3), C.F, { part: 'weight', label: 'P', side: -1 });
       arrow(fg, mx, top, mx, top - Math.min(42, P * 1.3), C.F, { part: 'normal', label: 'N', side: -1 });
       /* the resultant, drawn above the cart, dashed */
-      const R = s.F - fs();
-      arrow(fg, mx, top - 70, mx + Math.max(R, 0) * k, top - 70, C.F, { part: 'resultant', label: 'ΣF', dash: '5 3', side: -1 });
+      const R = acc() * s.m;   /* the resultant: F − Fms (negative while friction slows a cart that is not pulled) */
+      arrow(fg, mx, top - 70, mx + R * k, top - 70, C.F, { part: 'resultant', label: 'ΣF', dash: '5 3', side: -1 });
       /* acceleration and velocity, above the resultant */
       arrow(fg, mx, top - 92, mx + acc() * 9, top - 92, C.a, { part: 'accel', label: 'a', side: -1 });
       arrow(fg, mx, top - 112, mx + v * 9, top - 112, C.v, { part: 'velocity', label: 'v', side: -1 });
@@ -75,12 +81,12 @@ export const demo = {
     note(st.panel, 'a = ΣF ÷ m: double the resultant force and the acceleration doubles; double the mass and it halves.');
 
     const run = loop(st, dt => {
-      v += acc() * dt; x += v * dt; since += dt;
+      v = Math.max(0, v + acc() * dt); x += v * dt; since += dt;
       if (since >= 0.5) { since -= 0.5; dots.push(x); }
-      if (X0 + x * PX + 40 > X_END) { x = 0; v = 0; dots = [0]; since = 0; }
+      if (X0 + x * PX + 40 > X_END || (v === 0 && s.F === 0 && since > 0.45)) { x = 0; v = v0; dots = [0]; since = 0; }
       draw();
     });
-    run.button(st.panel, [{ label: 'Reset', onClick: () => { run.pause(); x = 0; v = 0; dots = [0]; since = 0; draw(); } }]);
+    run.button(st.panel, [{ label: 'Reset', onClick: () => { run.pause(); x = 0; v = v0; dots = [0]; since = 0; draw(); } }]);
     draw();
     return { destroy() { run.pause(); } };
   }

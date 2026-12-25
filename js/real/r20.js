@@ -1,5 +1,5 @@
 /* In real life 20: Coulomb's law in a laser printer (five stages, with a close-up of the transfer stage). */
-import { K, frame, text, zoneBox, arrow, pipe, wavy, stage, num, glow, lawTag } from './rkit.js';
+import { K, frame, text, zoneBox, arrow, pipe, wavy, stage, num, glow, lawTag, flow, march, mover, mark } from './rkit.js';
 
 /* the charge colours of the demonstrations (kit.js C.pos and C.neg); always drawn with a + or − sign as well */
 const POS = '#d4533f', NEG = '#2d6a93';
@@ -54,29 +54,29 @@ export default {
       zoneBox(6, 30, 348, 268, K.grey, 'Inside the printer', K.muted, 0.5) +
       /* the drum, turning anticlockwise */
       `<circle cx="${DX}" cy="${DY}" r="${DR}" fill="${K.leaf}" stroke="${K.axis}" stroke-width="1.5"/>` + charges +
-      `<path d="M${DX + 16} ${DY - 22} A27 27 0 1 0 ${DX + 26} ${DY + 6}" fill="none" stroke="${K.axis}" stroke-width="1.6"/>` +
+      `<path d="M${DX + 16} ${DY - 22} A27 27 0 1 0 ${DX + 26} ${DY + 6}" fill="none" stroke="${K.axis}" stroke-width="1.6"/>` + flow(`M${DX + 16} ${DY - 22} A27 27 0 1 0 ${DX + 26} ${DY + 6}`, 'axis', { w: 1.6, dash: '2 6' }) +
       `<path d="M${DX + 26} ${DY + 12} l-6 -7 l9 -1 z" fill="${K.axis}"/>` +
       text(DX, DY + 4, 'drum', { size: 11, weight: 700, anchor: 'middle' }) +
       /* the paper path, left to right under the drum */
       `<rect x="14" y="${DY + DR + 1}" width="336" height="5" fill="${K.white}" stroke="${K.axis}" stroke-width="1"/>` +
-      arrow(`M24 ${DY + DR + 18} H64`, 'axis', { w: 1.8 }) + text(24, DY + DR + 32, 'paper', { size: 10.5, weight: 700 }) +
+      arrow(`M24 ${DY + DR + 18} H64`, 'axis', { w: 1.8, flow: true }) + mover(`M24 ${DY + DR + 3} H346`, `<rect x="-4" y="-1.5" width="8" height="3" fill="${K.ink}"/>`, { k: 3, loop: 4 }) + text(24, DY + DR + 32, 'paper', { size: 10.5, weight: 700 }) +
       stage(1, `<circle cx="244" cy="128" r="13" fill="${K.white}" stroke="${K.axis}" stroke-width="1.5"/>` + sign(244, 128, '−', NEG, 13) +
-        lead(258, 128, 270, 128) + text(274, 124, 'charge', { size: 10.5, weight: 700 }) + text(274, 137, 'roller', { size: 10.5, weight: 700 }) +
+        lead(258, 128, 270, 128) + mover('M236 138 L226 150', mark(NEG, 3), { k: 3, dur: 0.6, gap: 0.35 }) + text(274, 124, 'charge', { size: 10.5, weight: 700 }) + text(274, 137, 'roller', { size: 10.5, weight: 700 }) +
         num(1, 262, 100)) +
       stage(2, `<rect x="40" y="50" width="78" height="28" rx="6" fill="${K.white}" stroke="${K.axis}" stroke-width="1.5"/>` +
         text(79, 68, 'laser', { size: 11, weight: 700, anchor: 'middle' }) +
-        `<line x1="104" y1="78" x2="${at(220)[0]}" y2="${at(220)[1]}" stroke="${POS}" stroke-width="2.4" stroke-dasharray="6 3"/>` +
+        march(`M104 78 L${at(220)[0]} ${at(220)[1]}`, POS, '6 3', 2.4, { speed: 40 }) +
         text(130, 104, 'laser beam', { size: 10, fill: K.muted }) +
         num(2, 26, 64)) +
       stage(3, `<rect x="18" y="130" width="58" height="70" rx="8" fill="${K.white}" stroke="${K.axis}" stroke-width="1.5"/>` +
         [[30, 152], [44, 146], [58, 154], [34, 168], [50, 164], [64, 172], [28, 184], [46, 182], [62, 188]].map(([x, y]) => toner(x, y, 3.6)).join('') +
         `<circle cx="${DX - DR - 13}" cy="${DY + 6}" r="12" fill="${K.white}" stroke="${K.axis}" stroke-width="1.5"/>` +
-        tonerOnDrum + text(47, 214, 'toner', { size: 10.5, weight: 700, anchor: 'middle' }) +
+        tonerOnDrum + mover(`M66 170 Q88 176 ${DX - DR - 2} ${DY + 2}`, `<circle r="3.4" fill="${K.ink}"/>`, { k: 3, dur: 0.8, gap: 0.3 }) + text(47, 214, 'toner', { size: 10.5, weight: 700, anchor: 'middle' }) +
         text(47, 227, '(charged −)', { size: 10, fill: NEG, anchor: 'middle' }) + num(3, 18, 130)) +
       stage(5, `<circle cx="300" cy="${DY + DR - 12}" r="15" fill="${K.white}" stroke="${K.hot}" stroke-width="2.4"/>` +
         `<circle cx="300" cy="${DY + DR + 20}" r="15" fill="${K.white}" stroke="${K.axis}" stroke-width="1.5"/>` +
         wavy(300, DY + DR - 30, 30, 'up', 'hot') + text(322, DY + 6, 'hot', { size: 10.5, weight: 700, fill: K.hot }) + text(322, DY + 19, 'rollers', { size: 10.5, weight: 700, fill: K.hot }) +
-        [324, 332, 340].map(x => `<rect x="${x}" y="${DY + DR - 1}" width="5" height="2.6" fill="${K.ink}"/>`).join('') +
+        mover(`M284 ${DY + DR} H346`, `<rect x="-2.5" y="-1.3" width="5" height="2.6" fill="${K.ink}"/>`, { k: 3, dur: 1, gap: 0.3 }) + [324, 332, 340].map(x => `<rect x="${x}" y="${DY + DR - 1}" width="5" height="2.6" fill="${K.ink}"/>`).join('') +
         text(300, DY + DR + 50, 'fuser', { size: 10.5, weight: 700, anchor: 'middle' }) + num(5, 338, DY + DR + 36)) +
       /* the close-up of stage 4: the law */
       zoneBox(6, 330, 348, 160, K.sea, 'Close-up of stage 4', K.cold, 0.6) +
@@ -91,6 +91,9 @@ export default {
         [80, 130, 180, 230, 280].map(x => sign(x, 446, '+', POS, 16)).join('') +
         [[214, 384], [238, 392], [262, 382], [226, 404], [250, 410]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="${NEG}"/>` + sign(x, y, '−', K.white, 11)).join('') +
         arrow('M200 384 V410', 'force', { w: 2.2 }) + arrow('M278 384 V410', 'force', { w: 2.2 }) +
+        /* the − toner is pulled off the drum on to the paper above the + roller */
+        [[214, 0], [238, 0.3], [262, 0.6]].map(([x, at]) => mover(`M${x} 370 V412`, `<circle r="6" fill="${NEG}" opacity=".85"/>`, { at, dur: 0.9, ease: 'in' })).join('') +
+        mover('M200 384 V406', mark('force'), { k: 2, dur: 0.8 }) + mover('M278 384 V406', mark('force'), { k: 2, dur: 0.8 }) +
         text(196, 398, 'F', { size: 12, weight: 700, fill: K.force, anchor: 'end', italic: true }) +
         text(316, 392, 'toner', { size: 10, weight: 700, fill: NEG, anchor: 'middle' }) + text(316, 404, 'pulled down', { size: 10, weight: 700, fill: NEG, anchor: 'middle' }) +
         text(180, 472, 'unlike charges attract: − toner, + roller under the paper', { size: 10.5, weight: 700, anchor: 'middle' }) +

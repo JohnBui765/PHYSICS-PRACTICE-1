@@ -1,6 +1,6 @@
 /* Demonstration 12: Pendulum. Energy swaps between kinetic Wđ (fastest at the lowest point) and potential
    Wt (largest at the ends). With air resistance the mechanical energy falls and thermal energy Q grows. */
-import { C, ATLAS, el, layer, part, label, line, rect, circle, arrow, path, slider, toggle, readout, note, loop, fmt } from './kit.js';
+import { C, ATLAS, el, layer, part, label, line, rect, circle, arrow, path, slider, toggle, readout, note, loop, rest, fmt } from './kit.js';
 
 const G = 9.8, L = 1.5, PX = 92, PIV = [128, 26], DAMP = 0.05;
 const BX = 262, BW = 18, BGAP = 26, BTOP = 52, BH = 160;
@@ -75,6 +75,8 @@ export const demo = {
     const ro = readout(st.panel, [{ key: 'v', label: 'Speed', colour: C.v }, { key: 'ke', label: 'Kinetic Wđ', colour: C.E }, { key: 'pe', label: 'Potential Wt', colour: C.E }, { key: 'eff', label: 'Mechanical energy left', colour: C.ax }]);
     note(st.panel, 'm = 0.5 kg, l = 1.5 m. Wđ is greatest at the lowest point, Wt at the ends. With air resistance, the mechanical energy left (like an efficiency) falls.');
 
+    /* with air resistance the swing dies away: once almost still, it is released again */
+    const wait = rest(st, 1.2);
     const run = loop(st, dt => {
       for (let i = 0; i < 10; i++) {
         const d = dt / 10;
@@ -85,6 +87,7 @@ export const demo = {
         const ke = Emech - pe(th);
         if (ke > 0) w = Math.sign(w || 1) * Math.sqrt(2 * ke / (s.m * L * L));
       }
+      if (s.air && Emech < 0.03 * E0 && wait(dt)) reset();
       draw();
     });
     run.button(st.panel, [{ label: 'Reset', onClick: () => { run.pause(); reset(); draw(); } }]);

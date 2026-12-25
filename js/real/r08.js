@@ -1,5 +1,5 @@
 /* In real life 08: friction in anti-lock brakes (ABS): the tyre is kept rolling, just short of sliding. */
-import { K, frame, text, zoneBox, hatch, arrow, pipe, stage, num, glow, lawTag } from './rkit.js';
+import { K, frame, text, zoneBox, hatch, arrow, pipe, stage, num, glow, lawTag, flow, march, mover, mark } from './rkit.js';
 
 export default {
   id: 'r08', rule: 'friction-law', zone: 'forces',
@@ -40,28 +40,32 @@ export default {
       `<circle cx="110" cy="238" r="44" fill="${K.axis}"/><circle cx="110" cy="238" r="26" fill="#fff" stroke="${K.axis}" stroke-width="1.5"/><circle cx="110" cy="238" r="5" fill="${K.axis}"/>` +
       arrow('M236 272 H272', 'vel') + text(276, 276, 'car moving', { size: 10.5, fill: K.vel, weight: 700 }) +
       stage(1, `<path d="M40 56 L52 110" stroke="${K.axis}" stroke-width="4" stroke-linecap="round"/><rect x="40" y="108" width="24" height="8" rx="2" fill="${K.axis}"/>` +
-        `<rect x="66" y="104" width="38" height="16" rx="8" fill="${K.ink}"/>` + arrow('M104 96 H72', 'force', { w: 2.4 }) +
+        `<rect x="66" y="104" width="38" height="16" rx="8" fill="${K.ink}"/>` + arrow('M104 96 H72', 'force', { w: 2.4 }) + mover('M104 96 H76', mark('force'), { k: 2, dur: 0.9 }) +
         `<rect x="48" y="70" width="36" height="18" rx="3" fill="#fff" stroke="${K.axis}" stroke-width="1.5"/>` +
         text(20, 148, 'the driver\nbrakes hard', lab) + num(1, 120, 150)) +
-      stage(3, pipe('M84 79 H230', 'matter', 4) + text(156, 72, 'brake fluid', { size: 10, fill: K.matter, weight: 700, anchor: 'middle' }) +
+      stage(3, pipe('M84 79 H230', 'matter', 4) + flow('M84 79 H230', 'matter', { w: 4 }) + text(156, 72, 'brake fluid', { size: 10, fill: K.matter, weight: 700, anchor: 'middle' }) +
         `<rect x="230" y="52" width="114" height="74" rx="10" fill="#fff" stroke="${K.axis}" stroke-width="1.5"/>` +
         text(287, 72, 'ABS control unit\nand pump', { size: 10.5, weight: 700, anchor: 'middle', lh: 12 }) +
         `<path d="M266 98 l12 8 v-16 l12 8 l12 -8 v16 l-12 -8" fill="none" stroke="${K.axis}" stroke-width="1.4"/>` +
-        pipe('M244 126 V204 H152', 'matter', 4) +
-        `<path d="M330 140 a12 12 0 1 1 -9 -3" fill="none" stroke="${K.ink}" stroke-width="1.6" marker-end="url(#{u}-ah-ink)"/>` +
+        pipe('M244 126 V204 H152', 'matter', 4) + flow('M244 126 V204 H152', 'matter', { w: 4 }) +
+        /* the pump eases and re-applies the brake: the fluid surges in pulses */
+        mover('M244 126 V204 H156', mark('matter'), { k: 3, dur: 0.8, gap: 0.3 }) +
+        `<path d="M330 140 a12 12 0 1 1 -9 -3" fill="none" stroke="${K.ink}" stroke-width="1.6" marker-end="url(#{u}-ah-ink)"/>` + flow('M330 140 a12 12 0 1 1 -9 -3', 'ink', { w: 1.6, head: true, dash: '2 5' }) +
         text(344, 172, 'eases and\nre-applies the\nbrake, up to 40\ntimes a second', { ...lab, anchor: 'end' }) + num(3, 230, 52)) +
       stage(2, `<rect x="138" y="196" width="18" height="24" rx="3" fill="${K.hot}" opacity=".85"/>` +
         `<rect x="48" y="228" width="12" height="20" rx="2" fill="${K.work}"/>` +
-        `<path d="M48 238 H14 V186 H256 V126" fill="none" stroke="${K.work}" stroke-width="1.6" stroke-dasharray="4 3"/>` +
+        march('M48 238 H14 V186 H256 V126', 'work', '4 3', 1.6, { speed: 40 }) + mover('M48 238 H14 V186 H256 V128', mark('work', 3), { dur: 1.4 }) +
         text(20, 204, 'wheel-speed\nsensor', { size: 10, fill: K.work, weight: 700, lh: 11 }) +
         text(162, 232, 'the wheel slows too\nfast: it is about to\nlock and skid', lab) + num(2, 176, 208)) +
       stage(4, glow(160, 412, 140, 66) +
-        arrow('M110 278 H72', 'force', { w: 3 }) + text(68, 274, 'Fms', { size: 11.5, weight: 700, fill: K.force, anchor: 'end' }) +
+        arrow('M110 278 H72', 'force', { w: 3 }) + mover('M110 278 H76', mark('force'), { k: 2, dur: 0.9 }) + text(68, 274, 'Fms', { size: 11.5, weight: 700, fill: K.force, anchor: 'end' }) +
         arrow('M40 476 V346', 'axis', { w: 1.4 }) + arrow('M40 476 H340', 'axis', { w: 1.4 }) +
         text(46, 344, 'friction', { size: 10.5, weight: 700 }) +
         text(340, 490, 'slip: rolling → locked', { size: 10.5, weight: 700, anchor: 'end' }) +
         `<rect x="74" y="352" width="46" height="124" fill="${K.leaf}" opacity=".9"/>` +
         `<path d="M40 476 C64 380 84 360 102 360 C150 360 220 400 330 420" fill="none" stroke="${K.force}" stroke-width="3"/>` +
+        /* ABS holds the slip near the top of the curve, in the green band */
+        mover('M78 366 Q98 356 118 361 Q98 356 78 366', mark('force', 4.2), { dur: 1.6 }) +
         text(130, 436, 'ABS keeps the slip in the\ngreen band: biggest grip\n(static friction)', { size: 10.5, fill: '#3f7a35', weight: 700, lh: 12 }) +
         text(344, 376, 'locked: it slides;\nFms = μN is less', { size: 10.5, fill: K.force, weight: 700, anchor: 'end', lh: 12 }) +
         lawTag(196, 338, 'static max > Fms = μN') + num(4, 22, 386, true));

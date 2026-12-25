@@ -60,6 +60,47 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await p.close();
 }
 
+/* ---------- 1b. kelvin-v6: pictures move by themselves, the topic sheet, In real life motion ---------- */
+{
+  const p = await page();
+  const ids = await p.evaluate(() => __kelvin.C.lessons.map(l => l.id));
+  const still = [];
+  const sig = () => p.evaluate(() => { const s = document.querySelector('#lessonStage svg'); return s ? s.innerHTML : ''; });
+  for (const id of ids) {
+    await p.evaluate(id => __kelvin.openLesson(id), id);
+    await wait(500); const a = await sig(); await wait(900); const c = await sig();
+    if (a === c) still.push(id);
+  }
+  check('every lesson picture moves by itself (' + ids.length + ')', !still.length && !p.errs.length, still.join(', ') + p.errs.slice(0, 2).join(' | '));
+  /* the topic button and the Topics sheet */
+  await p.evaluate(() => __kelvin.show('learn')); await wait(200);
+  const noChips = await p.evaluate(() => !document.querySelector('.screen .top .chips') && !!document.querySelector('#learn .topicbtn'));
+  await p.evaluate(() => document.querySelector('#learn .topicbtn').click()); await wait(400);
+  const rows = await p.evaluate(() => document.querySelectorAll('#sheetBody .trow').length);
+  await p.evaluate(() => document.querySelector('#sheetBody [data-topic="kinematics"]').click()); await wait(300);
+  const learnK = await p.evaluate(() => document.querySelector('#learn .topicbtn .t').textContent + '|' + document.querySelectorAll('#learnBody .lrow').length);
+  await p.evaluate(() => __kelvin.show('words')); await wait(300);
+  const wordsK = await p.evaluate(() => document.querySelector('#words .topicbtn .t').textContent);
+  await p.evaluate(() => __kelvin.show('practice')); await wait(200);
+  await p.evaluate(() => document.querySelector('#practice .topicbtn').click()); await wait(400);
+  const allRow = await p.evaluate(() => !!document.querySelector('#sheetBody [data-topic="all"]') && document.querySelectorAll('#sheetBody .trow').length);
+  await p.evaluate(() => document.querySelector('#sheetBody [data-topic="all"]').click()); await wait(300);
+  check('topics are a vertical list behind one topic button (no chip rows)', noChips && rows === 9, noChips + ' rows ' + rows);
+  check('one topic choice for every tab', learnK.startsWith('Kinematics|') && wordsK === 'Kinematics', learnK + ' / ' + wordsK);
+  check('Practice, Words and Formulas offer All topics', allRow === 10, String(allRow));
+  /* In real life maps move (and stay still with Reduce Motion) */
+  await p.evaluate(() => __kelvin.loadReal && __kelvin.loadReal());
+  await p.evaluate(() => __kelvin.openReal('r28')); await wait(600);
+  const moving = await p.evaluate(() => { const m = document.querySelector('#rFig .rk-m'); return !!m && getComputedStyle(m).display !== 'none' && document.querySelectorAll('#rFig animate, #rFig animateMotion, #rFig animateTransform').length; });
+  check('In real life maps move', !!moving, String(moving));
+  await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+  const calm = await p.evaluate(() => { const m = document.querySelector('#rFig .rk-m'); return !m || getComputedStyle(m).display === 'none'; });
+  await p.evaluate(() => __kelvin.openLesson(__kelvin.C.lessons.find(l => l.demo === 'd06').id)); await wait(500);
+  const a2 = await sig(); await wait(900); const c2 = await sig();
+  check('with Reduce Motion, maps and pictures stay still until Play', calm && a2 === c2, calm + ' ' + (a2 === c2));
+  await p.close();
+}
+
 /* ---------- 2. every pictured term can be found in Practice ---------- */
 {
   const p = await page();
@@ -353,9 +394,9 @@ async function answerAll(p, mode, right) {
   await p.waitForFunction('navigator.serviceWorker.controller || navigator.serviceWorker.ready.then(() => true)', { timeout: 15000 });
   await p.reload({ waitUntil: 'networkidle0' });
   const keys = await p.evaluate(() => caches.keys());
-  check('the cache is physics-practice-1-kelvin-v5', keys.includes('physics-practice-1-kelvin-v5'), keys.join(','));
+  check('the cache is physics-practice-1-kelvin-v6', keys.includes('physics-practice-1-kelvin-v6'), keys.join(','));
   const sw = readFileSync(join(ROOT, 'sw.js'), 'utf8');
-  const shellOk = await p.evaluate(async () => { const c = await caches.open('physics-practice-1-kelvin-v5'); return (await c.keys()).length; });
+  const shellOk = await p.evaluate(async () => { const c = await caches.open('physics-practice-1-kelvin-v6'); return (await c.keys()).length; });
   check('every SHELL file is cached', shellOk >= (sw.match(/^  '\.\//gm) || []).length, String(shellOk));
   /* offline */
   await p.setOfflineMode(true);
@@ -368,8 +409,8 @@ async function answerAll(p, mode, right) {
   await p.setOfflineMode(false);
   /* a new version waits for Update, then the old cache goes and the other app's stays */
   const f = join(dir, 'PHYSICS-PRACTICE-1');
-  writeFileSync(join(f, 'sw.js'), readFileSync(join(f, 'sw.js'), 'utf8').replace("'kelvin-v5'", "'kelvin-v5-test'"));
-  writeFileSync(join(f, 'js/engine/core.js'), readFileSync(join(f, 'js/engine/core.js'), 'utf8').replace("'kelvin-v5'", "'kelvin-v5-test'"));
+  writeFileSync(join(f, 'sw.js'), readFileSync(join(f, 'sw.js'), 'utf8').replace("'kelvin-v6'", "'kelvin-v6-test'"));
+  writeFileSync(join(f, 'js/engine/core.js'), readFileSync(join(f, 'js/engine/core.js'), 'utf8').replace("'kelvin-v6'", "'kelvin-v6-test'"));
   await p.reload({ waitUntil: 'networkidle0' });
   await p.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update()));
   await p.waitForFunction('!document.getElementById("update").hidden', { timeout: 20000 }).catch(() => {});
@@ -380,11 +421,11 @@ async function answerAll(p, mode, right) {
     await p.waitForFunction('window.__kelvin', { timeout: 15000 }).catch(() => {});
     const v = await p.evaluate(() => window.__kelvin && __kelvin.version);
     const k2 = await p.evaluate(() => caches.keys());
-    check('Update switches to the new version', v === 'kelvin-v5-test', String(v));
-    check('the old Kelvin cache is gone, the other app\'s cache is kept', !k2.includes('physics-practice-1-kelvin-v5') && k2.includes('arithmetic-training-1-drill-v25') && k2.includes('physics-practice-1-kelvin-v5-test'), k2.join(','));
+    check('Update switches to the new version', v === 'kelvin-v6-test', String(v));
+    check('the old Kelvin cache is gone, the other app\'s cache is kept', !k2.includes('physics-practice-1-kelvin-v6') && k2.includes('arithmetic-training-1-drill-v25') && k2.includes('physics-practice-1-kelvin-v6-test'), k2.join(','));
   }
   check('manifest id is /PHYSICS-PRACTICE-1/', JSON.parse(readFileSync(join(ROOT, 'manifest.json'), 'utf8')).id === '/PHYSICS-PRACTICE-1/');
-  check('VERSION matches in sw.js and core.js', /const VERSION = 'kelvin-v5'/.test(sw) && /VERSION = 'kelvin-v5'/.test(readFileSync(join(ROOT, 'js/engine/core.js'), 'utf8')));
+  check('VERSION matches in sw.js and core.js', /const VERSION = 'kelvin-v6'/.test(sw) && /VERSION = 'kelvin-v6'/.test(readFileSync(join(ROOT, 'js/engine/core.js'), 'utf8')));
   await ctx.close();
   srv.kill();
 }

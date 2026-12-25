@@ -1,7 +1,7 @@
 /* Demonstration 6: Projectile motion. A ball launched at speed v₀ and angle α from a height h. Dots mark
    its position every 0.2 s. The horizontal velocity vx stays the same (no air resistance); the vertical
    velocity vy changes by g every second. Angle 0 is a horizontal throw (ném ngang). */
-import { C, ATLAS, GROUND, el, layer, part, label, sym, line, rect, circle, path, arrow, slider, readout, note, loop, fmt } from './kit.js';
+import { C, ATLAS, GROUND, el, layer, part, label, sym, line, rect, circle, path, arrow, slider, readout, note, loop, rest, fmt } from './kit.js';
 
 const G = 9.8, GY = 210, X0 = 30, KV = 1.7, DT = 0.2;
 
@@ -85,6 +85,13 @@ export const demo = {
     function draw() {
       dyn.replaceChildren();
       const t = Math.min(tb, q.T), [x, y] = P(...pos(t)), vy = q.vy - G * t;
+      /* strobe: a faint image of the ball every 0.2 s so far, with its vx: equal steps across, growing steps down */
+      const sg = el(dyn, 'g', { opacity: 0.4 });
+      for (let k = 0; k * DT < t - 0.04; k++) {
+        const [gx, gy] = P(...pos(k * DT));
+        circle(sg, gx, gy, 6, { fill: ATLAS[3], stroke: C.m, w: 0.8 });
+        line(sg, gx, gy, gx, GY, C.s, { w: 0.8, dash: '1 3' });
+      }
       circle(part(el(dyn, 'g'), 'ball'), x, y, 6, { fill: ATLAS[3], stroke: C.m, w: 1.2 });
       arrow(dyn, x, y, x + q.vx * KV * 1.6, y, C.v, { w: 2.4, part: 'vx', label: 'vx', side: 1, labelAt: 0.85 });
       arrow(dyn, x, y, x, y - vy * KV * 1.6, C.v, { w: 2.4, part: 'vy', label: 'vy', side: vy >= 0 ? -1 : 1, labelAt: 0.7 });
@@ -98,7 +105,12 @@ export const demo = {
     const ro = readout(st.panel, [{ key: 'L', label: 'Range L' }, { key: 'H', label: 'Max height H' }, { key: 'T', label: 'Time of flight' },
       { key: 'vx', label: 'vx', colour: C.v }, { key: 'vy', label: 'vy (up +)', colour: C.v }]);
     note(st.panel, 'No air resistance. vx = v₀cos α never changes; vy = v₀sin α − gt falls by 9.8 m/s every second. At the top vy = 0.');
-    const run = loop(st, dt => { tb += dt; if (tb >= q.T) { tb = q.T; run.pause(); } draw(); });
+    /* at the end: stop (Reduce Motion, or no autoplay), or rest a moment and throw again */
+    const wait = rest(st, 1.6);
+    const run = loop(st, dt => {
+      if (tb >= q.T) { if (!st.autoplay) run.pause(); else if (wait(dt)) { tb = 0; draw(); } return; }
+      tb += dt; if (tb >= q.T) { tb = q.T; if (!st.autoplay) run.pause(); } draw();
+    });
     run.button(st.panel);
     const play0 = run.play; run.play = () => { if (tb >= q.T) tb = 0; play0(); };
     drawStatic(); tb = 0.3 * q.T; draw();

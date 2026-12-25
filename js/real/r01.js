@@ -1,5 +1,5 @@
 /* In real life 01: adding vectors when a ferry crosses a river straight to the opposite pier. */
-import { K, frame, text, zoneBox, arrow, pipe, stage, num, glow, lawTag } from './rkit.js';
+import { K, frame, text, zoneBox, arrow, pipe, stage, num, glow, lawTag, march, mover, mark, ring } from './rkit.js';
 
 /* a ferry seen from above, bow first, centred on (cx, cy) and turned a degrees (0 = bow up) */
 const ferry = (cx, cy, a = 0) => `<g transform="translate(${cx} ${cy}) rotate(${a})"><path d="M0 -23 Q10 -14 10 -4 V19 Q10 23 6 23 H-6 Q-10 23 -10 19 V-4 Q-10 -14 0 -23Z" fill="#fff" stroke="${K.axis}" stroke-width="1.5"/>` +
@@ -47,21 +47,23 @@ export default {
       arrow('M18 162 H82', 'cold', { w: 2 }) + arrow('M18 236 H82', 'cold', { w: 2 }) + arrow('M270 390 H334', 'cold', { w: 2 }) + arrow('M286 196 H342', 'cold', { w: 2 }) +
       /* the piers and the straight line between them */
       `<rect x="164" y="70" width="32" height="24" rx="3" fill="${K.grey}" stroke="${K.axis}" stroke-width="1.5"/><rect x="164" y="404" width="32" height="24" rx="3" fill="${K.grey}" stroke="${K.axis}" stroke-width="1.5"/>` +
-      `<path d="M180 396 V100" stroke="${K.muted}" stroke-width="1.2" stroke-dasharray="3 4"/>` +
+      march('M180 396 V100', K.muted, '3 4', 1.2, { speed: 10 }) +
       text(158, 64, 'pier', { size: 10.5, fill: K.muted, anchor: 'end' }) + text(158, 442, 'pier', { size: 10.5, fill: K.muted, anchor: 'end' }) +
-      stage(1, ferry(180, 374) + num(1, 144, 374) +
+      stage(1, ferry(180, 374) + mover('M180 350 V318', ring('vel'), { at: 0.3, dur: 1.1 }) + num(1, 144, 374) +
         text(204, 366, 'the ferry leaves\nthe near pier', { size: 10.5, weight: 600, lh: 12 })) +
       stage(2, glow(176, 262, 66, 60) +
         ferry(180, 306, -27) +
         arrow('M180 284 L146 216', 'vel', { w: 2.6 }) + arrow('M146 212 H176', 'vel', { w: 2.6 }) + arrow('M180 284 V218', 'vel', { w: 3.2 }) +
+        /* the sum: along v₁₂ then v₂₃ reaches the same point as along v₁₃ */
+        mover('M180 284 L146 216 H176', mark('vel'), { at: 0.15, dur: 1.4 }) + mover('M180 284 V218', mark('vel'), { at: 0.15, dur: 1.4 }) +
         text(140, 252, 'v₁₂ ferry\nthrough water', { ...v, anchor: 'end', lh: 12 }) +
         text(160, 202, 'v₂₃ current', { ...v, anchor: 'middle' }) +
         text(188, 242, 'v₁₃ resultant:\nstraight across', { ...v, lh: 12 }) +
         text(146, 330, 'heading: bow\nturned upstream', { size: 10.5, weight: 600, anchor: 'end', lh: 12 }) +
         lawTag(194, 270, 'v₁₃ = v₁₂ + v₂₃') + num(2, 128, 296, true)) +
-      stage(3, ferry(180, 160, -27) + num(3, 140, 170) +
+      stage(3, ferry(180, 160, -27) + mover('M180 280 V188', ring('vel'), { k: 2, dur: 1.2 }) + num(3, 140, 170) +
         text(204, 154, 'it crosses in a\nstraight line, bow\nangled upstream', { size: 10.5, weight: 600, lh: 12 })) +
-      stage(4, ferry(180, 106) + num(4, 144, 110) +
+      stage(4, ferry(180, 106) + mover('M180 134 V100', ring('vel'), { dur: 1 }) + num(4, 144, 110) +
         text(204, 58, 'it docks at the\nfar pier', { size: 10.5, weight: 600, lh: 12 }));
     return frame({ h: 490, label: 'Process diagram: how a ferry crosses a river in a straight line, in four stages', body });
   }

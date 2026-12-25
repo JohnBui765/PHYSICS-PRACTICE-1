@@ -1,6 +1,6 @@
 /* In real life 22: a capacitor stores energy and releases it at once in a camera flash (a cycle of four stages,
    with the voltage across the capacitor drawn against time). */
-import { K, frame, text, zoneBox, arrow, pipe, stage, num, glow, lawTag, box } from './rkit.js';
+import { K, frame, text, zoneBox, arrow, pipe, stage, num, glow, lawTag, box, mover, mark, during } from './rkit.js';
 
 /* kit.js colours: positive and negative charge (always with a sign), electric current */
 const POS = '#d4533f', NEG = '#2d6a93', CUR = '#c0631b';
@@ -58,27 +58,32 @@ export default {
         `<rect x="31" y="106" width="14" height="6" rx="2" fill="${K.axis}"/>` + sign(38, 126, '+', POS) + sign(38, 184, '−', NEG) +
         text(38, 158, '1.5 V', { size: 10, weight: 700, anchor: 'middle' }) +
         box(86, 62, 64, 36, { r: 8 }) + text(118, 78, 'booster', { size: 10, weight: 700, anchor: 'middle' }) + text(118, 91, '→ 300 V', { size: 10, fill: K.muted, anchor: 'middle' }) +
-        text(64, 214, 'battery', { size: 10.5, weight: 700 }) + num(1, 86, 54)) +
+        text(64, 214, 'battery', { size: 10.5, weight: 700 }) + mover('M38 112 V80 H86', mark(CUR, 3), { k: 3, dur: 0.9, gap: 0.3 }) + num(1, 86, 54)) +
       stage(2, `<rect x="166" y="118" width="60" height="7" rx="1" fill="${K.rose}" stroke="${K.axis}" stroke-width="1"/>` +
         `<rect x="166" y="143" width="60" height="7" rx="1" fill="${K.sea}" stroke="${K.axis}" stroke-width="1"/>` +
-        [174, 188, 202, 216].map(x => sign(x, 110, '+', POS) + sign(x, 160, '−', NEG)).join('') +
+        `<g class="rk-s">${[174, 188, 202, 216].map(x => sign(x, 110, '+', POS) + sign(x, 160, '−', NEG)).join('')}</g>` +
         text(160, 138, 'capacitor', { size: 10.5, weight: 700, anchor: 'end' }) +
         `<path d="M164 86 H178" stroke="${CUR}" stroke-width="2.4"/><path d="M186 86 L177 81.5 L177 90.5 Z" fill="${CUR}"/>` + text(172, 104, 'small I', { size: 10, weight: 700, fill: CUR, anchor: 'middle' }) +
-        pipe(P(rise), 'work', 3) + num(2, 112, 362)) +
+        pipe(P(rise), 'work', 3) + mover(P(rise), mark('work'), { dur: 1.6, ease: 'out' }) + mover('M150 80 H196 V118', mark(CUR, 3), { k: 3, dur: 1, gap: 0.3 }) +
+        [174, 188, 202, 216].map((x, i) => during(sign(x, 110, '+', POS) + sign(x, 160, '−', NEG), { at: 0.3 * i, len: 1.5 - 0.3 * i })).join('') + num(2, 112, 362)) +
       stage(3, glow(gx(198), gy(150), 34, 56) +
         `<circle cx="240" cy="80" r="3" fill="${K.white}" stroke="${K.axis}" stroke-width="1.5"/><circle cx="268" cy="80" r="3" fill="${K.white}" stroke="${K.axis}" stroke-width="1.5"/>` +
         `<line x1="242" y1="79" x2="266" y2="74" stroke="${K.axis}" stroke-width="2.2"/>` + text(254, 64, 'trigger', { size: 10.5, weight: 700, anchor: 'middle' }) +
         pipe(`M${gx(190)} ${gy(300)} C${gx(196)} ${gy(300)} ${gx(198)} ${gy(30)} ${gx(206)} ${gy(0)}`, 'hot', 3.5) +
         text(gx(186), gy(212), 'in milliseconds', { size: 10, weight: 700, fill: K.hot, anchor: 'end' }) +
-        lawTag(162, 254, 'W = ½CU²') + num(3, 148, 264, true)) +
+        lawTag(162, 254, 'W = ½CU²') + mover(`M${gx(190)} ${gy(300)} C${gx(196)} ${gy(300)} ${gx(198)} ${gy(30)} ${gx(206)} ${gy(0)}`, mark('hot'), { at: 0.2, dur: 0.6, ease: 'in' }) +
+        mover('M196 118 V80 H238 M270 80 H300 V104', mark(CUR, 3), { at: 0.2, k: 4, dur: 0.5, gap: 0.12 }) + num(3, 148, 264, true)) +
       stage(4, `<rect x="280" y="104" width="40" height="92" rx="20" fill="${K.white}" stroke="${K.axis}" stroke-width="1.5"/>` +
         `<rect x="288" y="112" width="24" height="76" rx="12" fill="${K.sun}" opacity=".9"/>` +
+        /* the flash: the tube lights up for a moment */
+        during(`<circle cx="300" cy="150" r="58" fill="${K.hl}" opacity=".35" filter="url(#{u}-glow)"/><rect x="284" y="108" width="32" height="84" rx="16" fill="${K.hl}" opacity=".9"/>`, { at: 0, len: 0.6 }) +
         text(300, 154, 'xenon', { size: 10, weight: 700, anchor: 'middle' }) +
         [[-60, 330, 120], [0, 344, 150], [60, 330, 180]].map(([a, x, y]) => `<line x1="${x - 10}" y1="${y}" x2="${x + 2}" y2="${y + a * 0.1}" stroke="#d9b400" stroke-width="2.6" stroke-linecap="round"/>`).join('') +
         text(310, 218, 'flash\ntube', { size: 10.5, weight: 700, lh: 12 }) +
         pipe(P(again), 'work', 3) + `<path d="${P(again)}" fill="none" stroke="${K.paper}" stroke-width="3.5" stroke-dasharray="0 6"/>` +
+        mover(P(again), mark('work'), { at: 0.4, dur: 1.4, ease: 'out' }) +
         num(4, 330, 92)) +
       text(gx(66), gy(120), 'a few seconds', { size: 10, weight: 700, fill: K.work });
-    return frame({ h: 490, label: 'Process diagram: how a camera flash charges a capacitor slowly and then releases its energy in a flash, in four stages, with the voltage across the capacitor against time', body });
+    return frame({ h: 490, cycle: true, label: 'Process diagram: how a camera flash charges a capacitor slowly and then releases its energy in a flash, in four stages, with the voltage across the capacitor against time', body });
   }
 };

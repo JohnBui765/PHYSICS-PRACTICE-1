@@ -1,5 +1,5 @@
 /* In real life 07: Newton's third law when a drone takes off. */
-import { K, frame, text, zoneBox, hatch, arrow, pipe, wavy, stage, num, glow, lawTag } from './rkit.js';
+import { K, frame, text, zoneBox, hatch, arrow, pipe, wavy, stage, num, glow, lawTag, mover, mark, ring } from './rkit.js';
 
 /* a drone seen from the side, centred on (cx, cy), scaled by s; spin adds curved marks over the propellers */
 function drone(cx, cy, s = 1, spin = false) {
@@ -47,18 +47,20 @@ export default {
     const body =
       zoneBox(6, 34, 348, 396, K.sea, 'In the air', K.cold, 0.4) + hatch(6, 430, 348, 16) +
       /* the order of the stages */
-      arrow('M40 352 V316', 'ink', { w: 1.8 }) + arrow('M206 302 L244 334', 'ink', { w: 1.8 }) + arrow('M300 282 V200', 'ink', { w: 1.8 }) +
+      arrow('M40 352 V316', 'ink', { w: 1.8, flow: true, n: 1, at: 0.8, len: 1 }) + arrow('M206 302 L244 334', 'ink', { w: 1.8, flow: true, n: 2, at: 0.8, len: 1 }) + arrow('M300 282 V200', 'ink', { w: 1.8, flow: true, n: 3, at: 0.8, len: 1 }) +
       stage(1, drone(84, 414, 0.9, true) + `<rect x="${84 - 9}" y="${414 - 4}" width="18" height="6" rx="1.5" fill="${K.work}"/>` +
         text(20, 370, 'the battery drives\nthe motors: the\npropellers spin', { size: 10.5, weight: 600, lh: 12 }) + num(1, 150, 384)) +
       stage(2, glow(126, 178, 114, 116) + drone(126, 160, 1.6, true) +
-        wavy(54, 172, 64, 'down', 'axis') + wavy(78, 172, 64, 'down', 'axis') + wavy(174, 172, 64, 'down', 'axis') + wavy(198, 172, 64, 'down', 'axis') +
+        [54, 78, 174, 198].map(x => wavy(x, 172, 64, 'down', 'axis', { flow: true })).join('') +
+        /* action and reaction: equal and opposite, at the same moment */
+        mover('M126 140 V98', mark('force'), { k: 2, dur: 1, at: 0.2 }) + mover('M126 182 V224', mark('force'), { k: 2, dur: 1, at: 0.2 }) +
         text(68, 118, 'propeller', { size: 10, fill: K.muted, anchor: 'middle' }) + text(206, 254, 'downwash\n(air pushed\ndown)', { size: 10, fill: K.muted, lh: 11 }) +
         arrow('M126 140 V92', 'force', { w: 3 }) + text(134, 78, 'F₂₁: the air pushes\nthe drone up', f) +
         arrow('M126 182 V230', 'force', { w: 3 }) + text(126, 254, 'F₁₂: the propellers\npush the air down', { ...f, anchor: 'middle' }) +
         lawTag(86, 282, 'F₂₁ = −F₁₂') + num(2, 26, 66, true)) +
       stage(3, drone(296, 392, 0.9, true) + arrow('M296 380 V336', 'force', { w: 3 }) + arrow('M296 400 V424', 'force', { w: 3 }) +
         text(288, 350, 'F (thrust)', { ...f, anchor: 'end' }) + text(304, 422, 'P', f) +
-        arrow('M330 368 V338', 'warm', { w: 2.2 }) + text(338, 358, 'a', { size: 11.5, weight: 700, fill: K.acc, italic: true }) +
+        arrow('M330 368 V338', 'warm', { w: 2.2 }) + mover('M296 392 V344', ring('vel'), { at: 0.2, dur: 1.4, ease: 'in' }) + text(338, 358, 'a', { size: 11.5, weight: 700, fill: K.acc, italic: true }) +
         text(296, 316, 'F > P: it lifts off', { size: 10.5, weight: 600, anchor: 'middle' }) + num(3, 240, 408)) +
       stage(4, drone(300, 120, 0.9, true) + arrow('M300 108 V80', 'force', { w: 3 }) + arrow('M300 128 V156', 'force', { w: 3 }) +
         text(308, 88, 'F', f) + text(308, 154, 'P', f) +

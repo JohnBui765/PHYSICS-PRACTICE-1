@@ -1,7 +1,7 @@
 /* Demonstration 14: Heating curve. Ice at −20 °C is heated at a steady power P until it is steam at
    120 °C (in a closed vessel). Sloping parts: Q = mcΔT. Flat parts: the temperature stays the same while
    the state changes, Q = mλ (melting at 0 °C) and Q = mL (boiling at 100 °C). */
-import { C, SKY, el, layer, part, label, line, rect, circle, path, graph, slider, readout, note, loop, fmt } from './kit.js';
+import { C, SKY, el, layer, part, label, line, rect, circle, path, graph, slider, readout, note, loop, rest, fmt } from './kit.js';
 
 const CI = 2100, CW = 4200, CS = 2000, LF = 3.34e5, LV = 2.26e6, T0 = -20, T9 = 120;
 const ICE = '#eef7fb', STEAM = '#b9c3c9';
@@ -119,7 +119,12 @@ export const demo = {
     slider(st.panel, { label: 'Heater power P', min: 200, max: 2000, step: 100, value: s.P, unit: 'W', colour: C.Q, onInput: v => { s.P = v; run.pause(); restart(); } });
     const ro = readout(st.panel, [{ key: 't', label: 'Temperature', colour: C.Q }, { key: 'q', label: 'Heat Q', colour: C.Q }, { key: 'time', label: 'Time', colour: C.ax }]);
     const nt = note(st.panel, '');
-    const run = loop(st, dt => { if (Q >= Qtot) Q = 0; else { Q = Math.min(Qtot, Q + Qtot / 24 * dt); if (Q >= Qtot) run.pause(); } draw(); });
+    /* at the end: stop (Reduce Motion, or no autoplay), or rest a moment and heat again */
+    const wait = rest(st, 1.8);
+    const run = loop(st, dt => {
+      if (Q >= Qtot) { if (!st.autoplay) { Q = 0; draw(); } else if (wait(dt)) { Q = 0; draw(); } return; }
+      Q = Math.min(Qtot, Q + Qtot / 24 * dt); if (Q >= Qtot && !st.autoplay) run.pause(); draw();
+    });
     run.button(st.panel, [{ label: 'Reset', onClick: () => { run.pause(); Q = 0; draw(); } }]);
     restart();
     return { destroy() { run.pause(); } };

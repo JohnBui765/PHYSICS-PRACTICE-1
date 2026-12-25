@@ -1,5 +1,5 @@
 /* In real life 19: the equation of state of an ideal gas in a pressure cooker (four stages). */
-import { K, frame, text, zoneBox, arrow, wavy, stage, num, glow, lawTag } from './rkit.js';
+import { K, frame, text, zoneBox, arrow, wavy, stage, num, glow, lawTag, mover, mark, ring, wavyD } from './rkit.js';
 
 const mol = (x, y) => `<circle cx="${x}" cy="${y}" r="3.4" fill="${K.matter}"/>`;
 
@@ -48,18 +48,21 @@ export default {
       stage(2, glow(135, 312, 100, 66) +
         gas.map(([x, y]) => mol(x, y)).join('') +
         arrow('M60 270 l-10 -8', 'vel', { w: 2 }) + arrow('M124 266 l2 -10', 'vel', { w: 2 }) + arrow('M214 300 l9 4', 'vel', { w: 2 }) + arrow('M58 344 l-10 4', 'vel', { w: 2 }) + arrow('M176 336 l6 10', 'vel', { w: 2 }) +
+        /* hotter gas: the molecules move faster and hit the walls harder */
+        [['M60 270 l-14 -11', 0], ['M124 266 l3 -14', 0.25], ['M214 300 l12 5', 0.5], ['M58 344 l-13 5', 0.75], ['M176 336 l8 13', 1]].map(([d, at]) => mover(d, mark('vel', 3), { at, dur: 0.45, k: 2, gap: 0.5 })).join('') +
+        [60, 130, 200].map((x, i) => mover(`M${x} 428 V416`, mark('hot', 2.6), { at: i * 0.3, dur: 0.6, k: 2, gap: 0.6 })).join('') +
         text(135, 302, 'V fixed, T ↑ so p ↑', { size: 11, weight: 700, fill: K.force, anchor: 'middle' }) +
         `<rect x="30" y="430" width="210" height="8" rx="3" fill="${K.axis}"/>` +
         [60, 95, 130, 165, 200].map(x => `<path d="M${x} 430 q-6 -8 0 -16 q6 8 0 16z" fill="${K.hot}"/>`).join('') +
         lawTag(40, 452, 'V fixed: p₁ ÷ T₁ = p₂ ÷ T₂') + num(2, 20, 434, true)) +
       stage(3, `<rect x="286" y="280" width="12" height="112" rx="6" fill="${K.white}" stroke="${K.axis}" stroke-width="1.5"/><circle cx="292" cy="400" r="9" fill="${K.hot}"/>` +
-        `<rect x="289" y="296" width="6" height="100" fill="${K.hot}"/>` +
+        `<rect x="289" y="296" width="6" height="100" fill="${K.hot}"/>` + mover('M292 330 V296', mark('hot', 3.4), { dur: 1.3, ease: 'out' }) +
         `<line x1="280" y1="296" x2="304" y2="296" stroke="${K.ink}" stroke-width="1.5"/><line x1="280" y1="326" x2="304" y2="326" stroke="${K.muted}" stroke-width="1.5" stroke-dasharray="3 2"/>` +
         text(308, 300, '120 °C', { size: 10.5, weight: 700, fill: K.hot }) + text(308, 330, '100 °C', { size: 10.5, fill: K.muted }) +
         text(300, 256, 'boiling point', { size: 10.5, weight: 700, anchor: 'middle' }) + text(300, 269, 'raised', { size: 10.5, weight: 700, anchor: 'middle' }) +
         num(3, 324, 372)) +
       stage(4, `<line x1="135" y1="226" x2="135" y2="210" stroke="${K.axis}" stroke-width="3"/><rect x="125" y="196" width="20" height="15" rx="3" fill="${K.ink}"/>` +
-        wavy(135, 192, 46, 'up', 'cold') + text(152, 166, 'weighted valve', { size: 10.5, weight: 700 }) +
+        wavy(135, 192, 46, 'up', 'cold') + mover(wavyD(135, 192, 42, 'up'), ring('cold', 3), { k: 3, dur: 0.9, gap: 0.3 }) + text(152, 166, 'weighted valve', { size: 10.5, weight: 700 }) +
         text(152, 179, 'lets steam out at', { size: 10, fill: K.muted }) + text(152, 191, 'the set pressure', { size: 10, fill: K.muted }) +
         `<rect x="184" y="228" width="12" height="9" rx="2" fill="${K.force}"/>` + text(198, 222, 'safety valve', { size: 10.5, weight: 700, fill: K.force }) +
         num(4, 108, 186)) + '</g>';

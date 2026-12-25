@@ -40,9 +40,22 @@ export async function mountDemo(host, id, o = {}) {
   host.appendChild(panel);
   const mode = o.mode || 'learn';
   if (mode === 'practice') panel.hidden = true;
-  const st = { svg, panel, mode, setup: o.setup || {}, reduced: reducedMotion(), demo };
+  const st = { svg, panel, mode, setup: o.setup || {}, reduced: reducedMotion(), demo, loops: [] };
+  st.autoplay = !st.reduced && mode === 'learn' && o.autoplay !== false;
   let api = {};
   try { api = demo.mount(st) || {}; } catch (e) { console.error(e); panel.textContent = 'This picture could not be drawn.'; }
+  /* plays by itself while on screen (kelvin-v6); pauses when it scrolls away or the app is hidden */
+  let seen = false, io = null;
+  const wake = () => {
+    if (!st.autoplay) return;
+    const go = seen && document.visibilityState !== 'hidden';
+    st.loops.filter(l => l.main).forEach(l => { if (go && !l.held) l.play(); else if (!go) l.pause(); });
+  };
+  if (st.autoplay) {
+    if (typeof IntersectionObserver === 'function') { io = new IntersectionObserver(es => { seen = es.some(e => e.isIntersecting); wake(); }, { threshold: 0.2 }); io.observe(fig); }
+    else { seen = true; wake(); }
+    document.addEventListener('visibilitychange', wake);
+  }
   const hl = document.createElementNS(NS, 'g'); hl.setAttribute('class', 'hl-layer');
   svg.appendChild(hl);
   st.hl = hl;
@@ -97,7 +110,7 @@ export async function mountDemo(host, id, o = {}) {
     },
     /* the parts that are drawn right now */
     shown() { return demo.parts.map(p => p.id).filter(pid => svg.querySelector('[data-part="' + pid + '"]')); },
-    destroy() { cancelAnimationFrame(raf); try { api.destroy && api.destroy(); } catch (e) { /* gone anyway */ } host.replaceChildren(); }
+    destroy() { cancelAnimationFrame(raf); if (io) io.disconnect(); document.removeEventListener('visibilitychange', wake); st.loops.forEach(l => l.pause()); try { api.destroy && api.destroy(); } catch (e) { /* gone anyway */ } host.replaceChildren(); }
   };
   stage.setLabels(o.labels !== false);
   svg.addEventListener('pointerdown', e => {

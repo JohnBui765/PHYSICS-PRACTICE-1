@@ -1,5 +1,5 @@
 /* In real life 02: uniformly decelerated motion when a motorbike stops at a red light. */
-import { K, frame, text, zoneBox, arrow, pipe, stage, num, glow, lawTag } from './rkit.js';
+import { K, frame, text, zoneBox, arrow, pipe, stage, num, glow, lawTag, mover, mark, ring } from './rkit.js';
 
 /* a motorbike and rider seen from the side, wheels on the road at y; x is the middle of the bike */
 const bike = (x, y) => `<g><circle cx="${x - 15}" cy="${y - 8}" r="8" fill="#fff" stroke="${K.axis}" stroke-width="2"/><circle cx="${x + 15}" cy="${y - 8}" r="8" fill="#fff" stroke="${K.axis}" stroke-width="2"/>` +
@@ -55,15 +55,15 @@ export default {
       stage(1, bike(44, 160) + num(1, 22, 84) +
         text(40, 88, 'rider sees\nthe red light', { size: 10.5, weight: 600, lh: 12 }) +
         arrow('M64 124 H96', 'vel') + text(100, 128, 'v₀', vlab) +
-        `<circle cx="40" cy="316" r="4" fill="${K.vel}"/>`) +
+        `<circle cx="40" cy="316" r="4" fill="${K.vel}"/>` + mover('M70 171 H96', ring('vel'), { at: 0.2, dur: 1.2 })) +
       stage(2, bracket(44, 128, 200, 'vel') + text(86, 216, 'thinking distance', { size: 10, fill: K.vel, weight: 700, anchor: 'middle' }) +
-        `<rect x="40" y="316" width="84" height="114" fill="${K.vel}" opacity=".16"/>` + pipe('M40 316 H124', 'vel', 3) +
+        `<rect x="40" y="316" width="84" height="114" fill="${K.vel}" opacity=".16"/>` + pipe('M40 316 H124', 'vel', 3) + mover('M40 316 H124', mark('vel'), { dur: 1.5 }) + mover('M96 171 H176', ring('vel'), { dur: 1.5 }) +
         text(82, 362, 'reaction\ntime:\nconstant v', { size: 10, fill: K.vel, weight: 700, anchor: 'middle', lh: 12 }) +
         num(2, 82, 296)) +
       stage(3, glow(200, 360, 92, 58) + bike(178, 160) +
         arrow('M198 124 H222', 'vel') + text(226, 128, 'v', vlab) + arrow('M170 100 H138', 'warm') + text(166, 88, 'a (braking)', alab) +
         bracket(128, 296, 200, 'acc') + text(212, 216, 'braking distance s', { size: 10, fill: K.acc, weight: 700, anchor: 'middle' }) +
-        `<path d="M124 316 L286 430 H124 Z" fill="${K.acc}" opacity=".18"/>` + pipe('M124 316 L286 430', 'acc', 3) +
+        `<path d="M124 316 L286 430 H124 Z" fill="${K.acc}" opacity=".18"/>` + pipe('M124 316 L286 430', 'acc', 3) + mover('M124 316 L286 430', mark('warm'), { dur: 1.6 }) + mover('M176 171 H292', ring('vel'), { dur: 1.6, ease: 'out' }) +
         text(150, 406, 'braking\ndistance', { size: 10, fill: '#a55a10', weight: 700, lh: 12 }) +
         lawTag(210, 316, 'v² − v₀² = 2as') + text(214, 354, 'straight line:\nconstant a', { size: 10, fill: '#a55a10', weight: 700, lh: 12 }) +
         num(3, 180, 296, true)) +

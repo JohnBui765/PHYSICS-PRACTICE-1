@@ -1,7 +1,7 @@
 /* Demonstration 4: Motion strip. A car leaves a dot every second; its s–t and v–t graphs are drawn as it
    goes. The gradient of v–t is the acceleration; the area under v–t is the displacement. With a negative
    acceleration the car slows down and stops (the brakes then hold it). */
-import { C, ATLAS, GROUND, el, layer, part, label, sym, line, rect, circle, path, arrow, graph, slider, readout, note, loop, fmt } from './kit.js';
+import { C, ATLAS, GROUND, el, layer, part, label, sym, line, rect, circle, path, arrow, graph, slider, readout, note, loop, rest, fmt } from './kit.js';
 
 const T = 8, RX0 = 30, RX1 = 330, RY = 58;
 const GS = { x: 36, y: 140, w: 128, h: 132 }, GV = { x: 214, y: 140, w: 128, h: 132 };
@@ -61,6 +61,10 @@ export const demo = {
       sym(ig, gv.px(0) + 12, gv.py(s.v0) - 9, 'v₀', C.v, { size: 11 });
     }
 
+    function carShape(g, x, faint) {
+      path(g, [[x - 30, RY - 2], [x - 30, RY - 12], [x - 22, RY - 13], [x - 15, RY - 22], [x - 3, RY - 22], [x + 3, RY - 12], [x, RY - 2]], C.m, { fill: faint ? 'none' : ATLAS[1], stroke: true, close: true, w: faint ? 1 : 1.2 });
+      circle(g, x - 23, RY - 1, faint ? 2.5 : 4, { fill: C.ink }); circle(g, x - 7, RY - 1, faint ? 2.5 : 4, { fill: C.ink });
+    }
     function draw() {
       dyn.replaceChildren();
       const x = RX0 + sAt(t) * k, v = vAt(t);
@@ -74,10 +78,12 @@ export const demo = {
       /* dots every second */
       const dg = part(el(dyn, 'g'), 'dots');
       for (let i = 0; i <= Math.floor(t + 1e-9); i++) circle(dg, RX0 + sAt(i) * k, RY + 6, 2.8, { fill: C.s });
+      /* strobe: a faint image of the car at every whole second, so equal times show the spacing */
+      const ghost = el(dyn, 'g', { opacity: 0.22 });
+      for (let i = 0; i <= Math.floor(t + 1e-9); i++) if (t - i > 0.15) carShape(ghost, RX0 + sAt(i) * k, true);
       /* the car */
       const cg = part(el(dyn, 'g'), 'car');
-      path(cg, [[x - 30, RY - 2], [x - 30, RY - 12], [x - 22, RY - 13], [x - 15, RY - 22], [x - 3, RY - 22], [x + 3, RY - 12], [x, RY - 2]], C.m, { fill: ATLAS[1], stroke: true, close: true, w: 1.2 });
-      circle(cg, x - 23, RY - 1, 4, { fill: C.ink }); circle(cg, x - 7, RY - 1, 4, { fill: C.ink });
+      carShape(cg, x, false);
       const vg = arrow(dyn, x - 15, RY - 32, x - 15 + v * 5, RY - 32, C.v, { part: 'velocity' });
       sym(vg, x - 15 - (v >= 0 ? 9 : -9), RY - 32, 'v', C.v);
       const ag2 = arrow(dyn, x - 15, 12, x - 15 + s.a * 12, 12, C.a, { part: 'acceleration' });
@@ -100,7 +106,12 @@ export const demo = {
     slider(st.panel, { label: 'Acceleration a', min: -3, max: 3, step: 0.25, value: s.a, unit: 'm/s²', colour: C.a, onInput: v => { s.a = v; drawStatic(); draw(); } });
     const ro = readout(st.panel, [{ key: 't', label: 'Time t' }, { key: 'v', label: 'Velocity v', colour: C.v }, { key: 's', label: 'Displacement s', colour: C.s }]);
     const nt = note(st.panel, '');
-    const run = loop(st, dt => { t = Math.min(T, t + dt); draw(); if (t >= T) run.pause(); });
+    /* at the end: stop (Reduce Motion, or no autoplay), or rest a moment and run again */
+    const wait = rest(st, 1.6);
+    const run = loop(st, dt => {
+      if (t >= T) { if (!st.autoplay) run.pause(); else if (wait(dt)) { t = 0; draw(); } return; }
+      t = Math.min(T, t + dt); draw(); if (t >= T && !st.autoplay) run.pause();
+    });
     run.button(st.panel, [{ label: 'From the start', onClick: () => { t = 0; draw(); run.play(); } }]);
     const play0 = run.play; run.play = () => { if (t >= T) t = 0; play0(); };
     drawStatic(); draw();

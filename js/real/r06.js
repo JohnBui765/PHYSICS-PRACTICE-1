@@ -1,5 +1,5 @@
 /* In real life 06: Newton's second law in a lift going up (five phases of one journey). */
-import { K, frame, text, zoneBox, arrow, pipe, stage, num, glow, lawTag } from './rkit.js';
+import { K, frame, text, zoneBox, arrow, pipe, stage, num, glow, lawTag, mover, mark } from './rkit.js';
 
 /* the lift car, 40 × 50, top-left (x, y), with one passenger */
 const liftCar = (x, y) => `<rect x="${x}" y="${y}" width="40" height="50" rx="4" fill="#fff" stroke="${K.axis}" stroke-width="1.6"/>` +
@@ -57,12 +57,12 @@ export default {
       zoneBox(8, 428, 344, 76, K.sea, '', '', 0.55) +
       arrow('M40 496 V436', 'axis', { w: 1.4 }) + arrow('M40 496 H348', 'axis', { w: 1.4 }) +
       text(46, 446, 'v', { size: 11.5, weight: 700, italic: true }) + text(344, 490, 't', { size: 11.5, weight: 700, italic: true, anchor: 'end' }) +
-      stage(1, phase(70, 280, 30, 'at rest', 'T = P', 0) + pipe('M42 495 H100', 'vel', 3) + num(1, 39, 292)) +
-      stage(2, glow(130, 312, 50, 110) + phase(130, 250, 48, 'speeding\nup', '', 1) + pipe('M100 495 L160 454', 'vel', 3) +
+      stage(1, phase(70, 280, 30, 'at rest', 'T = P', 0) + pipe('M42 495 H100', 'vel', 3) + mover('M42 495 H100', mark('vel'), { dur: 1.6 }) + num(1, 39, 292)) +
+      stage(2, glow(130, 312, 50, 110) + phase(130, 250, 48, 'speeding\nup', '', 1) + pipe('M100 495 L160 454', 'vel', 3) + mover('M100 495 L160 454', mark('vel'), { dur: 1.6 }) + mover('M158 298 V274', mark('warm'), { k: 2, dur: 1, ease: 'in' }) +
         lawTag(89, 394, 'T − P = ma') + num(2, 99, 262, true)) +
-      stage(3, phase(190, 190, 30, 'steady\nspeed', 'T = P', 0) + pipe('M160 454 H220', 'vel', 3) + num(3, 159, 202)) +
-      stage(4, phase(250, 130, 16, 'slowing\ndown', 'T < P', -1) + pipe('M220 454 L280 495', 'vel', 3) + num(4, 219, 142)) +
-      stage(5, phase(310, 110, 30, 'stopped', 'T = P', 0) + pipe('M280 495 H340', 'vel', 3) + num(5, 343, 124));
+      stage(3, phase(190, 190, 30, 'steady\nspeed', 'T = P', 0) + pipe('M160 454 H220', 'vel', 3) + mover('M160 454 H220', mark('vel'), { dur: 1.6 }) + num(3, 159, 202)) +
+      stage(4, phase(250, 130, 16, 'slowing\ndown', 'T < P', -1) + pipe('M220 454 L280 495', 'vel', 3) + mover('M220 454 L280 495', mark('vel'), { dur: 1.6 }) + num(4, 219, 142)) +
+      stage(5, phase(310, 110, 30, 'stopped', 'T = P', 0) + pipe('M280 495 H340', 'vel', 3) + mover('M280 495 H340', mark('vel'), { dur: 1.6 }) + num(5, 343, 124));
     return frame({ h: 512, label: 'Process diagram: how a lift carries people up a building, in five phases', body });
   }
 };

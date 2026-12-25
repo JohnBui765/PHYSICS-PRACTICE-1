@@ -1,7 +1,7 @@
 /* Demonstration 5: Free fall. Ball A is dropped from rest; ball B is thrown up or down from the same height
    at the same moment. No air resistance, so both have the same acceleration g = 9.8 m/s² downwards and
    their velocities change by 0.98 m/s every 0.1 s. Faint images every 0.2 s are the strobe photo. */
-import { C, ATLAS, GROUND, el, layer, part, label, sym, line, rect, circle, arrow, slider, buttons, readout, note, loop, fmt } from './kit.js';
+import { C, ATLAS, GROUND, el, layer, part, label, sym, line, rect, circle, arrow, slider, buttons, readout, note, loop, rest, fmt } from './kit.js';
 
 const G = 9.8, H0 = 20, GY = 272, K = 9.6, XA = 150, XB = 250, KV = 3, R = 8, SLOW = 0.5;
 const y = h => GY - h * K;
@@ -76,7 +76,12 @@ export const demo = {
     const ro = readout(st.panel, [{ key: 't', label: 'Time t' }, { key: 'a', label: 'v of A (up +)', colour: C.v }, { key: 'b', label: 'v of B (up +)', colour: C.v }]);
     note(st.panel, 'No air resistance. Both balls have the same acceleration g = 9.8 m/s² downwards, so each velocity changes by 0.98 m/s every 0.1 s. Positive B is thrown up.');
     const done = () => t >= Math.max(tLand(0), tLand(s.vB));
-    const run = loop(st, dt => { t += dt * SLOW; if (done()) { run.pause(); } draw(); });
+    /* at the end: stop (Reduce Motion, or no autoplay), or rest a moment and drop again */
+    const wait = rest(st, 1.6);
+    const run = loop(st, dt => {
+      if (done()) { if (!st.autoplay) run.pause(); else if (wait(dt)) { t = 0; draw(); } return; }
+      t += dt * SLOW; if (done() && !st.autoplay) run.pause(); draw();
+    });
     run.button(st.panel, [
       { label: 'Step +0.1 s', onClick: () => { run.pause(); t = Math.round(t * 10) / 10 + 0.1; draw(); } },
       { label: 'Reset', onClick: () => { run.pause(); t = 0; draw(); } }
