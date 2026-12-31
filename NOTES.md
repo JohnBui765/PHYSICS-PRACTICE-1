@@ -1,6 +1,32 @@
 # Kelvin — notes
 
-Current release: **kelvin-v6** (`VERSION` in `sw.js` and `js/engine/core.js`; the cache is `physics-practice-1-kelvin-v6`).
+Current release: **kelvin-v7** (`VERSION` in `sw.js` and `js/engine/core.js`; the cache is `physics-practice-1-kelvin-v7`).
+
+## What's in kelvin-v7: electricity at home
+Why: the owner asked for household electricity, "build from fundamental standard socket, then elevate the goal post gradually",
+UK-style (`physics-app-assessment/household-electricity-assessment.md`, approved with "You have my go").
+
+**Acceptance list**
+- [x] Zone 10. Electricity at home · Điện trong gia đình (`home`, tint 9, soft green-grey `#e0e5c4`, OKLCH L ≈ 0.91, C ≈ 0.045):
+  7 lessons climbing from one socket to the whole house: the standard socket; connecting a socket safely; switches and the
+  wall plate; mains supply and parallel circuits; fuses, breakers and cable sizes; earthing and the RCD; the whole house.
+  Depth: UK GCSE Physics (AQA 4.2.3–4.2.4, Edexcel's safety devices) plus City & Guilds 2365 Level 2; BS 7671 terms; Vietnam's
+  220 V practice, QCVN 12:2014/BXD and TCVN 7447 beside them. Topics sheet line: "Công nghệ 12 + UK GCSE".
+- [x] Six demonstrations: d33 the wall plate from the owner's photos (Front, Behind, Diagram; Safe version), d34 the standard
+  socket (socket faces; the eight steps of safe isolation and terminating), d35 earth fault and RCD on a TT earth, d36 breaker
+  and cable sizing (I_b ≤ I_n ≤ I_z, heat, trips), d37 the Corner House (first-guess layout) as a single-line diagram with a
+  circuit schedule, floor strips and bathroom zones, d38 Spot the fault (d33 as found; its parts are the five faults, so Find it
+  and Name it work as a spot-the-fault drill).
+- [x] 7 formulas, 6 rules (switch in the line, earthing, RCD, breaker and cable, bathroom zones, safe isolation), 15 problems;
+  131 words numbered 651 to 781; In real life r30 RCD, r31 MCB, r32 where an earth fault current goes.
+- [x] Saved data unchanged; new ids only.
+
+## Test results (kelvin-v7)
+- `node tests/validate.mjs`: no errors (5 warnings: examples that use the abbreviation, e.g. "MCB", not the full word).
+- The six new demonstrations drawn in Node with a small DOM stand-in (every part drawn in Learn and in Practice) and their SVG
+  rendered to phone-sized pictures.
+- `node tests/e2e.mjs` NOT run: this computer has no browser, and Puppeteer was not installed. Its topic-count check now
+  expects 10 topics. Not tested on a phone; taps and motion in the new pictures are untested in a browser.
 
 ## What's in kelvin-v6: phone layout, calmer colour, pictures that move
 Why: the owner found the phone screen messy (`physics-app-assessment/ui-assessment.md`, approved with "Do both at once").

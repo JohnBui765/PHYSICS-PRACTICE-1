@@ -1,0 +1,856 @@
+# 10. Electricity at home · Điện trong gia đình
+## Key terms
+socket outlet|n phr|ổ cắm điện|The fixed outlet on a wall or a lead with holes that a plug fits into, so an appliance can take current from the circuit.|ˌsɒkɪt ˈaʊtlet
+  id: socket-outlet
+  vi: Thiết bị lắp cố định trên tường (hoặc trên dây nối) có các lỗ để cắm phích, đưa điện từ mạch tới đồ dùng điện.
+  ex: Every socket outlet in the kitchen should have an earth contact and be protected by a 30 mA RCD.
+  us: ˌsɑːkɪt ˈaʊtlet
+  note: BS 7671 says "socket-outlet"; everyday British English says "socket" or "plug socket", American English "outlet" or "receptacle". Công nghệ 12: ổ cắm điện.
+  also: socket-outlet
+  pic: d34.socket-front
+plug|n|phích cắm điện|The part on the end of an appliance's cable with pins that push into a socket outlet.|plʌɡ
+  id: plug-h
+  vi: Bộ phận ở đầu dây nguồn của đồ dùng điện, có các chân cắm để cắm vào ổ cắm.
+  ex: Pull the plug out by its body, never by the cable.
+  family: plug (noun) · plug in (verb) · unplug (verb) · plugged (adjective)
+  note: Vietnamese often says "ổ cắm" for both; in English the plug has the pins and the socket has the holes.
+line conductor|n phr|dây pha (dây nóng)|The conductor that carries the alternating voltage from the supply, at about 220 V (230 V in the UK) to earth; brown in the standard colour code.|ˈlaɪn kənˌdʌktə
+  id: line-conductor
+  vi: Dây dẫn mang điện áp xoay chiều từ nguồn, có điện áp khoảng 220 V so với đất; theo quy ước màu mới là màu nâu.
+  ex: The switch must break the line conductor, so the lamp holder is dead when the light is off.
+  us: ˈlaɪn kənˌdʌktər
+  note: GCSE Physics says "live wire"; BS 7671 and IEC 60364 (TCVN 7447) say "line conductor", symbol L. Vietnamese electricians say "dây pha" or "dây nóng".
+  pic: d33.line-conductor
+neutral conductor|n phr|dây trung tính (dây nguội)|The conductor that completes the circuit back to the supply transformer; it is earthed there, so it stays close to 0 V; blue in the standard colour code.|ˈnjuːtrəl kənˌdʌktə
+  id: neutral-conductor
+  vi: Dây dẫn khép kín mạch về máy biến áp nguồn; dây này được nối đất ở trạm nên có điện áp gần 0 V; theo quy ước màu mới là màu xanh lam.
+  ex: The neutral conductor carries the same current as the line conductor when the circuit is healthy.
+  us: ˈnuːtrəl kənˌdʌktər
+  note: GCSE: "neutral wire", symbol N. Trap: the neutral carries current, so it can still shock you; always treat it as live until you have tested it dead.
+  pic: d33.neutral-conductor
+earth wire|n phr|dây nối đất (dây bảo vệ PE)|The green-and-yellow conductor that joins the metal parts of an appliance or fitting to earth, so a fault current has a safe path and the protective device can switch off.|ˈɜːθ waɪə
+  id: earth-wire
+  vi: Dây màu xanh – vàng nối các bộ phận kim loại của thiết bị với đất, để dòng điện sự cố có đường thoát an toàn và thiết bị bảo vệ cắt điện.
+  ex: The earth wire carries no current in normal use; it only carries current when something goes wrong.
+  us: ˈɜːrθ waɪər
+  note: GCSE: "earth wire"; BS 7671: "protective conductor" (PE), and in a circuit cable "circuit protective conductor" (cpc). US English: ground wire.
+  pic: d33.earth-conductor
+earth terminal|n phr|cực nối đất (vít tiếp địa)|The terminal marked E or ⏚ in a socket, plug or fitting, where the protective conductor is connected.|ˈɜːθ ˌtɜːmɪnl
+  id: earth-terminal
+  vi: Cực đấu dây có kí hiệu E hoặc ⏚ trong ổ cắm, phích cắm hay thiết bị, là nơi đấu dây bảo vệ (dây nối đất).
+  ex: Put the green-and-yellow conductor into the earth terminal and tighten the screw firmly.
+  us: ˈɜːrθ ˌtɜːrmɪnl
+  pic: d34.earth-terminal
+earth contact|n phr|tiếp điểm nối đất|The part of a socket outlet that touches the earth pin or earth clip of the plug and joins it to the protective conductor.|ˈɜːθ ˌkɒntækt
+  id: earth-contact
+  vi: Bộ phận của ổ cắm tiếp xúc với chân nối đất hoặc lá nối đất của phích cắm và nối nó với dây bảo vệ.
+  ex: A two-hole socket has no earth contact, so a metal-cased appliance plugged into it is not earthed.
+  us: ˈɜːrθ ˌkɑːntækt
+  note: The contact may be a third hole (types B, G), side clips (type F) or a pin in the socket (type E).
+  pic: d38.no-earth-contact
+Type A|n phr|phích, ổ cắm kiểu A (hai chân dẹt)|A plug with two flat parallel pins and no earth, used in the USA and Japan and very common in Vietnam.|ˌtaɪp ˈeɪ
+  id: type-a
+  vi: Kiểu phích cắm có hai chân dẹt song song, không có chân nối đất; dùng ở Mỹ, Nhật và rất phổ biến ở Việt Nam.
+  ex: The phone charger has a Type A plug, so it fits the flat slots of a universal socket.
+  note: Type B is Type A with a round earth pin added. Many Vietnamese two-hole sockets take both flat (A) and round (C) pins.
+Type C|n phr|phích cắm kiểu C (hai chân tròn)|The Europlug: two round pins about 4 mm thick and no earth, for small appliances of up to 2.5 A.|ˌtaɪp ˈsiː
+  id: type-c
+  vi: Phích cắm châu Âu có hai chân tròn đường kính khoảng 4 mm, không có chân nối đất, dùng cho thiết bị nhỏ, dòng điện tối đa 2,5 A.
+  ex: The fan's Type C plug has two round pins and no earth, which is fine because the fan is double insulated.
+  note: The most common plug in Vietnam. It is unearthed, so it is safe only on a double-insulated (Class II) appliance.
+Type F|n phr|phích, ổ cắm kiểu F (Schuko)|The Schuko plug and socket: two round 4.8 mm pins, with earth clips on the two sides, rated 16 A.|ˌtaɪp ˈef
+  id: type-f
+  vi: Phích và ổ cắm Schuko: hai chân tròn đường kính 4,8 mm, có hai lá nối đất ở hai bên, dòng điện định mức 16 A.
+  ex: The washing machine has a Type F plug; its earth clips touch the earth contacts at the sides of the socket.
+  note: Used across most of Europe and in many new Vietnamese houses. A Type C plug also fits it, without an earth.
+Type G|n phr|phích, ổ cắm kiểu G (ba chân vuông, kiểu Anh)|The British plug to BS 1363: three rectangular pins, a fuse inside the plug, rated 13 A.|ˌtaɪp ˈdʒiː
+  id: type-g
+  vi: Phích cắm kiểu Anh theo BS 1363: ba chân dẹt hình chữ nhật, có cầu chì bên trong phích, dòng điện định mức 13 A.
+  ex: In a Type G socket the longer earth pin opens the shutters over the line and neutral holes.
+  note: Found in Vietnam on some imported appliances and in some hotels and offices.
+universal socket|n phr|ổ cắm đa năng|A socket outlet with shaped holes that accept several kinds of plug (flat, round and three-pin).|ˌjuːnɪˌvɜːsl ˈsɒkɪt
+  id: universal-socket
+  vi: Ổ cắm có lỗ cắm định hình để cắm được nhiều kiểu phích khác nhau (chân dẹt, chân tròn, ba chân).
+  ex: The double universal socket takes a Type A, a Type C or a Type G plug.
+  us: ˌjuːnɪˌvɜːrsl ˈsɑːkɪt
+  note: Trap: universal sockets meet no plug-and-socket standard, so a pin may sit loosely and run hot, and many have no earth contact. Not permitted in UK installations.
+  pic: d33.socket
+fused plug|n phr|phích cắm có cầu chì|A plug with a cartridge fuse inside it in the line conductor, as in the British BS 1363 plug.|ˌfjuːzd ˈplʌɡ
+  id: fused-plug
+  vi: Phích cắm có cầu chì ống đặt bên trong, nối trên dây pha, như phích cắm kiểu Anh BS 1363.
+  ex: A fused plug protects the thin flex of a lamp, not the person touching it.
+  note: The cartridge fuse (BS 1362) is 3 A, 5 A or 13 A: choose the one just above the appliance's current. Vietnamese plugs have no fuse, so the circuit breaker alone protects the flex.
+unidentified conductors|n phr|dây dẫn không đúng màu quy ước|Conductors whose insulation colour does not show which is line, neutral and protective conductor.|ˌʌnaɪˈdentɪfaɪd kənˈdʌktəz
+  id: unidentified-conductors
+  vi: Các dây dẫn có màu vỏ không cho biết đâu là dây pha, dây trung tính, dây bảo vệ.
+  ex: With unidentified conductors, the next electrician must test every wire before working on it.
+  us: ˌʌnaɪˈdentɪfaɪd kənˈdʌktərz
+  note: Standard colours (IEC 60445, used by BS 7671 and TCVN 7447): brown L, blue N, green-and-yellow PE. Old UK wiring: red L, black N. Vietnamese houses often use red and black, or any colour to hand.
+  pic: d38.unmarked-colours
+double insulation|n phr|cách điện kép|Two separate layers of insulation round every live part, so the case cannot become live and no earth is needed (Class II).|ˌdʌbl ˌɪnsjuˈleɪʃn
+  id: double-insulation
+  vi: Hai lớp cách điện độc lập bọc mọi phần mang điện, nên vỏ không thể có điện và không cần nối đất (thiết bị cấp II).
+  ex: The hair dryer shows a square inside a square, the symbol for double insulation.
+  us: ˌdʌbl ˌɪnsəˈleɪʃn
+  family: double insulation (noun) · double-insulated (adjective)
+  note: A Class I appliance has a metal case and must be earthed; a Class II appliance is double insulated and has a two-core flex.
+safe isolation|n phr|quy trình cắt điện an toàn|The fixed steps that make a circuit dead before work: identify, switch off, lock off, prove the tester, test dead, prove the tester again.|ˌseɪf ˌaɪsəˈleɪʃn
+  id: safe-isolation
+  vi: Trình tự bắt buộc để làm mất điện mạch trước khi thao tác: xác định mạch, cắt điện, khoá ở vị trí cắt, kiểm tra bút đo, kiểm tra không có điện, kiểm tra lại bút đo.
+  ex: Follow safe isolation every time, even for one socket.
+  note: UK practice follows HSE guidance GS38 and the Electricity at Work Regulations. Switching off a light switch is not isolation.
+  pic: d34.voltage-indicator
+isolator|n|cầu dao (thiết bị cách li)|A switch that disconnects a circuit or a whole installation from the supply so that work can be done on it safely.|ˈaɪsəleɪtə
+  id: isolator
+  vi: Thiết bị đóng cắt dùng để tách một mạch hay cả hệ thống ra khỏi nguồn điện, để làm việc trên đó an toàn.
+  ex: Open the isolator for the water heater before you take its cover off.
+  us: ˈaɪsəleɪtər
+  note: Công nghệ 12 calls the hand-operated switch "cầu dao". An isolator works by hand; a circuit breaker also opens by itself on overcurrent.
+voltage indicator|n phr|bút thử điện hai cực (thiết bị chỉ thị điện áp)|A two-probe tester that shows whether a voltage is present between two conductors, used to prove a circuit dead.|ˈvəʊltɪdʒ ˌɪndɪkeɪtə
+  id: voltage-indicator
+  vi: Dụng cụ có hai que đo, cho biết có hay không có điện áp giữa hai dây dẫn; dùng để xác nhận mạch đã mất điện.
+  ex: Test between L and N, L and E, and N and E with the voltage indicator.
+  us: ˈvoʊltɪdʒ ˌɪndɪkeɪtər
+  note: Trap: a neon screwdriver (bút thử điện một cực) or a non-contact tester is not enough to prove a circuit dead.
+  pic: d34.voltage-indicator
+proving unit|n phr|bộ nguồn kiểm tra bút đo|A small battery device that gives a known voltage, used to check that the voltage indicator works before and after testing.|ˈpruːvɪŋ ˌjuːnɪt
+  id: proving-unit
+  vi: Thiết bị nhỏ dùng pin tạo ra điện áp đã biết, để kiểm tra bút thử điện còn hoạt động trước và sau khi đo.
+  ex: The indicator lit on the proving unit, so a blank reading on the socket really means dead.
+  note: A tester that has failed shows "no voltage" on a live circuit, so prove it before and after.
+  pic: d34.proving-unit
+insulation|n|vỏ cách điện (lớp cách điện)|The plastic layer round each conductor that stops current leaving it and stops you touching the copper.|ˌɪnsjuˈleɪʃn
+  id: insulation-h
+  vi: Lớp nhựa bọc quanh mỗi lõi dây, ngăn dòng điện đi ra ngoài và ngăn người chạm vào lõi đồng.
+  ex: Strip only enough insulation for the copper to go fully into the terminal.
+  us: ˌɪnsəˈleɪʃn
+  family: insulate (verb) · insulation (noun) · insulator (noun) · insulated (adjective)
+  pic: d34.insulation
+sheath|n|vỏ bọc ngoài (của cáp)|The outer covering of a cable that holds its insulated cores together and protects them.|ʃiːθ
+  id: sheath
+  vi: Lớp vỏ ngoài cùng của cáp, giữ các lõi đã bọc cách điện lại với nhau và bảo vệ chúng.
+  ex: The sheath should go just inside the socket, under the cord grip.
+  family: sheath (noun) · sheathed (adjective)
+  note: Plural: sheaths /ʃiːðz/.
+  pic: d34.sheath
+core|n|lõi dây (ruột dẫn)|One insulated conductor inside a cable or flex; the copper itself is the conductor.|kɔː
+  id: core-h
+  vi: Một sợi dây dẫn có bọc cách điện nằm trong cáp hoặc dây mềm; phần đồng bên trong là ruột dẫn.
+  ex: A three-core flex has a brown, a blue and a green-and-yellow core.
+  us: kɔːr
+  note: "Twin" means two cores; "three-core" means three. Solid cores are used in walls, stranded cores in flexes.
+  pic: d34.conductor
+sleeving|n|ống gen bọc dây|A tube of insulation slid over a bare conductor; green-and-yellow sleeving marks the protective conductor.|ˈsliːvɪŋ
+  id: sleeving
+  vi: Ống nhựa cách điện lồng vào dây trần; ống gen màu xanh – vàng đánh dấu dây bảo vệ.
+  ex: Slide green-and-yellow sleeving over the bare cpc before it goes into the earth terminal.
+  family: sleeve (noun, verb) · sleeving (noun) · sleeved (adjective)
+  pic: d34.sleeving
+cord grip|n phr|kẹp giữ dây|The clamp in a plug or fitting that holds the sheath, so a pull on the cable does not pull the cores out of the terminals.|ˈkɔːd ɡrɪp
+  id: cord-grip
+  vi: Bộ phận kẹp trong phích cắm hay thiết bị, giữ chặt vỏ bọc ngoài để khi kéo dây thì các lõi không bị tuột khỏi cực đấu.
+  ex: The cord grip must clamp the sheath, never the coloured cores.
+  us: ˈkɔːrd ɡrɪp
+  note: Also: cord clamp, cable grip. "Flex" is the British word for the flexible cord of an appliance (dây mềm).
+  pic: d34.cord-grip
+polarity|n|đúng cực (đúng pha – trung tính)|Connecting the line conductor to the L terminal and the neutral to the N terminal, so switches and fuses are in the line.|pəˈlærəti
+  id: polarity
+  vi: Việc đấu dây pha vào cực L và dây trung tính vào cực N, để công tắc và cầu chì nằm trên dây pha.
+  ex: Wrong polarity leaves the lamp holder live even when the switch is off.
+  us: poʊˈlerəti
+  pic: d34.line-terminal
+tug test|n phr|thử kéo nhẹ dây|A gentle pull on each conductor after it is terminated, to check that the terminal holds it firmly.|ˈtʌɡ test
+  id: tug-test
+  vi: Kéo nhẹ từng dây sau khi đấu vào cực, để kiểm tra cực đấu đã giữ chặt dây.
+  ex: Give every core a tug test before you screw the socket back on the box.
+  note: A loose terminal heats up under load and is a common cause of fires.
+one-way switch|n phr|công tắc một chiều (công tắc đơn)|A switch that turns one light on and off from one place, connected in the line conductor.|ˌwʌn weɪ ˈswɪtʃ
+  id: one-way-switch
+  vi: Công tắc đóng cắt một đèn từ một vị trí, được mắc trên dây pha.
+  ex: The left box has a one-way switch for the ceiling light.
+  note: A two-way switch (công tắc hai chiều, công tắc cầu thang) works one light from two places, at the top and the bottom of the stairs.
+  pic: d33.switch
+switch wire|n phr|dây sau công tắc|The conductor that carries the switched line from the switch to the light; it is live only when the switch is on.|ˈswɪtʃ waɪə
+  id: switch-wire
+  vi: Dây dẫn đưa dây pha đã qua công tắc tới đèn; chỉ có điện khi công tắc đóng.
+  ex: If the switch wire is blue, sleeve it brown at both ends so everyone knows it is a line conductor.
+  us: ˈswɪtʃ waɪər
+  note: BS 7671: "switched line conductor".
+  pic: d33.switch-wire
+lighting point|n phr|điểm đấu đèn|A place on a lighting circuit where a light is connected, such as a ceiling rose or a batten holder.|ˈlaɪtɪŋ pɔɪnt
+  id: lighting-point
+  vi: Vị trí trên mạch chiếu sáng nơi đấu một đèn, ví dụ đế đèn trần (hoa trần).
+  ex: Each lighting point needs a protective conductor, even for a plastic lamp holder.
+  note: Ceiling rose (hoa trần, đế đèn trần) is the British name for the round box on the ceiling.
+  pic: d33.lamp
+connector|n|cầu đấu dây (domino, cút nối)|A small insulated block or lever clamp that joins two or more conductors.|kəˈnektə
+  id: connector-h
+  vi: Khối nhỏ có cách điện hoặc kẹp có cần gạt dùng để nối hai hay nhiều dây dẫn với nhau.
+  ex: Join the conductors in a lever connector inside the box, not with tape.
+  us: kəˈnektər
+  note: Every joint must be inside an enclosure such as a back box, and must stay reachable unless it is a maintenance-free type.
+  pic: d33.connector
+terminal screw|n phr|vít bắt dây|The screw in a terminal that is tightened to clamp a conductor.|ˈtɜːmɪnl skruː
+  id: terminal-screw
+  vi: Con vít ở cực đấu dây, được siết để kẹp chặt dây dẫn.
+  ex: Tighten the terminal screw on the copper, never on the insulation.
+  us: ˈtɜːrmɪnl skruː
+  pic: d33.terminal
+back box|n phr|đế âm (hộp âm tường)|The metal or plastic box behind a switch or socket that holds the connections and the faceplate screws.|ˈbæk bɒks
+  id: back-box
+  vi: Hộp kim loại hoặc nhựa nằm sau công tắc hay ổ cắm, chứa các mối nối và giữ vít của mặt công tắc.
+  ex: A metal back box must be connected to the protective conductor.
+  us: ˈbæk bɑːks
+  pic: d33.back-box
+faceplate|n|mặt công tắc, mặt ổ cắm|The front plate of a switch or socket that you see on the wall.|ˈfeɪspleɪt
+  id: faceplate
+  vi: Tấm mặt phía trước của công tắc hoặc ổ cắm mà ta nhìn thấy trên tường.
+  ex: A cracked faceplate must be replaced, because it lets fingers reach the terminals.
+  note: Also: front plate, accessory plate.
+  pic: d34.socket-front
+twin and earth|n phr|cáp hai lõi kèm dây đất|A flat cable with a brown line core, a blue neutral core and a bare protective conductor, used for UK house wiring.|ˌtwɪn ənd ˈɜːθ
+  id: twin-and-earth
+  vi: Cáp dẹt gồm lõi pha màu nâu, lõi trung tính màu xanh lam và một dây bảo vệ trần, dùng để đi dây trong nhà ở Anh.
+  ex: Sockets are wired in 2.5 mm² twin and earth; lights in 1.0 or 1.5 mm².
+  us: ˌtwɪn ənd ˈɜːrθ
+  note: Vietnamese houses usually run single-core wires (dây đơn Cu/PVC) in conduit (ống luồn dây). Then the earth is a separate green-and-yellow wire.
+  pic: d33.supply-cable
+taped joint|n phr|mối nối quấn băng keo|Conductors twisted together and wrapped in insulating tape, outside any terminal or enclosure.|ˌteɪpt ˈdʒɔɪnt
+  id: taped-joint
+  vi: Mối nối do xoắn các dây với nhau rồi quấn băng keo cách điện, không nằm trong cực đấu hay hộp nào.
+  ex: The taped joint behind the socket had gone brittle and the copper showed through.
+  note: Tape dries and peels in a hot ceiling; a twisted joint loosens and heats up. Use a connector in a box.
+  pic: d38.taped-joint
+nominal voltage|n phr|điện áp danh định|The stated voltage of a supply: 220 V in Vietnam, 230 V in the UK, both rms values at 50 Hz.|ˌnɒmɪnl ˈvəʊltɪdʒ
+  id: nominal-voltage
+  vi: Giá trị điện áp được quy định cho nguồn điện: 220 V ở Việt Nam, 230 V ở Anh, đều là giá trị hiệu dụng, tần số 50 Hz.
+  ex: The nominal voltage is 220 V, so the peak voltage is about 311 V.
+  us: ˌnɑːmɪnl ˈvoʊltɪdʒ
+  note: The real voltage varies: in the UK 230 V +10 % / −6 %. Between two phases of a three-phase supply the voltage is √3 times larger: 380 V in Vietnam, 400 V in the UK.
+  sym: U₀
+  unit: V
+distribution network|n phr|lưới điện phân phối|The lines and local transformers that carry electricity from substations to homes at low voltage.|ˌdɪstrɪˈbjuːʃn ˌnetwɜːk
+  id: distribution-network
+  vi: Các đường dây và trạm biến áp khu vực đưa điện từ trạm biến áp trung gian đến các hộ gia đình ở điện áp thấp.
+  ex: The distribution network steps 22 kV down to 380/220 V for the houses in the street.
+  us: ˌdɪstrɪˈbjuːʃn ˌnetwɜːrk
+  note: UK: the National Grid carries power at 400 kV and 275 kV; a distribution network operator (DNO) brings it to homes. In Vietnam both are run by EVN and its power companies.
+supply intake|n phr|điểm đấu nối nguồn vào nhà|The point where the supplier's cable enters the house: the service fuse or breaker, the meter and the earthing arrangement.|səˈplaɪ ˌɪnteɪk
+  id: supply-intake
+  vi: Điểm cáp của bên cung cấp điện đi vào nhà: cầu chì hoặc aptomat của điện lực, công tơ và phần nối đất.
+  ex: Everything before the meter at the supply intake belongs to the power company; everything after it is yours.
+  note: UK: service head or cut-out, with a sealed service fuse. Vietnam: the meter box (hộp công tơ) on the wall or the pole, sealed by EVN.
+  pic: d37.supply-intake
+appliance|n|đồ dùng điện (thiết bị điện gia dụng)|A machine for use in the home that works on electricity, such as a kettle, a fan or an air conditioner.|əˈplaɪəns
+  id: appliance
+  vi: Máy móc dùng trong gia đình chạy bằng điện, ví dụ ấm đun nước, quạt, điều hoà.
+  ex: Each appliance in a house is connected in parallel, so each gets the full 220 V.
+  family: appliance (noun) · apply (verb)
+  pic: d36.appliance
+power rating|n phr|công suất định mức|The power an appliance uses when it runs at its rated voltage, marked on its rating plate.|ˈpaʊə ˌreɪtɪŋ
+  id: power-rating
+  vi: Công suất mà đồ dùng điện tiêu thụ khi làm việc ở điện áp định mức, ghi trên nhãn thiết bị.
+  ex: The water heater has a power rating of 4.5 kW, so it draws about 20 A at 220 V.
+  us: ˈpaʊər ˌreɪtɪŋ
+  note: The rating plate (nhãn thông số kĩ thuật) gives the voltage, frequency and power: 220–240 V ~ 50 Hz 2000 W.
+  sym: P
+  unit: W
+  pic: d36.appliance
+tiered tariff|n phr|giá điện bậc thang|A price for household electricity in which each block of kilowatt-hours used in a month costs more than the block before.|ˌtɪəd ˈtærɪf
+  id: tiered-tariff
+  vi: Cách tính giá điện sinh hoạt trong đó mỗi bậc số điện (kWh) dùng trong tháng có giá cao hơn bậc trước.
+  ex: Under the tiered tariff, the air conditioner's last 100 kWh of the month cost the most.
+  us: ˌtɪrd ˈterɪf
+  note: Vietnam's EVN prices homes by tiers (bậc); check the current table, as the tiers and prices change. UK homes pay one price per kWh plus a daily standing charge.
+overcurrent|n|quá dòng|Any current larger than a circuit is rated for: an overload or a short circuit.|ˈəʊvəˌkʌrənt
+  id: overcurrent
+  vi: Dòng điện lớn hơn giá trị định mức của mạch, do quá tải hoặc ngắn mạch.
+  ex: The MCB protects the cable against overcurrent.
+  us: ˈoʊvərˌkɜːrənt
+  note: An overload is a modest overcurrent in a healthy circuit (too many appliances); a short circuit or fault is a huge one through a fault.
+  pic: d36.breaker
+miniature circuit breaker (MCB)|n phr|aptomat (cầu dao tự động, MCB)|A small automatic switch in the consumer unit that opens a circuit on overcurrent and can be switched on again.|ˌmɪnətʃə ˈsɜːkɪt ˌbreɪkə
+  id: mcb
+  vi: Thiết bị đóng cắt tự động nhỏ trong tủ điện, tự cắt mạch khi quá tải hoặc ngắn mạch và có thể đóng lại được.
+  ex: The kitchen sockets are on a 20 A MCB.
+  us: ˌmɪniətʃər ˈsɜːrkɪt ˌbreɪkər
+  note: Vietnamese electricians call it "aptomat" (from the Russian автомат) or "CB". It has a thermal trip for overload and a magnetic trip for short circuit.
+  also: MCB, miniature circuit breaker
+  pic: d35.mcb
+tripping characteristic|n phr|đặc tính cắt (đường cong B, C, D)|How fast an MCB trips at each current: Type B trips at once at 3–5 times its rating, Type C at 5–10 times, Type D at 10–20 times.|ˈtrɪpɪŋ ˌkærəktəˌrɪstɪk
+  id: tripping-characteristic
+  vi: Mối quan hệ giữa dòng điện và thời gian cắt của aptomat: loại B cắt tức thời ở 3–5 lần dòng định mức, loại C ở 5–10 lần, loại D ở 10–20 lần.
+  ex: Type B suits house circuits; Type C suits motors that take a large current as they start.
+  us: ˈtrɪpɪŋ ˌkerəktəˌrɪstɪk
+  note: The letter is printed before the rating: B16, C20.
+thermal trip|n phr|bộ cắt nhiệt (thanh lưỡng kim)|The part of an MCB with a bimetallic strip that bends as the current heats it and opens the contacts after a time on overload.|ˌθɜːml ˈtrɪp
+  id: thermal-trip
+  vi: Bộ phận của aptomat có thanh lưỡng kim bị dòng điện đốt nóng, cong lại và mở tiếp điểm sau một thời gian khi quá tải.
+  ex: The thermal trip lets a short surge through but opens on a current 1.45 times the rating within an hour.
+  us: ˌθɜːrml ˈtrɪp
+  note: Joule heating (Q = I²Rt) at work: twice the current gives four times the heat.
+magnetic trip|n phr|bộ cắt từ (cuộn dây điện từ)|The part of an MCB with a coil whose magnetic field pulls the contacts open within a few milliseconds on a short circuit.|mæɡˌnetɪk ˈtrɪp
+  id: magnetic-trip
+  vi: Bộ phận của aptomat có cuộn dây; từ trường của nó kéo mở tiếp điểm trong vài mili giây khi ngắn mạch.
+  ex: A short circuit makes the magnetic trip open the breaker almost at once.
+  note: The magnetic force of the coil grows with the current: the electromagnet of Topic 9 in a box.
+rated current|n phr|dòng điện định mức (của thiết bị bảo vệ)|The current a protective device carries without tripping, marked on it: I_n.|ˌreɪtɪd ˈkʌrənt
+  id: rated-current
+  vi: Dòng điện mà thiết bị bảo vệ chịu được lâu dài mà không cắt, ghi trên thiết bị: I_n.
+  ex: The breaker's rated current is 16 A, so a 4.5 kW heater (20 A) will trip it.
+  us: ˌreɪtɪd ˈkɜːrənt
+  note: Standard ratings: 6, 10, 16, 20, 25, 32, 40, 50, 63 A.
+  sym: I_n
+  unit: A
+  pic: d36.rating
+design current|n phr|dòng điện tính toán (dòng điện làm việc)|The current a circuit is expected to carry in normal use: I_b = P ÷ U.|dɪˈzaɪn ˌkʌrənt
+  id: design-current
+  vi: Dòng điện dự kiến chạy trong mạch khi làm việc bình thường: I_b = P/U.
+  ex: The design current of a 2.2 kW air conditioner on 220 V is 10 A.
+  us: dɪˈzaɪn ˌkɜːrənt
+  note: The rule of cable design: I_b ≤ I_n ≤ I_z.
+  sym: I_b
+  unit: A
+  pic: d36.appliance
+current-carrying capacity|n phr|khả năng mang dòng (dòng điện cho phép)|The largest current a cable can carry all the time without getting too hot for its insulation: I_z.|ˌkʌrənt ˌkæriɪŋ kəˈpæsəti
+  id: current-carrying-capacity
+  vi: Dòng điện lớn nhất mà cáp có thể mang liên tục mà không nóng quá giới hạn của lớp cách điện: I_z.
+  ex: A 2.5 mm² twin and earth clipped to a wall has a current-carrying capacity of 27 A.
+  us: ˌkɜːrənt ˌkeriɪŋ kəˈpæsəti
+  note: PVC insulation must stay below 70 °C. Tables in BS 7671 (TCVN 7447) give I_t for 30 °C air; I_z = I_t × the correction factors.
+  sym: I_z
+  unit: A
+  pic: d36.cable
+cable size|n phr|tiết diện dây (cỡ dây)|The cross-sectional area of a cable's conductor, in square millimetres: 1.5, 2.5, 4, 6, 10 mm².|ˈkeɪbl saɪz
+  id: cable-size
+  vi: Diện tích tiết diện ruột dẫn của dây, tính bằng milimét vuông: 1,5; 2,5; 4; 6; 10 mm².
+  ex: The water heater needs a larger cable size than the lights.
+  note: Size means area, not diameter: a 2.5 mm² core is about 1.8 mm across. Short form: csa.
+  sym: S
+  unit: mm²
+  pic: d36.csa
+correction factor|n phr|hệ số hiệu chỉnh|A number below 1 that reduces a cable's tabulated current for hot air, grouping with other cables or thermal insulation.|kəˈrekʃn ˌfæktə
+  id: correction-factor
+  vi: Hệ số nhỏ hơn 1 làm giảm dòng điện cho phép trong bảng tra của cáp khi nhiệt độ không khí cao, khi đi chung nhiều cáp hoặc khi bị vật liệu cách nhiệt bao quanh.
+  ex: In a roof space at 40 °C the correction factor for PVC cable is 0.87.
+  us: kəˈrekʃn ˌfæktər
+  note: Ambient temperature (nhiệt độ môi trường) factor C_a: 0.94 at 35 °C, 0.87 at 40 °C, 0.79 at 45 °C. Grouping factor C_g, thermal insulation factor C_i.
+  sym: C_a
+voltage drop|n phr|sụt áp|The fall in voltage along a cable because of its resistance: ΔU = I R.|ˈvəʊltɪdʒ drɒp
+  id: voltage-drop
+  vi: Độ giảm điện áp dọc theo dây dẫn do điện trở của dây: ΔU = IR.
+  ex: A long thin cable to the top floor gives a large voltage drop, so the pump starts badly.
+  us: ˈvoʊltɪdʒ drɑːp
+  note: BS 7671 allows 3 % for lighting and 5 % for other circuits from the meter: 11 V of 220 V.
+  sym: ΔU
+  unit: V
+earthing|n|nối đất (hệ thống tiếp địa)|Connecting the exposed metal parts of an installation to the earth, through protective conductors and the main earthing terminal.|ˈɜːθɪŋ
+  id: earthing
+  vi: Việc nối các bộ phận kim loại để hở của hệ thống điện với đất, qua các dây bảo vệ và thanh nối đất chính.
+  ex: Earthing gives a fault current a path, so the breaker or RCD can switch off.
+  us: ˈɜːrθɪŋ
+  note: US: grounding. QCVN 12:2014/BXD requires earthing of electrical installations in buildings.
+  pic: d35.earth-electrode
+earth fault|n phr|sự cố chạm đất (chạm vỏ)|A fault in which a line conductor touches earthed metal or the earth, so current flows to earth instead of returning by the neutral.|ˈɜːθ fɔːlt
+  id: earth-fault
+  vi: Sự cố trong đó dây pha chạm vào phần kim loại được nối đất hoặc chạm đất, dòng điện đi xuống đất thay vì trở về theo dây trung tính.
+  ex: A worn flex inside the washing machine caused an earth fault on its metal case.
+  us: ˈɜːrθ fɔːlt
+  pic: d35.fault-point
+exposed-conductive-part|n phr|vỏ kim loại của thiết bị (bộ phận dẫn điện để hở)|A metal part of equipment that you can touch, that is not live normally but can become live in a fault, such as a metal case.|ɪkˌspəʊzd kənˌdʌktɪv ˈpɑːt
+  id: exposed-conductive-part
+  vi: Bộ phận kim loại của thiết bị có thể chạm tới, bình thường không có điện nhưng có thể có điện khi hư hỏng, ví dụ vỏ kim loại.
+  ex: The metal case of the water heater is an exposed-conductive-part, so it must be earthed.
+  us: ɪkˌspoʊzd kənˌdʌktɪv ˈpɑːrt
+  note: BS 7671 writes it with hyphens. Everyday English: "the metal case".
+  also: exposed conductive part
+  pic: d35.metal-case
+extraneous-conductive-part|n phr|bộ phận dẫn điện ngoài (ống nước, khung kim loại)|Metal that is not part of the electrical installation but can bring in earth potential, such as metal water pipes or a steel frame.|ɪkˌstreɪniəs kənˌdʌktɪv ˈpɑːt
+  id: extraneous-conductive-part
+  vi: Kết cấu kim loại không thuộc hệ thống điện nhưng có thể mang điện thế đất vào, ví dụ ống nước kim loại, khung thép.
+  ex: The metal water pipe is an extraneous-conductive-part, so it is bonded to the main earthing terminal.
+  us: ɪkˌstreɪniəs kənˌdʌktɪv ˈpɑːrt
+  also: extraneous conductive part
+circuit protective conductor (cpc)|n phr|dây bảo vệ của mạch (dây PE)|The protective conductor run with a circuit that joins every exposed-conductive-part and earth terminal on it to the main earthing terminal.|ˌsɜːkɪt prəˌtektɪv kənˈdʌktə
+  id: cpc
+  vi: Dây bảo vệ đi kèm mỗi mạch, nối mọi vỏ kim loại và cực nối đất trên mạch đó về thanh nối đất chính.
+  ex: The cpc carries the fault current from the metal case back to the consumer unit.
+  us: ˌsɜːrkɪt prəˌtektɪv kənˈdʌktər
+  note: Its resistance is R2 in the test results; R1 is the line conductor's.
+  also: cpc, circuit protective conductor
+  pic: d35.cpc
+fault current|n phr|dòng điện sự cố|The current that flows through a fault, such as from a line conductor to an earthed case; it is far larger than the normal current.|ˈfɔːlt ˌkʌrənt
+  id: fault-current
+  vi: Dòng điện chạy qua chỗ sự cố, ví dụ từ dây pha xuống vỏ được nối đất; lớn hơn nhiều so với dòng điện bình thường.
+  ex: A fault current of 150 A trips a 20 A Type B breaker at once.
+  us: ˈfɔːlt ˌkɜːrənt
+  note: I_f = U₀ ÷ Z_s.
+  sym: I_f
+  unit: A
+  pic: d35.fault-current
+residual current device (RCD)|n phr|thiết bị chống dòng rò (RCD, ELCB)|A device that compares the currents in the line and the neutral and switches off when they differ by more than its setting, as when current leaks to earth through a person.|rɪˌzɪdjuəl ˈkʌrənt dɪˌvaɪs
+  id: rcd
+  vi: Thiết bị so sánh dòng điện trên dây pha và dây trung tính, tự cắt điện khi chênh lệch vượt quá ngưỡng đặt, như khi dòng điện rò xuống đất qua người.
+  ex: The 30 mA RCD switched off in a fraction of a second when the wet hair dryer leaked to earth.
+  us: rɪˌzɪdʒuəl ˈkɜːrənt dɪˌvaɪs
+  note: Vietnam: often called ELCB, RCCB or "cầu dao chống giật". Press its test button (T) regularly, as its label says. An RCD alone does not protect against overload.
+  also: RCD, residual current device
+  pic: d35.rcd
+residual current|n phr|dòng điện rò (dòng điện dư)|The difference between the current going out on the line conductor and coming back on the neutral: current that has leaked somewhere else.|rɪˌzɪdjuəl ˈkʌrənt
+  id: residual-current
+  vi: Hiệu giữa dòng điện đi trên dây pha và dòng điện trở về trên dây trung tính: phần dòng điện đã rò đi nơi khác.
+  ex: 10.00 A out and 9.97 A back means a residual current of 30 mA.
+  us: rɪˌzɪdʒuəl ˈkɜːrənt
+  note: The rated residual operating current IΔn is the setting: 30 mA for protecting people, 100 mA or 300 mA against fire.
+  sym: IΔ
+  unit: mA
+  pic: d35.rcd
+RCBO|n|aptomat chống dòng rò (RCBO)|A single device that is an MCB and an RCD together, protecting one circuit against overcurrent and earth leakage.|ˌɑː siː biː ˈəʊ
+  id: rcbo
+  vi: Thiết bị gồm aptomat và thiết bị chống dòng rò trong một, bảo vệ một mạch khỏi quá dòng và dòng rò.
+  ex: With an RCBO on each circuit, a fault in the bathroom does not switch off the fridge.
+  us: ˌɑːr siː biː ˈoʊ
+  note: Short for residual current breaker with overcurrent protection.
+  pic: d37.rcbo
+earth electrode|n phr|cọc tiếp địa (điện cực nối đất)|A metal rod or plate driven into the ground to connect an installation to the earth.|ˈɜːθ ɪˌlektrəʊd
+  id: earth-electrode
+  vi: Thanh hoặc tấm kim loại được đóng xuống đất để nối hệ thống điện với đất.
+  ex: The house has its own earth electrode, a copper-coated steel rod 2.4 m long.
+  us: ˈɜːrθ ɪˌlektroʊd
+  note: Also: earth rod. Its resistance to earth R_A is measured in ohms; in a TT system it must be low enough that R_A × IΔn ≤ 50 V.
+  pic: d35.earth-electrode
+main earthing terminal (MET)|n phr|thanh nối đất chính (cực nối đất chính)|The terminal or bar, usually in or next to the consumer unit, where all protective conductors, bonding conductors and the earthing conductor meet.|ˌmeɪn ˈɜːθɪŋ ˌtɜːmɪnl
+  id: main-earthing-terminal
+  vi: Cực hoặc thanh đồng, thường đặt trong hoặc cạnh tủ điện, là nơi gặp nhau của mọi dây bảo vệ, dây liên kết đẳng thế và dây nối đất.
+  ex: Every cpc ends at the main earthing terminal.
+  us: ˌmeɪn ˈɜːrθɪŋ ˌtɜːrmɪnl
+  also: MET, main earthing terminal
+  pic: d35.earth-bar
+main protective bonding|n phr|liên kết đẳng thế chính|Conductors that join metal pipes and other extraneous-conductive-parts to the main earthing terminal where they enter the building, so that all touchable metal stays at nearly the same potential.|ˌmeɪn prəˌtektɪv ˈbɒndɪŋ
+  id: main-protective-bonding
+  vi: Các dây nối ống kim loại và các bộ phận dẫn điện ngoài khác với thanh nối đất chính tại chỗ chúng đi vào nhà, để mọi phần kim loại có thể chạm tới có điện thế gần bằng nhau.
+  ex: Main protective bonding to the metal water pipe keeps the tap and the heater case at the same potential during a fault.
+  us: ˌmeɪn prəˌtektɪv ˈbɑːndɪŋ
+  note: Bonding is not the same as earthing: it joins metal parts to each other so no dangerous voltage appears between them.
+earth fault loop impedance|n phr|tổng trở mạch vòng sự cố|The total impedance of the path a fault current takes: out along the line conductor, through the fault, back along the protective conductor and the supply: Z_s = Z_e + (R1 + R2).|ˌɜːθ fɔːlt ˈluːp ɪmˌpiːdns
+  id: earth-fault-loop-impedance
+  vi: Tổng trở của toàn bộ đường đi của dòng điện sự cố: theo dây pha ra, qua chỗ sự cố, về theo dây bảo vệ và nguồn: Z_s = Z_e + (R1 + R2).
+  ex: A low earth fault loop impedance lets a large fault current flow, so the breaker trips fast.
+  us: ˌɜːrθ fɔːlt ˈluːp ɪmˌpiːdns
+  note: Z_e is the part outside the house (the supply). In a TT system Z_s is large, which is why the RCD does the work.
+  sym: Z_s
+  unit: Ω
+touch voltage|n phr|điện áp tiếp xúc|The voltage between two parts a person can touch at the same time, such as a faulty metal case and a water tap, during a fault.|ˈtʌtʃ ˌvəʊltɪdʒ
+  id: touch-voltage
+  vi: Điện áp giữa hai vật mà người có thể chạm vào cùng lúc khi có sự cố, ví dụ vỏ kim loại bị chạm điện và vòi nước.
+  ex: Bonding and fast disconnection keep the touch voltage low and short.
+  us: ˈtʌtʃ ˌvoʊltɪdʒ
+  note: 50 V a.c. is taken as the limit that a person can stand for a long time in dry conditions.
+  sym: U_t
+  unit: V
+  pic: d35.person
+electric shock|n phr|điện giật|The effect of a current passing through the body; a few tens of milliamps across the chest can stop the heart beating properly.|ɪˌlektrɪk ˈʃɒk
+  id: electric-shock
+  vi: Tác động của dòng điện chạy qua cơ thể người; vài chục miliampe qua lồng ngực có thể làm tim ngừng đập bình thường (rung tâm thất).
+  ex: The RCD cannot stop you feeling an electric shock, but it ends it quickly.
+  us: ɪˌlektrɪk ˈʃɑːk
+  note: Danger depends on the current, its path and how long it lasts, which is why a 30 mA RCD must trip within 0.3 s.
+  pic: d35.person
+disconnection time|n phr|thời gian cắt|The longest time allowed for a protective device to cut the supply after an earth fault: 0.4 s for a 230 V final circuit in a TN system, 0.2 s in a TT system.|ˌdɪskəˈnekʃn taɪm
+  id: disconnection-time
+  vi: Thời gian lớn nhất cho phép thiết bị bảo vệ cắt nguồn sau khi có sự cố chạm đất: 0,4 s với mạch nhánh 230 V trong sơ đồ TN, 0,2 s trong sơ đồ TT.
+  ex: To meet the disconnection time, the fault current must be big enough to work the breaker's magnetic trip.
+  note: Applies to final circuits up to 63 A with socket outlets and up to 32 A for fixed equipment.
+  sym: t
+  unit: s
+TT system|n phr|sơ đồ nối đất TT|An earthing system in which the supply is earthed at the transformer and the house has its own separate earth electrode; RCDs give the fault protection.|ˌtiː ˈtiː ˌsɪstəm
+  id: tt-system
+  vi: Sơ đồ nối đất trong đó nguồn được nối đất tại máy biến áp, còn ngôi nhà có cọc tiếp địa riêng; việc bảo vệ khi sự cố do RCD đảm nhận.
+  ex: Most Vietnamese houses that have an earth use a TT system with their own rod.
+  note: T = terre (earth): the first letter tells how the supply is earthed, the second how the house's metal parts are.
+  pic: d37.earth-electrode
+TN-S system|n phr|sơ đồ nối đất TN-S|An earthing system in which the supplier gives a separate protective conductor all the way from the transformer, often the metal sheath of the supply cable.|ˌtiː en ˈes ˌsɪstəm
+  id: tn-s-system
+  vi: Sơ đồ nối đất trong đó bên cung cấp điện cấp dây bảo vệ riêng đi suốt từ máy biến áp, thường là vỏ kim loại của cáp nguồn.
+  ex: Older British houses with lead-sheathed supply cables are often TN-S.
+  note: N = neutral: the house's metal parts are earthed through the supply's neutral point. S = separate.
+TN-C-S system|n phr|sơ đồ nối đất TN-C-S|An earthing system in which neutral and earth share one conductor (PEN) in the supply cable and are split into N and PE at the house.|ˌtiː en siː ˈes ˌsɪstəm
+  id: tn-c-s-system
+  vi: Sơ đồ nối đất trong đó dây trung tính và dây bảo vệ dùng chung một dây (PEN) trong cáp nguồn và được tách thành N và PE tại nhà.
+  ex: Most new UK houses are TN-C-S, also called PME.
+  note: C = combined, S = separate. Trap: if the PEN conductor breaks, earthed metal can rise towards line voltage, so bonding matters.
+consumer unit|n phr|tủ điện (tủ điện tổng trong nhà)|The box that holds the main switch, the RCDs and the circuit breakers that feed all the final circuits of a home.|kənˈsjuːmə ˌjuːnɪt
+  id: consumer-unit
+  vi: Hộp chứa aptomat tổng, các thiết bị chống dòng rò và các aptomat cấp điện cho mọi mạch nhánh trong nhà.
+  ex: The consumer unit sits under the stairs, next to the meter.
+  us: kənˈsuːmər ˌjuːnɪt
+  note: Old British word: fuse box. US: breaker panel, panelboard. New UK consumer units must be metal (non-combustible).
+  pic: d37.consumer-unit
+main switch|n phr|aptomat tổng (cầu dao tổng)|The switch in the consumer unit that disconnects the whole installation, both line and neutral.|ˌmeɪn ˈswɪtʃ
+  id: main-switch
+  vi: Thiết bị đóng cắt trong tủ điện dùng để cắt điện toàn bộ ngôi nhà, cắt cả dây pha và dây trung tính.
+  ex: Turn off the main switch before you change the consumer unit's breakers.
+  note: A main switch is double-pole. In Vietnam it is often a 2-pole aptomat (aptomat tổng) of 40 or 50 A.
+  pic: d37.main-switch
+meter tails|n phr|dây sau công tơ (dây từ công tơ vào tủ điện)|The short, thick cables from the electricity meter to the main switch of the consumer unit.|ˈmiːtə teɪlz
+  id: meter-tails
+  vi: Đoạn dây ngắn, tiết diện lớn đi từ công tơ điện vào aptomat tổng của tủ điện.
+  ex: The meter tails are 16 mm² or 25 mm², because they carry the whole house's current.
+  us: ˈmiːtər teɪlz
+  note: In the UK the supplier fits the meter and the owner's electrician the tails. In Vietnam the cable after the meter (sau công tơ) is the owner's.
+  pic: d37.meter
+final circuit|n phr|mạch nhánh (mạch cuối)|A circuit from the consumer unit that feeds socket outlets, lights or one fixed appliance directly.|ˌfaɪnl ˈsɜːkɪt
+  id: final-circuit
+  vi: Mạch đi ra từ tủ điện, cấp điện trực tiếp cho các ổ cắm, đèn hoặc một thiết bị cố định.
+  ex: The house has nine final circuits: three for lights, four for sockets, two for the water heaters.
+  us: ˌfaɪnl ˈsɜːrkɪt
+  pic: d37.final-circuit
+radial circuit|n phr|mạch hình tia|A final circuit that runs out from the consumer unit through each point in turn and ends at the last one.|ˌreɪdiəl ˈsɜːkɪt
+  id: radial-circuit
+  vi: Mạch nhánh đi từ tủ điện qua lần lượt từng điểm và kết thúc ở điểm cuối cùng.
+  ex: A radial circuit in 2.5 mm² cable on a 20 A breaker serves the bedroom sockets.
+  us: ˌreɪdiəl ˈsɜːrkɪt
+  note: The usual circuit in Vietnam and most of the world.
+ring final circuit|n phr|mạch vòng (chỉ dùng ở Anh)|A UK socket circuit whose cable leaves the consumer unit, passes every socket and returns to the same breaker, so current has two paths.|ˌrɪŋ ˌfaɪnl ˈsɜːkɪt
+  id: ring-final-circuit
+  vi: Mạch ổ cắm kiểu Anh: cáp đi từ tủ điện qua mọi ổ cắm rồi quay về chính aptomat đó, nên dòng điện có hai đường đi.
+  ex: A ring final circuit in 2.5 mm² cable is protected by a 32 A breaker.
+  us: ˌrɪŋ ˌfaɪnl ˈsɜːrkɪt
+  note: Safe only with fused plugs (BS 1363). Do not copy it with Vietnamese plugs, which have no fuse.
+dedicated circuit|n phr|mạch riêng (cho một thiết bị)|A final circuit that feeds one large appliance only, such as a water heater or an air conditioner.|ˌdedɪkeɪtɪd ˈsɜːkɪt
+  id: dedicated-circuit
+  vi: Mạch nhánh chỉ cấp điện cho một thiết bị công suất lớn, ví dụ bình nóng lạnh hoặc máy điều hoà.
+  ex: Each air conditioner should have a dedicated circuit with its own breaker.
+  us: ˌdedɪkeɪtɪd ˈsɜːrkɪt
+circuit schedule|n phr|bảng kê các mạch|A chart in or beside the consumer unit that lists each circuit, what it feeds, its protective device and its cable size.|ˈsɜːkɪt ˌʃedjuːl
+  id: circuit-schedule
+  vi: Bảng đặt trong hoặc cạnh tủ điện, liệt kê từng mạch, các điểm mà mạch cấp điện, thiết bị bảo vệ và tiết diện dây.
+  ex: The circuit schedule says breaker 4 feeds the second-floor sockets.
+  us: ˈsɜːrkɪt ˌskedʒuːl
+  note: Label every breaker, so the right one is switched off in an emergency.
+  pic: d37.circuit-schedule
+single-line diagram|n phr|sơ đồ một sợi (sơ đồ đơn tuyến)|A drawing of an installation in which each circuit is one line, whatever the number of conductors, with its devices and ratings.|ˌsɪŋɡl laɪn ˈdaɪəɡræm
+  id: single-line-diagram
+  vi: Bản vẽ hệ thống điện trong đó mỗi mạch được vẽ bằng một đường, dù có bao nhiêu dây, kèm thiết bị và thông số.
+  ex: The single-line diagram shows the meter, the 40 A main switch and nine breakers.
+  note: Công nghệ 12 also uses sơ đồ nguyên lí (circuit diagram) and sơ đồ lắp đặt (wiring diagram, showing where each wire really runs).
+bathroom zones|n phr|các vùng an toàn trong phòng tắm|The regions round a bath or shower (zones 0, 1 and 2) where BS 7671 limits which electrical equipment may be fitted.|ˈbɑːθruːm zəʊnz
+  id: bathroom-zones
+  vi: Các vùng quanh bồn tắm hoặc vòi sen (vùng 0, 1, 2) trong đó tiêu chuẩn giới hạn loại thiết bị điện được lắp đặt.
+  ex: The water heater's switch must be outside bathroom zones 0, 1 and 2.
+  us: ˈbæθruːm zoʊnz
+  note: Zone 0 is inside the bath or shower tray; zone 1 above it to 2.25 m; zone 2 a further 0.6 m outwards. Socket outlets must be at least 2.5 m from zone 1 (BS 7671:2018), apart from shaver supply units.
+  pic: d37.bathroom-zone
+IP rating|n phr|cấp bảo vệ IP|A code (IP and two digits) that shows how well an enclosure keeps out solids (first digit) and water (second digit).|ˌaɪ ˈpiː ˌreɪtɪŋ
+  id: ip-rating
+  vi: Mã gồm chữ IP và hai chữ số cho biết vỏ thiết bị ngăn vật rắn (số thứ nhất) và nước (số thứ hai) tốt đến mức nào.
+  ex: A light in zone 1 of the shower needs an IP rating of at least IPX4.
+  note: From IEC 60529. X means "not tested". IPX4: splashing water; IPX7: dipping under water.
+diversity|n|hệ số đồng thời|An allowance for the fact that not all the appliances in a house run at full power at the same time.|daɪˈvɜːsəti
+  id: diversity
+  vi: Sự tính đến việc không phải mọi thiết bị trong nhà đều chạy hết công suất cùng một lúc.
+  ex: With diversity, a house whose loads add up to 25 kW may need a supply of only 10 kW.
+  us: daɪˈvɜːrsəti
+  note: Vietnamese design books: hệ số đồng thời k_đt.
+maximum demand|n phr|phụ tải cực đại (công suất yêu cầu lớn nhất)|The largest current or power the whole installation is likely to take at one time, after diversity.|ˌmæksɪməm dɪˈmɑːnd
+  id: maximum-demand
+  vi: Dòng điện hoặc công suất lớn nhất mà toàn bộ hệ thống có thể tiêu thụ cùng lúc, sau khi đã tính hệ số đồng thời.
+  ex: The maximum demand of 45 A is close to the 50 A main switch.
+  us: ˌmæksɪməm dɪˈmænd
+  note: It sets the size of the main switch, the meter tails and the supply.
+  unit: A
+surge protective device (SPD)|n phr|thiết bị chống sét lan truyền (SPD)|A device in the consumer unit that diverts short voltage spikes, from lightning or switching, to earth.|ˈsɜːdʒ prəˌtektɪv dɪˌvaɪs
+  id: spd
+  vi: Thiết bị đặt trong tủ điện, dẫn các xung quá điện áp ngắn (do sét hoặc do đóng cắt) xuống đất.
+  ex: Thunderstorms are frequent in Ho Chi Minh City, so an SPD protects the TV and the router.
+  us: ˈsɜːrdʒ prəˌtektɪv dɪˌvaɪs
+  note: Vietnamese shops also say "cắt sét". It needs a good earth to work.
+  also: SPD, surge protective device
+electrical installation certificate|n phr|biên bản nghiệm thu hệ thống điện|The document that records the design, inspection and test results of a new installation or circuit, signed by the installer.|ɪˌlektrɪkl ˌɪnstəˈleɪʃn səˌtɪfɪkət
+  id: installation-certificate
+  vi: Văn bản ghi lại thiết kế, kết quả kiểm tra và thử nghiệm của một hệ thống điện hay một mạch mới, có chữ kí của người lắp đặt.
+  ex: The electrical installation certificate lists Z_s and the RCD trip time for every circuit.
+  us: ɪˌlektrɪkl ˌɪnstəˈleɪʃn sərˌtɪfɪkət
+  note: UK: EIC for new work, Minor Works Certificate for one added point, EICR for a periodic inspection of an old installation.
+
+## Verbs
+isolate|v|cách li (cắt điện)|To disconnect a circuit from every source of supply so that it is dead and cannot be switched on by mistake.|ˈaɪsəleɪt
+  id: isolate-h
+  vi: Tách một mạch khỏi mọi nguồn điện để mạch không có điện và không thể bị đóng điện nhầm.
+  ex: Isolate the socket circuit at its breaker before you unscrew the faceplate.
+  family: isolate (verb) · isolation (noun) · isolator (noun) · isolated (adjective)
+  pic: d34.lock-off
+lock off|v phr|khoá ở vị trí cắt|To fit a lock to an isolator or breaker in the off position and label it, so nobody can switch it back on.|ˌlɒk ˈɒf
+  id: lock-off
+  vi: Lắp khoá vào cầu dao hoặc aptomat ở vị trí cắt và treo biển, để không ai đóng điện trở lại.
+  ex: Lock off the breaker and keep the key in your pocket.
+  us: ˌlɑːk ˈɔːf
+  family: lock off (verb) · lock-off (noun): a lock-off kit
+  note: In Vietnam a sign "Cấm đóng điện! Có người đang làm việc" is hung on the switch.
+  pic: d34.lock-off
+prove|v|kiểm tra lại (thử bút đo trên nguồn đã biết)|To check that a tester works by testing a known voltage source.|pruːv
+  id: prove-h
+  vi: Kiểm tra dụng cụ đo còn hoạt động bằng cách thử trên một nguồn điện áp đã biết.
+  ex: Prove the voltage indicator on the proving unit, test the socket, then prove it again.
+  family: prove (verb) · proving (noun): a proving unit
+  pic: d34.proving-unit
+test dead|v phr|kiểm tra xác nhận không có điện|To check with a voltage indicator that there is no voltage between any of the conductors.|ˌtest ˈded
+  id: test-dead
+  vi: Dùng thiết bị chỉ thị điện áp để kiểm tra không có điện áp giữa bất kì hai dây dẫn nào.
+  ex: Test dead between L–N, L–E and N–E before you touch a conductor.
+  note: "Dead" is an adjective here: you test that the circuit is dead.
+  pic: d34.voltage-indicator
+strip|v|tuốt (vỏ dây)|To remove the sheath or insulation from the end of a cable or core without nicking the copper.|strɪp
+  id: strip-h
+  vi: Bóc bỏ vỏ bọc ngoài hoặc lớp cách điện ở đầu cáp hay lõi dây mà không làm xước lõi đồng.
+  ex: Strip about 10 mm of insulation from each core.
+  family: strip (verb) · stripper (noun): wire strippers (kìm tuốt dây)
+  pic: d34.insulation
+terminate|v|đấu (đầu dây) vào cực|To connect the end of a conductor into a terminal and tighten it.|ˈtɜːmɪneɪt
+  id: terminate-h
+  vi: Đưa đầu dây dẫn vào cực đấu và siết chặt.
+  ex: Terminate the blue core in the N terminal.
+  us: ˈtɜːrmɪneɪt
+  family: terminate (verb) · termination (noun) · terminal (noun)
+  pic: d34.neutral-terminal
+loop in|v phr|đấu vòng (đấu nối tiếp sang điểm kế tiếp)|To carry a circuit on from one socket or light to the next by putting the incoming and outgoing conductors in the same terminals.|ˌluːp ˈɪn
+  id: loop-in
+  vi: Đưa mạch đi tiếp từ một ổ cắm hay một đèn sang điểm kế tiếp bằng cách đấu dây vào và dây ra chung một cực.
+  ex: The supply loops in at the first socket and goes on to the second.
+  family: loop in (verb) · loop (noun) · loop-in (adjective): a loop-in ceiling rose
+  pic: d33.loop
+plug in|v phr|cắm (phích) vào ổ|To connect an appliance by pushing its plug into a socket outlet.|ˌplʌɡ ˈɪn
+  id: plug-in
+  vi: Nối đồ dùng điện với mạch bằng cách cắm phích vào ổ cắm.
+  ex: Plug in the kettle, and the current in the circuit rises by 9 A.
+  note: Opposite: unplug. "Plug in the kettle" or "plug the kettle in".
+trip|v|nhảy (aptomat), tự cắt|Of a breaker or RCD: to switch itself off when it senses an overcurrent or a residual current.|trɪp
+  id: trip-h
+  vi: Nói về aptomat hoặc thiết bị chống dòng rò: tự cắt điện khi phát hiện quá dòng hoặc dòng rò.
+  ex: The breaker trips every time the heater and the kettle are on together.
+  family: trip (verb) · trip (noun) · tripped (adjective)
+  note: A fuse blows; a breaker trips. An RCD that trips for no fault is "nuisance tripping" (nhảy oan): look for leakage first.
+  pic: d36.breaker
+reset|v|đóng lại (bật lại aptomat)|To switch a tripped breaker or RCD back on after the cause has been found.|ˌriːˈset
+  id: reset-h
+  vi: Đóng lại aptomat hoặc thiết bị chống dòng rò đã nhảy sau khi đã tìm ra nguyên nhân.
+  ex: Unplug the faulty appliance before you reset the RCD.
+  note: If it trips again at once, do not keep resetting it: there is still a fault.
+overheat|v|quá nhiệt (nóng quá mức)|To become hotter than is safe for its insulation or its parts.|ˌəʊvəˈhiːt
+  id: overheat
+  vi: Bị nóng lên quá mức an toàn đối với lớp cách điện hoặc các bộ phận của nó.
+  ex: A 1.5 mm² cable on a 32 A breaker can overheat without the breaker tripping.
+  us: ˌoʊvərˈhiːt
+  family: overheat (verb) · overheating (noun) · overheated (adjective)
+  pic: d36.cable-heat
+derate|v|giảm định mức (giảm dòng cho phép)|To lower the current a cable is allowed to carry, because hot air, grouping or insulation round it stop it losing heat.|ˌdiːˈreɪt
+  id: derate
+  vi: Hạ dòng điện cho phép của cáp vì nhiệt độ cao, đi chung nhiều cáp hoặc bị vật liệu cách nhiệt bao quanh làm cáp khó toả nhiệt.
+  ex: Cables in the hot roof of a Saigon tube house must be derated.
+  family: derate (verb) · derating (noun): a derating factor
+leak|v|rò (điện)|Of current: to escape from a circuit to earth through poor insulation, water or a person.|liːk
+  id: leak
+  vi: Nói về dòng điện: thoát ra khỏi mạch xuống đất qua lớp cách điện kém, nước hoặc cơ thể người.
+  ex: A little current leaks through the damp heating element, so the RCD trips.
+  family: leak (verb) · leakage (noun): earth leakage (rò điện xuống đất)
+bond|v|nối liên kết đẳng thế|To join metal parts to each other and to the main earthing terminal with a protective conductor, so they stay at the same potential.|bɒnd
+  id: bond
+  vi: Nối các bộ phận kim loại với nhau và với thanh nối đất chính bằng dây bảo vệ, để chúng có cùng điện thế.
+  ex: Bond the metal water pipe where it enters the house.
+  us: bɑːnd
+  family: bond (verb) · bonding (noun) · bonded (adjective)
+
+## Describing words
+live|adj|có điện (đang mang điện)|Connected to a voltage, so it can give a shock.|laɪv
+  id: live-h
+  vi: Đang nối với điện áp, nên có thể gây điện giật.
+  ex: Treat every conductor as live until you have tested it dead.
+  note: Say /laɪv/ (like "five"), not /lɪv/ as in the verb. GCSE's "live wire" is BS 7671's line conductor.
+  pic: d33.line-conductor
+dead|adj|không có điện (đã cắt điện)|Disconnected from every supply and proved to have no voltage.|ded
+  id: dead-h
+  vi: Đã tách khỏi mọi nguồn điện và đã được kiểm tra là không có điện áp.
+  ex: Work on the socket only when the circuit is dead.
+  note: Opposite: live. Switched off is not the same as dead until you have tested it.
+earthed|adj|được nối đất|Connected to earth through a protective conductor.|ɜːθt
+  id: earthed
+  vi: Được nối với đất qua dây bảo vệ.
+  ex: The metal case is earthed, so a fault makes a large current flow and trips the breaker.
+  us: ɜːrθt
+  note: US English: grounded.
+  pic: d35.cpc
+unearthed|adj|không được nối đất|With no connection to earth, so a fault can leave metal parts live.|ʌnˈɜːθt
+  id: unearthed
+  vi: Không có kết nối với đất, nên khi sự cố các phần kim loại có thể bị nhiễm điện.
+  ex: The second socket is unearthed: no green-and-yellow conductor reaches it.
+  us: ʌnˈɜːrθt
+  pic: d38.unearthed-socket
+bare|adj|trần (không có vỏ cách điện)|Without insulation, so the copper can be touched.|beə
+  id: bare
+  vi: Không có lớp cách điện, nên có thể chạm vào lõi đồng.
+  ex: Bare copper showed outside the terminal, close to the metal box.
+  us: ber
+  note: The cpc in twin and earth is bare inside the sheath; it gets green-and-yellow sleeving wherever the sheath is stripped off.
+  pic: d38.bare-copper
+green-and-yellow|adj|xanh – vàng (sọc vàng xanh)|Striped green and yellow, the colour used only for protective conductors.|ˌɡriːn ən ˈjeləʊ
+  id: green-and-yellow
+  vi: Có sọc xanh lá và vàng, màu chỉ dùng cho dây bảo vệ (dây nối đất).
+  ex: Never use green-and-yellow wire for a line or a neutral.
+  us: ˌɡriːn ən ˈjeloʊ
+  note: Hyphens before a noun: a green-and-yellow conductor; no hyphens after a verb: it is green and yellow.
+  pic: d33.earth-conductor
+single-phase|adj|một pha|Supplied by one line conductor and a neutral, as most homes are: 220 V in Vietnam.|ˌsɪŋɡl ˈfeɪz
+  id: single-phase
+  vi: Được cấp điện bằng một dây pha và một dây trung tính, như phần lớn các hộ gia đình: 220 V ở Việt Nam.
+  ex: The house has a single-phase supply with a 40 A main switch.
+three-phase|adj|ba pha|Supplied by three line conductors whose voltages are a third of a cycle apart, with 380 V between any two (400 V in the UK).|ˌθriː ˈfeɪz
+  id: three-phase
+  vi: Được cấp điện bằng ba dây pha có điện áp lệch nhau một phần ba chu kì; điện áp giữa hai dây pha bất kì là 380 V.
+  ex: Large houses and workshops have a three-phase supply.
+loose|adj|lỏng (lỏng lẻo)|Not held tightly, so a connection has a high resistance and gets hot.|luːs
+  id: loose
+  vi: Không được giữ chặt, nên mối nối có điện trở lớn và bị nóng.
+  ex: A loose terminal can glow red under a 20 A load.
+  note: Spelling trap: loose /luːs/ (not tight) ≠ lose /luːz/ (mất).
+flush-mounted|adj|lắp âm (âm tường)|Set into the wall, so the faceplate is level with the surface.|ˌflʌʃ ˈmaʊntɪd
+  id: flush-mounted
+  vi: Được lắp chìm vào tường, nên mặt công tắc nằm phẳng với mặt tường.
+  ex: Flush-mounted sockets need a back box set into the wall.
+  note: Opposite: surface-mounted (lắp nổi), with the box on the wall.
+  pic: d33.back-box
+
+## Problem phrases
+is protected by a 20 A MCB|v phr|được bảo vệ bằng aptomat 20 A|The circuit's breaker has a rated current of 20 A.|ɪz prəˌtektɪd baɪ ə ˈtwenti ˌæmp ˌem siː ˈbiː
+  id: protected-by-mcb
+  vi: Aptomat của mạch có dòng điện định mức 20 A.
+  ex: A radial circuit is protected by a 20 A MCB. Is a 2.5 mm² cable rated 27 A suitable?
+  means: I_n = 20 A; check I_b ≤ I_n ≤ I_z
+  pic: d36.rating
+a 30 mA RCD|n phr|thiết bị chống dòng rò 30 mA|An RCD whose rated residual operating current is 30 mA.|ə ˈθɜːti ˌmɪliæmp ˌɑː siː ˈdiː
+  id: a-30-ma-rcd
+  vi: Thiết bị chống dòng rò có dòng rò tác động định mức là 30 mA.
+  ex: The bathroom circuit has a 30 mA RCD. Does a leakage of 12 mA trip it?
+  us: ə ˈθɜːrti ˌmɪliæmp ˌɑːr siː ˈdiː
+  means: IΔn = 30 mA = 0.030 A; it must trip at IΔ ≥ 30 mA within 0.3 s (and within 0.04 s at 150 mA)
+the plug is fitted with a 13 A fuse|phr|phích cắm có cầu chì 13 A|The cartridge fuse inside a BS 1363 plug is rated 13 A.|ðə ˈplʌɡ ɪz ˌfɪtɪd wɪð ə ˌθɜːˈtiːn ˌæmp ˈfjuːz
+  id: plug-fitted-with-fuse
+  vi: Cầu chì ống bên trong phích cắm kiểu Anh có dòng định mức 13 A.
+  ex: A 60 W lamp's plug is fitted with a 13 A fuse. Which fuse should it have?
+  us: ðə ˈplʌɡ ɪz ˌfɪtɪd wɪð ə ˌθɜːrˈtiːn ˌæmp ˈfjuːz
+  means: find I = P ÷ U, then choose the smallest fuse above I (3 A, 5 A or 13 A)
+switched on at the same time|adj phr|bật cùng một lúc|All the appliances named run together, each in parallel across the supply.|ˌswɪtʃt ˈɒn ət ðə ˌseɪm ˈtaɪm
+  id: on-at-the-same-time
+  vi: Mọi thiết bị được nêu cùng hoạt động, mỗi thiết bị mắc song song với nguồn.
+  ex: A 2 kW kettle and a 1.5 kW iron are switched on at the same time on one circuit.
+  us: ˌswɪtʃt ˈɑːn ət ðə ˌseɪm ˈtaɪm
+  means: P = P₁ + P₂ + …; I = P ÷ U = I₁ + I₂ + …
+for 4 hours a day|adv phr|mỗi ngày dùng 4 giờ|Gives the time of use for one day, to be multiplied by the number of days.|fər ˌfɔːr ˈaʊəz ə ˈdeɪ
+  id: hours-a-day
+  vi: Cho biết thời gian sử dụng trong một ngày, cần nhân với số ngày.
+  ex: A 1.2 kW air conditioner runs for 4 hours a day. Find the energy in a 30-day month.
+  us: fər ˌfɔːr ˈaʊərz ə ˈdeɪ
+  means: E = P × t with P in kW and t = 4 h × number of days, in kWh
+at 2,500 đồng per kWh|prep phr|với giá 2.500 đồng một số điện|Gives the price of each kilowatt-hour.|ət ˈtuː ˌθaʊznd ˈfaɪv ˈhʌndrəd dɒŋ pə ˌkeɪ ˌdʌbljuː ˈeɪtʃ
+  id: price-per-kwh
+  vi: Cho biết giá tiền của mỗi kilôoát giờ (một số điện).
+  ex: Find the cost of 120 kWh at 2,500 đồng per kWh.
+  us: ət ˈtuː ˌθaʊznd ˈfaɪv ˈhʌndrəd dɑːŋ pər ˌkeɪ ˌdʌbljuː ˈeɪtʃ
+  means: cost = E (kWh) × price; with the tiered tariff, price each block separately
+  note: English writes 2,500 with a comma; Vietnamese writes 2.500.
+an ambient temperature of 40 °C|n phr|nhiệt độ môi trường 40 °C|The air round the cable is 40 °C, hotter than the 30 °C the tables assume.|ən ˌæmbiənt ˈtemprətʃər əv ˈfɔːti dɪˌɡriːz ˈselsiəs
+  id: ambient-40
+  vi: Không khí quanh cáp có nhiệt độ 40 °C, cao hơn mức 30 °C mà bảng tra giả định.
+  ex: The cable runs through a roof space at an ambient temperature of 40 °C.
+  us: ən ˌæmbiənt ˈtemprətʃər əv ˈfɔːrti dɪˌɡriːz ˈselsiəs
+  means: C_a = 0.87 for PVC cable; I_z = C_a × I_t
+  pic: d36.cable-heat
+the voltage drop must not exceed 5 %|phr|sụt áp không được vượt quá 5 %|The fall in voltage along the cable must be at most 5 % of the nominal voltage.|ðə ˈvəʊltɪdʒ drɒp mʌst nɒt ɪkˈsiːd ˈfaɪv pə ˈsent
+  id: voltage-drop-limit
+  vi: Độ sụt áp dọc theo dây không được lớn hơn 5 % điện áp danh định.
+  ex: A 30 m cable carries 16 A. The voltage drop must not exceed 5 %.
+  us: ðə ˈvoʊltɪdʒ drɑːp mʌst nɑːt ɪkˈsiːd ˈfaɪv pər ˈsent
+  means: ΔU = I R ≤ 0.05 × 220 V = 11 V (3 % = 6.6 V for lighting)
+the circuit is isolated and locked off|phr|mạch đã được cắt điện và khoá ở vị trí cắt|Its supply has been disconnected and secured so it cannot be switched back on.|ðə ˈsɜːkɪt ɪz ˌaɪsəleɪtɪd ənd ˌlɒkt ˈɒf
+  id: isolated-and-locked-off
+  vi: Nguồn của mạch đã được cắt và khoá lại để không thể bị đóng điện trở lại.
+  ex: The circuit is isolated and locked off. What must you do before touching the conductors?
+  us: ðə ˈsɜːrkɪt ɪz ˌaɪsəleɪtɪd ənd ˌlɑːkt ˈɔːf
+  means: not yet safe: prove the tester, test dead (L–N, L–E, N–E), prove the tester again
+  pic: d34.lock-off
+the earth fault loop impedance is 1.1 Ω|phr|tổng trở mạch vòng sự cố là 1,1 Ω|The whole path of a fault current has an impedance of 1.1 ohms.|ði ˌɜːθ fɔːlt ˈluːp ɪmˌpiːdns ɪz ˌwʌn pɔɪnt ˈwʌn ˈəʊmz
+  id: zs-is-given
+  vi: Toàn bộ đường đi của dòng điện sự cố có tổng trở 1,1 Ω.
+  ex: On a 220 V circuit the earth fault loop impedance is 1.1 Ω. Will a 20 A Type B breaker trip at once?
+  us: ði ˌɜːrθ fɔːlt ˈluːp ɪmˌpiːdns ɪz ˌwʌn pɔɪnt ˈwʌn ˈoʊmz
+  means: Z_s = 1.1 Ω, so I_f = U₀ ÷ Z_s = 220 ÷ 1.1 = 200 A; Type B trips at once above 5 × I_n = 100 A
+## In real life
+toroidal core|n phr|lõi hình xuyến (lõi từ hình vòng)|A ring-shaped iron core; in an RCD, the line and neutral conductors both pass through it.|təˈrɔɪdl ˈkɔː
+  id: toroidal-core
+  real: r30
+  vi: Lõi sắt hình vòng (hình xuyến); trong thiết bị chống dòng rò, dây pha và dây trung tính cùng luồn qua lõi này.
+  ex: While the two currents are equal, there is no magnetic flux in the toroidal core.
+  us: təˈrɔɪdl ˈkɔːr
+  family: torus (noun) · toroidal (adjective)
+  also: toroid
+sense coil|n phr|cuộn dây cảm biến (cuộn dây thứ cấp)|A small coil wound on an RCD's core, in which a current is induced when the line and neutral currents differ.|ˈsens kɔɪl
+  id: sense-coil
+  real: r30
+  vi: Cuộn dây nhỏ quấn trên lõi của thiết bị chống dòng rò; khi dòng điện trong dây pha và dây trung tính khác nhau, trong cuộn dây này xuất hiện dòng điện cảm ứng.
+  ex: The changing flux induces a small current in the sense coil.
+  note: Also called the search coil or the secondary winding.
+trip relay|n phr|rơ-le cắt|A small electromagnetic switch that opens a protective device's contacts when it receives a signal.|ˈtrɪp ˌriːleɪ
+  id: trip-relay
+  real: r30
+  vi: Công tắc điện từ nhỏ, khi nhận được tín hiệu thì mở các tiếp điểm của thiết bị bảo vệ.
+  ex: The current from the sense coil works the trip relay, and the RCD switches off.
+  family: relay (noun, verb)
+test button|n phr|nút thử (nút T)|The button marked T on an RCD that makes a small imbalance on purpose, to check that the device trips.|ˈtest ˌbʌtn
+  id: test-button
+  real: r30
+  vi: Nút có chữ T trên thiết bị chống dòng rò, tạo ra một chút mất cân bằng dòng điện có chủ ý để kiểm tra thiết bị có cắt điện hay không.
+  ex: Press the test button regularly: the power should go off at once.
+bimetallic strip|n phr|thanh lưỡng kim|A strip of two different metals joined together, which bends when it is heated because one metal expands more than the other.|ˌbaɪməˌtælɪk ˈstrɪp
+  id: bimetallic-strip
+  real: r31
+  vi: Thanh ghép từ hai kim loại khác nhau, bị uốn cong khi nóng lên vì một kim loại nở ra nhiều hơn kim loại kia.
+  ex: A long overload heats the bimetallic strip until it bends and trips the breaker.
+  family: metal (noun) · metallic (adjective) · bimetallic (adjective)
+  also: bimetal strip
+latch|n|chốt giữ (chốt khoá cơ)|A catch that holds a breaker's contacts closed against a spring until something releases it.|lætʃ
+  id: latch
+  real: r31
+  vi: Bộ phận cơ khí giữ cho các tiếp điểm của aptomat đóng lại, chống lại lực lò xo, cho đến khi bị nhả ra.
+  ex: When the strip bends far enough, it releases the latch and the contacts spring open.
+  family: latch (noun, verb) · unlatch (verb)
+moving contact|n phr|tiếp điểm động|The contact in a switch or breaker that moves away from the fixed contact to break the circuit.|ˌmuːvɪŋ ˈkɒntækt
+  id: moving-contact
+  real: r31
+  vi: Tiếp điểm trong công tắc hoặc aptomat, chuyển động tách khỏi tiếp điểm tĩnh để ngắt mạch.
+  ex: A spring pulls the moving contact away from the fixed contact.
+  us: ˌmuːvɪŋ ˈkɑːntækt
+arc chute|n phr|buồng dập hồ quang|A stack of metal plates in a breaker that splits the arc between opening contacts into short arcs and cools it until it goes out.|ˈɑːk ʃuːt
+  id: arc-chute
+  real: r31
+  vi: Chồng các tấm kim loại trong aptomat, chia hồ quang giữa hai tiếp điểm đang mở thành nhiều hồ quang ngắn và làm nguội cho đến khi tắt hẳn.
+  ex: The arc is driven into the arc chute, where it is quickly put out.
+  us: ˈɑːrk ʃuːt
+  note: Chute rhymes with shoot.
+metal case|n phr|vỏ kim loại|The outer metal box of an appliance; it must be earthed so that it cannot stay live if a fault happens.|ˌmetl ˈkeɪs
+  id: metal-case
+  real: r32
+  vi: Lớp vỏ ngoài bằng kim loại của thiết bị điện; vỏ này phải được nối đất để không thể mang điện khi có sự cố.
+  ex: A washing machine has a metal case, so its plug must have an earth pin.
+  also: metal casing
+fault path|n phr|đường đi của dòng điện sự cố|The route that a fault current takes from the fault back to the supply.|ˈfɔːlt pɑːθ
+  id: fault-path
+  real: r32
+  vi: Con đường mà dòng điện sự cố đi từ chỗ bị sự cố trở về nguồn.
+  ex: In a TT house, the fault path runs through the soil between two earth rods.
+  us: ˈfɔːlt pæθ
+soil resistivity|n phr|điện trở suất của đất|How strongly the ground resists an electric current: dry soil has a high resistivity, damp soil a low one.|ˌsɔɪl ˌriːzɪˈstɪvəti
+  id: soil-resistivity
+  real: r32
+  vi: Mức độ cản trở dòng điện của đất: đất khô có điện trở suất lớn, đất ẩm có điện trở suất nhỏ.
+  ex: In the dry season the soil resistivity rises, so the earth rod should be tested again.
+  us: ˌsɔɪl ˌriːzɪˈstɪvət̬i
+  family: resist (verb) · resistance (noun) · resistivity (noun)

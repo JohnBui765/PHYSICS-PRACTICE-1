@@ -5,7 +5,7 @@
    A new version installs quietly, then waits: the page shows "A new version of Kelvin is ready" and the new
    worker takes over only when the owner taps Update (the page posts 'skipWaiting'). */
 const PREFIX = 'physics-practice-1-';
-const VERSION = 'kelvin-v6';
+const VERSION = 'kelvin-v7';
 const CACHE = PREFIX + VERSION;
 const SHELL = [
   './',
@@ -22,6 +22,7 @@ const SHELL = [
   './data/words-gas.txt',
   './data/words-kinematics.txt',
   './data/words-magnetism.txt',
+  './data/words-home.txt',
   './data/words-thermal.txt',
   './data/zone-circuits.json',
   './data/zone-electric.json',
@@ -31,6 +32,7 @@ const SHELL = [
   './data/zone-gas.json',
   './data/zone-kinematics.json',
   './data/zone-magnetism.json',
+  './data/zone-home.json',
   './data/zone-thermal.json',
   './fonts/be-vietnam-pro-latin-400-normal.woff2',
   './fonts/be-vietnam-pro-latin-600-normal.woff2',
@@ -74,6 +76,12 @@ const SHELL = [
   './js/demos/d30-induction.js',
   './js/demos/d31-generator.js',
   './js/demos/d32-emwave.js',
+  './js/demos/d33-wallplate.js',
+  './js/demos/d34-socket.js',
+  './js/demos/d35-earthfault.js',
+  './js/demos/d36-overload.js',
+  './js/demos/d37-house.js',
+  './js/demos/d38-faults.js',
   './js/demos/kit.js',
   './js/engine/check.js',
   './js/engine/content.js',
@@ -113,6 +121,9 @@ const SHELL = [
   './js/real/r27.js',
   './js/real/r28.js',
   './js/real/r29.js',
+  './js/real/r30.js',
+  './js/real/r31.js',
+  './js/real/r32.js',
   './js/real/rkit.js',
   './js/ui/learn.js',
   './js/ui/practice.js',

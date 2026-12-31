@@ -17,7 +17,7 @@
   --fill: rgba(118, 118, 128, .12); --hair: rgba(31, 43, 51, .14); --tint: #1d6a98;
   --shadow: 0 10px 30px rgba(16, 32, 44, .16), 0 1px 3px rgba(16, 32, 44, .1);
   /* zone tints 0–8 at equal lightness (kelvin-v6; ui.js TINTS holds the same values) */
-  --z0: #f3ebb9; --z1: #f9d6e7; --z2: #d3e9cc; --z3: #f4dec1; --z4: #e9daf9; --z5: #c3e8f8; --z6: #d8e0ff; --z7: #fbd9c7; --z8: #c2ece2;
+  --z0: #f3ebb9; --z1: #f9d6e7; --z2: #d3e9cc; --z3: #f4dec1; --z4: #e9daf9; --z5: #c3e8f8; --z6: #d8e0ff; --z7: #fbd9c7; --z8: #c2ece2; --z9: #e0e5c4;
   /* the physics colour key (kit.js C) */
   --c-s: #1d6a98; --c-v: #2e8b57; --c-a: #d9822b; --c-F: #7b4fc4; --c-Q: #c2417a; --c-E: #0e8f8f; --c-m: #8a5a2b; --c-ax: #3f4b57;
   color-scheme: light;

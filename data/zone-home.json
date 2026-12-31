@@ -1,0 +1,1209 @@
+{
+ "id": "home",
+ "name": "Electricity at home",
+ "vi": "Điện trong gia đình",
+ "tint": 9,
+ "idea": "From one standard socket to the wiring of a whole house: how sockets, switches, cables and protective devices are connected safely, at UK GCSE and City & Guilds Level 2 depth, with Vietnam’s 220 V practice beside the UK’s.",
+ "lessons": [
+  {
+   "id": "standard-socket",
+   "name": "The standard socket",
+   "vi": "Ổ cắm tiêu chuẩn",
+   "demo": "d34",
+   "setup": {
+    "view": "faces"
+   },
+   "idea": "Every socket outlet has a line contact (L), a neutral contact (N) and, if it is earthed, an earth contact (E). The plug shape differs from country to country; what makes a metal appliance safe is the green-and-yellow earth reaching the earth contact.",
+   "points": [
+    "The three conductors are coloured brown (line), blue (neutral) and green-and-yellow (earth), as in IEC 60445 and the UK since 2004. Older Vietnamese wiring may use any colour, so never trust a colour without testing.",
+    "Vietnam uses universal sockets (Types A and C, no earth), Type F with earth clips, and earthed three-pin sockets; the UK uses Type G (BS 1363) with a fuse in every plug.",
+    "The line wire is dangerous even when the appliance is switched off at its own switch, because the line is still at 220 V until the breaker is off.",
+    "A double-insulated appliance (the square-in-a-square sign) needs no earth: it has no metal that a person can touch."
+   ],
+   "try": "Turn through the four socket faces and find the earth contact on each one. Which one has none?",
+   "terms": [
+    "socket-outlet",
+    "plug-h",
+    "line-conductor",
+    "neutral-conductor",
+    "earth-wire",
+    "earth-terminal",
+    "earth-contact",
+    "type-a",
+    "type-c",
+    "type-f",
+    "type-g",
+    "universal-socket",
+    "fused-plug",
+    "unidentified-conductors",
+    "double-insulation",
+    "live-h",
+    "green-and-yellow",
+    "the-mains-supply"
+   ],
+   "formulas": [],
+   "rules": [
+    "earthing-rule"
+   ]
+  },
+  {
+   "id": "wiring-a-socket",
+   "name": "Connecting a socket safely",
+   "vi": "Đấu nối ổ cắm an toàn",
+   "demo": "d34",
+   "setup": {
+    "view": "wire"
+   },
+   "idea": "Before anyone touches a socket’s wiring, the circuit is made dead and proved dead: switch off, lock off, prove the voltage indicator, test, prove it again. Then each core goes fully into its own terminal, with no copper showing and the sheath held by the cord grip.",
+   "points": [
+    "Safe isolation in order: identify the circuit, switch off, lock off and tag, prove the indicator on a proving unit, test L–N, L–E and N–E, then prove the indicator again.",
+    "Strip only as much insulation as the terminal needs; slide green-and-yellow sleeving over a bare earth core; tighten every screw, then give each core a gentle tug.",
+    "The sheath must go inside the back box and be held by the cord grip, so that no core is pulled or rubbed.",
+    "In Vietnam and the UK, work on fixed wiring is for a qualified electrician: this lesson teaches you to understand and check it, not to work on live mains."
+   ],
+   "try": "Step through the eight steps. At step 4, watch the probes test each pair of terminals.",
+   "terms": [
+    "safe-isolation",
+    "isolator",
+    "voltage-indicator",
+    "proving-unit",
+    "insulation-h",
+    "sheath",
+    "core-h",
+    "sleeving",
+    "cord-grip",
+    "polarity",
+    "tug-test",
+    "isolate-h",
+    "lock-off",
+    "prove-h",
+    "test-dead",
+    "strip-h",
+    "terminate-h",
+    "dead-h",
+    "bare",
+    "loose",
+    "isolated-and-locked-off"
+   ],
+   "formulas": [],
+   "rules": [
+    "safe-isolation-rule"
+   ]
+  },
+  {
+   "id": "switches-wall-plate",
+   "name": "Switches and the wall plate",
+   "vi": "Công tắc và mặt ổ cắm",
+   "demo": "d33",
+   "setup": {
+    "view": "behind"
+   },
+   "idea": "A wall plate joins sockets and switches to the same supply. Each socket takes L, N and E; each one-way switch takes the line conductor and sends a switch wire to its light, so the light is dead when the switch is off.",
+   "points": [
+    "The switch always breaks the line conductor, never the neutral (QCVN 12:2014/BXD 2.3.1.3; BS 7671 polarity).",
+    "Joints go in a connector or a terminal, never twisted and taped: a loose joint has a larger resistance and heats up (Q = I²Rt).",
+    "A second socket can be looped from the first one’s terminals: L to L, N to N, E to E.",
+    "Turn on Safe version to compare the plate in the photo with the same plate wired to the rules."
+   ],
+   "try": "Turn Safe version off and find the five numbered faults; then turn it on and follow L from the supply to light 2.",
+   "terms": [
+    "one-way-switch",
+    "switch-wire",
+    "lighting-point",
+    "connector-h",
+    "terminal-screw",
+    "back-box",
+    "faceplate",
+    "twin-and-earth",
+    "taped-joint",
+    "loop-in",
+    "flush-mounted",
+    "switch",
+    "terminal"
+   ],
+   "formulas": [],
+   "rules": [
+    "switch-line-rule"
+   ]
+  },
+  {
+   "id": "mains-parallel",
+   "name": "Mains supply and parallel circuits",
+   "vi": "Điện lưới và mạch song song",
+   "demo": "d33",
+   "setup": {
+    "view": "diagram"
+   },
+   "idea": "The mains is an alternating supply: 220 V rms at 50 Hz in Vietnam, about 230 V at 50 Hz in the UK. Every light and socket in a house is connected in parallel across line and neutral, so each gets the full voltage and can be switched on its own; the currents add up in the supply cable.",
+   "points": [
+    "The 220 V is an rms value; the line voltage swings between about +311 V and −311 V fifty times a second, while the neutral stays close to 0 V.",
+    "Electricity reaches the house through the grid and a street transformer (EVN’s 0.4 kV network: 220 V between a phase and neutral).",
+    "Energy used E = Pt, in kilowatt-hours; the bill is the energy times the price. EVN charges in steps that rise with the month’s use (giá bậc thang); look up the current table."
+   ],
+   "try": "Switch lights and sockets on and off in the Diagram view, and watch the current in L add up.",
+   "terms": [
+    "nominal-voltage",
+    "distribution-network",
+    "supply-intake",
+    "appliance",
+    "power-rating",
+    "tiered-tariff",
+    "plug-in",
+    "single-phase",
+    "three-phase",
+    "on-at-the-same-time",
+    "hours-a-day",
+    "price-per-kwh",
+    "alternating-current",
+    "rms-value",
+    "peak-value",
+    "kilowatt-hour",
+    "parallel-circuit",
+    "electricity-meter"
+   ],
+   "formulas": [
+    "energy-kwh-formula",
+    "electricity-cost-formula",
+    "electrical-power-formula"
+   ],
+   "rules": []
+  },
+  {
+   "id": "breakers-cables",
+   "name": "Fuses, breakers and cable sizes",
+   "vi": "Cầu chì, aptomat và tiết diện dây",
+   "demo": "d36",
+   "setup": {},
+   "idea": "A fuse or circuit breaker protects the cable: it must open before the cable gets too hot. So the design current, the breaker’s rating and the cable’s capacity must line up: I_b ≤ I_n ≤ I_z.",
+   "points": [
+    "Overload: a little too much current for a long time; the breaker’s bimetal strip bends and trips it. Short circuit: a huge current at once; its coil trips it in milliseconds.",
+    "A thicker cable (more mm²) carries more current; hot air or cables bunched together carry less, so their capacity is multiplied by a correction factor (about 0.94 at 35 °C).",
+    "The voltage drop along a cable, ΔU = 2ρLI ÷ S, should stay within about 3 % for lighting and 5 % for other uses."
+   ],
+   "try": "Switch on the kettle, the iron and the water heater together, then try a thicker cable and a bigger breaker.",
+   "terms": [
+    "overcurrent",
+    "mcb",
+    "tripping-characteristic",
+    "thermal-trip",
+    "magnetic-trip",
+    "rated-current",
+    "design-current",
+    "current-carrying-capacity",
+    "cable-size",
+    "correction-factor",
+    "voltage-drop",
+    "trip-h",
+    "reset-h",
+    "overheat",
+    "derate",
+    "protected-by-mcb",
+    "plug-fitted-with-fuse",
+    "ambient-40",
+    "voltage-drop-limit",
+    "fuse",
+    "circuit-breaker",
+    "short-circuit",
+    "cross-section",
+    "bimetallic-strip",
+    "latch",
+    "moving-contact",
+    "arc-chute"
+   ],
+   "formulas": [
+    "voltage-drop-formula",
+    "electrical-power-formula"
+   ],
+   "rules": [
+    "breaker-rule"
+   ]
+  },
+  {
+   "id": "earthing-rcd",
+   "name": "Earthing and the RCD",
+   "vi": "Nối đất và chống dòng rò",
+   "demo": "d35",
+   "setup": {},
+   "idea": "If the line conductor touches a metal case, the earth wire carries the fault current to earth so that a protective device switches off. A residual current device compares the current out on L with the current back on N and trips at a difference of 30 mA, in well under a second.",
+   "points": [
+    "Many Vietnamese houses have their own earth rod (a TT system); most UK homes take their earth from the supplier (TN-C-S). With a TT earth the fault current is only a few amperes, too small to trip a breaker, so the RCD does the work: R_A × IΔn ≤ 50 V.",
+    "On a TN system the fault current is large: I_f = U₀ ÷ Z_s, where the earth fault loop impedance Z_s = Z_e + (R₁ + R₂); it must trip the breaker in time (0.4 s on final circuits up to 32 A).",
+    "An RCD is additional protection for people: it trips when current flows through a person to earth, but it cannot tell a person between L and N from a load."
+   ],
+   "try": "Turn the earth wire off and the RCD off, then watch where the fault current goes.",
+   "terms": [
+    "earthing",
+    "earth-fault",
+    "exposed-conductive-part",
+    "extraneous-conductive-part",
+    "cpc",
+    "fault-current",
+    "rcd",
+    "residual-current",
+    "rcbo",
+    "earth-electrode",
+    "main-earthing-terminal",
+    "main-protective-bonding",
+    "earth-fault-loop-impedance",
+    "touch-voltage",
+    "electric-shock",
+    "disconnection-time",
+    "tt-system",
+    "tn-s-system",
+    "tn-c-s-system",
+    "leak",
+    "bond",
+    "earthed",
+    "unearthed",
+    "a-30-ma-rcd",
+    "zs-is-given",
+    "toroidal-core",
+    "sense-coil",
+    "trip-relay",
+    "test-button",
+    "metal-case",
+    "fault-path",
+    "soil-resistivity"
+   ],
+   "formulas": [
+    "residual-current-formula",
+    "fault-loop-formula",
+    "fault-current-formula",
+    "tt-earth-formula"
+   ],
+   "rules": [
+    "earthing-rule",
+    "rcd-rule"
+   ]
+  },
+  {
+   "id": "whole-house",
+   "name": "The wiring of a whole house",
+   "vi": "Hệ thống điện cả ngôi nhà",
+   "demo": "d37",
+   "setup": {},
+   "idea": "A house’s wiring is a tree: the supply comes through the meter and the main switch into the consumer unit, which feeds separate final circuits, each with its own protective device. The single-line diagram and the circuit schedule describe the whole installation.",
+   "points": [
+    "Give lights, sockets, the kitchen, each pair of air conditioners and the water heater their own circuits, so one fault or one overload switches off only one part of the house.",
+    "Bathrooms are special locations: zones 0, 1 and 2 around the bath or shower, IPX7 in zone 0 and IPX4 in zones 1 and 2, every circuit on a 30 mA RCD, and no distribution board in or under the bathroom (QCVN 12:2014/BXD 2.10.2, 2.1.12.8).",
+    "The design shown is a teaching design for the first-guess Corner House, not the real house: a real installation is designed, tested and certified by a qualified electrician."
+   ],
+   "try": "Step through the eleven circuits and find the one that carries the largest current.",
+   "terms": [
+    "consumer-unit",
+    "main-switch",
+    "meter-tails",
+    "final-circuit",
+    "radial-circuit",
+    "ring-final-circuit",
+    "dedicated-circuit",
+    "circuit-schedule",
+    "single-line-diagram",
+    "bathroom-zones",
+    "ip-rating",
+    "diversity",
+    "maximum-demand",
+    "spd",
+    "installation-certificate"
+   ],
+   "formulas": [
+    "electrical-power-formula"
+   ],
+   "rules": [
+    "bathroom-zone-rule",
+    "breaker-rule"
+   ]
+  }
+ ],
+ "formulas": [
+  {
+   "id": "energy-kwh-formula",
+   "name": "Energy used by an appliance",
+   "vi": "Điện năng tiêu thụ",
+   "show": "E = P × t",
+   "say": "E equals P times t",
+   "lhs": "E",
+   "rhs": "P*t",
+   "vars": {
+    "E": {
+     "sym": "E",
+     "en": "energy used",
+     "vi": "điện năng tiêu thụ",
+     "unit": "kWh",
+     "range": [
+      0.01,
+      500
+     ]
+    },
+    "P": {
+     "sym": "P",
+     "en": "power",
+     "vi": "công suất",
+     "unit": "kW",
+     "range": [
+      0.01,
+      5
+     ]
+    },
+    "t": {
+     "sym": "t",
+     "en": "time",
+     "vi": "thời gian",
+     "unit": "h",
+     "range": [
+      0.1,
+      200
+     ]
+    }
+   },
+   "solve": {
+    "P": "E/t",
+    "t": "E/P"
+   }
+  },
+  {
+   "id": "electricity-cost-formula",
+   "name": "Cost of electricity",
+   "vi": "Tiền điện",
+   "show": "C = E × p",
+   "say": "C equals E times p",
+   "lhs": "C",
+   "rhs": "E*p",
+   "vars": {
+    "C": {
+     "sym": "C",
+     "en": "cost",
+     "vi": "tiền điện",
+     "unit": "đồng",
+     "range": [
+      1000,
+      5000000
+     ]
+    },
+    "E": {
+     "sym": "E",
+     "en": "energy used",
+     "vi": "điện năng tiêu thụ",
+     "unit": "kWh",
+     "range": [
+      1,
+      1000
+     ]
+    },
+    "p": {
+     "sym": "p",
+     "en": "price per kWh",
+     "vi": "giá mỗi kWh",
+     "unit": "đồng/kWh",
+     "range": [
+      1500,
+      4000
+     ]
+    }
+   },
+   "solve": {
+    "E": "C/p",
+    "p": "C/E"
+   }
+  },
+  {
+   "id": "residual-current-formula",
+   "name": "Residual current",
+   "vi": "Dòng điện rò (dư)",
+   "show": "ΔI = I_L − I_N",
+   "say": "delta I equals I L minus I N",
+   "lhs": "dI",
+   "rhs": "IL-IN",
+   "vars": {
+    "dI": {
+     "sym": "ΔI",
+     "en": "residual current",
+     "vi": "dòng điện rò",
+     "unit": "A",
+     "range": [
+      0.001,
+      5
+     ]
+    },
+    "IL": {
+     "sym": "I_L",
+     "en": "current in the line conductor",
+     "vi": "dòng điện trong dây pha",
+     "unit": "A",
+     "range": [
+      5,
+      30
+     ]
+    },
+    "IN": {
+     "sym": "I_N",
+     "en": "current in the neutral conductor",
+     "vi": "dòng điện trong dây trung tính",
+     "unit": "A",
+     "range": [
+      0.5,
+      4.9
+     ]
+    }
+   },
+   "solve": {
+    "IL": "dI+IN",
+    "IN": "IL-dI"
+   }
+  },
+  {
+   "id": "fault-loop-formula",
+   "name": "Earth fault loop impedance",
+   "vi": "Tổng trở mạch vòng sự cố",
+   "show": "Z_s = Z_e + (R₁ + R₂)",
+   "say": "Z s equals Z e plus R one plus R two",
+   "lhs": "Zs",
+   "rhs": "Ze+R1+R2",
+   "vars": {
+    "Zs": {
+     "sym": "Z_s",
+     "en": "earth fault loop impedance",
+     "vi": "tổng trở mạch vòng sự cố",
+     "unit": "Ω",
+     "range": [
+      0.1,
+      5
+     ]
+    },
+    "Ze": {
+     "sym": "Z_e",
+     "en": "impedance outside the installation",
+     "vi": "tổng trở phía nguồn",
+     "unit": "Ω",
+     "range": [
+      0.05,
+      0.8
+     ]
+    },
+    "R1": {
+     "sym": "R₁",
+     "en": "resistance of the line conductor",
+     "vi": "điện trở dây pha",
+     "unit": "Ω",
+     "range": [
+      0.05,
+      1.5
+     ]
+    },
+    "R2": {
+     "sym": "R₂",
+     "en": "resistance of the protective conductor",
+     "vi": "điện trở dây bảo vệ",
+     "unit": "Ω",
+     "range": [
+      0.05,
+      2.5
+     ]
+    }
+   },
+   "solve": {
+    "Ze": "Zs-R1-R2",
+    "R1": "Zs-Ze-R2",
+    "R2": "Zs-Ze-R1"
+   }
+  },
+  {
+   "id": "fault-current-formula",
+   "name": "Earth fault current",
+   "vi": "Dòng điện sự cố chạm đất",
+   "show": "I_f = U₀ ÷ Z_s",
+   "say": "I f equals U nought divided by Z s",
+   "lhs": "If",
+   "rhs": "U0/Zs",
+   "vars": {
+    "If": {
+     "sym": "I_f",
+     "en": "fault current",
+     "vi": "dòng điện sự cố",
+     "unit": "A",
+     "range": [
+      1,
+      2000
+     ]
+    },
+    "U0": {
+     "sym": "U₀",
+     "en": "voltage to earth",
+     "vi": "điện áp pha so với đất",
+     "unit": "V",
+     "range": [
+      200,
+      240
+     ]
+    },
+    "Zs": {
+     "sym": "Z_s",
+     "en": "earth fault loop impedance",
+     "vi": "tổng trở mạch vòng sự cố",
+     "unit": "Ω",
+     "range": [
+      0.1,
+      200
+     ]
+    }
+   },
+   "solve": {
+    "U0": "If*Zs",
+    "Zs": "U0/If"
+   }
+  },
+  {
+   "id": "tt-earth-formula",
+   "name": "Largest earth electrode resistance with an RCD",
+   "vi": "Điện trở nối đất lớn nhất khi dùng RCD",
+   "show": "R_A = 50 ÷ IΔn",
+   "say": "R A equals fifty volts divided by I delta n",
+   "lhs": "RA",
+   "rhs": "50/Idn",
+   "vars": {
+    "RA": {
+     "sym": "R_A",
+     "en": "largest earth electrode resistance",
+     "vi": "điện trở nối đất lớn nhất",
+     "unit": "Ω",
+     "range": [
+      50,
+      5000
+     ]
+    },
+    "Idn": {
+     "sym": "IΔn",
+     "en": "rated residual operating current",
+     "vi": "dòng điện rò tác động định mức",
+     "unit": "A",
+     "range": [
+      0.01,
+      0.5
+     ]
+    }
+   },
+   "solve": {
+    "Idn": "50/RA"
+   }
+  },
+  {
+   "id": "voltage-drop-formula",
+   "name": "Voltage drop in a cable",
+   "vi": "Sụt áp trên dây dẫn",
+   "show": "ΔU = 2ρLI ÷ S",
+   "say": "delta U equals two rho L I divided by S",
+   "lhs": "dU",
+   "rhs": "2*rho*L*I/S",
+   "vars": {
+    "dU": {
+     "sym": "ΔU",
+     "en": "voltage drop",
+     "vi": "sụt áp",
+     "unit": "V",
+     "range": [
+      0.01,
+      30
+     ]
+    },
+    "rho": {
+     "sym": "ρ",
+     "en": "resistivity of copper",
+     "vi": "điện trở suất của đồng",
+     "unit": "Ω·mm²/m",
+     "range": [
+      0.0172,
+      0.0225
+     ]
+    },
+    "L": {
+     "sym": "L",
+     "en": "length of the cable run",
+     "vi": "chiều dài đường dây",
+     "unit": "m",
+     "range": [
+      1,
+      60
+     ]
+    },
+    "I": {
+     "sym": "I",
+     "en": "current",
+     "vi": "cường độ dòng điện",
+     "unit": "A",
+     "range": [
+      1,
+      32
+     ]
+    },
+    "S": {
+     "sym": "S",
+     "en": "cross-sectional area",
+     "vi": "tiết diện dây",
+     "unit": "mm²",
+     "range": [
+      1,
+      10
+     ]
+    }
+   },
+   "solve": {
+    "L": "dU*S/(2*rho*I)",
+    "I": "dU*S/(2*rho*L)",
+    "S": "2*rho*L*I/dU",
+    "rho": "dU*S/(2*L*I)"
+   }
+  }
+ ],
+ "rules": [
+  {
+   "id": "switch-line-rule",
+   "name": "The switch breaks the line conductor",
+   "vi": "Công tắc đặt trên dây pha",
+   "statement": "A single-pole switch, fuse or circuit breaker must be in the line conductor, never in the neutral, so that switching it off makes everything after it dead.",
+   "viStatement": "Công tắc, cầu chì hoặc aptomat một cực phải đặt trên dây pha, không bao giờ đặt trên dây trung tính, để khi cắt thì phần mạch phía sau không còn điện.",
+   "when": "Every one-way switch and single-pole protective device in a house (QCVN 12:2014/BXD 2.3.1.3; BS 7671 polarity).",
+   "traps": [
+    "Thinking a lamp is safe to change because it is off: if the switch is in the neutral, the lamp holder is still live.",
+    "Trusting wire colours in old wiring: test which conductor is the line."
+   ],
+   "tf": [
+    {
+     "s": "A light switch should break the line conductor.",
+     "a": true,
+     "why": "Then the light and its holder are dead when switched off."
+    },
+    {
+     "s": "It makes no difference whether a switch is in the line or the neutral, because the lamp goes out either way.",
+     "a": false,
+     "why": "The lamp goes out, but with the switch in the neutral the lamp holder stays at 220 V."
+    },
+    {
+     "s": "A single-pole breaker in the neutral would leave the circuit live when it trips.",
+     "a": true,
+     "why": "The line still reaches every appliance."
+    },
+    {
+     "s": "Polarity testing checks that switches and breakers are in the line conductor.",
+     "a": true,
+     "why": "That is what the polarity test is for."
+    },
+    {
+     "s": "A red wire is always the line conductor in Vietnamese houses.",
+     "a": false,
+     "why": "Older wiring uses any colour: only a test shows which is line."
+    },
+    {
+     "s": "A double-pole switch breaks both line and neutral.",
+     "a": true,
+     "why": "Main switches and RCDs are double-pole."
+    }
+   ]
+  },
+  {
+   "id": "earthing-rule",
+   "name": "Earthing exposed metal",
+   "vi": "Nối đất bộ phận dẫn để trần",
+   "statement": "Every exposed metal part of a Class I appliance and every socket’s earth contact must be joined by a protective conductor to the main earthing terminal, so a fault current can flow and the supply is disconnected automatically.",
+   "viStatement": "Mọi bộ phận kim loại để trần của thiết bị cấp I và cực nối đất của mọi ổ cắm phải được nối bằng dây bảo vệ (PE) về cực nối đất chính, để dòng điện sự cố có đường đi và nguồn được tự động cắt.",
+   "when": "Fixed wiring and Class I appliances (metal cases); not double-insulated appliances (QCVN 12:2014/BXD 2.1.13.2, 2.2.5.1, 2.4.2.4).",
+   "traps": [
+    "Thinking the earth wire alone makes the case safe: it only lets a protective device switch off.",
+    "Putting a switch or fuse in the protective conductor: nothing may break it."
+   ],
+   "tf": [
+    {
+     "s": "The earth wire joins a metal case to earth so that a fault current can flow.",
+     "a": true,
+     "why": "That current makes the fuse, breaker or RCD disconnect."
+    },
+    {
+     "s": "A double-insulated hair dryer needs an earth wire.",
+     "a": false,
+     "why": "It has no exposed metal, so it uses two-core cable."
+    },
+    {
+     "s": "A switch may be fitted in the earth wire to isolate it.",
+     "a": false,
+     "why": "Nothing may switch the protective conductor."
+    },
+    {
+     "s": "An earthed plug in a socket whose earth terminal is not connected is not earthed.",
+     "a": true,
+     "why": "The earth path stops at the socket."
+    },
+    {
+     "s": "The earth wire carries current all the time while an appliance works normally.",
+     "a": false,
+     "why": "It carries current only during a fault."
+    },
+    {
+     "s": "With a TT earth rod, the fault current is often too small to trip an ordinary breaker.",
+     "a": true,
+     "why": "About 220 V ÷ 110 Ω ≈ 2 A: so an RCD is needed."
+    }
+   ]
+  },
+  {
+   "id": "rcd-rule",
+   "name": "The residual current device",
+   "vi": "Thiết bị chống dòng rò",
+   "statement": "An RCD trips when the current in the line and neutral conductors differs by more than its rated residual operating current; for protecting people, 30 mA, within 40 ms at five times that current.",
+   "viStatement": "Thiết bị chống dòng rò (RCD) cắt mạch khi dòng điện trong dây pha và dây trung tính chênh nhau vượt quá dòng rò tác động định mức; để bảo vệ người, dùng loại 30 mA.",
+   "when": "Socket circuits, bathrooms, hand-held equipment and TT earthing (TCVN 7447-4-41 411.3.3; QCVN 12:2014/BXD 2.3.3.4, 2.10.2.4; BS 7671 411.3.3).",
+   "traps": [
+    "Thinking an RCD protects against overload: an ordinary RCD does not; an RCBO does both.",
+    "Thinking an RCD stops every shock: it cannot see a person between line and neutral."
+   ],
+   "tf": [
+    {
+     "s": "An RCD trips when current leaks to earth through a person.",
+     "a": true,
+     "why": "The current out on L no longer equals the current back on N."
+    },
+    {
+     "s": "An RCD trips when a circuit is overloaded with too many appliances.",
+     "a": false,
+     "why": "The L and N currents stay equal; that is the breaker’s job."
+    },
+    {
+     "s": "A 30 mA RCD is used for protecting people.",
+     "a": true,
+     "why": "Currents above about 30 mA through the body can stop the heart."
+    },
+    {
+     "s": "An RCD protects a person who touches line and neutral at the same time.",
+     "a": false,
+     "why": "The current goes out on L and back on N: no difference to sense."
+    },
+    {
+     "s": "An RCBO combines a circuit breaker and an RCD.",
+     "a": true,
+     "why": "It trips on overcurrent and on residual current."
+    },
+    {
+     "s": "The test button on an RCD should be pressed regularly.",
+     "a": true,
+     "why": "It checks that the trip mechanism still works."
+    }
+   ]
+  },
+  {
+   "id": "breaker-rule",
+   "name": "Matching the breaker to the cable",
+   "vi": "Chọn aptomat phù hợp với dây",
+   "statement": "The design current must not exceed the protective device’s rating, and the rating must not exceed the current the cable can carry where it is installed: I_b ≤ I_n ≤ I_z.",
+   "viStatement": "Dòng điện tính toán không được lớn hơn dòng định mức của thiết bị bảo vệ, và dòng định mức không được lớn hơn dòng cho phép của dây ở nơi lắp đặt: I_b ≤ I_n ≤ I_z.",
+   "when": "Every circuit; I_z is reduced for hot surroundings and grouped cables (BS 7671 433.1).",
+   "traps": [
+    "Fitting a bigger breaker because the old one keeps tripping: the cable then overheats before anything trips.",
+    "Forgetting that Saigon’s hot air lowers a cable’s capacity."
+   ],
+   "tf": [
+    {
+     "s": "A 32 A breaker on a 1.5 mm² cable is safe as long as the appliances draw little current.",
+     "a": false,
+     "why": "A fault or overload could heat the cable far past its limit before the breaker trips."
+    },
+    {
+     "s": "The breaker protects the cable, not the appliance.",
+     "a": true,
+     "why": "It must trip before the cable overheats."
+    },
+    {
+     "s": "A 4500 W heater on 220 V needs a circuit rated above 20 A.",
+     "a": true,
+     "why": "It draws about 20.5 A."
+    },
+    {
+     "s": "Cables in hot air can carry more current than in cool air.",
+     "a": false,
+     "why": "They carry less: a correction factor below 1 applies."
+    },
+    {
+     "s": "A thicker cable has a larger current-carrying capacity.",
+     "a": true,
+     "why": "Its resistance per metre is smaller, so it heats less."
+    },
+    {
+     "s": "A short circuit trips a breaker by its bimetal strip after several minutes.",
+     "a": false,
+     "why": "The coil trips it at once; the bimetal is for overloads."
+    }
+   ]
+  },
+  {
+   "id": "bathroom-zone-rule",
+   "name": "Bathroom zones",
+   "vi": "Các vùng trong phòng tắm",
+   "statement": "Around a bath or shower, zones 0, 1 and 2 limit what may be installed: equipment in zone 0 is IPX7, in zones 1 and 2 at least IPX4, no switchgear in zone 0, and every circuit in the room has 30 mA RCD protection.",
+   "viStatement": "Quanh bồn tắm hoặc vòi sen chia thành vùng 0, 1 và 2: thiết bị ở vùng 0 có cấp bảo vệ IPX7, ở vùng 1 và 2 tối thiểu IPX4, không đặt thiết bị đóng cắt ở vùng 0, và mọi mạch trong phòng có RCD 30 mA.",
+   "when": "Rooms with a bath or shower (QCVN 12:2014/BXD 2.10.2; BS 7671 Section 701).",
+   "traps": [
+    "Putting an ordinary socket next to the shower.",
+    "Fitting the distribution board in the bathroom to save cable: it is not allowed."
+   ],
+   "tf": [
+    {
+     "s": "Equipment inside the shower tray area (zone 0) must be IPX7.",
+     "a": true,
+     "why": "It may be under water."
+    },
+    {
+     "s": "A light switch may be fitted inside zone 0.",
+     "a": false,
+     "why": "No switchgear in zone 0."
+    },
+    {
+     "s": "Every bathroom circuit should have a 30 mA RCD.",
+     "a": true,
+     "why": "Wet skin lowers the body’s resistance."
+    },
+    {
+     "s": "The consumer unit may be fitted in the bathroom if it has a cover.",
+     "a": false,
+     "why": "QCVN 12:2014 2.1.12.8 forbids it."
+    },
+    {
+     "s": "IPX4 means protected against splashing water from any direction.",
+     "a": true,
+     "why": "The second digit 4 is for splashing."
+    },
+    {
+     "s": "An instant water heater needs no RCD if it has its own ELCB.",
+     "a": false,
+     "why": "The circuit’s RCD is still needed."
+    }
+   ]
+  },
+  {
+   "id": "safe-isolation-rule",
+   "name": "Safe isolation",
+   "vi": "Quy trình cách li an toàn",
+   "statement": "Before work on a circuit, isolate it, lock it off, and prove it dead with a voltage indicator that has been proved to work before and after the test.",
+   "viStatement": "Trước khi làm việc trên một mạch: cách li, khoá và treo biển, rồi kiểm tra không còn điện bằng bút đo điện áp đã được thử là hoạt động tốt trước và sau khi đo.",
+   "when": "All work on fixed wiring (City & Guilds 2365 unit 201; JIB safe isolation procedure).",
+   "traps": [
+    "Trusting a neon screwdriver: it can show nothing on a live wire.",
+    "Testing only L–N: a wrong connection can leave L–E live."
+   ],
+   "tf": [
+    {
+     "s": "The voltage indicator is proved on a known source before and after the test.",
+     "a": true,
+     "why": "Otherwise a broken tester would read 0 V on a live circuit."
+    },
+    {
+     "s": "Switching off the breaker is enough; locking it off is optional.",
+     "a": false,
+     "why": "Someone could switch it back on while you work."
+    },
+    {
+     "s": "A test between L and N is enough to prove a circuit dead.",
+     "a": false,
+     "why": "Test L–N, L–E and N–E."
+    },
+    {
+     "s": "A neon screwdriver is a reliable proof that a circuit is dead.",
+     "a": false,
+     "why": "Use an approved two-probe voltage indicator."
+    },
+    {
+     "s": "Safe isolation comes before stripping or connecting any conductor.",
+     "a": true,
+     "why": "Work on live conductors is never part of the procedure."
+    },
+    {
+     "s": "Hanging a warning tag on the locked breaker tells others not to switch it on.",
+     "a": true,
+     "why": "Lock and label go together."
+    }
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "kettle-current",
+   "lesson": "mains-parallel",
+   "text": "A {P} W kettle runs on the 220 V mains. What current does it draw? Give your answer to 2 significant figures.",
+   "vars": {
+    "P": [
+     1200,
+     3000,
+     100
+    ]
+   },
+   "answer": "P/220",
+   "unit": "A",
+   "solution": "I = P ÷ U = {P} ÷ 220 = {ans} A",
+   "sf": 2
+  },
+  {
+   "id": "kwh-used",
+   "lesson": "mains-parallel",
+   "text": "An air conditioner of {P} kW runs for {t} hours. How much energy does it use?",
+   "vars": {
+    "P": [
+     0.6,
+     1.5,
+     0.1
+    ],
+    "t": [
+     2,
+     10,
+     1
+    ]
+   },
+   "answer": "P*t",
+   "unit": "kWh",
+   "solution": "E = Pt = {P} × {t} = {ans} kWh"
+  },
+  {
+   "id": "month-cost",
+   "lesson": "mains-parallel",
+   "text": "A {W} W rice cooker is used {h} hours a day for 30 days. At {p} đồng per kWh, what does it cost? Give your answer to 3 significant figures.",
+   "vars": {
+    "W": [
+     500,
+     900,
+     100
+    ],
+    "h": [
+     1,
+     3,
+     0.5
+    ],
+    "p": [
+     2000,
+     3000,
+     100
+    ]
+   },
+   "answer": "W/1000*h*30*p",
+   "unit": "đồng",
+   "solution": "E = {W} ÷ 1000 × {h} × 30 kWh; C = E × {p} = {ans} đồng",
+   "sf": 3
+  },
+  {
+   "id": "total-current",
+   "lesson": "mains-parallel",
+   "text": "A kettle of {A} W and an iron of {B} W are on the same 220 V circuit at the same time. What is the total current? Give your answer to 2 significant figures.",
+   "vars": {
+    "A": [
+     1500,
+     2400,
+     100
+    ],
+    "B": [
+     800,
+     1400,
+     100
+    ]
+   },
+   "answer": "(A+B)/220",
+   "unit": "A",
+   "solution": "Parallel: the currents add. I = ({A} + {B}) ÷ 220 = {ans} A",
+   "sf": 2
+  },
+  {
+   "id": "heater-current",
+   "lesson": "breakers-cables",
+   "text": "An instant water heater is rated {P} W at 220 V. What is its design current I_b? Give your answer to 3 significant figures.",
+   "vars": {
+    "P": [
+     3500,
+     5500,
+     500
+    ]
+   },
+   "answer": "P/220",
+   "unit": "A",
+   "solution": "I_b = {P} ÷ 220 = {ans} A",
+   "sf": 3
+  },
+  {
+   "id": "derated-capacity",
+   "lesson": "breakers-cables",
+   "text": "A cable can carry {Iz} A at 30 °C. In 35 °C air its capacity is multiplied by 0.94. What can it carry there? Give your answer to 3 significant figures.",
+   "vars": {
+    "Iz": [
+     17.5,
+     41,
+     0.5
+    ]
+   },
+   "answer": "Iz*0.94",
+   "unit": "A",
+   "solution": "I_z = {Iz} × 0.94 = {ans} A",
+   "sf": 3
+  },
+  {
+   "id": "drop-volts",
+   "lesson": "breakers-cables",
+   "text": "A {L} m run of {S} mm² copper cable (ρ = 0.0175 Ω·mm²/m) carries {I} A. What is the voltage drop? Give your answer to 2 significant figures.",
+   "vars": {
+    "L": [
+     10,
+     40,
+     5
+    ],
+    "S": [
+     1.5,
+     4,
+     1
+    ],
+    "I": [
+     6,
+     20,
+     2
+    ]
+   },
+   "answer": "2*0.0175*L*I/S",
+   "unit": "V",
+   "solution": "ΔU = 2ρLI ÷ S = 2 × 0.0175 × {L} × {I} ÷ {S} = {ans} V",
+   "sf": 2
+  },
+  {
+   "id": "drop-percent",
+   "lesson": "breakers-cables",
+   "text": "The voltage drop on a 220 V circuit is {d} V. What is it as a percentage of 220 V? Give your answer to 2 significant figures.",
+   "vars": {
+    "d": [
+     2,
+     14,
+     1
+    ]
+   },
+   "answer": "d/220*100",
+   "unit": "%",
+   "solution": "{d} ÷ 220 × 100 = {ans} %",
+   "sf": 2
+  },
+  {
+   "id": "residual",
+   "lesson": "earthing-rcd",
+   "text": "A tester finds {IL} A in the line conductor and {IN} A in the neutral. What is the residual current in mA?",
+   "vars": {
+    "IL": [
+     5,
+     9,
+     0.5
+    ],
+    "IN": [
+     4.9,
+     4.98,
+     0.01
+    ]
+   },
+   "answer": "(IL-IN)*1000",
+   "unit": "mA",
+   "solution": "ΔI = I_L − I_N = ({IL} − {IN}) A = {ans} mA",
+   "tol": 0.5
+  },
+  {
+   "id": "loop-zs",
+   "lesson": "earthing-rcd",
+   "text": "Z_e = {Ze} Ω, R₁ = {R1} Ω and R₂ = {R2} Ω. What is the earth fault loop impedance Z_s?",
+   "vars": {
+    "Ze": [
+     0.2,
+     0.8,
+     0.05
+    ],
+    "R1": [
+     0.1,
+     0.8,
+     0.05
+    ],
+    "R2": [
+     0.2,
+     1.3,
+     0.05
+    ]
+   },
+   "answer": "Ze+R1+R2",
+   "unit": "Ω",
+   "solution": "Z_s = {Ze} + ({R1} + {R2}) = {ans} Ω",
+   "tol": 0.01
+  },
+  {
+   "id": "fault-amps",
+   "lesson": "earthing-rcd",
+   "text": "On a 220 V supply the earth fault loop impedance is {Zs} Ω. What fault current flows? Give your answer to 3 significant figures.",
+   "vars": {
+    "Zs": [
+     0.5,
+     2.5,
+     0.1
+    ]
+   },
+   "answer": "220/Zs",
+   "unit": "A",
+   "solution": "I_f = U₀ ÷ Z_s = 220 ÷ {Zs} = {ans} A",
+   "sf": 3
+  },
+  {
+   "id": "tt-fault",
+   "lesson": "earthing-rcd",
+   "text": "A TT house has an earth rod of {RA} Ω, and the supply transformer’s earth is 10 Ω. Estimate the fault current when the line touches an earthed metal case on 220 V. Give your answer to 2 significant figures.",
+   "vars": {
+    "RA": [
+     40,
+     200,
+     10
+    ]
+   },
+   "answer": "220/(RA+10)",
+   "unit": "A",
+   "solution": "I_f ≈ 220 ÷ ({RA} + 10) = {ans} A: far too small for a 16 A breaker, so the RCD must trip",
+   "sf": 2
+  },
+  {
+   "id": "max-ra",
+   "lesson": "earthing-rcd",
+   "text": "What is the largest earth electrode resistance allowed with an RCD of {I} mA (R_A × IΔn ≤ 50 V)? Give your answer to 3 significant figures.",
+   "vars": {
+    "I": [
+     30,
+     300,
+     30
+    ]
+   },
+   "answer": "50/(I/1000)",
+   "unit": "Ω",
+   "solution": "R_A = 50 ÷ ({I} ÷ 1000) = {ans} Ω",
+   "sf": 3
+  },
+  {
+   "id": "body-current",
+   "lesson": "earthing-rcd",
+   "text": "A person of resistance {R} Ω touches a live case at 220 V and stands on the ground. Estimate the current through them in mA. Give your answer to 2 significant figures.",
+   "vars": {
+    "R": [
+     800,
+     3000,
+     100
+    ]
+   },
+   "answer": "220/R*1000",
+   "unit": "mA",
+   "solution": "I = U ÷ R = 220 ÷ {R} = {ans} mA: well above 30 mA",
+   "sf": 2
+  },
+  {
+   "id": "house-load",
+   "lesson": "whole-house",
+   "text": "A circuit feeds two air conditioners of {A} W each. What is its design current on 220 V? Give your answer to 2 significant figures.",
+   "vars": {
+    "A": [
+     800,
+     1200,
+     50
+    ]
+   },
+   "answer": "2*A/220",
+   "unit": "A",
+   "solution": "I_b = 2 × {A} ÷ 220 = {ans} A",
+   "sf": 2
+  }
+ ]
+}

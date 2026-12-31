@@ -18,7 +18,7 @@ g = 9.8 m/s² unless a problem says otherwise. First law of thermodynamics in th
 }
 ```
 `tint` is the zone's pastel: foundations 0, kinematics 1, forces 2, energy 3, thermal 4, gas 5 (sky), electric 6 (periwinkle), circuits 7 (peach),
-magnetism 8 (aqua-mint). Electricity uses the script ℰ for emf (so it is never confused with the field E).
+magnetism 8 (aqua-mint), home 9 (soft green-grey). Electricity uses the script ℰ for emf (so it is never confused with the field E).
 
 ## lessons (about 5 per zone)
 ```json

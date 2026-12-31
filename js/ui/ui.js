@@ -12,18 +12,19 @@ export const mx = s => esc(s).replace(/_([A-Za-z0-9]+)/g, '<sub>$1</sub>');
 /* zone tints (kelvin-v6): the Atlat hues (yellow, pink, green, sand, lilac, sky) then periwinkle, peach and aqua-mint, all at
    equal lightness and strength (OKLCH L ≈ 0.91, C ≈ 0.045; yellow a little lighter so it doesn't turn khaki).
    Colour for topics appears only on the topic badge, a small dot and inside the pictures; every control is grey and ink. */
-export const TINTS = ['#f3ebb9', '#f9d6e7', '#d3e9cc', '#f4dec1', '#e9daf9', '#c3e8f8', '#d8e0ff', '#fbd9c7', '#c2ece2'];
+export const TINTS = ['#f3ebb9', '#f9d6e7', '#d3e9cc', '#f4dec1', '#e9daf9', '#c3e8f8', '#d8e0ff', '#fbd9c7', '#c2ece2', '#e0e5c4'];
 export const tintOf = zoneId => TINTS[(C.zone[zoneId] && C.zone[zoneId].tint) || 0];
 
 /* ---------- the topic button and the Topics sheet (kelvin-v6, Map Learning's Country list) ----------
    One choice for every tab: S.cfg.scope ('all' or a zone id). Learn has no 'all', so it shows the last zone it showed. */
-const GRADE = { foundations: 10, kinematics: 10, forces: 10, energy: 10, thermal: 12, gas: 12, electric: 11, circuits: 11, magnetism: 12 };
+const GRADE = { foundations: 10, kinematics: 10, forces: 10, energy: 10, thermal: 12, gas: 12, electric: 11, circuits: 11, magnetism: 12, home: 'Công nghệ 12 + UK GCSE' };
 const CHEV = '<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const TICK = '<svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 export const topicNow = () => S.cfg.scope || 'all';
 function zoneFacts(z) {
   const ls = C.lessons.filter(l => l.zone === z.id), done = ls.filter(l => level(lessonMastery(l)) === 4).length;
-  return ls.length + ' lessons · Vật lí ' + (GRADE[z.id] || '') + ' · ' + done + ' mastered';
+  const lv = typeof GRADE[z.id] === 'string' ? GRADE[z.id] : 'Vật lí ' + (GRADE[z.id] || '');
+  return ls.length + ' lessons · ' + lv + ' · ' + done + ' mastered';
 }
 /* host: an element in the screen's top bar. cur: the zone id shown ('all' allowed only when o.all). o.onPick(id) */
 export function topicButton(host, cur, o = {}) {

@@ -85,7 +85,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await p.evaluate(() => document.querySelector('#practice .topicbtn').click()); await wait(400);
   const allRow = await p.evaluate(() => !!document.querySelector('#sheetBody [data-topic="all"]') && document.querySelectorAll('#sheetBody .trow').length);
   await p.evaluate(() => document.querySelector('#sheetBody [data-topic="all"]').click()); await wait(300);
-  check('topics are a vertical list behind one topic button (no chip rows)', noChips && rows === 9, noChips + ' rows ' + rows);
+  check('topics are a vertical list behind one topic button (no chip rows)', noChips && rows === 10, noChips + ' rows ' + rows);
   check('one topic choice for every tab', learnK.startsWith('Kinematics|') && wordsK === 'Kinematics', learnK + ' / ' + wordsK);
   check('Practice, Words and Formulas offer All topics', allRow === 10, String(allRow));
   /* In real life maps move (and stay still with Reduce Motion) */

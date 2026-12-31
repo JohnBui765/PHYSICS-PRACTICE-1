@@ -9,7 +9,9 @@ export const DEMO_FILES = {
   d19: 'd19-charges', d20: 'd20-fieldlines', d21: 'd21-plates', d22: 'd22-capacitor',
   d23: 'd23-current', d24: 'd24-ohm', d25: 'd25-series', d26: 'd26-cell', d27: 'd27-power',
   /* kelvin-v5: magnetism and induction (d28–d32) */
-  d28: 'd28-fields', d29: 'd29-wireforce', d30: 'd30-induction', d31: 'd31-generator', d32: 'd32-emwave'
+  d28: 'd28-fields', d29: 'd29-wireforce', d30: 'd30-induction', d31: 'd31-generator', d32: 'd32-emwave',
+  /* kelvin-v7 (household electricity): the wall plate from the owner's photos */
+  d33: 'd33-wallplate', d34: 'd34-socket', d35: 'd35-earthfault', d36: 'd36-overload', d37: 'd37-house', d38: 'd38-faults'
 };
 const loaded = {};
 export function loadDemo(id) {

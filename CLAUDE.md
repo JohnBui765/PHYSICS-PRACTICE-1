@@ -19,9 +19,9 @@ Map Learning's look (MAP-LEARNING: warm paper, Atlat pastels, frosted cards, chi
 - `js/real/` — In real life: `rkit.js` (its header is the contract), `index.js` (the list), `r01`–`r19` (one everyday process per law)
 - `js/demos/ckit.js` — circuit symbols (cell, resistor, rheostat, lamp, switch, meters, current arrows) for d22–d27
 - `js/demos/` — `kit.js` (colours, SVG helpers, controls, loop: its header is the contract for a demonstration) and
-  `d01-zoom.js` … `d18-pressure.js`, loaded when first needed (`DEMO_FILES` in `stage.js`)
-- `data/zone-*.json` — the six zones' lessons, formulas, rules and problems. Schema: `CONTENT.md`
-- `data/words-*.txt` — the six word lists, in Drill's text format (header of `js/engine/words.js`); `data/say-units.txt`,
+  `d01-zoom.js` … `d38-faults.js` (d33–d38: electricity at home), loaded when first needed (`DEMO_FILES` in `stage.js`)
+- `data/zone-*.json` — the ten zones' lessons, formulas, rules and problems. Schema: `CONTENT.md`
+- `data/words-*.txt` — the ten word lists, in Drill's text format (header of `js/engine/words.js`); `data/say-units.txt`,
   `data/say-mistakes.txt` — How to say it
 - `fonts/` — Be Vietnam Pro (Latin and Vietnamese subsets, 400/600/700) and its OFL licence
 - `sw.js` — the offline cache; `manifest.json`, `icon-*.png`, `apple-touch-icon.png`
